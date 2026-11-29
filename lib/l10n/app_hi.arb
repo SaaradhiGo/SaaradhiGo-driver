@@ -1890,5 +1890,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "offerPaidBack": "+ {amount} टोल वापस",
+  "@offerPaidBack": {"description": "needs native review", "placeholders": {"amount": {"type": "String"}}}
 }

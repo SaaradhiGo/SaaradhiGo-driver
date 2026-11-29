@@ -1890,5 +1890,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "offerPaidBack": "+ {amount} టోల్ తిరిగి చెల్లింపు",
+  "@offerPaidBack": {"description": "needs native review", "placeholders": {"amount": {"type": "String"}}}
 }

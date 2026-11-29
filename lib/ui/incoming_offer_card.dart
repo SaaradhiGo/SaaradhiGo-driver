@@ -68,7 +68,14 @@ class OfferData {
     this.destination,
     this.expiresAt,
     this.currency,
+    this.extras = const [],
+    this.paidBack,
   });
+
+  /// Step 3 (29 Nov): the trip's tolls and fees (`trip_extras`), each with the
+  /// server's words on who pays it, and `paid_back`: what the driver gets back.
+  final List<OfferExtra> extras;
+  final String? paidBack;
 
   /// Whole currency: "₹248".
   final String? fare;
@@ -187,8 +194,36 @@ class OfferData {
       destination: point(trip?.destinationLat, trip?.destinationLng),
       expiresAt: DateTime.tryParse(text(['expires_at']) ?? '')?.toLocal(),
       currency: cur,
+      extras: [
+        for (final x
+            in (p['trip_extras'] is List ? p['trip_extras'] as List : const []))
+          if (x is Map)
+            OfferExtra(
+              label: '${x['label'] ?? ''}',
+              amount: wholeMoney('${x['amount'] ?? ''}', currency: cur) ?? '',
+              youPay: x['you_pay'] == true,
+              words: '${x['words'] ?? ''}',
+            ),
+      ],
+      paidBack: wholeMoney(text(['paid_back']), currency: cur),
     );
   }
+}
+
+/// One toll or fee on an offer: the server's label, amount and words.
+class OfferExtra {
+  const OfferExtra({
+    required this.label,
+    required this.amount,
+    required this.youPay,
+    required this.words,
+  });
+  final String label;
+  final String amount;
+
+  /// True when the driver pays it at a plaza or gate (and gets it back).
+  final bool youPay;
+  final String words;
 }
 
 class IncomingOfferCard extends StatefulWidget {
@@ -505,7 +540,9 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
           ),
         // 19 Nov (owner): "commission" only where a plan takes one. A zero commission under a fee
         // plan says nothing here (the plan's fee line below does); with no plan, "No platform fee".
-        if (commission != null && isZeroAmount(commission) && feeLine == null) ...[
+        if (commission != null &&
+            isZeroAmount(commission) &&
+            feeLine == null) ...[
           const SizedBox(height: 6),
           Text(
             l.offerNoCommission,
@@ -529,6 +566,12 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
             style: SgText.small.copyWith(color: SgColors.inkMuted),
           ),
         ],
+        // Step 3 (29 Nov): each toll and fee, and that it is paid back. The fare
+        // above includes them; the earning below does not.
+        for (var i = 0; i < o.extras.length; i++) ...[
+          const SizedBox(height: 6),
+          _ExtraRow(key: Key('offer_extra_$i'), extra: o.extras[i]),
+        ],
         if (o.earning != null) ...[
           const SizedBox(height: 6),
           Container(
@@ -549,10 +592,21 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
                     ),
                   ),
                 ),
-                Text(
-                  o.earning!,
-                  key: const Key('offer_amount'),
-                  style: SgText.title.copyWith(color: SgStatus.okInk),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      o.earning!,
+                      key: const Key('offer_amount'),
+                      style: SgText.title.copyWith(color: SgStatus.okInk),
+                    ),
+                    if (o.paidBack != null)
+                      Text(
+                        l.offerPaidBack(o.paidBack!),
+                        key: const Key('offer_paid_back'),
+                        style: SgText.small.copyWith(color: SgStatus.okInk),
+                      ),
+                  ],
                 ),
               ],
             ),
@@ -735,6 +789,52 @@ class _PlaceLine extends StatelessWidget {
         ),
       ),
     ],
+  );
+}
+
+class _ExtraRow extends StatelessWidget {
+  const _ExtraRow({super.key, required this.extra});
+  final OfferExtra extra;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    decoration: BoxDecoration(
+      color: SgStatus.rowFill,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                extra.label,
+                style: SgText.small.copyWith(color: SgColors.ink),
+              ),
+            ),
+            Text(
+              extra.amount,
+              style: SgText.small.copyWith(
+                fontWeight: FontWeight.w600,
+                color: SgColors.ink,
+              ),
+            ),
+          ],
+        ),
+        if (extra.words.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              extra.words,
+              style: SgText.small.copyWith(
+                color: extra.youPay ? SgStatus.okInk : SgColors.inkMuted,
+              ),
+            ),
+          ),
+      ],
+    ),
   );
 }
 

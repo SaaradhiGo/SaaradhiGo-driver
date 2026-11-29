@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/market/market_format.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -59,6 +60,22 @@ class EarningTripTile extends StatelessWidget {
           note: earning.promoCreditedToWallet == true
               ? 'Credited to your wallet'
               : null,
+        ),
+      );
+    }
+    // Step 3 (29 Nov): tolls and gate fees paid back, outside the earning.
+    if (isPositiveAmount(earning.tollsPaidBack)) {
+      extras.add(
+        _line(
+          key: const Key('earning_tolls_paid_back'),
+          label: (earning.tollsPaidBackLabel?.trim().isNotEmpty ?? false)
+              ? earning.tollsPaidBackLabel!.trim()
+              : 'Tolls and fees paid back',
+          value: '$symbol${earning.tollsPaidBack}',
+          color: AppColors.onBackground,
+          note: earning.cashInHand == true
+              ? 'In the cash you collected'
+              : 'Paid to your balance with this trip',
         ),
       );
     }
@@ -165,6 +182,19 @@ class EarningTripTile extends StatelessWidget {
               const SizedBox(height: AppSpacing.sm),
               ...extras,
             ],
+            // Step 3 (29 Nov): a toll not in the fare is claimed within 48 hours.
+            if (earning.tripId != null && claimOpen(earning.createdAt))
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  key: Key('earning_claim_toll_${earning.tripId}'),
+                  onPressed: () => context.push(
+                    '/earnings/toll-claim?trip=${earning.tripId}'
+                    '${earning.tripRef == null ? '' : '&ref=${Uri.encodeComponent(earning.tripRef!)}'}',
+                  ),
+                  child: const Text('Paid a toll not in the fare? Claim it'),
+                ),
+              ),
           ],
         ),
       ),
@@ -221,4 +251,11 @@ class EarningTripTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// True while a toll can still be claimed: within 48 hours of the trip ending.
+bool claimOpen(String? endedAt, {DateTime? now}) {
+  final at = DateTime.tryParse(endedAt ?? '');
+  if (at == null) return false;
+  return (now ?? DateTime.now()).difference(at) < const Duration(hours: 48);
 }

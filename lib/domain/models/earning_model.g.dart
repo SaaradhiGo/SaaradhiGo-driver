@@ -27,6 +27,8 @@ _EarningModel _$EarningModelFromJson(
   regulatoryFeeCollected: nullableMoneyFromJson(
     json['regulatory_fee_collected'],
   ),
+  tollsPaidBack: nullableMoneyFromJson(json['tolls_fees_paid_back']),
+  tollsPaidBackLabel: json['tolls_fees_paid_back_label'] as String?,
   deductions: json['deductions'] == null
       ? const <EarningDeduction>[]
       : deductionsFromJson(json['deductions']),
@@ -50,5 +52,7 @@ Map<String, dynamic> _$EarningModelToJson(_EarningModel instance) =>
       'promo_credited_to_wallet': instance.promoCreditedToWallet,
       'tax_collected': instance.taxCollected,
       'regulatory_fee_collected': instance.regulatoryFeeCollected,
+      'tolls_fees_paid_back': instance.tollsPaidBack,
+      'tolls_fees_paid_back_label': instance.tollsPaidBackLabel,
       'deductions': deductionsToJson(instance.deductions),
     };

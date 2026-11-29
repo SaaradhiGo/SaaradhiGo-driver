@@ -118,6 +118,11 @@ abstract class EarningModel with _$EarningModel {
     String? taxCollected,
     @JsonKey(name: 'regulatory_fee_collected', fromJson: nullableMoneyFromJson)
     String? regulatoryFeeCollected,
+    /// Step 3 (29 Nov): tolls and gate fees the driver paid, paid back in full.
+    /// Never earnings; null when the trip had none.
+    @JsonKey(name: 'tolls_fees_paid_back', fromJson: nullableMoneyFromJson)
+    String? tollsPaidBack,
+    @JsonKey(name: 'tolls_fees_paid_back_label') String? tollsPaidBackLabel,
     @JsonKey(
       name: 'deductions',
       fromJson: deductionsFromJson,
