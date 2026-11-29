@@ -1932,5 +1932,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "offerPaidBack": "+ {amount} tolls paid back",
+  "@offerPaidBack": {"description": "Offer card: under You earn, the tolls and gate fees paid back to the driver (step 3)", "placeholders": {"amount": {"type": "String"}}}
 }
