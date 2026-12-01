@@ -17,13 +17,18 @@ class TollClaim {
     required this.status,
     required this.statusWords,
     this.reason = '',
+    this.currency = '',
   });
+
+  /// ISO code when the API sends one ("INR"); empty otherwise.
+  final String currency;
 
   factory TollClaim.fromJson(Map<String, dynamic> j) => TollClaim(
     id: (j['id'] as num?)?.toInt() ?? 0,
     tripId: (j['trip_id'] as num?)?.toInt() ?? 0,
     plaza: '${j['plaza'] ?? ''}',
     amount: '${j['amount'] ?? ''}',
+    currency: '${j['currency'] ?? ''}',
     status: '${j['status'] ?? ''}',
     statusWords: '${j['status_words'] ?? ''}',
     reason: '${j['decision_reason'] ?? ''}',

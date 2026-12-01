@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../ui/sg_format.dart';
 import '../../../../ui/sg_text.dart';
 import '../../../../ui/sg_tokens.dart';
 import '../../../../ui/sg_widgets.dart';
@@ -121,7 +122,7 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
                   borderRadius: BorderRadius.circular(SgRadius.md),
                 ),
                 child: Text(
-                  'Claim sent: ${_sent!.plaza}, ${_sent!.amount}. ${_sent!.statusWords}.',
+                  'Claim sent: ${_sent!.plaza}, ${_claimMoney(_sent!)}. ${_sent!.statusWords}.',
                   style: SgText.body.copyWith(color: SgStatus.okInk),
                 ),
               )
@@ -208,7 +209,7 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
                 ListTile(
                   key: Key('toll_claim_row_${c.id}'),
                   contentPadding: EdgeInsets.zero,
-                  title: Text('${c.plaza} · ${c.amount}'),
+                  title: Text('${c.plaza} · ${_claimMoney(c)}'),
                   subtitle: Text(
                     c.reason.isEmpty
                         ? c.statusWords
@@ -222,3 +223,8 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
     );
   }
 }
+
+/// A claim's amount as money ("₹30"), in the claim's currency when the API
+/// names one, else the market's; the API's text when it does not parse.
+String _claimMoney(TollClaim c) =>
+    sgMoney(c.amount, currency: c.currency.isEmpty ? null : c.currency) ?? c.amount;

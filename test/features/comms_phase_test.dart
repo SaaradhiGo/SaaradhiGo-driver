@@ -83,8 +83,9 @@ Map<String, dynamic> heldIncentiveRow() => {
   'reward_minor': 30000,
   'currency': 'INR',
   'reward': '₹300.00',
-  'starts_at': '2026-11-01T00:00:00+00:00',
-  'ends_at': '2026-12-01T00:00:00+00:00',
+  // Relative to today: a fixed window ended on 1 Dec 2026 and the row read "Ended".
+  'starts_at': DateTime.now().toUtc().subtract(const Duration(days: 30)).toIso8601String(),
+  'ends_at': DateTime.now().toUtc().add(const Duration(days: 30)).toIso8601String(),
   'filters': <String, dynamic>{},
   'budget_used_up': false,
   'reward_status': 'pending_review',

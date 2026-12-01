@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/market/market_format.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../domain/models/earning_model.dart';
 import '../../../../shared/widgets/glass_panel.dart';
 import '../earnings_display.dart';
+import '../../../../ui/sg_format.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
 const String kPromoPaidLabel = 'Promo paid by SaaradhiGo';
@@ -34,15 +34,40 @@ class EarningTripTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final symbol = marketSymbol();
+    String m(String? v) => sgMoney2(v) ?? (v ?? '');
     final extras = <Widget>[];
+
+    // 1 Dec (apps catch-up): on a trip with tolls paid back, the fare and the
+    // platform fee too, so the row adds up (fare + tolls = cash collected). Other
+    // rows keep their one figure; every line is on the trip's detail.
+    final differs = isPositiveAmount(earning.tollsPaidBack);
+    if (differs && isPositiveAmount(earning.amountCollected)) {
+      extras.add(
+        _line(
+          key: const Key('earning_fare'),
+          label: 'Fare',
+          value: m(earning.amountCollected),
+          color: AppColors.onSurfaceVariant,
+        ),
+      );
+    }
+    if (differs && isPositiveAmount(earning.platformFee)) {
+      extras.add(
+        _line(
+          key: const Key('earning_platform_fee'),
+          label: 'Platform fee',
+          value: '−${m(earning.platformFee)}',
+          color: AppColors.onSurfaceVariant,
+        ),
+      );
+    }
 
     if (earning.cashToCollect != null) {
       extras.add(
         _line(
           key: const Key('earning_collect'),
           label: 'Collect',
-          value: '$symbol${earning.cashToCollect}',
+          value: m(earning.cashToCollect),
           color: AppColors.onBackground,
           bold: true,
         ),
@@ -55,7 +80,7 @@ class EarningTripTile extends StatelessWidget {
           label: (earning.promoPaidLabel?.trim().isNotEmpty ?? false)
               ? earning.promoPaidLabel!.trim()
               : kPromoPaidLabel,
-          value: '$symbol${earning.promoPaidByPlatform}',
+          value: m(earning.promoPaidByPlatform),
           color: AppColors.onBackground,
           note: earning.promoCreditedToWallet == true
               ? 'Credited to your wallet'
@@ -71,7 +96,7 @@ class EarningTripTile extends StatelessWidget {
           label: (earning.tollsPaidBackLabel?.trim().isNotEmpty ?? false)
               ? earning.tollsPaidBackLabel!.trim()
               : 'Tolls and fees paid back',
-          value: '$symbol${earning.tollsPaidBack}',
+          value: m(earning.tollsPaidBack),
           color: AppColors.onBackground,
           note: earning.cashInHand == true
               ? 'In the cash you collected'
@@ -85,7 +110,7 @@ class EarningTripTile extends StatelessWidget {
           _line(
             key: Key('earning_deduction_${d.kind}'),
             label: d.label,
-            value: '$symbol${d.amount}',
+            value: m(d.amount),
             color: AppColors.onSurfaceVariant,
           ),
         );
@@ -98,7 +123,7 @@ class EarningTripTile extends StatelessWidget {
           _line(
             key: const Key('earning_tax_collected'),
             label: 'Sales tax collected (remitted by SaaradhiGo)',
-            value: '$symbol${earning.taxCollected}',
+            value: m(earning.taxCollected),
             color: AppColors.onSurfaceVariant,
           ),
         );
@@ -108,7 +133,7 @@ class EarningTripTile extends StatelessWidget {
           _line(
             key: const Key('earning_fee_collected'),
             label: 'Regulatory fee collected (remitted by SaaradhiGo)',
-            value: '$symbol${earning.regulatoryFeeCollected}',
+            value: m(earning.regulatoryFeeCollected),
             color: AppColors.onSurfaceVariant,
           ),
         );
@@ -165,7 +190,7 @@ class EarningTripTile extends StatelessWidget {
                 Text(
                   earning.netEarning == null
                       ? ''
-                      : '+$symbol${earning.netEarning}',
+                      : '+${m(earning.netEarning)}',
                   style: AppTypography.dataMono.copyWith(
                     color: AppColors.onBackground,
                     fontWeight: FontWeight.w600,
