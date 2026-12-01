@@ -14,6 +14,7 @@ import '../../../../ui/sg_text.dart';
 import '../../../dashboard/data/data_sources/driver_location_consumer.dart';
 import '../../data/data_sources/trip_status_consumer.dart';
 import '../../domain/support_end.dart';
+import 'live_eta_provider.dart';
 import 'trip_providers.dart';
 
 /// Owns the per-trip socket and drives the ride lifecycle state machine.
@@ -432,6 +433,12 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
             actionInProgress: false,
             errorMessage: message,
           );
+        }
+
+      case TripEtaUpdated(:final tripId, :final dropEtaMin):
+        final id = tripId ?? state.trip?.id;
+        if (id != null) {
+          ref.read(liveDropEtaProvider.notifier).set(id, dropEtaMin);
         }
 
       case TripStatusUnknownEvent(:final type):

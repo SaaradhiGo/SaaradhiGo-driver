@@ -107,6 +107,16 @@ class TripStatusErrorEvent extends TripStatusEvent {
 }
 
 /// Any frame whose `type` is absent or undocumented.
+/// `{"type": "trip_eta_update", "trip_id": <int>, "eta": {...} | null}`
+/// (1 Dec): the server's arrival estimate, the same one the rider sees.
+/// [dropEtaMin] is null when the server has no honest estimate.
+class TripEtaUpdated extends TripStatusEvent {
+  const TripEtaUpdated({this.tripId, this.dropEtaMin});
+
+  final int? tripId;
+  final int? dropEtaMin;
+}
+
 class TripStatusUnknownEvent extends TripStatusEvent {
   const TripStatusUnknownEvent(this.type, this.payload);
 
@@ -229,8 +239,8 @@ class TripStatusConsumer {
         return TripStatusChanged(
           status: status,
           raw: payload,
-          message: payload['message']?.toString() ??
-              payload['reason']?.toString(),
+          message:
+              payload['message']?.toString() ?? payload['reason']?.toString(),
           otp: payload['otp']?.toString(),
           driverInfo: payload['driver_info'] is Map<String, dynamic>
               ? payload['driver_info'] as Map<String, dynamic>
@@ -244,13 +254,19 @@ class TripStatusConsumer {
         return TripStatusChanged(
           status: TripStatus.cancelled,
           raw: payload,
-          message: payload['message']?.toString() ??
-              payload['reason']?.toString(),
+          message:
+              payload['message']?.toString() ?? payload['reason']?.toString(),
         );
       case 'trip_taken':
         return TripTakenEvent(
           tripId: _asInt(payload['trip_id']),
           message: payload['message']?.toString(),
+        );
+      case 'trip_eta_update':
+        final eta = payload['eta'];
+        return TripEtaUpdated(
+          tripId: _asInt(payload['trip_id']),
+          dropEtaMin: eta is Map ? _asInt(eta['drop_eta_min']) : null,
         );
       case 'error':
         return TripStatusErrorEvent(
