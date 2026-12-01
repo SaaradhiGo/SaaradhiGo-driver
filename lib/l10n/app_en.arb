@@ -1934,5 +1934,29 @@
     }
   },
   "offerPaidBack": "+ {amount} tolls paid back",
-  "@offerPaidBack": {"description": "Offer card: under You earn, the tolls and gate fees paid back to the driver (step 3)", "placeholders": {"amount": {"type": "String"}}}
+  "@offerPaidBack": {"description": "Offer card: under You earn, the tolls and gate fees paid back to the driver (step 3)", "placeholders": {"amount": {"type": "String"}}},
+  "earnTollsPaidBack": "Tolls paid back",
+  "@earnTollsPaidBack": {
+    "description": "Earnings card: tolls and fees paid back in the period"
+  },
+  "earnBalanceToday": "Today's balance",
+  "@earnBalanceToday": {
+    "description": "Earnings card: you earned + tolls - cash, today"
+  },
+  "earnBalanceWeek": "This week's balance",
+  "@earnBalanceWeek": {
+    "description": "Earnings card: you earned + tolls - cash, this week"
+  },
+  "earnBalanceMonth": "This month's balance",
+  "@earnBalanceMonth": {
+    "description": "Earnings card: you earned + tolls - cash, this month"
+  },
+  "earnBalanceBefore": "Balance from before",
+  "@earnBalanceBefore": {
+    "description": "Earnings card: the balance at the start of the period"
+  },
+  "earnOtherChanges": "Payouts and fees",
+  "@earnOtherChanges": {
+    "description": "Earnings card: other balance changes in the period (payouts, daily fees)"
+  }
 }

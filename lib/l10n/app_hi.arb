@@ -1892,5 +1892,29 @@
     }
   },
   "offerPaidBack": "+ {amount} टोल वापस",
-  "@offerPaidBack": {"description": "needs native review", "placeholders": {"amount": {"type": "String"}}}
+  "@offerPaidBack": {"description": "needs native review", "placeholders": {"amount": {"type": "String"}}},
+  "earnTollsPaidBack": "टोल वापसी",
+  "@earnTollsPaidBack": {
+    "description": "needs native review"
+  },
+  "earnBalanceToday": "आज का बैलेंस",
+  "@earnBalanceToday": {
+    "description": "needs native review"
+  },
+  "earnBalanceWeek": "इस हफ़्ते का बैलेंस",
+  "@earnBalanceWeek": {
+    "description": "needs native review"
+  },
+  "earnBalanceMonth": "इस महीने का बैलेंस",
+  "@earnBalanceMonth": {
+    "description": "needs native review"
+  },
+  "earnBalanceBefore": "पहले का बैलेंस",
+  "@earnBalanceBefore": {
+    "description": "needs native review"
+  },
+  "earnOtherChanges": "भुगतान और शुल्क",
+  "@earnOtherChanges": {
+    "description": "needs native review"
+  }
 }

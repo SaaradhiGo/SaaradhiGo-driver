@@ -148,7 +148,8 @@ void main() {
     expect(find.text('Avg ₹114 per trip'), findsOneWidget);
     expect(find.text('− ₹120'), findsOneWidget);
     expect(find.text('Capped at ₹149.00 a day'), findsOneWidget);
-    expect(find.text('Tips are not on yet'), findsOneWidget);
+    // 1 Dec review: no Tips card at all where the market has no tips.
+    expect(find.byKey(const Key('hist_tips')), findsNothing);
     expect(find.text('2 payouts · rest in cash'), findsOneWidget);
     expect(find.text('November 2026 (so far)'), findsOneWidget);
 

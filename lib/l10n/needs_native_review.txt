@@ -882,3 +882,29 @@ feeCommission
 
 Trip charges step 3, 2026-11-29:
 offerPaidBack
+
+# Earnings card sum (2026-12-01).
+earnTollsPaidBack
+  en: Tolls paid back
+  te: టోల్స్ తిరిగి చెల్లింపు
+  hi: टोल वापसी
+earnBalanceToday
+  en: Today's balance
+  te: ఈరోజు బ్యాలెన్స్
+  hi: आज का बैलेंस
+earnBalanceWeek
+  en: This week's balance
+  te: ఈ వారం బ్యాలెన్స్
+  hi: इस हफ़्ते का बैलेंस
+earnBalanceMonth
+  en: This month's balance
+  te: ఈ నెల బ్యాలెన్స్
+  hi: इस महीने का बैलेंस
+earnBalanceBefore
+  en: Balance from before
+  te: ముందు నుంచి ఉన్న బ్యాలెన్స్
+  hi: पहले का बैलेंस
+earnOtherChanges
+  en: Payouts and fees
+  te: చెల్లింపులు, ఫీజులు
+  hi: भुगतान और शुल्क
