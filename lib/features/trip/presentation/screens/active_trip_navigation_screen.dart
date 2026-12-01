@@ -9,6 +9,7 @@ import '../../../../ui/driver_trip_views.dart';
 import '../../../../ui/sg_l10n.dart';
 import '../../../../ui/sg_tokens.dart';
 import '../../../support/presentation/widgets/sos_widgets.dart';
+import '../providers/live_eta_provider.dart';
 import '../providers/trip_providers.dart';
 import '../trip_navigation.dart';
 import '../widgets/trip_route_map.dart';
@@ -25,6 +26,12 @@ class ActiveTripNavigationScreen extends ConsumerWidget {
     final session = ref.watch(tripSessionNotifierProvider);
     final appearance = ref.watch(appearanceControllerProvider);
     final driver = ref.watch(driverPositionProvider);
+    // 1 Dec: the server's live minutes (the rider's number), else the quote's.
+    final minutes = liveOrPlannedMinutes(
+      ref.watch(liveDropEtaProvider),
+      trip.id,
+      trip.durationMin,
+    );
     final pickup = (trip.pickupLat != null && trip.pickupLng != null)
         ? LatLng(trip.pickupLat!, trip.pickupLng!)
         : null;
@@ -72,7 +79,7 @@ class ActiveTripNavigationScreen extends ConsumerWidget {
         riderName: trip.riderName,
         leftLine: distanceTimeLine(
           trip.distanceKm,
-          trip.durationMin,
+          minutes,
           currency: trip.currency,
         ),
         fare: fare == null ? null : exactMoney(fare, currency: trip.currency),
