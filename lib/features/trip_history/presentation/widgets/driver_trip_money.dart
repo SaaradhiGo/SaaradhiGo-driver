@@ -110,7 +110,10 @@ class _Lines extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: TextButton(
                 key: const Key('trip_claim_toll'),
-                onPressed: () => context.push('/earnings/toll-claim?trip=$tripId'),
+                onPressed: () => context.push(
+                  '/earnings/toll-claim?trip=$tripId'
+                  '${t.reference == null ? '' : '&ref=${Uri.encodeQueryComponent(t.reference!)}'}',
+                ),
                 child: const Text('Paid a toll not in the fare? Claim it'),
               ),
             ),
