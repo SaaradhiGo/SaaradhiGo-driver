@@ -374,17 +374,17 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
                     sub: (note == null || note.isEmpty) ? null : note,
                   ),
                 ),
-                SizedBox(
-                  width: w,
-                  child: _Card(
-                    key: const Key('hist_tips'),
-                    label: l.earnTips,
-                    value: tipsOn ? '+ ${money('tips') ?? ''}' : '',
-                    sub: tipsOn
-                        ? l.earnTipsFrom(h.n('tip_riders'))
-                        : l.earnTipsOff,
+                // 1 Dec review: no Tips card where the market has no tips (India).
+                if (tipsOn)
+                  SizedBox(
+                    width: w,
+                    child: _Card(
+                      key: const Key('hist_tips'),
+                      label: l.earnTips,
+                      value: '+ ${money('tips') ?? ''}',
+                      sub: l.earnTipsFrom(h.n('tip_riders')),
+                    ),
                   ),
-                ),
                 SizedBox(
                   width: w,
                   child: _Card(
@@ -466,7 +466,8 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
           cell(l.earnColTrips, '$trips'),
           cell(l.earnTripFares, money('fares')),
           cell(l.earnPlatformFee, '− ${money('platform_fee')}'),
-          cell(l.earnTips, money('tips')),
+          if ((double.tryParse('${m['tips']}') ?? 0) > 0)
+            cell(l.earnTips, money('tips')),
           cell(l.earnYouEarned, money('earned')),
         ],
       ),

@@ -128,14 +128,23 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
       us: country == 'US',
     );
     Object? gross, commission, net, cash, tips, earned;
+    // 1 Dec review: the card is a sum. You earned + Tolls paid back - Cash you
+    // collected = the period's balance; then the balance from before, and what
+    // the driver has now. All from the server (GET /driver/earnings/period/).
+    Object? tolls, periodBalance, before, other;
     int? trips;
     if (period != null) {
       gross = period['gross'];
       commission = period['commission'];
       net = period['net'];
       cash = period['cash_collected'];
-      tips = period['tips'];
+      // No Tips line where the market has no tips (India).
+      tips = period['tips_enabled'] == false ? null : period['tips'];
       earned = period['earned'];
+      tolls = period['tolls_paid_back'];
+      periodBalance = period['period_balance'];
+      before = period['balance_before'];
+      other = period['other_changes'];
       trips = int.tryParse('${period['trips']}');
     } else if (summary != null && _period == 'today') {
       gross = summary.todayEarned;
@@ -229,11 +238,16 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                     child: Column(
                       children: [
                         if (phase != _Phase.failed) ...[
-                          ?_row(
-                            l.earnTripFares,
-                            shown(gross),
-                            loading: phase == _Phase.loading,
-                          ),
+                          // Trip fares and the fee only when they differ from
+                          // what the driver earned; else the line repeats it.
+                          if (phase != _Phase.ready ||
+                              _nonZero(commission) ||
+                              tips != null)
+                            ?_row(
+                              l.earnTripFares,
+                              shown(gross),
+                              loading: phase == _Phase.loading,
+                            ),
                           // A fee plan charges by the day, not per fare: no
                           // zero "commission" line; the fee section says why.
                           if (!feePlan || _nonZero(commission))
@@ -256,11 +270,44 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                             color: SgColors.pickup,
                             loading: phase == _Phase.loading,
                           ),
+                          if (tolls != null)
+                            ?_row(
+                              l.earnTollsPaidBack,
+                              _plus(shown(tolls)),
+                              valueKey: const Key('earn_tolls'),
+                            ),
                           ?_row(
                             l.earnCashCollected,
                             _minus(shown(cash)),
                             loading: phase == _Phase.loading && !noPeriods,
                           ),
+                          if (periodBalance != null)
+                            ?_row(
+                              switch (_period) {
+                                'week' => l.earnBalanceWeek,
+                                'month' => l.earnBalanceMonth,
+                                _ => l.earnBalanceToday,
+                              },
+                              shown(periodBalance),
+                              strong: true,
+                              valueKey: const Key('earn_period_balance'),
+                            ),
+                          if (before != null)
+                            ?_row(
+                              l.earnBalanceBefore,
+                              shown(before),
+                              valueKey: const Key('earn_balance_before'),
+                            ),
+                          if (_nonZero(other))
+                            ?_row(
+                              l.earnOtherChanges,
+                              (double.tryParse('$other') ?? 0) < 0
+                                  ? _minus(
+                                      shown('$other'.replaceFirst('-', '')),
+                                    )
+                                  : _plus(shown(other)),
+                              valueKey: const Key('earn_other_changes'),
+                            ),
                         ],
                         if (balance == null && state.balanceFailed)
                           Padding(

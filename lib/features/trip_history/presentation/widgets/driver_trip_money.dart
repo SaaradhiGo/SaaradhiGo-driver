@@ -50,7 +50,8 @@ class _Lines extends StatelessWidget {
           key: const Key('trip_line_platform_fee'), red: fee > 0),
       if (isPositiveAmount(t.platformFeeRefunded))
         _row('Platform fee refunded', '+${_m(t.platformFeeRefunded)}', green: true),
-      _row('Tips', _m(t.tips)),
+      // 1 Dec review: no Tips line where the market has no tips (the server sends none).
+      if (t.tips != null) _row('Tips', _m(t.tips)),
       const Divider(height: AppSpacing.lg),
       _row('You earned', _m(t.earned),
           key: const Key('trip_line_earned'), bold: true, green: true),

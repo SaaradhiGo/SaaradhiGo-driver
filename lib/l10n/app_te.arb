@@ -1892,5 +1892,29 @@
     }
   },
   "offerPaidBack": "+ {amount} టోల్ తిరిగి చెల్లింపు",
-  "@offerPaidBack": {"description": "needs native review", "placeholders": {"amount": {"type": "String"}}}
+  "@offerPaidBack": {"description": "needs native review", "placeholders": {"amount": {"type": "String"}}},
+  "earnTollsPaidBack": "టోల్స్ తిరిగి చెల్లింపు",
+  "@earnTollsPaidBack": {
+    "description": "needs native review"
+  },
+  "earnBalanceToday": "ఈరోజు బ్యాలెన్స్",
+  "@earnBalanceToday": {
+    "description": "needs native review"
+  },
+  "earnBalanceWeek": "ఈ వారం బ్యాలెన్స్",
+  "@earnBalanceWeek": {
+    "description": "needs native review"
+  },
+  "earnBalanceMonth": "ఈ నెల బ్యాలెన్స్",
+  "@earnBalanceMonth": {
+    "description": "needs native review"
+  },
+  "earnBalanceBefore": "ముందు నుంచి ఉన్న బ్యాలెన్స్",
+  "@earnBalanceBefore": {
+    "description": "needs native review"
+  },
+  "earnOtherChanges": "చెల్లింపులు, ఫీజులు",
+  "@earnOtherChanges": {
+    "description": "needs native review"
+  }
 }
