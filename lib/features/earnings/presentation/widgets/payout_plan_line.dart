@@ -25,7 +25,10 @@ class PayoutPlanLine extends ConsumerWidget {
     final text = next == null
         ? l.earnPayoutsOnRequest
         : l.earnNextPayout(
-            MaterialLocalizations.of(context).formatMediumDate(next.toLocal()),
+            sgDay(
+              sgInZone(next, sgIsUsTrip(null) ? null : 'Asia/Kolkata'),
+              country: sgIsUsTrip(null) ? 'US' : null,
+            ),
             sgMoney(
                   plan.estimatedAmount,
                   currency: plan.currency,

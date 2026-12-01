@@ -117,6 +117,14 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
             trailing: exactMoney(trip.promoDiscount, currency: trip.currency),
           ),
         if (endedBySupport) _supportEarnings(),
+        // 1 Dec (apps catch-up): what the driver keeps, beside what was collected;
+        // the full lines (fee, tolls paid back) are on the trip's detail.
+        if (!endedBySupport && !needsCash && isPositiveAmount(trip.driverEarning))
+          TripNote(
+            key: const Key('summary_you_earned'),
+            text: 'You earned',
+            trailing: exactMoney(trip.driverEarning, currency: trip.currency),
+          ),
       ],
       busy: session.actionInProgress,
       onConfirmCash: _confirmCash,

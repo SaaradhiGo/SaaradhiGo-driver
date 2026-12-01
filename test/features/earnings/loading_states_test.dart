@@ -194,11 +194,11 @@ void main() {
     expect(find.byKey(const Key('earn_hero_amount')), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const Key('earn_hero_amount'))).data,
-      '₹0.00',
+      '₹0',
     );
     expect(
       tester.widget<Text>(find.byKey(const Key('earn_ready'))).data,
-      '₹0.00',
+      '₹0',
     );
     expect(find.text('No trips yet'), findsOneWidget);
     expect(
@@ -320,7 +320,7 @@ void main() {
     expect(find.text("We couldn't load your earnings."), findsNothing);
     expect(
       tester.widget<Text>(find.byKey(const Key('earn_hero_amount'))).data,
-      '₹0.00',
+      '₹0',
     );
   });
 
@@ -343,7 +343,7 @@ void main() {
     }
     expect(
       tester.widget<Text>(find.byKey(const Key('earn_hero_amount'))).data,
-      '₹0.00',
+      '₹0',
     );
   });
 

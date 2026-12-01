@@ -107,9 +107,9 @@ Widget _app(EarningsHistoryApi api) => ProviderScope(
 );
 
 void main() {
-  test('money always has two decimals in the driver currency', () {
-    expect(sgMoney2('114', currency: 'INR'), '₹114.00');
-    expect(sgMoney2('1248.5', currency: 'INR'), '₹1,248.50');
+  test('money in the driver currency: India whole rupees (23 Nov), others two decimals', () {
+    expect(sgMoney2('114', currency: 'INR'), '₹114');
+    expect(sgMoney2('1248.5', currency: 'INR'), '₹1,249');
     expect(sgMoney2(5, currency: 'USD'), r'$5.00');
     expect(sgMoney2('abc', currency: 'INR'), isNull);
   });
@@ -144,9 +144,9 @@ void main() {
     expect(next.onPressed, isNull);
     expect(prev.onPressed, isNotNull);
 
-    expect(find.text('₹1,248.00'), findsOneWidget);
-    expect(find.text('Avg ₹114.00 per trip'), findsOneWidget);
-    expect(find.text('− ₹120.00'), findsOneWidget);
+    expect(find.text('₹1,248'), findsOneWidget);
+    expect(find.text('Avg ₹114 per trip'), findsOneWidget);
+    expect(find.text('− ₹120'), findsOneWidget);
     expect(find.text('Capped at ₹149.00 a day'), findsOneWidget);
     expect(find.text('Tips are not on yet'), findsOneWidget);
     expect(find.text('2 payouts · rest in cash'), findsOneWidget);
@@ -170,7 +170,7 @@ void main() {
     await t.pumpAndSettle();
     final next = t.widget<IconButton>(find.byKey(const Key('hist_next')));
     expect(next.onPressed, isNotNull);
-    expect(find.text('+ ₹0.00'), findsOneWidget);
+    expect(find.text('+ ₹0'), findsOneWidget);
     expect(find.text('From 0 riders'), findsOneWidget);
   });
 }

@@ -16,6 +16,14 @@ String sgNumberLocale(String currency, [String? languageCode]) {
   return lang;
 }
 
+/// India reads money in whole rupees (owner, 23 Nov); gateway fees, which are
+/// formatted on their own lines, are the one exception.
+bool sgWholeCurrency(String? code) => (code ?? '').trim().toUpperCase() == 'INR';
+
+/// Half up, away from zero for negatives: 176.5 -> 177, -176.5 -> -177.
+double sgRoundHalfUp(double v) =>
+    v < 0 ? -((-v) + 0.5).floorToDouble() : (v + 0.5).floorToDouble();
+
 /// An amount the API returned, formatted in [currency] (default: the
 /// market's). Whole units, or the currency's decimals when [whole] is false.
 /// Null when [raw] is missing or does not parse: nothing is invented.
@@ -29,13 +37,15 @@ String? sgMoney(Object? raw, {String? currency, bool whole = true}) {
   final code = (currency == null || currency.trim().isEmpty)
       ? market.currencyCode
       : currency.trim().toUpperCase();
-  // whole: false keeps the currency's own decimals (₹0.00, ₹631.55).
+  // whole: false keeps the currency's own decimals ($631.55). India always
+  // reads in whole rupees, half up (owner, 23 Nov): "₹803", never "₹803.00".
+  final asWhole = whole || sgWholeCurrency(code);
   final f = NumberFormat.simpleCurrency(
     locale: sgNumberLocale(code),
     name: code,
-    decimalDigits: whole ? 0 : null,
+    decimalDigits: asWhole ? 0 : null,
   );
-  return f.format(whole ? value.roundToDouble() : value);
+  return f.format(asWhole ? sgRoundHalfUp(value) : value);
 }
 
 /// "Sun, 8 Nov" (with the year when it is not this year); "Sun, Nov 8" when
@@ -88,6 +98,39 @@ DateTime sgInZone(DateTime instant, String? zone) {
   }
 }
 
+/// The website's one date-and-time format (owner, 24 Nov), in the trip's own
+/// zone with its name: "1 Dec 2026, 10:35 AM IST" (India) or
+/// "Dec 1, 2026, 10:35 AM MST" (US). [timezone] is the trip's IANA zone; when
+/// missing, India trips read in Asia/Kolkata. Null when [iso] does not parse.
+String? sgStamp(String? iso, {String? currency, String? timezone, String? languageCode}) {
+  final at = DateTime.tryParse((iso ?? '').trim());
+  if (at == null) return null;
+  final us = sgIsUsTrip(currency) || (timezone ?? '').startsWith('America/');
+  final zone = (timezone ?? '').isNotEmpty ? timezone! : (us ? '' : 'Asia/Kolkata');
+  final d = sgInZone(at, zone);
+  final lang = languageCode ?? SgText.languageCode;
+  final day = DateFormat(us ? 'MMM d, y' : 'd MMM y', lang).format(d);
+  final time = DateFormat('h:mm a', lang).format(d).toUpperCase();
+  final label = sgZoneLabel(at, zone);
+  return '$day, $time${label.isEmpty ? '' : ' $label'}';
+}
+
+/// "IST" for India; the zone's own abbreviation at [instant] elsewhere
+/// ("MST" in winter, "MDT" in summer). Empty when the zone is unknown.
+String sgZoneLabel(DateTime instant, String zone) {
+  if (zone.isEmpty) return '';
+  if (zone == 'Asia/Kolkata' || zone == 'Asia/Calcutta') return 'IST';
+  try {
+    if (!_tzReady) {
+      tzdata.initializeTimeZones();
+      _tzReady = true;
+    }
+    return tz.TZDateTime.from(instant, tz.getLocation(zone)).timeZoneName;
+  } catch (_) {
+    return '';
+  }
+}
+
 /// A trip's time in its own zone and market order: "Sat, Nov 14, 5:55 PM"
 /// (US) or "Sun, 8 Nov · 9:12 am" (India, Asia/Kolkata). Null when unparsable.
 String? sgTripDayTime(
@@ -117,8 +160,8 @@ String sgDayTime(DateTime d, {DateTime? now, String? languageCode}) {
   return '${sgDay(d, now: now, languageCode: lang)} · $time';
 }
 
-/// Driver area v2 (10 Nov): money always with two decimals, in [currency]
-/// (the driver's). Null when [raw] does not parse.
+/// Driver area v2 (10 Nov): money with two decimals in [currency] (the
+/// driver's); India in whole rupees (23 Nov). Null when [raw] does not parse.
 String? sgMoney2(Object? raw, {String? currency}) {
   if (raw == null) return null;
   final value = raw is num ? raw.toDouble() : double.tryParse('$raw'.trim());
@@ -131,12 +174,13 @@ String? sgMoney2(Object? raw, {String? currency}) {
     locale: locale,
     name: code,
   ).currencySymbol;
+  final whole = sgWholeCurrency(code);
   return NumberFormat.currency(
     locale: locale,
     name: code,
     symbol: symbol,
-    decimalDigits: 2,
-  ).format(value);
+    decimalDigits: whole ? 0 : 2,
+  ).format(whole ? sgRoundHalfUp(value) : value);
 }
 
 /// The market's numeric date: dd/MM/yyyy in India, MM/dd/yyyy in the USA.
