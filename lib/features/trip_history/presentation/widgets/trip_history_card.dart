@@ -272,7 +272,7 @@ class TripHistoryCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       trip.durationMin != null
-                          ? '${trip.durationMin!.toInt()}m'
+                          ? '${trip.durationMin!.round()}m'
                           : '--',
                       style: AppTypography.bodyMd.copyWith(
                         color: AppColors.onSurfaceVariant,

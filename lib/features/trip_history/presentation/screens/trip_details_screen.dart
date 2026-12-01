@@ -371,7 +371,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
           child: _buildStatTile(
             icon: Icons.timer_outlined,
             value: trip.durationMin != null
-                ? '${trip.durationMin!.toInt()}'
+                ? '${trip.durationMin!.round()}'
                 : '--',
             label: 'MINS',
           ),
