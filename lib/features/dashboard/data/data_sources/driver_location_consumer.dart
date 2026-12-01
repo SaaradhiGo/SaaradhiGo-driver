@@ -55,6 +55,16 @@ class DriverLocationRideRequest extends DriverLocationEvent {
   }
 }
 
+/// `{"type": "trip_eta_update", "trip_id": <int>, "eta": {...} | null}`
+/// (1 Dec): the server's arrival estimate for the driver's active trip, sent
+/// back on this socket after a ping. The same payload the rider reads.
+class DriverLocationTripEta extends DriverLocationEvent {
+  const DriverLocationTripEta({this.tripId, this.dropEtaMin});
+
+  final int? tripId;
+  final int? dropEtaMin;
+}
+
 /// Any frame whose `type` is absent or undocumented.
 class DriverLocationUnknownEvent extends DriverLocationEvent {
   const DriverLocationUnknownEvent(this.type, this.payload);
@@ -190,6 +200,15 @@ class DriverLocationConsumer {
         return DriverLocationUpdated(lat: lat, lng: lng);
       case 'ride_request':
         return DriverLocationRideRequest(payload);
+      case 'trip_eta_update':
+        final eta = payload['eta'];
+        final rawId = payload['trip_id'];
+        return DriverLocationTripEta(
+          tripId: rawId is num ? rawId.toInt() : int.tryParse('$rawId'),
+          dropEtaMin: eta is Map
+              ? (_asDouble(eta['drop_eta_min'])?.round())
+              : null,
+        );
       default:
         return DriverLocationUnknownEvent(typeName, payload);
     }

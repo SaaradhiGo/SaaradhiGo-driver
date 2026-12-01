@@ -2,6 +2,7 @@
 // the rider reads, so the two apps agree.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:saaradhigo_driver/features/dashboard/data/data_sources/driver_location_consumer.dart';
 import 'package:saaradhigo_driver/features/trip/data/data_sources/trip_status_consumer.dart';
 import 'package:saaradhigo_driver/features/trip/presentation/providers/live_eta_provider.dart';
 
@@ -19,6 +20,17 @@ void main() {
     expect(e, isA<TripEtaUpdated>());
     expect((e as TripEtaUpdated).tripId, 1393);
     expect(e.dropEtaMin, 39);
+  });
+
+  test('the location socket carries the driver\'s copy', () {
+    final e = DriverLocationConsumer.parseEvent({
+      'type': 'trip_eta_update',
+      'trip_id': 1393,
+      'eta': {'phase': 'to_drop', 'drop_eta_min': 37},
+    });
+    expect(e, isA<DriverLocationTripEta>());
+    expect((e as DriverLocationTripEta).tripId, 1393);
+    expect(e.dropEtaMin, 37);
   });
 
   test('a null estimate is carried as null', () {
