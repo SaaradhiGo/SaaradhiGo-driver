@@ -112,6 +112,10 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
         'Active trip detected: id=${trip.id}, status=${trip.status.name}. Rejoining /ride...',
       );
       session.resumeActiveTrip(trip);
+      // 1 Dec: after a restart mid-trip the location socket was never reopened,
+      // so the server lost the car: no live position or ETA for the rider.
+      // Going online again reopens it (a no-op when it is already open).
+      unawaited(ref.read(availabilityNotifierProvider.notifier).goOnline());
       context.go('/ride');
     } catch (e, st) {
       AppLogger.w('Failed checking for active trip: $e\n$st');
