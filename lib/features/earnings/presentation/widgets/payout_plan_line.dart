@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../ui/sg_format.dart';
 import '../../../../ui/sg_l10n.dart';
 import '../../../../ui/sg_text.dart';
 import '../../../../ui/sg_tokens.dart';
+import '../../../requirements/requirements_api.dart';
 import '../providers/payout_plan.dart';
 import 'instant_withdraw_sheet.dart';
 
 /// "Next payout: {date} · estimated {amount}" and, only where instant
 /// cash-out is on for the driver's city, Withdraw now (owner ruling, 9 Nov).
-/// Hidden entirely when the balance call fails.
+/// Hidden entirely when the balance call fails. Until payouts are set up
+/// (2 Dec review) neither shows: one "Set up payouts" button instead.
 class PayoutPlanLine extends ConsumerWidget {
   const PayoutPlanLine({super.key, required this.available});
 
@@ -19,6 +22,19 @@ class PayoutPlanLine extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = sgL10n(context);
+    if (ref.watch(payoutReadyProvider) == false) {
+      return Padding(
+        padding: const EdgeInsets.only(top: SgSpace.s3),
+        child: SizedBox(
+          width: double.infinity,
+          child: FilledButton(
+            key: const Key('earn_setup_payouts'),
+            onPressed: () => context.push('/onboarding/step/payouts'),
+            child: Text(l.reqStripeSetup),
+          ),
+        ),
+      );
+    }
     final plan = ref.watch(payoutPlanProvider).asData?.value;
     if (plan == null) return const SizedBox.shrink();
     final next = plan.nextAt;

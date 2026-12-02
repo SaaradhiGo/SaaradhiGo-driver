@@ -348,7 +348,9 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                       ],
                     ),
                   ),
-                  if (DriverDesignFlags.withdrawButton && ready != null) ...[
+                  if (DriverDesignFlags.withdrawButton &&
+                      ready != null &&
+                      payoutReady != false) ...[
                     const SizedBox(height: SgSpace.s3),
                     Text(l.earnWithdraw(ready)),
                   ],
