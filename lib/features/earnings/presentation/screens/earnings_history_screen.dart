@@ -363,7 +363,7 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
               spacing: SgSpace.s2,
               children: [
                 // 2 Dec review: no Trip fares card when it repeats "You earned".
-                if (!_same(h.summary['fares'], h.summary['earned']))
+                if (!_same(money('fares'), money('earned')))
                   SizedBox(
                     width: w,
                     child: _Card(
@@ -474,7 +474,7 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
           cell(l.earnColTrips, '$trips'),
           // 2 Dec review: You earned, Platform fee, After platform fees; Trip
           // fares only when it differs from You earned.
-          if (!_same(m['fares'], m['earned']))
+          if (!_same(money('fares'), money('earned')))
             cell(l.earnTripFares, money('fares')),
           if ((double.tryParse('${m['tips']}') ?? 0) > 0)
             cell(l.earnTips, money('tips')),
@@ -490,9 +490,9 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
   }
 }
 
-/// Two amounts from the server name the same money ("4132.00" and "4132").
-bool _same(Object? a, Object? b) =>
-    a != null && b != null && double.tryParse('$a') == double.tryParse('$b');
+/// Two amounts read the same to the driver (₹1,673.40 and ₹1,672.80 both
+/// show "₹1,673").
+bool _same(String? a, String? b) => a != null && a.isNotEmpty && a == b;
 
 class _Card extends StatelessWidget {
   const _Card({

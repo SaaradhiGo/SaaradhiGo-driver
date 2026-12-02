@@ -93,10 +93,10 @@ class _DailyHistory extends _FakeHistory {
         'month': '2026-11',
         'so_far': true,
         'trips': 3,
-        'fares': '300.00',
+        'fares': '300.40',
         'platform_fee': '30.00',
         'tips': '0.00',
-        'earned': '300.00',
+        'earned': '299.80',
         'after_fees': '270.00',
       },
     ],
@@ -211,7 +211,7 @@ void main() {
       final s = {
         ...h['summary'] as Json,
         'commission': '0.00',
-        'earned': '1368.00',
+        'earned': '1367.80',
       };
       await t.pumpWidget(_app(_DailyHistory({...h, 'summary': s})));
       await t.pumpAndSettle();
