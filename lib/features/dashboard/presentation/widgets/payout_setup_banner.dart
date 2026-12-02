@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../ui/driver_home_view.dart';
 import '../../../../ui/sg_l10n.dart';
+import '../../../earnings/presentation/widgets/payout_step.dart';
 import '../../../requirements/requirements_api.dart';
 
 /// Home's "Set up payouts to get paid" notice (16 Nov ruling: drive before
@@ -18,7 +19,23 @@ class PayoutSetupBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (ref.watch(payoutReadyProvider) != false) return const SizedBox.shrink();
-    final text = sgL10n(context).homePayoutSetupBanner;
+    final l = sgL10n(context);
+    // 2 Dec review: when there is nothing for the driver to do, say which step is missing, untappable.
+    final setup = ref.watch(payoutSetupProvider);
+    if (setup != null && payoutStepAction(l, setup) == null) {
+      final line = payoutStepLine(l, setup) ?? l.payNotOnYet;
+      return Semantics(
+        label: line,
+        excludeSemantics: true,
+        child: KeyedSubtree(
+          key: const Key('home_payout_step'),
+          child: HomeNotice(line),
+        ),
+      );
+    }
+    final text = setup == null
+        ? l.homePayoutSetupBanner
+        : (payoutStepLine(l, setup) ?? l.homePayoutSetupBanner);
     return Semantics(
       button: true,
       label: text,

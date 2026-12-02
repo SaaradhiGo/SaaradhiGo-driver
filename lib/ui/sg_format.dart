@@ -18,7 +18,8 @@ String sgNumberLocale(String currency, [String? languageCode]) {
 
 /// India reads money in whole rupees (owner, 23 Nov); gateway fees, which are
 /// formatted on their own lines, are the one exception.
-bool sgWholeCurrency(String? code) => (code ?? '').trim().toUpperCase() == 'INR';
+bool sgWholeCurrency(String? code) =>
+    (code ?? '').trim().toUpperCase() == 'INR';
 
 /// Half up, away from zero for negatives: 176.5 -> 177, -176.5 -> -177.
 double sgRoundHalfUp(double v) =>
@@ -56,7 +57,7 @@ String sgDay(
   String? languageCode,
   String? country,
 }) {
-  final n = now ?? DateTime.now();
+  final n = now ?? sgMarketNow();
   final lang = languageCode ?? SgText.languageCode;
   final us = country == 'US';
   final pattern = d.year == n.year
@@ -82,6 +83,16 @@ String sgDistanceUnit({String? currency}) => sgIsUsTrip(currency) ? 'mi' : 'km';
 
 bool _tzReady = false;
 
+/// The market's IANA zone (2 Dec review): IST in India, Boise in the USA (the only US market).
+/// Every "today", chip and date range uses it, never the phone's own zone.
+String sgMarketZone() => MarketConfigStore.instance.current.countryCode == 'US'
+    ? 'America/Boise'
+    : 'Asia/Kolkata';
+
+/// Now, as the market's wall clock.
+DateTime sgMarketNow([DateTime? instant]) =>
+    sgInZone(instant ?? DateTime.now(), sgMarketZone());
+
 /// The wall-clock time of [instant] in the IANA [zone]; device time when the
 /// zone is missing or unknown.
 DateTime sgInZone(DateTime instant, String? zone) {
@@ -102,11 +113,18 @@ DateTime sgInZone(DateTime instant, String? zone) {
 /// zone with its name: "1 Dec 2026, 10:35 AM IST" (India) or
 /// "Dec 1, 2026, 10:35 AM MST" (US). [timezone] is the trip's IANA zone; when
 /// missing, India trips read in Asia/Kolkata. Null when [iso] does not parse.
-String? sgStamp(String? iso, {String? currency, String? timezone, String? languageCode}) {
+String? sgStamp(
+  String? iso, {
+  String? currency,
+  String? timezone,
+  String? languageCode,
+}) {
   final at = DateTime.tryParse((iso ?? '').trim());
   if (at == null) return null;
   final us = sgIsUsTrip(currency) || (timezone ?? '').startsWith('America/');
-  final zone = (timezone ?? '').isNotEmpty ? timezone! : (us ? '' : 'Asia/Kolkata');
+  final zone = (timezone ?? '').isNotEmpty
+      ? timezone!
+      : (us ? '' : 'Asia/Kolkata');
   final d = sgInZone(at, zone);
   final lang = languageCode ?? SgText.languageCode;
   final day = DateFormat(us ? 'MMM d, y' : 'd MMM y', lang).format(d);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:saaradhigo_driver/ui/sg_format.dart';
 import 'package:saaradhigo_driver/domain/models/trip_model.dart';
 import 'package:saaradhigo_driver/features/trip_history/domain/repositories/trip_history_repository.dart';
 import 'package:saaradhigo_driver/features/trip_history/presentation/providers/trip_history_providers.dart';
@@ -54,7 +55,7 @@ void main() {
   });
 
   test('Today preset keeps only trips from today (client-side fallback)', () async {
-    final now = DateTime.now();
+    final now = sgMarketNow(); // 2 Dec review: the market's today
     stubRepository.tripsToReturn = [
       _trip(1, now.toIso8601String()),
       _trip(2, now.subtract(const Duration(days: 3)).toIso8601String()),
@@ -77,7 +78,7 @@ void main() {
   });
 
   test('This Week preset drops trips before the week start', () async {
-    final now = DateTime.now();
+    final now = sgMarketNow(); // 2 Dec review: the market's today
     final weekStart = DateTime(now.year, now.month, now.day - (now.weekday - 1));
     stubRepository.tripsToReturn = [
       _trip(1, weekStart.add(const Duration(hours: 1)).toIso8601String()),
@@ -145,7 +146,7 @@ void main() {
   });
 
   test('loadMore keeps the active date filter and raw-length hasMore', () async {
-    final now = DateTime.now();
+    final now = sgMarketNow(); // 2 Dec review: the market's today
     final oldDay = now.subtract(const Duration(days: 10)).toIso8601String();
     stubRepository.tripsToReturn = [
       ...List.generate(6, (i) => _trip(i + 1, oldDay)),
@@ -172,7 +173,7 @@ void main() {
   });
 
   test('filtered-empty transitions to empty; clearFilters resets', () async {
-    final now = DateTime.now();
+    final now = sgMarketNow(); // 2 Dec review: the market's today
     stubRepository.tripsToReturn = [
       _trip(1, now.subtract(const Duration(days: 10)).toIso8601String()),
       _trip(2, now.subtract(const Duration(days: 10)).toIso8601String()),
@@ -198,7 +199,7 @@ void main() {
   });
 
   test('unparseable createdAt dropped when filtered, kept under All Time', () async {
-    final now = DateTime.now();
+    final now = sgMarketNow(); // 2 Dec review: the market's today
     stubRepository.tripsToReturn = [
       _trip(1, now.toIso8601String()),
       _trip(2, 'garbage-timestamp'),

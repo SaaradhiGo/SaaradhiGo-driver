@@ -1916,5 +1916,49 @@
   "earnOtherChanges": "भुगतान और शुल्क",
   "@earnOtherChanges": {
     "description": "needs native review"
+  },
+  "payStepAdd": "भुगतान पाने के लिए बैंक खाता या UPI ID जोड़ें।",
+  "@payStepAdd": {
+    "description": "needs native review"
+  },
+  "payStepFinish": "भुगतान पाने के लिए अपना Stripe सेटअप पूरा करें।",
+  "@payStepFinish": {
+    "description": "needs native review"
+  },
+  "payStepFix": "{method}: हम इसे सत्यापित नहीं कर सके। विवरण जाँचें।",
+  "@payStepFix": {
+    "description": "needs native review"
+  },
+  "payStepVerifying": "{method} जोड़ा गया · सत्यापन बाकी",
+  "@payStepVerifying": {
+    "description": "needs native review"
+  },
+  "payStepActivation": "{method} जोड़ा गया · SaaradhiGo आपका भुगतान खाता चालू करते ही भुगतान शुरू होंगे",
+  "@payStepActivation": {
+    "description": "needs native review"
+  },
+  "payStepHeld": "{method} · आपके बदलाव के बाद 24 घंटे के लिए भुगतान रुके हैं",
+  "@payStepHeld": {
+    "description": "needs native review"
+  },
+  "payActionFinish": "भुगतान सेटअप पूरा करें",
+  "@payActionFinish": {
+    "description": "needs native review"
+  },
+  "payActionFix": "भुगतान विवरण ठीक करें",
+  "@payActionFix": {
+    "description": "needs native review"
+  },
+  "payNotOnYet": "भुगतान अभी चालू नहीं हैं",
+  "@payNotOnYet": {
+    "description": "needs native review"
+  },
+  "earnBeforeTodayFee": "आज के प्लेटफ़ॉर्म शुल्क से पहले ({fee}, दिन के शुल्कों के साथ लिया जाता है)",
+  "@earnBeforeTodayFee": {
+    "description": "needs native review"
+  },
+  "earnBeforeDailyFees": "दैनिक प्लेटफ़ॉर्म शुल्क से पहले",
+  "@earnBeforeDailyFees": {
+    "description": "needs native review"
   }
 }

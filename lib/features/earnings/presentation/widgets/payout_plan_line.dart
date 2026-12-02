@@ -9,6 +9,7 @@ import '../../../../ui/sg_tokens.dart';
 import '../../../requirements/requirements_api.dart';
 import '../providers/payout_plan.dart';
 import 'instant_withdraw_sheet.dart';
+import 'payout_step.dart';
 
 /// "Next payout: {date} · estimated {amount}" and, only where instant
 /// cash-out is on for the driver's city, Withdraw now (owner ruling, 9 Nov).
@@ -23,15 +24,35 @@ class PayoutPlanLine extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = sgL10n(context);
     if (ref.watch(payoutReadyProvider) == false) {
+      // 2 Dec review: only the step still missing; a button only when the driver can act.
+      final setup = ref.watch(payoutSetupProvider);
+      final line = payoutStepLine(l, setup);
+      final action = setup == null
+          ? l.reqStripeSetup
+          : payoutStepAction(l, setup);
       return Padding(
         padding: const EdgeInsets.only(top: SgSpace.s3),
-        child: SizedBox(
-          width: double.infinity,
-          child: FilledButton(
-            key: const Key('earn_setup_payouts'),
-            onPressed: () => context.push('/onboarding/step/payouts'),
-            child: Text(l.reqStripeSetup),
-          ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (line != null)
+              Text(
+                line,
+                key: const Key('earn_payout_step'),
+                style: SgText.small.copyWith(color: SgColors.inkMuted),
+              ),
+            if (action != null) ...[
+              if (line != null) const SizedBox(height: SgSpace.s2),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  key: const Key('earn_setup_payouts'),
+                  onPressed: () => context.push('/onboarding/step/payouts'),
+                  child: Text(action),
+                ),
+              ),
+            ],
+          ],
         ),
       );
     }

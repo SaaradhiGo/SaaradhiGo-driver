@@ -163,10 +163,10 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
       if (period != null)
         ?_range(period, country)
       else if (_period == 'today')
-        sgDay(DateTime.now(), country: country),
+        sgDay(sgMarketNow(), country: country),
       if (trips != null) l.earnTripsCount(trips),
       if (net != null && commission != null)
-        feePlan ? l.earnAfterPlatformFee : l.earnAfterCommission,
+        feePlan ? _feeWords(l, ref, _period) : l.earnAfterCommission,
     ].join(' · ');
     final ready = balance == null
         ? null
@@ -582,4 +582,22 @@ class _Chip extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// 2 Dec review: under a daily fee plan the day's fee is taken with the day's
+/// fees, after the trips, so "You earned" is before it: "₹944 · before
+/// today's platform fee (₹10, taken with the day's fees)".
+String _feeWords(AppLocalizations l, WidgetRef ref, String period) {
+  if (period != 'today') return l.earnBeforeDailyFees;
+  final today = ref.watch(feePlanProvider).asData?.value?['today'];
+  final minor = today is Map
+      ? num.tryParse('${today['fee_minor'] ?? ''}')
+      : null;
+  if (today is! Map || minor == null) return l.earnBeforeDailyFees;
+  final fee = sgMoney(
+    minor / 100,
+    currency: today['currency']?.toString(),
+    whole: false,
+  );
+  return l.earnBeforeTodayFee(fee ?? '');
 }

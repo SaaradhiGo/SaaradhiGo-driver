@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../ui/sg_format.dart';
 import '../providers/trip_history_state.dart';
 
 class DateRangePickerSheet extends StatelessWidget {
@@ -38,7 +39,7 @@ class DateRangePickerSheet extends StatelessWidget {
   }
 
   Future<void> _handleCustomDateRange(BuildContext context) async {
-    final now = DateTime.now();
+    final now = sgMarketNow();
     final todayEnd = DateTime(now.year, now.month, now.day, 23, 59, 59, 999);
     final picked = await showDateRangePicker(
       context: context,
@@ -125,10 +126,7 @@ class DateRangePickerSheet extends StatelessWidget {
             _buildPresetTile(context, DateFilterPreset.today),
             _buildPresetTile(context, DateFilterPreset.thisWeek),
             _buildPresetTile(context, DateFilterPreset.thisMonth),
-            Divider(
-              color: AppColors.outlineVariant,
-              height: AppSpacing.md,
-            ),
+            Divider(color: AppColors.outlineVariant, height: AppSpacing.md),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(

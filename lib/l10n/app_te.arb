@@ -1916,5 +1916,49 @@
   "earnOtherChanges": "చెల్లింపులు, ఫీజులు",
   "@earnOtherChanges": {
     "description": "needs native review"
+  },
+  "payStepAdd": "చెల్లింపులు పొందడానికి బ్యాంక్ ఖాతా లేదా UPI ID జోడించండి.",
+  "@payStepAdd": {
+    "description": "needs native review"
+  },
+  "payStepFinish": "చెల్లింపులు పొందడానికి మీ Stripe సెటప్ పూర్తి చేయండి.",
+  "@payStepFinish": {
+    "description": "needs native review"
+  },
+  "payStepFix": "{method}: మేము దీన్ని ధృవీకరించలేకపోయాము. వివరాలు చూడండి.",
+  "@payStepFix": {
+    "description": "needs native review"
+  },
+  "payStepVerifying": "{method} జోడించబడింది · ధృవీకరణ పెండింగ్‌లో ఉంది",
+  "@payStepVerifying": {
+    "description": "needs native review"
+  },
+  "payStepActivation": "{method} జోడించబడింది · SaaradhiGo మీ చెల్లింపు ఖాతాను సక్రియం చేసిన వెంటనే చెల్లింపులు మొదలవుతాయి",
+  "@payStepActivation": {
+    "description": "needs native review"
+  },
+  "payStepHeld": "{method} · మీ మార్పు తర్వాత 24 గంటలు చెల్లింపులు ఆగాయి",
+  "@payStepHeld": {
+    "description": "needs native review"
+  },
+  "payActionFinish": "చెల్లింపు సెటప్ పూర్తి చేయండి",
+  "@payActionFinish": {
+    "description": "needs native review"
+  },
+  "payActionFix": "చెల్లింపు వివరాలు సరిచేయండి",
+  "@payActionFix": {
+    "description": "needs native review"
+  },
+  "payNotOnYet": "చెల్లింపులు ఇంకా ఆన్ కాలేదు",
+  "@payNotOnYet": {
+    "description": "needs native review"
+  },
+  "earnBeforeTodayFee": "ఈరోజు ప్లాట్‌ఫామ్ రుసుము ముందు ({fee}, రోజు రుసుములతో తీసుకుంటాం)",
+  "@earnBeforeTodayFee": {
+    "description": "needs native review"
+  },
+  "earnBeforeDailyFees": "రోజువారీ ప్లాట్‌ఫామ్ రుసుముల ముందు",
+  "@earnBeforeDailyFees": {
+    "description": "needs native review"
   }
 }
