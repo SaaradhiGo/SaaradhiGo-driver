@@ -956,3 +956,7 @@ earnNoFeeSoFarToday
   en: no platform fee so far today
   te: ఈరోజు ఇప్పటివరకు ప్లాట్‌ఫామ్ రుసుము లేదు
   hi: आज अब तक कोई प्लेटफ़ॉर्म शुल्क नहीं
+earnAfterPlatformFees
+  en: After platform fees
+  te: ప్లాట్‌ఫామ్ రుసుముల తర్వాత
+  hi: प्लेटफ़ॉर्म शुल्क के बाद

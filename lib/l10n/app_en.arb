@@ -1984,5 +1984,9 @@
   "earnNoFeeSoFarToday": "no platform fee so far today",
   "@earnNoFeeSoFarToday": {
     "description": "2 Dec review: no fee yet today"
+  },
+  "earnAfterPlatformFees": "After platform fees",
+  "@earnAfterPlatformFees": {
+    "description": "2 Dec review: earnings after the daily platform fees"
   }
 }
