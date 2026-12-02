@@ -1968,5 +1968,9 @@
   "earnAfterPlatformFees": "ప్లాట్‌ఫామ్ రుసుముల తర్వాత",
   "@earnAfterPlatformFees": {
     "description": "needs native review"
+  },
+  "earnWaitingPayoutsStart": "చెల్లింపులు ప్రారంభం కావడానికి వేచి ఉంది",
+  "@earnWaitingPayoutsStart": {
+    "description": "needs native review"
   }
 }

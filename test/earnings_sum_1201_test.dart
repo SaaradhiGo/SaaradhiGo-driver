@@ -57,6 +57,7 @@ Future<void> _pump(
   WidgetTester tester,
   Map<String, dynamic> period, {
   Map<String, dynamic>? feePlan,
+  Map<String, dynamic>? setup,
 }) async {
   setPhoneSurface(tester);
   tester.view.physicalSize = const Size(1080, 3200);
@@ -65,7 +66,7 @@ Future<void> _pump(
     ProviderScope(
       overrides: [
         payoutReadyProvider.overrideWith((ref) => false),
-        payoutSetupProvider.overrideWith((ref) => null),
+        payoutSetupProvider.overrideWith((ref) => setup),
         earningsNotifierProvider.overrideWith(_Earnings.new),
         driverEarningsPeriodProvider.overrideWith((ref, _) async => period),
         payoutPlanProvider.overrideWith((ref) async => null),
@@ -153,5 +154,16 @@ void main() {
     await _pump(tester, _today, feePlan: plan(0));
     expect(find.textContaining('no platform fee so far today'), findsOneWidget);
     expect(find.textContaining('(₹0'), findsNothing);
+  });
+
+  testWidgets('2 Dec review: nothing for the driver to do reads '
+      '"Waiting for payouts to start"', (tester) async {
+    await _pump(
+      tester,
+      _today,
+      setup: {'step': 'activation', 'method': 'UPI ••orpay', 'action': null},
+    );
+    expect(find.text('Waiting for payouts to start'), findsOneWidget);
+    expect(find.text('Waiting for payout setup'), findsNothing);
   });
 }
