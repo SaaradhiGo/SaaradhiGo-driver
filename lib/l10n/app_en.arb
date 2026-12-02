@@ -1958,5 +1958,27 @@
   "earnOtherChanges": "Payouts and fees",
   "@earnOtherChanges": {
     "description": "Earnings card: other balance changes in the period (payouts, daily fees)"
-  }
+  },
+  "payStepAdd": "Add a bank account or UPI ID to get paid.",
+  "@payStepAdd": {"description": "2 Dec review: payout step / fee wording"},
+  "payStepFinish": "Finish your Stripe setup to get paid.",
+  "@payStepFinish": {"description": "2 Dec review: payout step / fee wording"},
+  "payStepFix": "{method}: we could not verify it. Check the details.",
+  "@payStepFix": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"method": {"type": "String"}}},
+  "payStepVerifying": "{method} added · verification pending",
+  "@payStepVerifying": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"method": {"type": "String"}}},
+  "payStepActivation": "{method} added · payouts start once SaaradhiGo activates your payout account",
+  "@payStepActivation": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"method": {"type": "String"}}},
+  "payStepHeld": "{method} · payouts paused for 24 hours after your change",
+  "@payStepHeld": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"method": {"type": "String"}}},
+  "payActionFinish": "Finish payout setup",
+  "@payActionFinish": {"description": "2 Dec review: payout step / fee wording"},
+  "payActionFix": "Fix payout details",
+  "@payActionFix": {"description": "2 Dec review: payout step / fee wording"},
+  "payNotOnYet": "Payouts are not on yet",
+  "@payNotOnYet": {"description": "2 Dec review: payout step / fee wording"},
+  "earnBeforeTodayFee": "before today's platform fee ({fee}, taken with the day's fees)",
+  "@earnBeforeTodayFee": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"fee": {"type": "String"}}},
+  "earnBeforeDailyFees": "before daily platform fees",
+  "@earnBeforeDailyFees": {"description": "2 Dec review: payout step / fee wording"}
 }

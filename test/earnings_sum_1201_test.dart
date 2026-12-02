@@ -61,6 +61,7 @@ Future<void> _pump(WidgetTester tester, Map<String, dynamic> period) async {
     ProviderScope(
       overrides: [
         payoutReadyProvider.overrideWith((ref) => false),
+        payoutSetupProvider.overrideWith((ref) => null),
         earningsNotifierProvider.overrideWith(_Earnings.new),
         driverEarningsPeriodProvider.overrideWith((ref, _) async => period),
         payoutPlanProvider.overrideWith((ref) async => null),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../ui/sg_format.dart';
+
 /// Normalizes a [DateTimeRange] so `start` lands on 00:00:00.000 of the start
 /// day and `end` lands on 23:59:59.999 of the end day.
 ///
@@ -33,6 +35,8 @@ bool tripCreatedAtWithin(String? isoCreatedAt, DateTimeRange? range) {
   if (isoCreatedAt == null) return false;
   final parsed = DateTime.tryParse(isoCreatedAt);
   if (parsed == null) return false;
-  final local = parsed.toLocal();
+  // 2 Dec review: the range is in the market's wall clock, so the trip is too.
+  // A stamp with no offset is read as already in market time.
+  final local = parsed.isUtc ? sgMarketNow(parsed) : parsed;
   return !local.isBefore(range.start) && !local.isAfter(range.end);
 }

@@ -908,3 +908,47 @@ earnOtherChanges
   en: Payouts and fees
   te: చెల్లింపులు, ఫీజులు
   hi: भुगतान और शुल्क
+payStepAdd
+  en: Add a bank account or UPI ID to get paid.
+  te: చెల్లింపులు పొందడానికి బ్యాంక్ ఖాతా లేదా UPI ID జోడించండి.
+  hi: भुगतान पाने के लिए बैंक खाता या UPI ID जोड़ें।
+payStepFinish
+  en: Finish your Stripe setup to get paid.
+  te: చెల్లింపులు పొందడానికి మీ Stripe సెటప్ పూర్తి చేయండి.
+  hi: भुगतान पाने के लिए अपना Stripe सेटअप पूरा करें।
+payStepFix
+  en: {method}: we could not verify it. Check the details.
+  te: {method}: మేము దీన్ని ధృవీకరించలేకపోయాము. వివరాలు చూడండి.
+  hi: {method}: हम इसे सत्यापित नहीं कर सके। विवरण जाँचें।
+payStepVerifying
+  en: {method} added · verification pending
+  te: {method} జోడించబడింది · ధృవీకరణ పెండింగ్‌లో ఉంది
+  hi: {method} जोड़ा गया · सत्यापन बाकी
+payStepActivation
+  en: {method} added · payouts start once SaaradhiGo activates your payout account
+  te: {method} జోడించబడింది · SaaradhiGo మీ చెల్లింపు ఖాతాను సక్రియం చేసిన వెంటనే చెల్లింపులు మొదలవుతాయి
+  hi: {method} जोड़ा गया · SaaradhiGo आपका भुगतान खाता चालू करते ही भुगतान शुरू होंगे
+payStepHeld
+  en: {method} · payouts paused for 24 hours after your change
+  te: {method} · మీ మార్పు తర్వాత 24 గంటలు చెల్లింపులు ఆగాయి
+  hi: {method} · आपके बदलाव के बाद 24 घंटे के लिए भुगतान रुके हैं
+payActionFinish
+  en: Finish payout setup
+  te: చెల్లింపు సెటప్ పూర్తి చేయండి
+  hi: भुगतान सेटअप पूरा करें
+payActionFix
+  en: Fix payout details
+  te: చెల్లింపు వివరాలు సరిచేయండి
+  hi: भुगतान विवरण ठीक करें
+payNotOnYet
+  en: Payouts are not on yet
+  te: చెల్లింపులు ఇంకా ఆన్ కాలేదు
+  hi: भुगतान अभी चालू नहीं हैं
+earnBeforeTodayFee
+  en: before today's platform fee ({fee}, taken with the day's fees)
+  te: ఈరోజు ప్లాట్‌ఫామ్ రుసుము ముందు ({fee}, రోజు రుసుములతో తీసుకుంటాం)
+  hi: आज के प्लेटफ़ॉर्म शुल्क से पहले ({fee}, दिन के शुल्कों के साथ लिया जाता है)
+earnBeforeDailyFees
+  en: before daily platform fees
+  te: రోజువారీ ప్లాట్‌ఫామ్ రుసుముల ముందు
+  hi: दैनिक प्लेटफ़ॉर्म शुल्क से पहले

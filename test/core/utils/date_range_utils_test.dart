@@ -40,10 +40,7 @@ void main() {
     test('null range keeps every trip, including unparseable dates', () {
       expect(tripCreatedAtWithin(null, null), isTrue);
       expect(tripCreatedAtWithin('not-a-date', null), isTrue);
-      expect(
-        tripCreatedAtWithin('2026-09-01T00:00:00', null),
-        isTrue,
-      );
+      expect(tripCreatedAtWithin('2026-09-01T00:00:00', null), isTrue);
     });
 
     test('null or unparseable createdAt excluded when a range is active', () {
@@ -73,12 +70,17 @@ void main() {
       );
     });
 
-    test('timezone-aware instant is converted to local before comparing', () {
-      // Serialize a local midday to its UTC form; parsing it back and
-      // reapplying toLocal() must land inside the same local day window.
-      final local = DateTime(2026, 9, 4, 12, 0, 0); // local midday
-      final utcSerialized = local.toUtc().toIso8601String();
-      expect(tripCreatedAtWithin(utcSerialized, normalizedRange), isTrue);
+    test('a UTC instant is read on the market clock (2 Dec review)', () {
+      // 06:30 UTC on 4 Sep is midday in India: inside. 19:00 UTC on 4 Sep
+      // is already 5 Sep in India: outside, whatever the phone's zone.
+      expect(
+        tripCreatedAtWithin('2026-09-04T06:30:00Z', normalizedRange),
+        isTrue,
+      );
+      expect(
+        tripCreatedAtWithin('2026-09-04T19:00:00Z', normalizedRange),
+        isFalse,
+      );
     });
   });
 }

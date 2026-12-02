@@ -77,6 +77,7 @@ void main() {
       await tester.pumpWidget(
         _scoped([
           payoutReadyProvider.overrideWith((ref) => false),
+          payoutSetupProvider.overrideWith((ref) => null),
         ], PayoutSetupBanner(onOpen: () => opened++)),
       );
       expect(find.text('Set up payouts to get paid'), findsOneWidget);
@@ -89,6 +90,7 @@ void main() {
         await tester.pumpWidget(
           _scoped([
             payoutReadyProvider.overrideWith((ref) => ready),
+            payoutSetupProvider.overrideWith((ref) => null),
           ], const PayoutSetupBanner()),
         );
         expect(find.byKey(const Key('home_payout_setup')), findsNothing);
@@ -108,6 +110,7 @@ void main() {
           ProviderScope(
             overrides: [
               payoutReadyProvider.overrideWith((ref) => ready),
+              payoutSetupProvider.overrideWith((ref) => null),
               earningsNotifierProvider.overrideWith(_Earnings.new),
               driverEarningsPeriodProvider.overrideWith((ref, _) async => null),
               payoutPlanProvider.overrideWith((ref) async => null),

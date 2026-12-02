@@ -9,6 +9,7 @@ import '../../../../domain/models/notification_model.dart';
 import '../../../../shared/widgets/buttons.dart';
 import '../../../../shared/widgets/glass_panel.dart';
 import '../providers/notifications_providers.dart';
+import 'package:saaradhigo_driver/ui/sg_format.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
 class NotificationsScreen extends ConsumerStatefulWidget {
@@ -249,7 +250,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     }
 
     // Group notifications by date
-    final now = DateTime.now();
+    final now = sgMarketNow();
     final today = <NotificationModel>[];
     final yesterday = <NotificationModel>[];
     final earlier = <NotificationModel>[];
@@ -260,7 +261,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         earlier.add(item);
         continue;
       }
-      final diffDays = now.difference(date).inDays;
+      final diffDays = now.difference(sgMarketNow(date)).inDays;
       if (diffDays == 0 && date.day == now.day) {
         today.add(item);
       } else if (diffDays <= 1 || (diffDays == 0 && date.day != now.day)) {

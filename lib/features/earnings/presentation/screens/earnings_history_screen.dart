@@ -86,7 +86,7 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
   });
 
   Future<void> _pickRange() async {
-    final now = DateTime.now();
+    final now = sgMarketNow();
     final r = await showDateRangePicker(
       context: context,
       firstDate: DateTime(now.year - 10),
