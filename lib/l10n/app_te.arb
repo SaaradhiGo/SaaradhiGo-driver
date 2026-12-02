@@ -1964,5 +1964,9 @@
   "earnNoFeeSoFarToday": "ఈరోజు ఇప్పటివరకు ప్లాట్‌ఫామ్ రుసుము లేదు",
   "@earnNoFeeSoFarToday": {
     "description": "needs native review"
+  },
+  "earnAfterPlatformFees": "ప్లాట్‌ఫామ్ రుసుముల తర్వాత",
+  "@earnAfterPlatformFees": {
+    "description": "needs native review"
   }
 }

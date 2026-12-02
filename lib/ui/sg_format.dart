@@ -46,7 +46,16 @@ String? sgMoney(Object? raw, {String? currency, bool whole = true}) {
     name: code,
     decimalDigits: asWhole ? 0 : null,
   );
-  return f.format(asWhole ? sgRoundHalfUp(value) : value);
+  final shown = asWhole ? sgRoundHalfUp(value) : value;
+  // 2 Dec review: ₹0, never "-₹0" (-0.4 rounds to -0.0).
+  return f.format(shown == 0 ? 0.0 : shown);
+}
+
+/// "− ₹30" for an amount taken off; an amount that shows as zero carries no
+/// sign, so a fee that rounds to nothing reads "₹0", never "− ₹0".
+String sgMinus(String? v) {
+  if (v == null) return '';
+  return RegExp(r'[1-9]').hasMatch(v) ? '− $v' : v;
 }
 
 /// "Sun, 8 Nov" (with the year when it is not this year); "Sun, Nov 8" when

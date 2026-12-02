@@ -347,7 +347,13 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
           key: const Key('hist_earned'),
           label: l.earnYouEarned,
           value: money('earned') ?? '',
-          sub: l.earnTripsCount(h.n('trips')),
+          // 2 Dec review: the after-fee figure by its own name, under "You earned".
+          sub: [
+            if (h.summary['after_fees'] != null &&
+                '${h.summary['after_fees']}' != '${h.summary['earned']}')
+              '${l.earnAfterPlatformFees} ${money('after_fees') ?? ''}',
+            l.earnTripsCount(h.n('trips')),
+          ].join(' · '),
           big: true,
         ),
         LayoutBuilder(
@@ -370,7 +376,7 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
                   child: _Card(
                     key: const Key('hist_fee'),
                     label: l.earnPlatformFee,
-                    value: '− ${money('platform_fee') ?? ''}',
+                    value: sgMinus(money('platform_fee')),
                     sub: (note == null || note.isEmpty) ? null : note,
                   ),
                 ),
@@ -465,10 +471,14 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
           ),
           cell(l.earnColTrips, '$trips'),
           cell(l.earnTripFares, money('fares')),
-          cell(l.earnPlatformFee, '− ${money('platform_fee')}'),
+          cell(l.earnPlatformFee, sgMinus(money('platform_fee'))),
           if ((double.tryParse('${m['tips']}') ?? 0) > 0)
             cell(l.earnTips, money('tips')),
           cell(l.earnYouEarned, money('earned')),
+          // 2 Dec review: "You earned" is before the daily fees; this takes them off.
+          if (m['after_fees'] != null &&
+              '${m['after_fees']}' != '${m['earned']}')
+            cell(l.earnAfterPlatformFees, money('after_fees')),
         ],
       ),
     );

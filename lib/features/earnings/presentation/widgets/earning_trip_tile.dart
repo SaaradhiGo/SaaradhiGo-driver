@@ -56,7 +56,7 @@ class EarningTripTile extends StatelessWidget {
         _line(
           key: const Key('earning_platform_fee'),
           label: 'Platform fee',
-          value: '−${m(earning.platformFee)}',
+          value: sgMinus(m(earning.platformFee)),
           color: AppColors.onSurfaceVariant,
         ),
       );
@@ -188,9 +188,7 @@ class EarningTripTile extends StatelessWidget {
                   ],
                 ),
                 Text(
-                  earning.netEarning == null
-                      ? ''
-                      : '+${m(earning.netEarning)}',
+                  earning.netEarning == null ? '' : '+${m(earning.netEarning)}',
                   style: AppTypography.dataMono.copyWith(
                     color: AppColors.onBackground,
                     fontWeight: FontWeight.w600,

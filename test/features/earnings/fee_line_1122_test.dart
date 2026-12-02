@@ -23,7 +23,8 @@ Map<String, dynamic> _daily({String? notice}) => {
   'applies_to_my_class': true,
   'my_amounts': {'daily_pass_minor': 4900},
   'today': null,
-  'fee_words': '₹49 daily fee, charged only if you complete a trip',
+  // 2 Dec review: the server's plan line, shown as it is (no "Today:" prefix).
+  'fee_words': 'Daily plan: ₹49 a day, only on days you complete a trip',
   'notice': notice,
 };
 
@@ -33,7 +34,7 @@ void main() {
   testWidgets('shows the daily fee line', (tester) async {
     await tester.pumpWidget(_scoped(_daily()));
     await tester.pumpAndSettle();
-    expect(find.text('Today: ₹49 daily fee, charged only if you complete a trip'), findsOneWidget);
+    expect(find.text('Daily plan: ₹49 a day, only on days you complete a trip'), findsOneWidget);
     expect(find.byKey(const Key('earn_fee_notice')), findsNothing);
   });
 
@@ -48,9 +49,9 @@ void main() {
       'plan': {'plan_type': 'percent_commission', 'currency': 'INR', 'earnings_floor_minor': 0},
       'applies_to_my_class': true,
       'my_amounts': {'commission_percent': 10},
-      'fee_words': '10% of each fare',
+      'fee_words': 'Commission plan: 10% of each fare',
     }));
     await tester.pumpAndSettle();
-    expect(find.text('Today: 10% of each fare'), findsOneWidget);
+    expect(find.text('Commission plan: 10% of each fare'), findsOneWidget);
   });
 }

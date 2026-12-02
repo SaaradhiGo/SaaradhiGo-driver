@@ -1964,5 +1964,9 @@
   "earnNoFeeSoFarToday": "आज अब तक कोई प्लेटफ़ॉर्म शुल्क नहीं",
   "@earnNoFeeSoFarToday": {
     "description": "needs native review"
+  },
+  "earnAfterPlatformFees": "प्लेटफ़ॉर्म शुल्क के बाद",
+  "@earnAfterPlatformFees": {
+    "description": "needs native review"
   }
 }

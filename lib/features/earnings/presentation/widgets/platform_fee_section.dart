@@ -114,7 +114,8 @@ class PlatformFeeSection extends ConsumerWidget {
           if (feeWords != null && feeWords.isNotEmpty) ...[
             const SizedBox(height: SgSpace.s2),
             Text(
-              l.feeTodayLine(feeWords),
+              // 2 Dec review: the plan's own line, its rule from the plan's stored fields.
+              feeWords,
               key: const Key('earn_fee_line'),
               style: SgText.body,
             ),
