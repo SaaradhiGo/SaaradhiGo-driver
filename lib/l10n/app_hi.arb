@@ -1960,5 +1960,9 @@
   "earnBeforeDailyFees": "दैनिक प्लेटफ़ॉर्म शुल्क से पहले",
   "@earnBeforeDailyFees": {
     "description": "needs native review"
+  },
+  "earnNoFeeSoFarToday": "आज अब तक कोई प्लेटफ़ॉर्म शुल्क नहीं",
+  "@earnNoFeeSoFarToday": {
+    "description": "needs native review"
   }
 }

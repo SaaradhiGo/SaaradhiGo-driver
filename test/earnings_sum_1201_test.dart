@@ -53,7 +53,11 @@ const _today = <String, dynamic>{
   'balance_now': '216.00',
 };
 
-Future<void> _pump(WidgetTester tester, Map<String, dynamic> period) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Map<String, dynamic> period, {
+  Map<String, dynamic>? feePlan,
+}) async {
   setPhoneSurface(tester);
   tester.view.physicalSize = const Size(1080, 3200);
   addTearDown(tester.view.reset);
@@ -65,7 +69,7 @@ Future<void> _pump(WidgetTester tester, Map<String, dynamic> period) async {
         earningsNotifierProvider.overrideWith(_Earnings.new),
         driverEarningsPeriodProvider.overrideWith((ref, _) async => period),
         payoutPlanProvider.overrideWith((ref) async => null),
-        feePlanProvider.overrideWith((ref) async => null),
+        feePlanProvider.overrideWith((ref) async => feePlan),
         feeNoteProvider.overrideWith((ref) async => null),
       ],
       child: sgApp(const DriverEarningsTab()),
@@ -126,5 +130,28 @@ void main() {
   testWidgets('a tips market keeps its Tips line', (tester) async {
     await _pump(tester, {..._today, 'tips_enabled': true, 'tips': '4.00'});
     expect(find.text('Tips'), findsOneWidget);
+  });
+
+  // 2 Dec review: under a daily fee plan "You earned" is before today's fee.
+  Map<String, dynamic> plan(int feeMinor) => {
+    'plan': {'plan_type': 'fair_share', 'currency': 'INR'},
+    'today': {'fee_minor': feeMinor, 'currency': 'INR'},
+  };
+  testWidgets("today reads before today's platform fee, with the fee", (
+    tester,
+  ) async {
+    await _pump(tester, _today, feePlan: plan(1000));
+    expect(
+      find.textContaining(
+        "before today's platform fee (₹10, taken with the day's fees)",
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('after platform fee'), findsNothing);
+  });
+  testWidgets('no fee yet today says so, not ₹0', (tester) async {
+    await _pump(tester, _today, feePlan: plan(0));
+    expect(find.textContaining('no platform fee so far today'), findsOneWidget);
+    expect(find.textContaining('(₹0'), findsNothing);
   });
 }

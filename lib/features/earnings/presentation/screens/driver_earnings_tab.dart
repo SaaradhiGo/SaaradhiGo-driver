@@ -594,6 +594,8 @@ String _feeWords(AppLocalizations l, WidgetRef ref, String period) {
       ? num.tryParse('${today['fee_minor'] ?? ''}')
       : null;
   if (today is! Map || minor == null) return l.earnBeforeDailyFees;
+  // A day under the plan's floor (or a waiver) has no fee yet: say so, not "₹0".
+  if (minor == 0) return l.earnNoFeeSoFarToday;
   final fee = sgMoney(
     minor / 100,
     currency: today['currency']?.toString(),

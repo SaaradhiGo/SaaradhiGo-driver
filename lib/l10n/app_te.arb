@@ -1960,5 +1960,9 @@
   "earnBeforeDailyFees": "రోజువారీ ప్లాట్‌ఫామ్ రుసుముల ముందు",
   "@earnBeforeDailyFees": {
     "description": "needs native review"
+  },
+  "earnNoFeeSoFarToday": "ఈరోజు ఇప్పటివరకు ప్లాట్‌ఫామ్ రుసుము లేదు",
+  "@earnNoFeeSoFarToday": {
+    "description": "needs native review"
   }
 }
