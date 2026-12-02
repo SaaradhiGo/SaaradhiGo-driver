@@ -16,7 +16,8 @@ String? payoutStepLine(AppLocalizations l, Map<String, dynamic>? s) {
   };
 }
 
-/// The button's words, only when the driver has something to do.
+/// The button's words, only when the driver has something to do (add, finish
+/// or fix); verifying, activation and held are ours to finish.
 String? payoutStepAction(AppLocalizations l, Map<String, dynamic>? s) =>
     switch (s?['step']) {
       'add' => l.reqStripeSetup,
