@@ -1988,5 +1988,9 @@
   "earnAfterPlatformFees": "After platform fees",
   "@earnAfterPlatformFees": {
     "description": "2 Dec review: earnings after the daily platform fees"
+  },
+  "earnWaitingPayoutsStart": "Waiting for payouts to start",
+  "@earnWaitingPayoutsStart": {
+    "description": "Wallet balance label while payouts are off but the driver has nothing left to do"
   }
 }

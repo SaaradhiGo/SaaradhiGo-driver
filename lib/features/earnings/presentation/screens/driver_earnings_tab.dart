@@ -90,6 +90,11 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
     final balance = state.withdrawalBalance;
     // Until payouts can go out the balance is not withdrawable; unknown keeps the usual words.
     final payoutReady = ref.watch(payoutReadyProvider);
+    // 2 Dec review: "Waiting for payout setup" only while the driver has a step to take.
+    final setup = ref.watch(payoutSetupProvider);
+    final waiting = setup != null && setup['action'] == null
+        ? l.earnWaitingPayoutsStart
+        : l.earnWaitingPayoutSetup;
     // The period endpoint decides whether Week and Month exist at all; only
     // a 404 (an older backend) takes them away.
     final todayPeriod = ref.watch(driverEarningsPeriodProvider('today'));
@@ -338,7 +343,7 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                         else
                           ?_row(
                             payoutReady == false
-                                ? l.earnWaitingPayoutSetup
+                                ? waiting
                                 : l.earnReadyToWithdraw,
                             ready,
                             strong: true,

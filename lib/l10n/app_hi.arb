@@ -1968,5 +1968,9 @@
   "earnAfterPlatformFees": "प्लेटफ़ॉर्म शुल्क के बाद",
   "@earnAfterPlatformFees": {
     "description": "needs native review"
+  },
+  "earnWaitingPayoutsStart": "भुगतान शुरू होने की प्रतीक्षा",
+  "@earnWaitingPayoutsStart": {
+    "description": "needs native review"
   }
 }

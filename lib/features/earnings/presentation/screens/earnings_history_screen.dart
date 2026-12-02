@@ -362,15 +362,17 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
             return Wrap(
               spacing: SgSpace.s2,
               children: [
-                SizedBox(
-                  width: w,
-                  child: _Card(
-                    key: const Key('hist_fares'),
-                    label: l.earnTripFares,
-                    value: money('fares') ?? '',
-                    sub: l.earnAvgPerTrip(money('avg_fare') ?? ''),
+                // 2 Dec review: no Trip fares card when it repeats "You earned".
+                if (!_same(h.summary['fares'], h.summary['earned']))
+                  SizedBox(
+                    width: w,
+                    child: _Card(
+                      key: const Key('hist_fares'),
+                      label: l.earnTripFares,
+                      value: money('fares') ?? '',
+                      sub: l.earnAvgPerTrip(money('avg_fare') ?? ''),
+                    ),
                   ),
-                ),
                 SizedBox(
                   width: w,
                   child: _Card(
@@ -470,11 +472,14 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
             ],
           ),
           cell(l.earnColTrips, '$trips'),
-          cell(l.earnTripFares, money('fares')),
-          cell(l.earnPlatformFee, sgMinus(money('platform_fee'))),
+          // 2 Dec review: You earned, Platform fee, After platform fees; Trip
+          // fares only when it differs from You earned.
+          if (!_same(m['fares'], m['earned']))
+            cell(l.earnTripFares, money('fares')),
           if ((double.tryParse('${m['tips']}') ?? 0) > 0)
             cell(l.earnTips, money('tips')),
           cell(l.earnYouEarned, money('earned')),
+          cell(l.earnPlatformFee, sgMinus(money('platform_fee'))),
           // 2 Dec review: "You earned" is before the daily fees; this takes them off.
           if (m['after_fees'] != null &&
               '${m['after_fees']}' != '${m['earned']}')
@@ -484,6 +489,10 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
     );
   }
 }
+
+/// Two amounts from the server name the same money ("4132.00" and "4132").
+bool _same(Object? a, Object? b) =>
+    a != null && b != null && double.tryParse('$a') == double.tryParse('$b');
 
 class _Card extends StatelessWidget {
   const _Card({
