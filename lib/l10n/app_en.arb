@@ -1980,5 +1980,9 @@
   "earnBeforeTodayFee": "before today's platform fee ({fee}, taken with the day's fees)",
   "@earnBeforeTodayFee": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"fee": {"type": "String"}}},
   "earnBeforeDailyFees": "before daily platform fees",
-  "@earnBeforeDailyFees": {"description": "2 Dec review: payout step / fee wording"}
+  "@earnBeforeDailyFees": {"description": "2 Dec review: payout step / fee wording"},
+  "earnNoFeeSoFarToday": "no platform fee so far today",
+  "@earnNoFeeSoFarToday": {
+    "description": "2 Dec review: no fee yet today"
+  }
 }

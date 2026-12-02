@@ -952,3 +952,7 @@ earnBeforeDailyFees
   en: before daily platform fees
   te: రోజువారీ ప్లాట్‌ఫామ్ రుసుముల ముందు
   hi: दैनिक प्लेटफ़ॉर्म शुल्क से पहले
+earnNoFeeSoFarToday
+  en: no platform fee so far today
+  te: ఈరోజు ఇప్పటివరకు ప్లాట్‌ఫామ్ రుసుము లేదు
+  hi: आज अब तक कोई प्लेटफ़ॉर्म शुल्क नहीं
