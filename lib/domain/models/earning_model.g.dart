@@ -11,6 +11,7 @@ _EarningModel _$EarningModelFromJson(
 ) => _EarningModel(
   id: json['id'] == null ? 0 : intFromJson(json['id']),
   tripId: nullableIntFromJson(_readTripId(json, 'trip_id')),
+  tripRef: json['trip_ref'] as String?,
   amountCollected: nullableMoneyFromJson(_readGross(json, 'amount_collected')),
   platformFee: nullableMoneyFromJson(_readCommission(json, 'platform_fee')),
   netEarning: nullableMoneyFromJson(_readNet(json, 'net_earning')),
@@ -26,6 +27,8 @@ _EarningModel _$EarningModelFromJson(
   regulatoryFeeCollected: nullableMoneyFromJson(
     json['regulatory_fee_collected'],
   ),
+  tollsPaidBack: nullableMoneyFromJson(json['tolls_fees_paid_back']),
+  tollsPaidBackLabel: json['tolls_fees_paid_back_label'] as String?,
   deductions: json['deductions'] == null
       ? const <EarningDeduction>[]
       : deductionsFromJson(json['deductions']),
@@ -35,6 +38,7 @@ Map<String, dynamic> _$EarningModelToJson(_EarningModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'trip_id': instance.tripId,
+      'trip_ref': instance.tripRef,
       'amount_collected': instance.amountCollected,
       'platform_fee': instance.platformFee,
       'net_earning': instance.netEarning,
@@ -48,5 +52,7 @@ Map<String, dynamic> _$EarningModelToJson(_EarningModel instance) =>
       'promo_credited_to_wallet': instance.promoCreditedToWallet,
       'tax_collected': instance.taxCollected,
       'regulatory_fee_collected': instance.regulatoryFeeCollected,
+      'tolls_fees_paid_back': instance.tollsPaidBack,
+      'tolls_fees_paid_back_label': instance.tollsPaidBackLabel,
       'deductions': deductionsToJson(instance.deductions),
     };

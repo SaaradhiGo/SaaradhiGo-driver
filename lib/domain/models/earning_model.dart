@@ -74,6 +74,8 @@ abstract class EarningModel with _$EarningModel {
       readValue: _readTripId,
     )
     int? tripId,
+    /// The trip's reference as people see it (HYD-261116-K7Q4); the id is never shown (24 Nov).
+    @JsonKey(name: 'trip_ref') String? tripRef,
     @JsonKey(
       name: 'amount_collected',
       fromJson: nullableMoneyFromJson,
@@ -116,6 +118,11 @@ abstract class EarningModel with _$EarningModel {
     String? taxCollected,
     @JsonKey(name: 'regulatory_fee_collected', fromJson: nullableMoneyFromJson)
     String? regulatoryFeeCollected,
+    /// Step 3 (29 Nov): tolls and gate fees the driver paid, paid back in full.
+    /// Never earnings; null when the trip had none.
+    @JsonKey(name: 'tolls_fees_paid_back', fromJson: nullableMoneyFromJson)
+    String? tollsPaidBack,
+    @JsonKey(name: 'tolls_fees_paid_back_label') String? tollsPaidBackLabel,
     @JsonKey(
       name: 'deductions',
       fromJson: deductionsFromJson,

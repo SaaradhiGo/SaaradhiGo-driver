@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../core/market/market_format.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../domain/models/earning_model.dart';
 import '../../../../shared/widgets/glass_panel.dart';
 import '../earnings_display.dart';
+import '../../../../ui/sg_format.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
 const String kPromoPaidLabel = 'Promo paid by SaaradhiGo';
@@ -33,15 +34,40 @@ class EarningTripTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final symbol = marketSymbol();
+    String m(String? v) => sgMoney2(v) ?? (v ?? '');
     final extras = <Widget>[];
+
+    // 1 Dec (apps catch-up): on a trip with tolls paid back, the fare and the
+    // platform fee too, so the row adds up (fare + tolls = cash collected). Other
+    // rows keep their one figure; every line is on the trip's detail.
+    final differs = isPositiveAmount(earning.tollsPaidBack);
+    if (differs && isPositiveAmount(earning.amountCollected)) {
+      extras.add(
+        _line(
+          key: const Key('earning_fare'),
+          label: 'Fare',
+          value: m(earning.amountCollected),
+          color: AppColors.onSurfaceVariant,
+        ),
+      );
+    }
+    if (differs && isPositiveAmount(earning.platformFee)) {
+      extras.add(
+        _line(
+          key: const Key('earning_platform_fee'),
+          label: 'Platform fee',
+          value: sgMinus(m(earning.platformFee)),
+          color: AppColors.onSurfaceVariant,
+        ),
+      );
+    }
 
     if (earning.cashToCollect != null) {
       extras.add(
         _line(
           key: const Key('earning_collect'),
           label: 'Collect',
-          value: '$symbol${earning.cashToCollect}',
+          value: m(earning.cashToCollect),
           color: AppColors.onBackground,
           bold: true,
         ),
@@ -54,11 +80,27 @@ class EarningTripTile extends StatelessWidget {
           label: (earning.promoPaidLabel?.trim().isNotEmpty ?? false)
               ? earning.promoPaidLabel!.trim()
               : kPromoPaidLabel,
-          value: '$symbol${earning.promoPaidByPlatform}',
+          value: m(earning.promoPaidByPlatform),
           color: AppColors.onBackground,
           note: earning.promoCreditedToWallet == true
               ? 'Credited to your wallet'
               : null,
+        ),
+      );
+    }
+    // Step 3 (29 Nov): tolls and gate fees paid back, outside the earning.
+    if (isPositiveAmount(earning.tollsPaidBack)) {
+      extras.add(
+        _line(
+          key: const Key('earning_tolls_paid_back'),
+          label: (earning.tollsPaidBackLabel?.trim().isNotEmpty ?? false)
+              ? earning.tollsPaidBackLabel!.trim()
+              : 'Tolls and fees paid back',
+          value: m(earning.tollsPaidBack),
+          color: AppColors.onBackground,
+          note: earning.cashInHand == true
+              ? 'In the cash you collected'
+              : 'Paid to your balance with this trip',
         ),
       );
     }
@@ -68,7 +110,7 @@ class EarningTripTile extends StatelessWidget {
           _line(
             key: Key('earning_deduction_${d.kind}'),
             label: d.label,
-            value: '$symbol${d.amount}',
+            value: m(d.amount),
             color: AppColors.onSurfaceVariant,
           ),
         );
@@ -81,7 +123,7 @@ class EarningTripTile extends StatelessWidget {
           _line(
             key: const Key('earning_tax_collected'),
             label: 'Sales tax collected (remitted by SaaradhiGo)',
-            value: '$symbol${earning.taxCollected}',
+            value: m(earning.taxCollected),
             color: AppColors.onSurfaceVariant,
           ),
         );
@@ -91,7 +133,7 @@ class EarningTripTile extends StatelessWidget {
           _line(
             key: const Key('earning_fee_collected'),
             label: 'Regulatory fee collected (remitted by SaaradhiGo)',
-            value: '$symbol${earning.regulatoryFeeCollected}',
+            value: m(earning.regulatoryFeeCollected),
             color: AppColors.onSurfaceVariant,
           ),
         );
@@ -127,7 +169,7 @@ class EarningTripTile extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Trip #${earning.tripId ?? earning.id}',
+                          earning.tripRef ?? 'Trip',
                           style: AppTypography.bodyMd.copyWith(
                             color: AppColors.onBackground,
                             fontWeight: FontWeight.w600,
@@ -146,9 +188,7 @@ class EarningTripTile extends StatelessWidget {
                   ],
                 ),
                 Text(
-                  earning.netEarning == null
-                      ? ''
-                      : '+$symbol${earning.netEarning}',
+                  earning.netEarning == null ? '' : '+${m(earning.netEarning)}',
                   style: AppTypography.dataMono.copyWith(
                     color: AppColors.onBackground,
                     fontWeight: FontWeight.w600,
@@ -165,6 +205,19 @@ class EarningTripTile extends StatelessWidget {
               const SizedBox(height: AppSpacing.sm),
               ...extras,
             ],
+            // Step 3 (29 Nov): a toll not in the fare is claimed within 48 hours.
+            if (earning.tripId != null && claimOpen(earning.createdAt))
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  key: Key('earning_claim_toll_${earning.tripId}'),
+                  onPressed: () => context.push(
+                    '/earnings/toll-claim?trip=${earning.tripId}'
+                    '${earning.tripRef == null ? '' : '&ref=${Uri.encodeComponent(earning.tripRef!)}'}',
+                  ),
+                  child: const Text('Paid a toll not in the fare? Claim it'),
+                ),
+              ),
           ],
         ),
       ),
@@ -221,4 +274,11 @@ class EarningTripTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// True while a toll can still be claimed: within 48 hours of the trip ending.
+bool claimOpen(String? endedAt, {DateTime? now}) {
+  final at = DateTime.tryParse(endedAt ?? '');
+  if (at == null) return false;
+  return (now ?? DateTime.now()).difference(at) < const Duration(hours: 48);
 }

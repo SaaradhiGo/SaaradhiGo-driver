@@ -22,6 +22,8 @@ import '../earnings_display.dart';
 import '../widgets/withdrawal_request_bottom_sheet.dart';
 import '../providers/tier3_providers.dart';
 import '../../../../ui/driver_f_logic.dart';
+import '../../../../core/market/market_config_store.dart';
+import '../../../../ui/sg_format.dart';
 import '../../../../ui/driver_earnings_view.dart';
 import '../../../../ui/sg_l10n.dart';
 import '../../../../ui/sg_tokens.dart';
@@ -474,30 +476,12 @@ class _EarningsDashboardScreenState
   /// Formats an ISO-8601 timestamp (e.g. `2025-01-15T10:30:00.000Z`) for the
   /// compact transaction tiles, without an `intl` dependency. Returns null for
   /// null/empty/unparseable input so callers can fall back to a label.
+  /// "1 Dec 2026, 10:35 AM IST": the driver's market zone, never the phone's
+  /// (a Hyderabad trip read "30 Nov, 21:05" on a phone set to Denver).
   String? _formatTimestamp(String? raw) {
     if (raw == null || raw.isEmpty) return null;
-    final parsed = DateTime.tryParse(raw);
-    if (parsed == null) return null;
-    final local = parsed.toLocal();
-    const months = <String>[
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final month = months[local.month - 1];
-    final day = local.day.toString().padLeft(2, '0');
-    final hh = local.hour.toString().padLeft(2, '0');
-    final mm = local.minute.toString().padLeft(2, '0');
-    return '$day $month, $hh:$mm';
+    final market = MarketConfigStore.instance.current;
+    return sgStamp(raw, currency: market.currencyCode);
   }
 }
 

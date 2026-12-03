@@ -86,7 +86,7 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
   });
 
   Future<void> _pickRange() async {
-    final now = DateTime.now();
+    final now = sgMarketNow();
     final r = await showDateRangePicker(
       context: context,
       firstDate: DateTime(now.year - 10),
@@ -347,7 +347,13 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
           key: const Key('hist_earned'),
           label: l.earnYouEarned,
           value: money('earned') ?? '',
-          sub: l.earnTripsCount(h.n('trips')),
+          // 2 Dec review: the after-fee figure by its own name, under "You earned".
+          sub: [
+            if (h.summary['after_fees'] != null &&
+                '${h.summary['after_fees']}' != '${h.summary['earned']}')
+              '${l.earnAfterPlatformFees} ${money('after_fees') ?? ''}',
+            l.earnTripsCount(h.n('trips')),
+          ].join(' · '),
           big: true,
         ),
         LayoutBuilder(
@@ -356,35 +362,37 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
             return Wrap(
               spacing: SgSpace.s2,
               children: [
-                SizedBox(
-                  width: w,
-                  child: _Card(
-                    key: const Key('hist_fares'),
-                    label: l.earnTripFares,
-                    value: money('fares') ?? '',
-                    sub: l.earnAvgPerTrip(money('avg_fare') ?? ''),
+                // 2 Dec review: no Trip fares card when it repeats "You earned".
+                if (!_same(money('fares'), money('earned')))
+                  SizedBox(
+                    width: w,
+                    child: _Card(
+                      key: const Key('hist_fares'),
+                      label: l.earnTripFares,
+                      value: money('fares') ?? '',
+                      sub: l.earnAvgPerTrip(money('avg_fare') ?? ''),
+                    ),
                   ),
-                ),
                 SizedBox(
                   width: w,
                   child: _Card(
                     key: const Key('hist_fee'),
                     label: l.earnPlatformFee,
-                    value: '− ${money('platform_fee') ?? ''}',
+                    value: sgMinus(money('platform_fee')),
                     sub: (note == null || note.isEmpty) ? null : note,
                   ),
                 ),
-                SizedBox(
-                  width: w,
-                  child: _Card(
-                    key: const Key('hist_tips'),
-                    label: l.earnTips,
-                    value: tipsOn ? '+ ${money('tips') ?? ''}' : '',
-                    sub: tipsOn
-                        ? l.earnTipsFrom(h.n('tip_riders'))
-                        : l.earnTipsOff,
+                // 1 Dec review: no Tips card where the market has no tips (India).
+                if (tipsOn)
+                  SizedBox(
+                    width: w,
+                    child: _Card(
+                      key: const Key('hist_tips'),
+                      label: l.earnTips,
+                      value: '+ ${money('tips') ?? ''}',
+                      sub: l.earnTipsFrom(h.n('tip_riders')),
+                    ),
                   ),
-                ),
                 SizedBox(
                   width: w,
                   child: _Card(
@@ -464,15 +472,27 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
             ],
           ),
           cell(l.earnColTrips, '$trips'),
-          cell(l.earnTripFares, money('fares')),
-          cell(l.earnPlatformFee, '− ${money('platform_fee')}'),
-          cell(l.earnTips, money('tips')),
+          // 2 Dec review: You earned, Platform fee, After platform fees; Trip
+          // fares only when it differs from You earned.
+          if (!_same(money('fares'), money('earned')))
+            cell(l.earnTripFares, money('fares')),
+          if ((double.tryParse('${m['tips']}') ?? 0) > 0)
+            cell(l.earnTips, money('tips')),
           cell(l.earnYouEarned, money('earned')),
+          cell(l.earnPlatformFee, sgMinus(money('platform_fee'))),
+          // 2 Dec review: "You earned" is before the daily fees; this takes them off.
+          if (m['after_fees'] != null &&
+              '${m['after_fees']}' != '${m['earned']}')
+            cell(l.earnAfterPlatformFees, money('after_fees')),
         ],
       ),
     );
   }
 }
+
+/// Two amounts read the same to the driver (₹1,673.40 and ₹1,672.80 both
+/// show "₹1,673").
+bool _same(String? a, String? b) => a != null && a.isNotEmpty && a == b;
 
 class _Card extends StatelessWidget {
   const _Card({

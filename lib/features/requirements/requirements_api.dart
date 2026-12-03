@@ -153,6 +153,13 @@ class Requirements {
 
   /// Payouts can go out (backend #249). Missing `ready` reads as false; driving never waits on it.
   bool get payoutReady => (raw['payout_method'] as Map?)?['ready'] == true;
+
+  /// 2 Dec review: the one payout step still missing (backend payout_setup.py), or null.
+  Map<String, dynamic>? get payoutSetup {
+    final s = (raw['payout_method'] as Map?)?['setup'];
+    return s is Map ? Map<String, dynamic>.from(s) : null;
+  }
+
   List<Json> get states => List<Json>.from(raw['states'] as List);
   List<Json> get relationships => List<Json>.from(raw['relationships'] as List);
   List<String> get vehicleTypes =>
@@ -228,6 +235,11 @@ final requirementsProvider = FutureProvider.autoDispose<Requirements>((
 /// screen claims either way on a guess.
 final payoutReadyProvider = Provider.autoDispose<bool?>(
   (ref) => ref.watch(requirementsProvider).asData?.value.payoutReady,
+);
+
+/// The payout step (2 Dec review); null until requirements load.
+final payoutSetupProvider = Provider.autoDispose<Map<String, dynamic>?>(
+  (ref) => ref.watch(requirementsProvider).asData?.value.payoutSetup,
 );
 
 /// The pause from the last requirements load; null when not paused (or unknown).

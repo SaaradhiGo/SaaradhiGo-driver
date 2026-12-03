@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../domain/models/trip_model.dart';
 import '../providers/trip_history_providers.dart';
+import '../widgets/driver_trip_money.dart';
 import '../widgets/trip_route_mini_map.dart';
 import 'package:saaradhigo_driver/ui/sg_format.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
@@ -136,8 +137,15 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                         const SizedBox(height: AppSpacing.md),
                       ],
 
-                      // Invoicing Breakdown
-                      _buildFinancialBreakdown(trip, isCancelled),
+                      // 1 Dec: the website's money lines (GET /driver/trips/<id>/);
+                      // the old breakdown only while they load or if they fail.
+                      if (isCancelled)
+                        _buildFinancialBreakdown(trip, isCancelled)
+                      else
+                        DriverTripMoney(
+                          tripId: widget.tripId,
+                          fallback: _buildFinancialBreakdown(trip, isCancelled),
+                        ),
                       const SizedBox(height: AppSpacing.md),
 
                       // Rating Section (Hidden on Cancelled Rides)
@@ -363,7 +371,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
           child: _buildStatTile(
             icon: Icons.timer_outlined,
             value: trip.durationMin != null
-                ? '${trip.durationMin!.toInt()}'
+                ? '${trip.durationMin!.round()}'
                 : '--',
             label: 'MINS',
           ),
@@ -521,7 +529,8 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                   // 13 Nov: a multiplier is "1.25×", not money.
                   entry.key.contains('multiplier')
                       ? '${entry.value}×'
-                      : '${marketSymbol()}${entry.value}',
+                      : (sgMoney(entry.value, currency: trip.currency) ??
+                          '${entry.value}'),
                   isDeduction:
                       entry.key.contains('fee') ||
                       entry.key.contains('commission') ||
@@ -533,7 +542,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
             // No breakdown from the server: show the fare only. A "Platform
             // Service Fee -0" line used to be drawn here, a fee nobody read
             // from anywhere.
-            _buildBreakdownRow('Trip Fare', '${marketSymbol()}$fare'),
+            _buildBreakdownRow('Trip Fare', sgMoney(fare, currency: trip.currency) ?? fare),
           ],
 
           // A rider promo SaaradhiGo paid on this trip. Its own lines; the
@@ -565,7 +574,11 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                 ),
               ),
               Text(
-                isCancelled ? '${marketSymbol()}0' : '${marketSymbol()}$fare',
+                isCancelled
+                    ? '${marketSymbol()}0'
+                    : (trip.driverEarning == null
+                        ? '—'
+                        : (sgMoney(trip.driverEarning, currency: trip.currency) ?? '—')),
                 style: AppTypography.headlineMd.copyWith(
                   color: AppColors.primaryText,
                   fontWeight: FontWeight.w600,

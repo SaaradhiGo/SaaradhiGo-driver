@@ -80,6 +80,29 @@ class _FakeHistory extends EarningsHistoryApi {
   });
 }
 
+/// 2 Dec review: a daily-plan month, where trip fares are what the driver earned.
+class _DailyHistory extends _FakeHistory {
+  _DailyHistory(super.body);
+
+  @override
+  Future<EarningsMonths> months() async => EarningsMonths.fromJson({
+    'currency': 'INR',
+    'joined': '2026-01',
+    'months': [
+      {
+        'month': '2026-11',
+        'so_far': true,
+        'trips': 3,
+        'fares': '300.40',
+        'platform_fee': '30.00',
+        'tips': '0.00',
+        'earned': '299.80',
+        'after_fees': '270.00',
+      },
+    ],
+  });
+}
+
 Requirements _req(String country) => Requirements.fromJson({
   'config': {
     'country': country,
@@ -107,12 +130,15 @@ Widget _app(EarningsHistoryApi api) => ProviderScope(
 );
 
 void main() {
-  test('money always has two decimals in the driver currency', () {
-    expect(sgMoney2('114', currency: 'INR'), '₹114.00');
-    expect(sgMoney2('1248.5', currency: 'INR'), '₹1,248.50');
-    expect(sgMoney2(5, currency: 'USD'), r'$5.00');
-    expect(sgMoney2('abc', currency: 'INR'), isNull);
-  });
+  test(
+    'money in the driver currency: India whole rupees (23 Nov), others two decimals',
+    () {
+      expect(sgMoney2('114', currency: 'INR'), '₹114');
+      expect(sgMoney2('1248.5', currency: 'INR'), '₹1,249');
+      expect(sgMoney2(5, currency: 'USD'), r'$5.00');
+      expect(sgMoney2('abc', currency: 'INR'), isNull);
+    },
+  );
 
   test(
     'dates follow the market: dd/MM/yyyy in India, MM/dd/yyyy in the USA',
@@ -144,11 +170,12 @@ void main() {
     expect(next.onPressed, isNull);
     expect(prev.onPressed, isNotNull);
 
-    expect(find.text('₹1,248.00'), findsOneWidget);
-    expect(find.text('Avg ₹114.00 per trip'), findsOneWidget);
-    expect(find.text('− ₹120.00'), findsOneWidget);
+    expect(find.text('₹1,248'), findsOneWidget);
+    expect(find.text('Avg ₹114 per trip'), findsOneWidget);
+    expect(find.text('− ₹120'), findsOneWidget);
     expect(find.text('Capped at ₹149.00 a day'), findsOneWidget);
-    expect(find.text('Tips are not on yet'), findsOneWidget);
+    // 1 Dec review: no Tips card at all where the market has no tips.
+    expect(find.byKey(const Key('hist_tips')), findsNothing);
     expect(find.text('2 payouts · rest in cash'), findsOneWidget);
     expect(find.text('November 2026 (so far)'), findsOneWidget);
 
@@ -170,7 +197,39 @@ void main() {
     await t.pumpAndSettle();
     final next = t.widget<IconButton>(find.byKey(const Key('hist_next')));
     expect(next.onPressed, isNotNull);
-    expect(find.text('+ ₹0.00'), findsOneWidget);
+    expect(find.text('+ ₹0'), findsOneWidget);
     expect(find.text('From 0 riders'), findsOneWidget);
   });
+
+  testWidgets(
+    'daily plan: You earned, Platform fee, After platform fees; no Trip fares',
+    (t) async {
+      t.view.physicalSize = const Size(1000, 2600);
+      t.view.devicePixelRatio = 1.0;
+      addTearDown(t.view.reset);
+      final h = _history();
+      final s = {
+        ...h['summary'] as Json,
+        'commission': '0.00',
+        'earned': '1367.80',
+      };
+      await t.pumpWidget(_app(_DailyHistory({...h, 'summary': s})));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('hist_fares')), findsNothing);
+      final month = find.byKey(const Key('hist_month_2026-11'));
+      await t.dragUntilVisible(
+        month,
+        find.byType(Scrollable).first,
+        const Offset(0, -300),
+      );
+      Finder inMonth(String text) =>
+          find.descendant(of: month, matching: find.text(text));
+      expect(inMonth('Trip fares'), findsNothing);
+      final ys = [
+        for (final l in ['You earned', 'Platform fee', 'After platform fees'])
+          t.getTopLeft(inMonth(l)).dy,
+      ];
+      expect(ys, orderedEquals([...ys]..sort()));
+    },
+  );
 }

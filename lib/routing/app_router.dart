@@ -10,6 +10,7 @@ import '../features/dashboard/presentation/driver_dashboard_screen.dart';
 import '../features/earnings/presentation/screens/driver_earnings_tab.dart';
 import '../features/earnings/presentation/screens/earnings_dashboard_screen.dart';
 import '../features/earnings/presentation/screens/earnings_history_screen.dart';
+import '../features/earnings/presentation/screens/toll_claim_screen.dart';
 import '../features/dashboard/presentation/screens/trip_history_screen.dart';
 import '../features/trip_history/presentation/screens/trip_details_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_licence_screen.dart';
@@ -227,6 +228,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: 'all',
                     builder: (context, state) =>
                         const EarningsDashboardScreen(),
+                  ),
+                  // Step 3 (29 Nov): a toll not in the fare, claimed within 48 h.
+                  GoRoute(
+                    path: 'toll-claim',
+                    builder: (context, state) => TollClaimScreen(
+                      tripId:
+                          int.tryParse(
+                            state.uri.queryParameters['trip'] ?? '',
+                          ) ??
+                          0,
+                      tripRef: state.uri.queryParameters['ref'],
+                    ),
                   ),
                 ],
               ),

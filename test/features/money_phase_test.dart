@@ -265,11 +265,11 @@ void main() {
         await t.pumpWidget(
           _host(EarningTripTile(earning: _row(indiaCashPromoRow()))),
         );
-        expect(find.text('+₹170.00'), findsOneWidget);
+        expect(find.text('+₹170'), findsOneWidget);
         expect(find.text('Collect'), findsOneWidget);
-        expect(find.text('₹150.00'), findsOneWidget);
+        expect(find.text('₹150'), findsOneWidget);
         expect(find.text('Promo paid by SaaradhiGo'), findsOneWidget);
-        expect(find.text('₹50.00'), findsOneWidget);
+        expect(find.text('₹50'), findsOneWidget);
         expect(find.text('Credited to your wallet'), findsOneWidget);
       },
     );
@@ -278,9 +278,10 @@ void main() {
       await t.pumpWidget(
         _host(EarningTripTile(earning: _row(indiaOnlineRow()))),
       );
-      expect(find.text('Trip #9002'), findsNothing);
-      expect(find.text('Trip #9001'), findsOneWidget);
-      expect(find.text('+₹170.00'), findsOneWidget);
+      // 24 Nov (owner): the trip's reference, never its id.
+      expect(find.textContaining('#900'), findsNothing);
+      expect(find.text('HYD-261116-K7Q4'), findsOneWidget);
+      expect(find.text('+₹170'), findsOneWidget);
       expect(find.text('Collect'), findsNothing);
       expect(find.textContaining('Promo paid'), findsNothing);
       expect(find.textContaining('remitted'), findsNothing);
@@ -289,7 +290,7 @@ void main() {
 
     testWidgets('a pre-module-12 row looks exactly as it did', (t) async {
       await t.pumpWidget(_host(EarningTripTile(earning: _row(legacyRow()))));
-      expect(find.text('+₹170.00'), findsOneWidget);
+      expect(find.text('+₹170'), findsOneWidget);
       expect(find.text('Collect'), findsNothing);
       expect(find.byType(Divider), findsNothing);
     });
@@ -299,7 +300,7 @@ void main() {
     ) async {
       await t.pumpWidget(_host(EarningTripTile(earning: _row(indiaCashRow()))));
       expect(find.text('Collect'), findsOneWidget);
-      expect(find.text('₹200.00'), findsOneWidget);
+      expect(find.text('₹200'), findsOneWidget);
       expect(find.textContaining('Promo paid'), findsNothing);
     });
 

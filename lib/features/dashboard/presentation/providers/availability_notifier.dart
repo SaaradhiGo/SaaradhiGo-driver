@@ -10,6 +10,7 @@ import '../../../../core/network/websocket_service.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../../../domain/models/driver_profile_model.dart';
 import '../../../profile/presentation/providers/profile_providers.dart';
+import '../../../trip/presentation/providers/live_eta_provider.dart';
 import '../../data/data_sources/driver_location_consumer.dart';
 import 'dashboard_providers.dart';
 
@@ -304,6 +305,11 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
         AppLogger.i('Ride request received (trip ${event.tripId})');
         if (!_rideRequestController.isClosed) {
           _rideRequestController.add(event);
+        }
+
+      case DriverLocationTripEta(:final tripId, :final dropEtaMin):
+        if (tripId != null) {
+          ref.read(liveDropEtaProvider.notifier).set(tripId, dropEtaMin);
         }
 
       case DriverLocationUnknownEvent(:final type):

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/utils/date_range_utils.dart';
+import '../../../../ui/sg_format.dart';
 import '../../../../domain/models/trip_model.dart';
 
 /// Status filter for history tab.
@@ -77,7 +78,8 @@ class TripHistoryState {
 
   /// Effective DateTimeRange calculated from preset or custom range.
   DateTimeRange? get effectiveDateRange {
-    final now = DateTime.now();
+    // 2 Dec review: the market's today, not the phone's.
+    final now = sgMarketNow();
     switch (datePreset) {
       case DateFilterPreset.allTime:
         return null;

@@ -1872,5 +1872,105 @@
   "offerNoCommission": "ప్లాట్‌ఫామ్ ఫీజు లేదు",
   "@offerNoCommission": {
     "description": "needs native review"
+  },
+  "feeTodayLine": "ఈరోజు: {words}",
+  "@feeTodayLine": {
+    "description": "Driver fee models (Srini's ruling, 22 Nov) -- needs native review",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "feeCommission": "ప్రతి ఛార్జీలో {pct}%",
+  "@feeCommission": {
+    "description": "Driver fee models (Srini's ruling, 22 Nov) -- needs native review",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "offerPaidBack": "+ {amount} టోల్ తిరిగి చెల్లింపు",
+  "@offerPaidBack": {"description": "needs native review", "placeholders": {"amount": {"type": "String"}}},
+  "earnTollsPaidBack": "టోల్స్ తిరిగి చెల్లింపు",
+  "@earnTollsPaidBack": {
+    "description": "needs native review"
+  },
+  "earnBalanceToday": "ఈరోజు బ్యాలెన్స్",
+  "@earnBalanceToday": {
+    "description": "needs native review"
+  },
+  "earnBalanceWeek": "ఈ వారం బ్యాలెన్స్",
+  "@earnBalanceWeek": {
+    "description": "needs native review"
+  },
+  "earnBalanceMonth": "ఈ నెల బ్యాలెన్స్",
+  "@earnBalanceMonth": {
+    "description": "needs native review"
+  },
+  "earnBalanceBefore": "ముందు నుంచి ఉన్న బ్యాలెన్స్",
+  "@earnBalanceBefore": {
+    "description": "needs native review"
+  },
+  "earnOtherChanges": "చెల్లింపులు, ఫీజులు",
+  "@earnOtherChanges": {
+    "description": "needs native review"
+  },
+  "payStepAdd": "చెల్లింపులు పొందడానికి బ్యాంక్ ఖాతా లేదా UPI ID జోడించండి.",
+  "@payStepAdd": {
+    "description": "needs native review"
+  },
+  "payStepFinish": "చెల్లింపులు పొందడానికి మీ Stripe సెటప్ పూర్తి చేయండి.",
+  "@payStepFinish": {
+    "description": "needs native review"
+  },
+  "payStepFix": "{method}: మేము దీన్ని ధృవీకరించలేకపోయాము. వివరాలు చూడండి.",
+  "@payStepFix": {
+    "description": "needs native review"
+  },
+  "payStepVerifying": "{method} జోడించబడింది · ధృవీకరణ పెండింగ్‌లో ఉంది",
+  "@payStepVerifying": {
+    "description": "needs native review"
+  },
+  "payStepActivation": "{method} జోడించబడింది · SaaradhiGo మీ చెల్లింపు ఖాతాను సక్రియం చేసిన వెంటనే చెల్లింపులు మొదలవుతాయి",
+  "@payStepActivation": {
+    "description": "needs native review"
+  },
+  "payStepHeld": "{method} · మీ మార్పు తర్వాత 24 గంటలు చెల్లింపులు ఆగాయి",
+  "@payStepHeld": {
+    "description": "needs native review"
+  },
+  "payActionFinish": "చెల్లింపు సెటప్ పూర్తి చేయండి",
+  "@payActionFinish": {
+    "description": "needs native review"
+  },
+  "payActionFix": "చెల్లింపు వివరాలు సరిచేయండి",
+  "@payActionFix": {
+    "description": "needs native review"
+  },
+  "payNotOnYet": "చెల్లింపులు ఇంకా ఆన్ కాలేదు",
+  "@payNotOnYet": {
+    "description": "needs native review"
+  },
+  "earnBeforeTodayFee": "ఈరోజు ప్లాట్‌ఫామ్ రుసుము ముందు ({fee}, రోజు రుసుములతో తీసుకుంటాం)",
+  "@earnBeforeTodayFee": {
+    "description": "needs native review"
+  },
+  "earnBeforeDailyFees": "రోజువారీ ప్లాట్‌ఫామ్ రుసుముల ముందు",
+  "@earnBeforeDailyFees": {
+    "description": "needs native review"
+  },
+  "earnNoFeeSoFarToday": "ఈరోజు ఇప్పటివరకు ప్లాట్‌ఫామ్ రుసుము లేదు",
+  "@earnNoFeeSoFarToday": {
+    "description": "needs native review"
+  },
+  "earnAfterPlatformFees": "ప్లాట్‌ఫామ్ రుసుముల తర్వాత",
+  "@earnAfterPlatformFees": {
+    "description": "needs native review"
+  },
+  "earnWaitingPayoutsStart": "చెల్లింపులు ప్రారంభం కావడానికి వేచి ఉంది",
+  "@earnWaitingPayoutsStart": {
+    "description": "needs native review"
   }
 }

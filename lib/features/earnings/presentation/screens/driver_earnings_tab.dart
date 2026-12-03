@@ -90,6 +90,11 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
     final balance = state.withdrawalBalance;
     // Until payouts can go out the balance is not withdrawable; unknown keeps the usual words.
     final payoutReady = ref.watch(payoutReadyProvider);
+    // 2 Dec review: "Waiting for payout setup" only while the driver has a step to take.
+    final setup = ref.watch(payoutSetupProvider);
+    final waiting = setup != null && setup['action'] == null
+        ? l.earnWaitingPayoutsStart
+        : l.earnWaitingPayoutSetup;
     // The period endpoint decides whether Week and Month exist at all; only
     // a 404 (an older backend) takes them away.
     final todayPeriod = ref.watch(driverEarningsPeriodProvider('today'));
@@ -128,14 +133,23 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
       us: country == 'US',
     );
     Object? gross, commission, net, cash, tips, earned;
+    // 1 Dec review: the card is a sum. You earned + Tolls paid back - Cash you
+    // collected = the period's balance; then the balance from before, and what
+    // the driver has now. All from the server (GET /driver/earnings/period/).
+    Object? tolls, periodBalance, before, other;
     int? trips;
     if (period != null) {
       gross = period['gross'];
       commission = period['commission'];
       net = period['net'];
       cash = period['cash_collected'];
-      tips = period['tips'];
+      // No Tips line where the market has no tips (India).
+      tips = period['tips_enabled'] == false ? null : period['tips'];
       earned = period['earned'];
+      tolls = period['tolls_paid_back'];
+      periodBalance = period['period_balance'];
+      before = period['balance_before'];
+      other = period['other_changes'];
       trips = int.tryParse('${period['trips']}');
     } else if (summary != null && _period == 'today') {
       gross = summary.todayEarned;
@@ -154,10 +168,10 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
       if (period != null)
         ?_range(period, country)
       else if (_period == 'today')
-        sgDay(DateTime.now(), country: country),
+        sgDay(sgMarketNow(), country: country),
       if (trips != null) l.earnTripsCount(trips),
       if (net != null && commission != null)
-        feePlan ? l.earnAfterPlatformFee : l.earnAfterCommission,
+        feePlan ? _feeWords(l, ref, _period) : l.earnAfterCommission,
     ].join(' · ');
     final ready = balance == null
         ? null
@@ -229,11 +243,16 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                     child: Column(
                       children: [
                         if (phase != _Phase.failed) ...[
-                          ?_row(
-                            l.earnTripFares,
-                            shown(gross),
-                            loading: phase == _Phase.loading,
-                          ),
+                          // Trip fares and the fee only when they differ from
+                          // what the driver earned; else the line repeats it.
+                          if (phase != _Phase.ready ||
+                              _nonZero(commission) ||
+                              tips != null)
+                            ?_row(
+                              l.earnTripFares,
+                              shown(gross),
+                              loading: phase == _Phase.loading,
+                            ),
                           // A fee plan charges by the day, not per fare: no
                           // zero "commission" line; the fee section says why.
                           if (!feePlan || _nonZero(commission))
@@ -256,11 +275,44 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                             color: SgColors.pickup,
                             loading: phase == _Phase.loading,
                           ),
+                          if (tolls != null)
+                            ?_row(
+                              l.earnTollsPaidBack,
+                              _plus(shown(tolls)),
+                              valueKey: const Key('earn_tolls'),
+                            ),
                           ?_row(
                             l.earnCashCollected,
                             _minus(shown(cash)),
                             loading: phase == _Phase.loading && !noPeriods,
                           ),
+                          if (periodBalance != null)
+                            ?_row(
+                              switch (_period) {
+                                'week' => l.earnBalanceWeek,
+                                'month' => l.earnBalanceMonth,
+                                _ => l.earnBalanceToday,
+                              },
+                              shown(periodBalance),
+                              strong: true,
+                              valueKey: const Key('earn_period_balance'),
+                            ),
+                          if (before != null)
+                            ?_row(
+                              l.earnBalanceBefore,
+                              shown(before),
+                              valueKey: const Key('earn_balance_before'),
+                            ),
+                          if (_nonZero(other))
+                            ?_row(
+                              l.earnOtherChanges,
+                              (double.tryParse('$other') ?? 0) < 0
+                                  ? _minus(
+                                      shown('$other'.replaceFirst('-', '')),
+                                    )
+                                  : _plus(shown(other)),
+                              valueKey: const Key('earn_other_changes'),
+                            ),
                         ],
                         if (balance == null && state.balanceFailed)
                           Padding(
@@ -291,7 +343,7 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                         else
                           ?_row(
                             payoutReady == false
-                                ? l.earnWaitingPayoutSetup
+                                ? waiting
                                 : l.earnReadyToWithdraw,
                             ready,
                             strong: true,
@@ -301,7 +353,9 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                       ],
                     ),
                   ),
-                  if (DriverDesignFlags.withdrawButton && ready != null) ...[
+                  if (DriverDesignFlags.withdrawButton &&
+                      ready != null &&
+                      payoutReady != false) ...[
                     const SizedBox(height: SgSpace.s3),
                     Text(l.earnWithdraw(ready)),
                   ],
@@ -533,4 +587,24 @@ class _Chip extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// 2 Dec review: under a daily fee plan the day's fee is taken with the day's
+/// fees, after the trips, so "You earned" is before it: "₹944 · before
+/// today's platform fee (₹10, taken with the day's fees)".
+String _feeWords(AppLocalizations l, WidgetRef ref, String period) {
+  if (period != 'today') return l.earnBeforeDailyFees;
+  final today = ref.watch(feePlanProvider).asData?.value?['today'];
+  final minor = today is Map
+      ? num.tryParse('${today['fee_minor'] ?? ''}')
+      : null;
+  if (today is! Map || minor == null) return l.earnBeforeDailyFees;
+  // A day under the plan's floor (or a waiver) has no fee yet: say so, not "₹0".
+  if (minor == 0) return l.earnNoFeeSoFarToday;
+  final fee = sgMoney(
+    minor / 100,
+    currency: today['currency']?.toString(),
+    whole: false,
+  );
+  return l.earnBeforeTodayFee(fee ?? '');
 }

@@ -15,11 +15,11 @@ class TripHistoryCard extends StatelessWidget {
 
   const TripHistoryCard({super.key, required this.trip, required this.onTap});
 
-  /// "Sun, 8 Nov · 1:15 am" (India) or "Sat, Nov 14, 5:55 PM" (US), in the
-  /// trip's own time zone.
+  /// "1 Dec 2026, 10:29 AM IST" (India) or "Nov 14, 2026, 5:55 PM MST" (US),
+  /// in the trip's own time zone (the website's format).
   String _formatDate(String? dateStr) {
     if (dateStr == null || dateStr.isEmpty) return 'Recent Trip';
-    return sgTripDayTime(
+    return sgStamp(
           dateStr,
           currency: trip.currency,
           timezone: trip.timezone,
@@ -33,7 +33,9 @@ class TripHistoryCard extends StatelessWidget {
     final isCancelled = trip.status == TripStatus.cancelled;
     final fareText = isCancelled
         ? '${marketSymbol()}0'
-        : '${marketSymbol()}${trip.finalFare ?? trip.estimatedFare ?? '0'}';
+        // India in whole rupees (23 Nov); the trip's own currency, not the market's.
+        : (sgMoney(trip.finalFare ?? trip.estimatedFare ?? '0', currency: trip.currency) ??
+            '${marketSymbol()}${trip.finalFare ?? trip.estimatedFare ?? '0'}');
 
     final paymentMethod = (trip.paymentMethod ?? 'DIGITAL').toUpperCase();
     final isCash = paymentMethod.contains('CASH');
@@ -270,7 +272,7 @@ class TripHistoryCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       trip.durationMin != null
-                          ? '${trip.durationMin!.toInt()}m'
+                          ? '${trip.durationMin!.round()}m'
                           : '--',
                       style: AppTypography.bodyMd.copyWith(
                         color: AppColors.onSurfaceVariant,

@@ -1914,5 +1914,83 @@
   "offerNoCommission": "No platform fee",
   "@offerNoCommission": {
     "description": "Offer card when the commission is zero"
+  },
+  "feeTodayLine": "Today: {words}",
+  "@feeTodayLine": {
+    "description": "Driver fee models (Srini's ruling, 22 Nov)",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "feeCommission": "{pct}% of each fare",
+  "@feeCommission": {
+    "description": "Driver fee models (Srini's ruling, 22 Nov)",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "offerPaidBack": "+ {amount} tolls paid back",
+  "@offerPaidBack": {"description": "Offer card: under You earn, the tolls and gate fees paid back to the driver (step 3)", "placeholders": {"amount": {"type": "String"}}},
+  "earnTollsPaidBack": "Tolls paid back",
+  "@earnTollsPaidBack": {
+    "description": "Earnings card: tolls and fees paid back in the period"
+  },
+  "earnBalanceToday": "Today's balance",
+  "@earnBalanceToday": {
+    "description": "Earnings card: you earned + tolls - cash, today"
+  },
+  "earnBalanceWeek": "This week's balance",
+  "@earnBalanceWeek": {
+    "description": "Earnings card: you earned + tolls - cash, this week"
+  },
+  "earnBalanceMonth": "This month's balance",
+  "@earnBalanceMonth": {
+    "description": "Earnings card: you earned + tolls - cash, this month"
+  },
+  "earnBalanceBefore": "Balance from before",
+  "@earnBalanceBefore": {
+    "description": "Earnings card: the balance at the start of the period"
+  },
+  "earnOtherChanges": "Payouts and fees",
+  "@earnOtherChanges": {
+    "description": "Earnings card: other balance changes in the period (payouts, daily fees)"
+  },
+  "payStepAdd": "Add a bank account or UPI ID to get paid.",
+  "@payStepAdd": {"description": "2 Dec review: payout step / fee wording"},
+  "payStepFinish": "Finish your Stripe setup to get paid.",
+  "@payStepFinish": {"description": "2 Dec review: payout step / fee wording"},
+  "payStepFix": "{method}: we could not verify it. Check the details.",
+  "@payStepFix": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"method": {"type": "String"}}},
+  "payStepVerifying": "{method} added · verification pending",
+  "@payStepVerifying": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"method": {"type": "String"}}},
+  "payStepActivation": "{method} added · payouts start once SaaradhiGo activates your payout account",
+  "@payStepActivation": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"method": {"type": "String"}}},
+  "payStepHeld": "{method} · payouts paused for 24 hours after your change",
+  "@payStepHeld": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"method": {"type": "String"}}},
+  "payActionFinish": "Finish payout setup",
+  "@payActionFinish": {"description": "2 Dec review: payout step / fee wording"},
+  "payActionFix": "Fix payout details",
+  "@payActionFix": {"description": "2 Dec review: payout step / fee wording"},
+  "payNotOnYet": "Payouts are not on yet",
+  "@payNotOnYet": {"description": "2 Dec review: payout step / fee wording"},
+  "earnBeforeTodayFee": "before today's platform fee ({fee}, taken with the day's fees)",
+  "@earnBeforeTodayFee": {"description": "2 Dec review: payout step / fee wording", "placeholders": {"fee": {"type": "String"}}},
+  "earnBeforeDailyFees": "before daily platform fees",
+  "@earnBeforeDailyFees": {"description": "2 Dec review: payout step / fee wording"},
+  "earnNoFeeSoFarToday": "no platform fee so far today",
+  "@earnNoFeeSoFarToday": {
+    "description": "2 Dec review: no fee yet today"
+  },
+  "earnAfterPlatformFees": "After platform fees",
+  "@earnAfterPlatformFees": {
+    "description": "2 Dec review: earnings after the daily platform fees"
+  },
+  "earnWaitingPayoutsStart": "Waiting for payouts to start",
+  "@earnWaitingPayoutsStart": {
+    "description": "Wallet balance label while payouts are off but the driver has nothing left to do"
   }
 }
