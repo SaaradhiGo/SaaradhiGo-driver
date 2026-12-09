@@ -128,10 +128,15 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
     String? shown(Object? v) => phase == _Phase.ready ? money(v) : null;
 
     final country = sgIsUsTrip(currency) ? 'US' : null;
-    final feePlan = usesFeePlan(
-      ref.watch(feePlanProvider).asData?.value,
-      us: country == 'US',
-    );
+    // 8 Dec review: the plan CHARGED in the period (stored with each day's
+    // fee, sent as `fee_basis`), not the plan for the driver's vehicle now.
+    final feeBasis = period?['fee_basis']?.toString();
+    final feePlan = feeBasis != null
+        ? feeBasis != 'commission'
+        : usesFeePlan(
+            ref.watch(feePlanProvider).asData?.value,
+            us: country == 'US',
+          );
     Object? gross, commission, net, cash, tips, earned;
     // 1 Dec review: the card is a sum. You earned + Tolls paid back - Cash you
     // collected = the period's balance; then the balance from before, and what
@@ -171,7 +176,11 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
         sgDay(sgMarketNow(), country: country),
       if (trips != null) l.earnTripsCount(trips),
       if (net != null && commission != null)
-        feePlan ? _feeWords(l, ref, _period) : l.earnAfterCommission,
+        switch (feeBasis) {
+          'daily' => l.earnFeeTakenDaily,
+          'mixed' => period?['fee_note']?.toString() ?? l.earnPlatformFee,
+          _ => feePlan ? _feeWords(l, ref, _period) : l.earnAfterCommission,
+        },
     ].join(' · ');
     final ready = balance == null
         ? null
@@ -275,6 +284,17 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                             color: SgColors.pickup,
                             loading: phase == _Phase.loading,
                           ),
+                          // 8 Dec review: a daily-fee plan's fee, as charged
+                          // (taken once a day, after the day's trips).
+                          if (feeBasis != null &&
+                              feeBasis != 'commission' &&
+                              _nonZero(period?['daily_fee']))
+                            ?_row(
+                              l.earnFeeTakenDaily,
+                              _minus(shown(period?['daily_fee'])),
+                              color: SgColors.danger,
+                              valueKey: const Key('earn_daily_fee'),
+                            ),
                           if (tolls != null)
                             ?_row(
                               l.earnTollsPaidBack,
