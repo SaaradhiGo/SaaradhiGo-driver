@@ -1992,5 +1992,9 @@
   "earnWaitingPayoutsStart": "Waiting for payouts to start",
   "@earnWaitingPayoutsStart": {
     "description": "Wallet balance label while payouts are off but the driver has nothing left to do"
+  },
+  "earnFeeTakenDaily": "Platform fee: taken daily",
+  "@earnFeeTakenDaily": {
+    "description": "8 Dec review: earnings card, a daily-fee plan (as the web and the statement)"
   }
 }

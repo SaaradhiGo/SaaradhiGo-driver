@@ -108,6 +108,33 @@ Future<ResponseBody> _newAccount(RequestOptions o) async {
 
 /// A US driver (15 Nov): tips on the period, no fee plan in force, and the
 /// server's own fee sentence.
+/// 8 Dec review: a week under the daily plan (QA driver 1): no commission.
+Future<ResponseBody> _dailyPlanWeek(RequestOptions o) async {
+  if (o.path == '/driver/earnings/period/') {
+    return _json(
+      200,
+      _ok({
+        'period': o.queryParameters['period'],
+        'start': '2026-12-07',
+        'end': '2026-12-13',
+        'gross': '600.00',
+        'commission': '0.00',
+        'net': '600.00',
+        'earned': '600.00',
+        'cash_collected': '0.00',
+        'trips': 2,
+        'currency': 'INR',
+        'tips_enabled': false,
+        'fee_basis': 'daily',
+        'daily_fee': '49.00',
+        'platform_fee': '49.00',
+        'fee_note': 'Daily plan: ₹49 a day, only on days you complete a trip',
+      }),
+    );
+  }
+  return _newAccount(o);
+}
+
 Future<ResponseBody> _usDriver(RequestOptions o) async {
   switch (o.path) {
     case '/driver/earnings/period/':
@@ -196,10 +223,7 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('earn_hero_amount'))).data,
       '₹0',
     );
-    expect(
-      tester.widget<Text>(find.byKey(const Key('earn_ready'))).data,
-      '₹0',
-    );
+    expect(tester.widget<Text>(find.byKey(const Key('earn_ready'))).data, '₹0');
     expect(find.text('No trips yet'), findsOneWidget);
     expect(
       find.text('Go online to get your first ride request.'),
@@ -344,6 +368,25 @@ void main() {
     expect(
       tester.widget<Text>(find.byKey(const Key('earn_hero_amount'))).data,
       '₹0',
+    );
+  });
+
+  testWidgets('daily plan week: the fee as charged, never "Commission ₹0"', (
+    tester,
+  ) async {
+    adapter.handler = _dailyPlanWeek;
+    await pumpEarnings(tester);
+    await tester.tap(find.byKey(const Key('earn_chip_week')));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    expect(find.text('Commission'), findsNothing);
+    expect(find.textContaining('after commission'), findsNothing);
+    expect(find.textContaining('Platform fee: taken daily'), findsWidgets);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('earn_daily_fee'))).data,
+      contains('₹49'),
     );
   });
 

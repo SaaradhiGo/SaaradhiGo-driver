@@ -1972,5 +1972,9 @@
   "earnWaitingPayoutsStart": "भुगतान शुरू होने की प्रतीक्षा",
   "@earnWaitingPayoutsStart": {
     "description": "needs native review"
+  },
+  "earnFeeTakenDaily": "प्लेटफ़ॉर्म शुल्क: रोज़ाना लिया जाता है",
+  "@earnFeeTakenDaily": {
+    "description": "needs native review"
   }
 }

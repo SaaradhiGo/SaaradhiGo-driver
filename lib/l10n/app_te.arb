@@ -1972,5 +1972,9 @@
   "earnWaitingPayoutsStart": "చెల్లింపులు ప్రారంభం కావడానికి వేచి ఉంది",
   "@earnWaitingPayoutsStart": {
     "description": "needs native review"
+  },
+  "earnFeeTakenDaily": "ప్లాట్‌ఫామ్ ఫీజు: రోజువారీగా తీసుకుంటాం",
+  "@earnFeeTakenDaily": {
+    "description": "needs native review"
   }
 }
