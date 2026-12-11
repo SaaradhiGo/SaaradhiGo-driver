@@ -126,11 +126,21 @@ class EnvironmentConfig {
     return isProduction ? '' : devFallback;
   }
 
-  static String get apiBaseUrl =>
+  /// The API base this BUILD was compiled for.
+  static String get buildApiBaseUrl =>
       _resolve(_defineApiBaseUrl, 'API_BASE_URL', _devApiBaseUrl);
 
-  static String get wsBaseUrl =>
+  static String get buildWsBaseUrl =>
       _resolve(_defineWsBaseUrl, 'WS_BASE_URL', _devWsBaseUrl);
+
+  /// Set by `MarketHosts` once a country is chosen at sign-in (validated
+  /// against the host allowlist there); null means "use the build's host".
+  static String? hostOverride;
+  static String? wsHostOverride;
+
+  static String get apiBaseUrl => hostOverride ?? buildApiBaseUrl;
+
+  static String get wsBaseUrl => wsHostOverride ?? buildWsBaseUrl;
 
   /// Hosts that must never appear in a release build.
   static const List<String> _nonProductionMarkers = <String>[
@@ -157,8 +167,8 @@ class EnvironmentConfig {
   static String? get misconfiguration => evaluate(
     isProduction: isProduction,
     allowNonProductionHost: allowNonProductionHost,
-    api: apiBaseUrl,
-    ws: wsBaseUrl,
+    api: buildApiBaseUrl,
+    ws: buildWsBaseUrl,
   );
 
   /// The decision itself, with every input passed in.
@@ -200,8 +210,10 @@ class EnvironmentConfig {
   }
 
   /// Short label for diagnostics and the QA build banner.
-  static String get environmentLabel {
-    final api = apiBaseUrl;
+  static String get environmentLabel => labelForHost(buildApiBaseUrl);
+
+  /// The label for a given API base (also used to judge the build's host).
+  static String labelForHost(String api) {
     if (api.isEmpty) return 'unconfigured';
     for (final marker in _nonProductionMarkers) {
       if (api.contains(marker)) return 'non-production';
