@@ -14,8 +14,10 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../network/api_endpoints.dart';
+import 'active_host_interceptor.dart';
 import 'app_headers_interceptor.dart';
 import 'market_config.dart';
+import 'market_hosts.dart';
 
 class MarketConfigStore extends ChangeNotifier {
   MarketConfigStore({
@@ -51,7 +53,7 @@ class MarketConfigStore extends ChangeNotifier {
       // 404 (unknown country) is an answer, not an exception.
       validateStatus: (_) => true,
     ),
-  )..interceptors.add(AppHeadersInterceptor());
+  )..interceptors.addAll([const ActiveHostInterceptor(), AppHeadersInterceptor()]);
 
   /// Loads the cached response (cheap, local). Call before the first frame.
   Future<void> restoreCached() async {
@@ -113,6 +115,7 @@ class MarketConfigStore extends ChangeNotifier {
   /// Does nothing when that market is already in force.
   Future<MarketConfig> selectCountry(String country) async {
     final code = country.toUpperCase();
+    await MarketHosts.instance.select(code);
     if (code == _current.countryCode) return _current;
     _current = code == 'US' ? MarketConfig.usFallback : MarketConfig.builtIn;
     source = 'selected';
@@ -133,6 +136,7 @@ class MarketConfigStore extends ChangeNotifier {
   /// Same dialling code as the config in force -> refresh that country;
   /// otherwise ask the backend which live country owns that code.
   Future<MarketConfig> refreshForPhone(String? e164) async {
+    await MarketHosts.instance.selectForPhone(e164);
     final digits = (e164 ?? '').replaceAll(RegExp(r'[^0-9]'), '');
     if (digits.isEmpty || digits.startsWith(_current.callingCode)) {
       return refresh();

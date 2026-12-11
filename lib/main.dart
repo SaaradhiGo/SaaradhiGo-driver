@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/network/environment_config.dart';
 import 'core/market/market_config_store.dart';
+import 'core/market/market_hosts.dart';
 import 'core/notifications/push_providers.dart';
 import 'core/utils/app_logger.dart';
 import 'core/maps/map_style.dart';
@@ -61,6 +62,8 @@ void main() async {
   // Market config: the cached copy is read before the first frame (local,
   // fast); the fresh fetch is NOT awaited, so a slow or failed fetch never
   // delays start-up. Built-in defaults equal today's India behaviour.
+  await MarketHosts.instance.restore();
+  unawaited(MarketHosts.instance.fetch());
   await MarketConfigStore.instance.restoreCached();
   unawaited(MarketConfigStore.instance.refresh());
 

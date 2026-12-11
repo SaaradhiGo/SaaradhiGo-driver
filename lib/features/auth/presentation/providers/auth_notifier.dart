@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'auth_state.dart';
 import '../../domain/auth_repository.dart';
+import '../../../../core/market/market_hosts.dart';
 import '../../../../core/network/auth_session_events.dart';
 import '../../../../core/storage/secure_storage_service.dart';
 import '../../../../core/errors/failures.dart';
@@ -226,6 +227,7 @@ class AuthNotifier extends Notifier<AuthState> {
     } catch (e) {
       AppLogger.e('Clearing stored credentials failed during logout', e);
     } finally {
+      await MarketHosts.instance.clear();
       _setState(const AuthUnauthenticated());
     }
   }
