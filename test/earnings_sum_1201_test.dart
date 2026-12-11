@@ -53,6 +53,16 @@ const _today = <String, dynamic>{
   'balance_now': '216.00',
 };
 
+final _us = <String, dynamic>{
+  ..._today,
+  'currency': 'USD',
+  'gross': '23.65',
+  'net': '23.65',
+  'earned': '23.65',
+  'tips_enabled': true,
+  'tips': '0.00',
+};
+
 Future<void> _pump(
   WidgetTester tester,
   Map<String, dynamic> period, {
@@ -114,6 +124,28 @@ void main() {
     expect(find.text('Tips'), findsNothing);
     expect(find.text('Trip fares'), findsNothing);
     expect(find.byKey(const Key('earn_other_changes')), findsNothing);
+  });
+
+  testWidgets('Trip fares shows only when it differs from You earned', (
+    tester,
+  ) async {
+    await _pump(tester, {
+      ..._today,
+      'commission': '100.00',
+      'earned': '1430.00',
+    });
+    expect(find.text('Trip fares'), findsOneWidget);
+  });
+
+  testWidgets('US: equal fares and earned hide Trip fares', (tester) async {
+    await _pump(tester, _us);
+    expect(find.text('Trip fares'), findsNothing);
+  });
+
+  testWidgets('US: a tip brings Trip fares back, in dollars', (tester) async {
+    await _pump(tester, {..._us, 'tips': '2.00', 'earned': '25.65'});
+    expect(find.text('Trip fares'), findsOneWidget);
+    expect(find.textContaining(r'$23.65'), findsWidgets);
   });
 
   testWidgets('a payout in the period shows so the lines still add up', (
