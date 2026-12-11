@@ -137,6 +137,29 @@ void main() {
     expect(find.text('Trip fares'), findsOneWidget);
   });
 
+  testWidgets('11 Dec: no line above the first row, one between rows', (
+    tester,
+  ) async {
+    await _pump(tester, _us);
+    int lines(String label) => tester
+        .widgetList<DecoratedBox>(
+          find.ancestor(
+            of: find.text(label).last,
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is DecoratedBox &&
+                  w.decoration is BoxDecoration &&
+                  (w.decoration as BoxDecoration).border is Border &&
+                  ((w.decoration as BoxDecoration).border as Border).top !=
+                      BorderSide.none,
+            ),
+          ),
+        )
+        .length;
+    // The card's own outline is the one line every row sits inside.
+    expect(lines('Tips'), lines('You earned') - 1);
+  });
+
   testWidgets('US: equal fares and earned hide Trip fares', (tester) async {
     await _pump(tester, _us);
     expect(find.text('Trip fares'), findsNothing);
