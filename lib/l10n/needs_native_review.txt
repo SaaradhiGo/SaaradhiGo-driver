@@ -960,3 +960,16 @@ earnAfterPlatformFees
   en: After platform fees
   te: ప్లాట్‌ఫామ్ రుసుముల తర్వాత
   hi: प्लेटफ़ॉर्म शुल्क के बाद
+
+loginCountryLabel
+  en: Country
+  te: దేశం
+  hi: देश
+loginCountryIndia
+  en: India
+  te: భారతదేశం
+  hi: भारत
+loginCountryUsa
+  en: USA
+  te: అమెరికా
+  hi: अमेरिका

@@ -108,6 +108,27 @@ class MarketConfigStore extends ChangeNotifier {
     return _current;
   }
 
+  /// The sign-in screen's country picker: switch the market to [country]
+  /// ("IN" or "US") right now, then fetch its real config in the background.
+  /// Does nothing when that market is already in force.
+  Future<MarketConfig> selectCountry(String country) async {
+    final code = country.toUpperCase();
+    if (code == _current.countryCode) return _current;
+    _current = code == 'US' ? MarketConfig.usFallback : MarketConfig.builtIn;
+    source = 'selected';
+    _lastCountry = code;
+    notifyListeners();
+    try {
+      // The cached document belongs to the old market; drop it.
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(cacheKey);
+      await prefs.setString(countryKey, code);
+    } catch (e) {
+      debugPrint('MarketConfig: could not reset cache ($e)');
+    }
+    return refresh(country: code);
+  }
+
   /// After sign-in: use the country of the signed-in user's phone number.
   /// Same dialling code as the config in force -> refresh that country;
   /// otherwise ask the backend which live country owns that code.
@@ -117,9 +138,9 @@ class MarketConfigStore extends ChangeNotifier {
       return refresh();
     }
     try {
-      final response = await _client.get<dynamic>('/app-config/').timeout(
-        timeout,
-      );
+      final response = await _client
+          .get<dynamic>('/app-config/')
+          .timeout(timeout);
       if (response.statusCode == 200) {
         final body = _asMap(response.data);
         final countries = body?['data'] is Map

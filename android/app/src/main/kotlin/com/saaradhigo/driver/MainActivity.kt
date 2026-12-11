@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.telephony.TelephonyManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -31,6 +32,17 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 } else result.notImplemented()
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "saaradhigo/device")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "simCountryIso") result.success(simCountryIso())
+                else result.notImplemented()
+            }
+    }
+
+    // The SIM's country (ISO, lower case) so sign-in can start on the right market.
+    private fun simCountryIso(): String? {
+        val tm = getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
+        return tm?.simCountryIso?.takeIf { it.isNotBlank() }
     }
 
     private fun offerAlert() {

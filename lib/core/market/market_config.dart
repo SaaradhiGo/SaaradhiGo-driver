@@ -219,6 +219,18 @@ class MarketConfig {
   /// The placeholder shown while a distance is unknown: "-- km" / "-- mi".
   String get distancePlaceholder => '-- $distanceUnit';
 
+  /// Stand-in for the United States until app-config answers, so choosing
+  /// USA on the sign-in screen switches the market straight away.
+  static const MarketConfig usFallback = MarketConfig(
+    countryCode: 'US',
+    countryName: 'United States',
+    callingCode: '1',
+    currency: CurrencyConfig(code: 'USD', symbol: r'$'),
+    distanceUnit: 'mi',
+    emergency: EmergencyConfig(number: '911', label: 'Emergency services'),
+    cities: [],
+  );
+
   /// TODAY'S behaviour.
   static const MarketConfig builtIn = MarketConfig(
     countryCode: 'IN',

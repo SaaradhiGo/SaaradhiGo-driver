@@ -1,5 +1,6 @@
 // Goldens at 390x844 logical. Regenerate with:
 //   flutter test --update-goldens test/ui/driver_ui_f_golden_test.dart
+import 'package:saaradhigo_driver/core/market/device_country.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -23,7 +24,9 @@ class _TolerantComparator extends LocalFileComparator {
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
     final result = await GoldenFileComparator.compareLists(
-        imageBytes, await getGoldenBytes(golden));
+      imageBytes,
+      await getGoldenBytes(golden),
+    );
     if (result.passed || result.diffPercent <= 0.01) return true;
     throw FlutterError(await generateFailureOutput(result, golden, basedir));
   }
@@ -35,9 +38,10 @@ class _QuietAuth implements AuthRepository {
   @override
   Future<UserModel?> verifyOtp(String phoneNumber, String otp) async => null;
   @override
-  Future<UserModel?> emailLogin(
-          {required String email, required String password}) async =>
-      null;
+  Future<UserModel?> emailLogin({
+    required String email,
+    required String password,
+  }) async => null;
   @override
   Future<String> requestPasswordReset(String email) async => '';
   @override
@@ -47,25 +51,33 @@ class _QuietAuth implements AuthRepository {
 Future<void> shoot(WidgetTester tester, Widget screen, String name) async {
   setPhoneSurface(tester);
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(ProviderScope(
-    overrides: [authRepositoryProvider.overrideWithValue(_QuietAuth())],
-    child: MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
-      home: screen,
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        authRepositoryProvider.overrideWithValue(_QuietAuth()),
+        deviceCountryProvider.overrideWith((ref) => SignInCountry.india),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.darkTheme,
+        home: screen,
+      ),
     ),
-  ));
+  );
   await tester.pump(const Duration(milliseconds: 300));
   await expectLater(
-      find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
+    find.byType(MaterialApp),
+    matchesGoldenFile('goldens/$name.png'),
+  );
 }
 
 void main() {
   setUpAll(() async {
     goldenFileComparator = _TolerantComparator(
-        (goldenFileComparator as LocalFileComparator)
-            .basedir
-            .resolve('driver_ui_f_golden_test.dart'));
+      (goldenFileComparator as LocalFileComparator).basedir.resolve(
+        'driver_ui_f_golden_test.dart',
+      ),
+    );
     await loadSgFonts();
   });
 
@@ -79,7 +91,10 @@ void main() {
 
   testWidgets('enter the code', (t) async {
     await shoot(
-        t, const OtpVerificationScreen(phoneNumber: '+919876543210'), 'otp');
+      t,
+      const OtpVerificationScreen(phoneNumber: '+919876543210'),
+      'otp',
+    );
     // Leave the resend countdown's timer finished.
     await t.pumpWidget(const SizedBox());
   });

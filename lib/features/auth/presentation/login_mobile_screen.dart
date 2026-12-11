@@ -6,6 +6,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../ui/sg_text.dart';
 import '../../../ui/sg_tokens.dart';
 import '../../../shared/widgets/buttons.dart';
+import '../../../core/market/device_country.dart';
 import '../../../core/market/market_providers.dart';
 import 'providers/auth_notifier.dart';
 import 'providers/auth_state.dart';
@@ -43,7 +44,28 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    _startOnDeviceCountry();
   }
+
+  /// A fresh install (no cached or chosen market) starts on the SIM / locale
+  /// country. A returning driver keeps the market they already had.
+  Future<void> _startOnDeviceCountry() async {
+    final store = ref.read(marketConfigStoreProvider);
+    if (store.source != 'built-in') return;
+    final country = await ref.read(deviceCountryProvider.future);
+    if (!mounted || store.source != 'built-in') return;
+    await store.selectCountry(country.code);
+  }
+
+  void _pickCountry(SignInCountry? country) {
+    if (country == null) return;
+    ref.read(marketConfigStoreProvider).selectCountry(country.code);
+  }
+
+  String _countryName(SignInCountry c) => switch (c) {
+    SignInCountry.india => sgL10n(context).loginCountryIndia,
+    SignInCountry.usa => sgL10n(context).loginCountryUsa,
+  };
 
   @override
   void dispose() {
@@ -177,6 +199,9 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
   }
 
   Widget _mobileTab({required bool isLoading}) {
+    final selected = SignInCountry.fromIso(
+      ref.watch(marketConfigProvider).countryCode,
+    );
     return SingleChildScrollView(
       padding: const EdgeInsets.all(AppSpacing.margin),
       child: Form(
@@ -195,6 +220,27 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: AppSpacing.lg),
+            DropdownButtonFormField<SignInCountry>(
+              // Keyed by market so the field follows a market change that did
+              // not come from this picker (the device-country default).
+              key: ValueKey('login_country_${selected.code}'),
+              initialValue: selected,
+              decoration: InputDecoration(
+                labelText: sgL10n(context).loginCountryLabel,
+                border: const OutlineInputBorder(),
+              ),
+              items: [
+                for (final c in SignInCountry.values)
+                  DropdownMenuItem(
+                    value: c,
+                    child: Text(
+                      '${c.flag} ${_countryName(c)} (${c.dialPrefix})',
+                    ),
+                  ),
+              ],
+              onChanged: _pickCountry,
+            ),
+            const SizedBox(height: AppSpacing.md),
             TextFormField(
               controller: _phoneController,
               keyboardType: TextInputType.phone,
@@ -202,7 +248,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               decoration: InputDecoration(
                 labelText: 'Mobile number',
                 prefixText: '${ref.watch(marketConfigProvider).dialPrefix} ',
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
               validator: (value) {
                 if (value == null || value.isEmpty) {

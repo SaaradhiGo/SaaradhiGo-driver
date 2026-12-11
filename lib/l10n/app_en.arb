@@ -1096,6 +1096,18 @@
   "@authSessionExpired": {
     "description": "Shown on Log in after the session ended"
   },
+  "loginCountryLabel": "Country",
+  "@loginCountryLabel": {
+    "description": "Label of the country picker on the sign-in screen"
+  },
+  "loginCountryIndia": "India",
+  "@loginCountryIndia": {
+    "description": "Sign-in country option: India"
+  },
+  "loginCountryUsa": "USA",
+  "@loginCountryUsa": {
+    "description": "Sign-in country option: United States"
+  },
   "offerToPickupDistanceMinutes": "{distance} · {minutes} min to pickup",
   "@offerToPickupDistanceMinutes": {
     "description": "Offer headline after the vehicle class, with minutes",
