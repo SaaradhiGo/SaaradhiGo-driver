@@ -250,7 +250,7 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                       border: Border.all(color: SgColors.line),
                     ),
                     child: Column(
-                      children: [
+                      children: _lined([
                         if (phase != _Phase.failed) ...[
                           // Trip fares only when they differ from what the
                           // driver earned (US and India alike, 11 Dec review).
@@ -369,7 +369,7 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                             loading: balance == null,
                             valueKey: const Key('earn_ready'),
                           ),
-                      ],
+                      ]),
                     ),
                   ),
                   if (DriverDesignFlags.withdrawButton &&
@@ -498,6 +498,20 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
     return RegExp(r'[1-9]').hasMatch(v) ? '− $v' : v;
   }
 
+  /// Lines between the breakdown rows, none above the first (11 Dec: an
+  /// empty line sat at the top once Trip fares was hidden).
+  List<Widget> _lined(List<Widget> rows) => [
+    for (final (i, row) in rows.indexed)
+      i == 0
+          ? row
+          : DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: SgColors.bg200)),
+              ),
+              child: row,
+            ),
+  ];
+
   /// A breakdown row; hidden when the API sent no such figure, a skeleton
   /// bar while [loading].
   Widget? _row(
@@ -509,11 +523,8 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
     Key? valueKey,
   }) {
     if (value == null && !loading) return null;
-    return Container(
+    return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: SgColors.bg200)),
-      ),
       child: Row(
         children: [
           Expanded(
