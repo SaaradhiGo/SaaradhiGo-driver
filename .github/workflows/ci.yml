@@ -38,15 +38,6 @@ jobs:
       - name: flutter analyze
         run: flutter analyze --no-fatal-infos
 
-      - name: TEMP regenerate goldens
-        run: |
-          flutter test --update-goldens test/ui/driver_light_golden_test.dart test/ui/driver_ui_f_golden_test.dart || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: goldens
-          path: |
-            test/ui/goldens/light_sign_in.png
-            test/ui/goldens/sign_in.png
       - name: flutter test
         run: flutter test
 
