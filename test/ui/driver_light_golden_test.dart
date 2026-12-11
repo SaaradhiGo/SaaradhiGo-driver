@@ -1,6 +1,7 @@
 // Tier 1: the same screens in the LIGHT palette (the driver's daytime theme
 // under Automatic). Regenerate with:
 //   flutter test --update-goldens test/ui/driver_light_golden_test.dart
+import 'package:saaradhigo_driver/core/market/device_country.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -115,7 +116,10 @@ void main() {
     await _shoot(
       t,
       ProviderScope(
-        overrides: [authRepositoryProvider.overrideWithValue(_QuietAuth())],
+        overrides: [
+          authRepositoryProvider.overrideWithValue(_QuietAuth()),
+          deviceCountryProvider.overrideWith((ref) => SignInCountry.india),
+        ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
