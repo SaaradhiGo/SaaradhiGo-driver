@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saaradhigo_driver/core/errors/failures.dart';
+import 'package:saaradhigo_driver/core/market/device_country.dart';
 import 'package:saaradhigo_driver/core/storage/secure_storage_service.dart';
 import 'package:saaradhigo_driver/domain/models/user_model.dart';
 import 'package:saaradhigo_driver/features/auth/domain/auth_repository.dart';
@@ -72,7 +73,10 @@ void main() {
   Future<void> pumpLogin(WidgetTester tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [authRepositoryProvider.overrideWithValue(repository)],
+        overrides: [
+          authRepositoryProvider.overrideWithValue(repository),
+          deviceCountryProvider.overrideWith((ref) => SignInCountry.india),
+        ],
         child: const MaterialApp(home: LoginMobileScreen()),
       ),
     );

@@ -981,6 +981,18 @@
   "@authSessionExpired": {
     "description": "needs native review"
   },
+  "loginCountryLabel": "దేశం",
+  "@loginCountryLabel": {
+    "description": "needs native review"
+  },
+  "loginCountryIndia": "భారతదేశం",
+  "@loginCountryIndia": {
+    "description": "needs native review"
+  },
+  "loginCountryUsa": "అమెరికా",
+  "@loginCountryUsa": {
+    "description": "needs native review"
+  },
   "offerToPickupDistanceMinutes": "పికప్‌కు {distance} · {minutes} నిమి",
   "@offerToPickupDistanceMinutes": {
     "description": "needs native review",
