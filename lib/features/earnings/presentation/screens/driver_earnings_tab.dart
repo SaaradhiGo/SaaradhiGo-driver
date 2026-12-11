@@ -252,11 +252,10 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
                     child: Column(
                       children: [
                         if (phase != _Phase.failed) ...[
-                          // Trip fares and the fee only when they differ from
-                          // what the driver earned; else the line repeats it.
+                          // Trip fares only when they differ from what the
+                          // driver earned (US and India alike, 11 Dec review).
                           if (phase != _Phase.ready ||
-                              _nonZero(commission) ||
-                              tips != null)
+                              shown(gross) != shown(earned ?? net))
                             ?_row(
                               l.earnTripFares,
                               shown(gross),
