@@ -5,13 +5,6 @@ import '../../ui/sg_text.dart';
 import '../../ui/sg_tokens.dart';
 import 'fleet_api.dart';
 
-String _clock(DateTime? t) {
-  if (t == null) return '';
-  final l = t.toLocal();
-  return '${l.hour.toString().padLeft(2, '0')}:'
-      '${l.minute.toString().padLeft(2, '0')}';
-}
-
 /// The home sheet's shift card for a driver with an engagement: no shift, the
 /// planned shift with Start shift, or the open shift with End shift.
 class ShiftCard extends StatelessWidget {
@@ -53,11 +46,12 @@ class ShiftCard extends StatelessWidget {
       );
     } else {
       final fleet = shift.fleetName.isNotEmpty ? shift.fleetName : state.fleet;
+      final times = shiftTimeParts(shift.plannedStart, shift.plannedEnd);
       final lines = [
         shift.vehicle.title,
+        fuelTypeLabel(l, shift.vehicle.fuelType),
         if (fleet.isNotEmpty) l.shiftWithFleet(fleet),
-        if (!shift.active)
-          l.shiftTimes(_clock(shift.plannedStart), _clock(shift.plannedEnd)),
+        if (!shift.active) l.shiftTimes(times.start, times.end),
       ].where((s) => s.isNotEmpty).join(' · ');
       body = Row(
         children: [
@@ -156,12 +150,14 @@ class FleetEngagedNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = sgL10n(context);
-    final name = fleet.isEmpty ? l.shiftYourFleet : fleet;
+    final named = fleet.isNotEmpty;
     return Padding(
       padding: const EdgeInsets.all(SgSpace.s5),
       child: Center(
         child: Text(
-          l.shiftOneEngagement(name),
+          named
+              ? l.shiftCarFromFleet(fleet)
+              : l.shiftOneEngagement(l.shiftYourFleet),
           key: const Key('fleet_engaged_notice'),
           textAlign: TextAlign.center,
           style: SgText.body,

@@ -44,6 +44,42 @@ class FleetVehicle {
   String get title => '$make $model'.trim();
 }
 
+/// The fuel type in plain words: Petrol, Diesel, CNG, Electric.
+String fuelTypeLabel(AppLocalizations l, String fuelType) =>
+    switch (fuelType.toLowerCase()) {
+      'petrol' => l.shiftFuelPetrol,
+      'diesel' => l.shiftFuelDiesel,
+      'cng' => l.shiftFuelCng,
+      'electric' => l.shiftFuelElectric,
+      '' => '',
+      final other => other[0].toUpperCase() + other.substring(1),
+    };
+
+const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+/// A shift's times as "1:54 AM" and "3:49 PM", in local time. When the end is
+/// on another day than the start, the end carries the day: "Fri 3:49 PM".
+({String start, String end}) shiftTimeParts(DateTime? start, DateTime? end) {
+  final s = start?.toLocal(), e = end?.toLocal();
+  String clock(DateTime t) {
+    final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
+    return '$h:${t.minute.toString().padLeft(2, '0')} '
+        '${t.hour < 12 ? 'AM' : 'PM'}';
+  }
+
+  final otherDay =
+      s != null &&
+      e != null &&
+      (s.year, s.month, s.day) != (e.year, e.month, e.day);
+  return (
+    start: s == null ? '' : clock(s),
+    end: e == null
+        ? ''
+        : (otherDay ? '${_days[e.weekday - 1]} ' : '') +
+              clock(e),
+  );
+}
+
 class FleetShift {
   FleetShift.fromJson(Json j)
     : id = (j['id'] as num).toInt(),
@@ -112,14 +148,13 @@ class ShiftEntry {
     this.fuel = '',
     this.range = '',
     this.cashHanded = '',
-    this.receivedBy = '',
     this.electric = false,
     this.checks = const {},
     this.damage = const [],
   });
 
   final int? shiftId;
-  final String odometer, fuel, range, cashHanded, receivedBy;
+  final String odometer, fuel, range, cashHanded;
   final bool electric;
   final Map<String, bool> checks;
 
@@ -138,7 +173,6 @@ class ShiftEntry {
     if (checkIn) {
       final cash = double.tryParse(cashHanded.trim());
       if (cash == null || cash < 0) return 'cash';
-      if (cash > 0 && receivedBy.trim().isEmpty) return 'receivedBy';
     }
     return null;
   }
@@ -152,8 +186,6 @@ class ShiftEntry {
   Json body({required bool checkIn, required Map<String, String> photoKeys}) {
     final checklist = <String, dynamic>{
       for (final e in checks.entries) e.key: e.value ? 'yes' : 'no',
-      if (checkIn && receivedBy.trim().isNotEmpty)
-        'received_by': receivedBy.trim(),
     };
     return {
       if (shiftId != null) 'shift_id': shiftId,

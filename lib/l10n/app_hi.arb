@@ -2005,7 +2005,7 @@
   "@shiftPlannedTitle": {
     "description": "needs native review"
   },
-  "shiftTimes": "{start} से {end} तक",
+  "shiftTimes": "{start} – {end}",
   "@shiftTimes": {
     "description": "needs native review"
   },
@@ -2053,7 +2053,7 @@
   "@shiftStarted": {
     "description": "needs native review"
   },
-  "shiftEnded": "शिफ्ट खत्म हुई। धन्यवाद।",
+  "shiftEnded": "शिफ्ट खत्म हुई। नकद लेने वाला व्यक्ति राशि की पुष्टि करेगा। तब तक यह अभी प्राप्त नहीं हुआ दिखेगा।",
   "@shiftEnded": {
     "description": "needs native review"
   },
@@ -2109,11 +2109,11 @@
   "@shiftPhotoBack": {
     "description": "needs native review"
   },
-  "shiftPhotoLeft": "बायाँ हिस्सा",
+  "shiftPhotoLeft": "बायाँ",
   "@shiftPhotoLeft": {
     "description": "needs native review"
   },
-  "shiftPhotoRight": "दायाँ हिस्सा",
+  "shiftPhotoRight": "दायाँ",
   "@shiftPhotoRight": {
     "description": "needs native review"
   },
@@ -2153,12 +2153,8 @@
   "@shiftCashToHand": {
     "description": "needs native review"
   },
-  "shiftCashHanded": "आपने जो नकद सौंपा",
+  "shiftCashHanded": "आप जो नकद सौंप रहे हैं",
   "@shiftCashHanded": {
-    "description": "needs native review"
-  },
-  "shiftReceivedBy": "प्राप्त करने वाला",
-  "@shiftReceivedBy": {
     "description": "needs native review"
   },
   "shiftFixOdometer": "ओडोमीटर की रीडिंग भरें।",
@@ -2183,10 +2179,6 @@
   },
   "shiftFixCash": "सौंपा गया नकद भरें (नहीं तो 0)।",
   "@shiftFixCash": {
-    "description": "needs native review"
-  },
-  "shiftFixReceivedBy": "बताएँ नकद किसने लिया।",
-  "@shiftFixReceivedBy": {
     "description": "needs native review"
   },
   "shiftErrNoPlanned": "आपकी कोई शिफ्ट तय नहीं है। अपनी फ़्लीट से कहें।",
@@ -2244,5 +2236,34 @@
   "shiftOneEngagement": "आप अभी {fleet} के लिए चलाते हैं। अपनी गाड़ी चलाने के लिए पहले {fleet} से अपना जुड़ाव खत्म करने को कहें।",
   "@shiftOneEngagement": {
     "description": "needs native review"
+  },
+  "shiftCashNote": "नकद लेने वाला व्यक्ति राशि की पुष्टि करता है। तब तक यह अभी प्राप्त नहीं हुआ दिखेगा।",
+  "@shiftCashNote": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)"
+  },
+  "shiftFuelPetrol": "पेट्रोल",
+  "@shiftFuelPetrol": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)"
+  },
+  "shiftFuelDiesel": "डीज़ल",
+  "@shiftFuelDiesel": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)"
+  },
+  "shiftFuelCng": "सीएनजी",
+  "@shiftFuelCng": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)"
+  },
+  "shiftFuelElectric": "इलेक्ट्रिक",
+  "@shiftFuelElectric": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)"
+  },
+  "shiftCarFromFleet": "आपकी गाड़ी {fleet} से आती है। अपनी गाड़ी चलाने के लिए पहले {fleet} से अपना जुड़ाव खत्म करने को कहें।",
+  "@shiftCarFromFleet": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)",
+    "placeholders": {
+      "fleet": {
+        "type": "String"
+      }
+    }
   }
 }
