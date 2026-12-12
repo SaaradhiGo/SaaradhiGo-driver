@@ -1988,5 +1988,261 @@
   "earnFeeTakenDaily": "प्लेटफ़ॉर्म शुल्क: रोज़ाना लिया जाता है",
   "@earnFeeTakenDaily": {
     "description": "needs native review"
+  },
+  "menuShift": "शिफ्ट",
+  "@menuShift": {
+    "description": "needs native review"
+  },
+  "shiftNoneTitle": "कोई शिफ्ट तय नहीं",
+  "@shiftNoneTitle": {
+    "description": "needs native review"
+  },
+  "shiftNoneBody": "आपकी फ़्लीट आपकी शिफ्ट तय करती है।",
+  "@shiftNoneBody": {
+    "description": "needs native review"
+  },
+  "shiftPlannedTitle": "आपकी शिफ्ट",
+  "@shiftPlannedTitle": {
+    "description": "needs native review"
+  },
+  "shiftTimes": "{start} से {end} तक",
+  "@shiftTimes": {
+    "description": "needs native review"
+  },
+  "shiftWithFleet": "{fleet} के साथ",
+  "@shiftWithFleet": {
+    "description": "needs native review"
+  },
+  "shiftYourFleet": "आपकी फ़्लीट",
+  "@shiftYourFleet": {
+    "description": "needs native review"
+  },
+  "shiftStart": "शिफ्ट शुरू करें",
+  "@shiftStart": {
+    "description": "needs native review"
+  },
+  "shiftEnd": "शिफ्ट खत्म करें",
+  "@shiftEnd": {
+    "description": "needs native review"
+  },
+  "shiftOnShift": "शिफ्ट पर · {plate}",
+  "@shiftOnShift": {
+    "description": "needs native review"
+  },
+  "shiftGoOfflineFirst": "शिफ्ट खत्म करने से पहले ऑफ़लाइन हों।",
+  "@shiftGoOfflineFirst": {
+    "description": "needs native review"
+  },
+  "shiftBlockerTitle": "अपनी शिफ्ट शुरू करें",
+  "@shiftBlockerTitle": {
+    "description": "needs native review"
+  },
+  "shiftBlockerBody": "ऑनलाइन होने के लिए शिफ्ट शुरू करें।",
+  "@shiftBlockerBody": {
+    "description": "needs native review"
+  },
+  "shiftStartTitle": "अपनी शिफ्ट शुरू करें",
+  "@shiftStartTitle": {
+    "description": "needs native review"
+  },
+  "shiftEndTitle": "अपनी शिफ्ट खत्म करें",
+  "@shiftEndTitle": {
+    "description": "needs native review"
+  },
+  "shiftStarted": "शिफ्ट शुरू हो गई। अब आप ऑनलाइन हो सकते हैं।",
+  "@shiftStarted": {
+    "description": "needs native review"
+  },
+  "shiftEnded": "शिफ्ट खत्म हुई। धन्यवाद।",
+  "@shiftEnded": {
+    "description": "needs native review"
+  },
+  "shiftCheckTitle": "गाड़ी जाँचें",
+  "@shiftCheckTitle": {
+    "description": "needs native review"
+  },
+  "shiftCheck1": "टायर ठीक हैं",
+  "@shiftCheck1": {
+    "description": "needs native review"
+  },
+  "shiftCheck2": "लाइटें काम करती हैं",
+  "@shiftCheck2": {
+    "description": "needs native review"
+  },
+  "shiftCheck3": "कागज़ात गाड़ी में हैं",
+  "@shiftCheck3": {
+    "description": "needs native review"
+  },
+  "shiftCheck4": "अंदर से साफ़ है",
+  "@shiftCheck4": {
+    "description": "needs native review"
+  },
+  "shiftCheck5": "कोई चेतावनी लाइट नहीं",
+  "@shiftCheck5": {
+    "description": "needs native review"
+  },
+  "shiftOdometer": "ओडोमीटर (किमी)",
+  "@shiftOdometer": {
+    "description": "needs native review"
+  },
+  "shiftFuel": "ईंधन (%)",
+  "@shiftFuel": {
+    "description": "needs native review"
+  },
+  "shiftBattery": "बैटरी (%)",
+  "@shiftBattery": {
+    "description": "needs native review"
+  },
+  "shiftRange": "रेंज (किमी)",
+  "@shiftRange": {
+    "description": "needs native review"
+  },
+  "shiftPhotosTitle": "फ़ोटो",
+  "@shiftPhotosTitle": {
+    "description": "needs native review"
+  },
+  "shiftPhotoFront": "आगे",
+  "@shiftPhotoFront": {
+    "description": "needs native review"
+  },
+  "shiftPhotoBack": "पीछे",
+  "@shiftPhotoBack": {
+    "description": "needs native review"
+  },
+  "shiftPhotoLeft": "बायाँ हिस्सा",
+  "@shiftPhotoLeft": {
+    "description": "needs native review"
+  },
+  "shiftPhotoRight": "दायाँ हिस्सा",
+  "@shiftPhotoRight": {
+    "description": "needs native review"
+  },
+  "shiftPhotoInterior": "अंदर",
+  "@shiftPhotoInterior": {
+    "description": "needs native review"
+  },
+  "shiftPhotoDashboard": "डैशबोर्ड",
+  "@shiftPhotoDashboard": {
+    "description": "needs native review"
+  },
+  "shiftPhotoTake": "फ़ोटो लें",
+  "@shiftPhotoTake": {
+    "description": "needs native review"
+  },
+  "shiftPhotoRetake": "दोबारा लें",
+  "@shiftPhotoRetake": {
+    "description": "needs native review"
+  },
+  "shiftDamageTitle": "नई टूट-फूट",
+  "@shiftDamageTitle": {
+    "description": "needs native review"
+  },
+  "shiftDamageAdd": "टूट-फूट जोड़ें",
+  "@shiftDamageAdd": {
+    "description": "needs native review"
+  },
+  "shiftDamageNotes": "क्या टूटा है?",
+  "@shiftDamageNotes": {
+    "description": "needs native review"
+  },
+  "shiftCashTitle": "नकद",
+  "@shiftCashTitle": {
+    "description": "needs native review"
+  },
+  "shiftCashToHand": "सौंपने वाला नकद: {amount}",
+  "@shiftCashToHand": {
+    "description": "needs native review"
+  },
+  "shiftCashHanded": "आपने जो नकद सौंपा",
+  "@shiftCashHanded": {
+    "description": "needs native review"
+  },
+  "shiftReceivedBy": "प्राप्त करने वाला",
+  "@shiftReceivedBy": {
+    "description": "needs native review"
+  },
+  "shiftFixOdometer": "ओडोमीटर की रीडिंग भरें।",
+  "@shiftFixOdometer": {
+    "description": "needs native review"
+  },
+  "shiftFixFuel": "0 से 100 के बीच प्रतिशत भरें।",
+  "@shiftFixFuel": {
+    "description": "needs native review"
+  },
+  "shiftFixRange": "रेंज किमी में भरें।",
+  "@shiftFixRange": {
+    "description": "needs native review"
+  },
+  "shiftFixChecklist": "हर जाँच का जवाब दें।",
+  "@shiftFixChecklist": {
+    "description": "needs native review"
+  },
+  "shiftFixPhotos": "सभी छह फ़ोटो लें।",
+  "@shiftFixPhotos": {
+    "description": "needs native review"
+  },
+  "shiftFixCash": "सौंपा गया नकद भरें (नहीं तो 0)।",
+  "@shiftFixCash": {
+    "description": "needs native review"
+  },
+  "shiftFixReceivedBy": "बताएँ नकद किसने लिया।",
+  "@shiftFixReceivedBy": {
+    "description": "needs native review"
+  },
+  "shiftErrNoPlanned": "आपकी कोई शिफ्ट तय नहीं है। अपनी फ़्लीट से कहें।",
+  "@shiftErrNoPlanned": {
+    "description": "needs native review"
+  },
+  "shiftErrOpen": "आपकी एक शिफ्ट पहले से खुली है। पहले उसे खत्म करें।",
+  "@shiftErrOpen": {
+    "description": "needs native review"
+  },
+  "shiftErrVehicleOut": "यह गाड़ी अभी किसी और ड्राइवर के पास है। फ़्लीट से पूछें।",
+  "@shiftErrVehicleOut": {
+    "description": "needs native review"
+  },
+  "shiftErrDocument": "इस गाड़ी का एक कागज़ शिफ्ट खत्म होने से पहले खत्म हो जाएगा। फ़्लीट से कहें।",
+  "@shiftErrDocument": {
+    "description": "needs native review"
+  },
+  "shiftErrNotReady": "यह गाड़ी अभी तैयार नहीं है। फ़्लीट से पूछें।",
+  "@shiftErrNotReady": {
+    "description": "needs native review"
+  },
+  "shiftErrTrip": "शिफ्ट खत्म करने से पहले अपनी ट्रिप पूरी करें।",
+  "@shiftErrTrip": {
+    "description": "needs native review"
+  },
+  "shiftErrNoOpen": "खत्म करने के लिए कोई खुली शिफ्ट नहीं है।",
+  "@shiftErrNoOpen": {
+    "description": "needs native review"
+  },
+  "shiftErrOdometer": "ओडोमीटर शुरू से कम दिख रहा है। संख्या जाँचें।",
+  "@shiftErrOdometer": {
+    "description": "needs native review"
+  },
+  "shiftErrPhoto": "एक फ़ोटो पढ़ी नहीं जा सकी। दोबारा लें।",
+  "@shiftErrPhoto": {
+    "description": "needs native review"
+  },
+  "shiftErrDisabled": "आपके देश में फ़्लीट शिफ्ट अभी चालू नहीं हैं।",
+  "@shiftErrDisabled": {
+    "description": "needs native review"
+  },
+  "shiftErrRequired": "कुछ छूट गया है। हर खाना जाँचें।",
+  "@shiftErrRequired": {
+    "description": "needs native review"
+  },
+  "shiftErrRange": "कोई संख्या सीमा से बाहर है। ओडोमीटर और प्रतिशत जाँचें।",
+  "@shiftErrRange": {
+    "description": "needs native review"
+  },
+  "shiftErrGeneral": "सेव नहीं हो सका। फिर कोशिश करें।",
+  "@shiftErrGeneral": {
+    "description": "needs native review"
+  },
+  "shiftOneEngagement": "आप अभी {fleet} के लिए चलाते हैं। अपनी गाड़ी चलाने के लिए पहले {fleet} से अपना जुड़ाव खत्म करने को कहें।",
+  "@shiftOneEngagement": {
+    "description": "needs native review"
   }
 }

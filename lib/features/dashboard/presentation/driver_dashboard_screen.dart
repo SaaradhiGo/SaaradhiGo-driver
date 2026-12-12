@@ -19,6 +19,8 @@ import '../../../ui/sg_text.dart';
 import '../../../ui/sg_tokens.dart';
 import '../../../ui/sg_widgets.dart';
 import '../../earnings/presentation/earnings_display.dart';
+import '../../fleet/fleet_api.dart';
+import '../../fleet/shift_card.dart';
 import '../../earnings/presentation/providers/earnings_providers.dart';
 import '../../support/presentation/widgets/sos_widgets.dart';
 import '../../notifications/presentation/providers/notifications_providers.dart';
@@ -311,7 +313,11 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
         availability is! AvailabilityStateGoingOffline &&
         locationState is! LocationStateServiceDisabled &&
         locationState is! LocationStatePermissionDenied;
-    final blocker = engaged ? null : _blocker(profileState, locationState);
+    final fleet = ref.watch(fleetShiftProvider).asData?.value;
+    final onFleet = fleet?.engaged ?? false;
+    final blocker = engaged
+        ? null
+        : _blocker(profileState, locationState, onFleet: onFleet);
     final heading = switch (locationState) {
       LocationStateTracking(:final heading) => heading,
       _ => null,
@@ -377,6 +383,13 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
           _ => null,
         },
         blocker: blocker,
+        shiftCard: onFleet
+            ? ShiftCard(
+                state: fleet!,
+                onStart: () => context.push('/shift/start'),
+                onEnd: () => _endShift(engaged),
+              )
+            : null,
         notices: [
           const PayoutSetupBanner(),
           if (availability is AvailabilityStateReconnecting)
@@ -424,7 +437,11 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   /// What stops the driver going online right now, with the action that
   /// fixes it. Mirrors the checks goOnline() makes, so the button never
   /// invites a tap that is certain to be refused.
-  HomeBlocker? _blocker(ProfileState profileState, LocationState location) {
+  HomeBlocker? _blocker(
+    ProfileState profileState,
+    LocationState location, {
+    bool onFleet = false,
+  }) {
     final l = sgL10n(context);
     if (ref.read(driverPausedProvider) != null) {
       return HomeBlocker(
@@ -446,6 +463,16 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       }
       final hasVehicle =
           profile.activeVehicle != null || profile.activeVehicleDetails != null;
+      if (!hasVehicle && onFleet) {
+        final planned = ref.read(fleetShiftProvider).value?.plannedShift;
+        return HomeBlocker(
+          title: planned == null ? l.shiftNoneTitle : l.shiftBlockerTitle,
+          body: planned == null ? l.shiftNoneBody : l.shiftBlockerBody,
+          actionLabel: planned == null ? l.menuShift : l.shiftStart,
+          onAction: () =>
+              context.push(planned == null ? '/shift' : '/shift/start'),
+        );
+      }
       if (!hasVehicle) {
         return HomeBlocker(
           title: l.blockerVehicleTitle,
@@ -475,6 +502,19 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
     };
   }
 
+  /// End shift needs the driver offline first; then the end form opens.
+  void _endShift(bool online) {
+    if (online) {
+      ScaffoldMessenger.maybeOf(context)
+        ?..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(sgL10n(context).shiftGoOfflineFirst)),
+        );
+      return;
+    }
+    context.push('/shift/end');
+  }
+
   void _showMenu() {
     // Notifications are the bell on Home now, not a menu row.
     final l = sgL10n(context);
@@ -482,6 +522,8 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
     final items = <(String, String, String?)>[
       (l.homeMessages, '/notifications', unread > 0 ? '$unread' : null),
       (l.menuProfile, '/profile', null),
+      if (ref.read(fleetShiftProvider).asData?.value.engaged ?? false)
+        (l.menuShift, '/shift', null),
       (l.menuVehicle, '/vehicle', null),
       (l.menuDocuments, '/documents', null),
       (l.menuRewards, '/incentives', null),
