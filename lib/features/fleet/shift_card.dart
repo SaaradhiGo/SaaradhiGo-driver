@@ -69,10 +69,9 @@ class ShiftCard extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                // Wraps rather than cutting off the shift's times.
                 Text(
                   lines,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
                   style: SgText.small.copyWith(color: SgNoir.inkMuted),
                 ),
               ],
