@@ -23,6 +23,7 @@ import 'package:saaradhigo_driver/features/auth/domain/auth_repository.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/login_mobile_screen.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/providers/auth_notifier.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/providers/auth_state.dart';
+import 'package:saaradhigo_driver/features/earnings/presentation/providers/earnings_notifier.dart';
 import 'package:saaradhigo_driver/features/earnings/presentation/screens/driver_earnings_tab.dart';
 import 'package:saaradhigo_driver/ui/driver_home_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -329,6 +330,11 @@ void main() {
   ) async {
     adapter.handler = (o) async => _json(500, {'status': 'error'});
     await pumpEarnings(tester);
+    // The summary gets one automatic second try before the error shows.
+    await tester.pump(kSummaryRetryDelay);
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
 
     expect(find.text("We couldn't load your earnings."), findsOneWidget);
     expect(find.text("We couldn't load your balance."), findsOneWidget);

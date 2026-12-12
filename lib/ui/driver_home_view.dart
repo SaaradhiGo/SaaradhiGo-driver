@@ -283,6 +283,7 @@ class DriverHomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = sgL10n(context);
+    final showBlocker = blocker != null && shiftCard == null;
     return Stack(
       children: [
         Positioned.fill(child: map),
@@ -304,7 +305,9 @@ class DriverHomeView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (blocker != null)
+                    // One banner at a time: a blocker wins over the notices, and
+                    // the shift card already says what a fleet blocker says.
+                    if (showBlocker)
                       Padding(
                         padding: const EdgeInsets.only(bottom: SgSpace.s2),
                         child: DriverWarnCard(
@@ -314,7 +317,8 @@ class DriverHomeView extends StatelessWidget {
                           onTap: blocker!.onAction,
                         ),
                       ),
-                    for (final n in notices) n,
+                    if (!showBlocker)
+                      for (final n in notices) n,
                   ],
                 ),
               ),

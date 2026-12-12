@@ -29,12 +29,23 @@ class _SectionFailed<T> extends _SectionResult<T> {
   final Object error;
 }
 
-Future<_SectionResult<T>> _guardSection<T>(Future<T> Function() run) async {
+/// How long the summary waits before its one automatic second try.
+const Duration kSummaryRetryDelay = Duration(milliseconds: 800);
+
+Future<_SectionResult<T>> _guardSection<T>(
+  Future<T> Function() run, {
+  bool retryOnce = false,
+}) async {
   try {
     // A section that has not answered in kLoadTimeout counts as failed, so
     // its card leaves the skeleton for the error state.
     return _SectionOk(await run().timeout(kLoadTimeout));
   } catch (e) {
+    if (retryOnce) {
+      // Home's figure: one quiet second try before "couldn't load" shows.
+      await Future<void>.delayed(kSummaryRetryDelay);
+      return _guardSection<T>(run);
+    }
     // Logged (never user-facing) so a healthy section can still be shown.
     AppLogger.w('Earnings section failed to load', e);
     return _SectionFailed(e);
@@ -94,6 +105,7 @@ class EarningsNotifier extends Notifier<EarningsState> {
     // In parallel: four sequential waits could keep a card loading 40 s.
     final summaryF = _guardSection<EarningsSummaryModel?>(
       () => _repository.getEarningsSummary(period: periodStr),
+      retryOnce: true,
     );
     final earningsListF = _guardSection<List<EarningModel>>(
       () => _repository.getEarningsList(),
