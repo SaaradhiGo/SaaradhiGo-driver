@@ -1231,3 +1231,51 @@ shiftOneEngagement
   en: You drive for {fleet} now. To use your own car, ask {fleet} to end your engagement first.
   te: మీరు ఇప్పుడు {fleet} కోసం నడుపుతున్నారు. మీ సొంత కారు వాడాలంటే, ముందుగా మీ ఎంగేజ్‌మెంట్ ముగించమని {fleet}ని అడగండి.
   hi: आप अभी {fleet} के लिए चलाते हैं। अपनी गाड़ी चलाने के लिए पहले {fleet} से अपना जुड़ाव खत्म करने को कहें।
+shiftTimes
+  en: {start} – {end}
+  te: {start} – {end}
+  hi: {start} – {end}
+shiftPhotoLeft
+  en: Left
+  te: ఎడమ
+  hi: बायाँ
+shiftPhotoRight
+  en: Right
+  te: కుడి
+  hi: दायाँ
+shiftPhotoInterior
+  en: Interior
+  te: లోపల
+  hi: अंदर
+shiftCashHanded
+  en: Cash you hand over
+  te: మీరు అప్పగించే నగదు
+  hi: आप जो नकद सौंप रहे हैं
+shiftEnded
+  en: Shift ended. The person who receives the cash will confirm the amount. Until then it shows as not yet received.
+  te: షిఫ్ట్ ముగిసింది. నగదు తీసుకునే వ్యక్తి మొత్తాన్ని నిర్ధారిస్తారు. అప్పటివరకు అది ఇంకా అందలేదని చూపిస్తుంది.
+  hi: शिफ्ट खत्म हुई। नकद लेने वाला व्यक्ति राशि की पुष्टि करेगा। तब तक यह अभी प्राप्त नहीं हुआ दिखेगा।
+shiftCashNote
+  en: The person who receives the cash confirms the amount. Until then it shows as not yet received.
+  te: నగదు తీసుకునే వ్యక్తి మొత్తాన్ని నిర్ధారిస్తారు. అప్పటివరకు అది ఇంకా అందలేదని చూపిస్తుంది.
+  hi: नकद लेने वाला व्यक्ति राशि की पुष्टि करता है। तब तक यह अभी प्राप्त नहीं हुआ दिखेगा।
+shiftFuelPetrol
+  en: Petrol
+  te: పెట్రోల్
+  hi: पेट्रोल
+shiftFuelDiesel
+  en: Diesel
+  te: డీజిల్
+  hi: डीज़ल
+shiftFuelCng
+  en: CNG
+  te: సీఎన్‌జీ
+  hi: सीएनजी
+shiftFuelElectric
+  en: Electric
+  te: ఎలక్ట్రిక్
+  hi: इलेक्ट्रिक
+shiftCarFromFleet
+  en: Your car comes from {fleet}. To use your own car, ask {fleet} to end your engagement first.
+  te: మీ కారు {fleet} నుండి వచ్చింది. మీ సొంత కారు వాడాలంటే, ముందుగా మీ ఎంగేజ్‌మెంట్ ముగించమని {fleet}ని అడగండి.
+  hi: आपकी गाड़ी {fleet} से आती है। अपनी गाड़ी चलाने के लिए पहले {fleet} से अपना जुड़ाव खत्म करने को कहें।

@@ -95,6 +95,44 @@ final _png = base64Decode(
 Future<ShiftPhoto?> _photo() async => ShiftPhoto(_png, 'image/png');
 
 void main() {
+  group('shift times and fuel labels', () {
+    test('same day reads 1:54 AM – 3:49 PM', () {
+      final p = shiftTimeParts(
+        DateTime(2026, 12, 11, 1, 54),
+        DateTime(2026, 12, 11, 15, 49),
+      );
+      expect('${p.start} – ${p.end}', '1:54 AM – 3:49 PM');
+    });
+
+    test('an end on another day carries the day', () {
+      final p = shiftTimeParts(
+        DateTime(2026, 12, 11, 1, 54),
+        DateTime(2026, 12, 12, 15, 49),
+      );
+      expect(p.end, 'Sat 3:49 PM');
+    });
+
+    testWidgets('fuel types read Petrol, Diesel, CNG, Electric', (t) async {
+      late AppLocalizations l;
+      await t.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (c) {
+              l = AppLocalizations.of(c);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      expect(
+        ['petrol', 'diesel', 'cng', 'electric'].map((f) => fuelTypeLabel(l, f)),
+        ['Petrol', 'Diesel', 'CNG', 'Electric'],
+      );
+    });
+  });
+
   group('home shift card', () {
     testWidgets('no shift', (t) async {
       await t.pumpWidget(
@@ -121,6 +159,8 @@ void main() {
       expect(find.text('TS09FQ1211'), findsOneWidget);
       expect(find.textContaining('Maruti Dzire'), findsOneWidget);
       expect(find.textContaining('SaaradhiGo Fleet (QA)'), findsOneWidget);
+      expect(find.textContaining('Petrol'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'\d:\d\d [AP]M – ')), findsOneWidget);
       await t.tap(find.byKey(const Key('shift_start')));
       expect(started, isTrue);
     });
@@ -150,7 +190,6 @@ void main() {
       fuel: '60',
       range: '210',
       cashHanded: cash,
-      receivedBy: 'Ravi',
       electric: electric,
       checks: {for (final q in defaultChecklist) q: true},
     );
@@ -173,7 +212,7 @@ void main() {
       expect(entry().problem(checkIn: false, photoKeys: all), isNull);
     });
 
-    test('check-in needs the cash and who received it', () {
+    test('check-in needs the cash amount, nobody to name', () {
       expect(entry(cash: '').problem(checkIn: true, photoKeys: all), 'cash');
       final e = ShiftEntry(
         odometer: '5',
@@ -181,7 +220,7 @@ void main() {
         cashHanded: '100',
         checks: entry().checks,
       );
-      expect(e.problem(checkIn: true, photoKeys: all), 'receivedBy');
+      expect(e.problem(checkIn: true, photoKeys: all), isNull);
     });
 
     test('check-out body: petrol uses fuel_percent and photo_ fields', () {
@@ -209,7 +248,6 @@ void main() {
           fuel: '40',
           range: '150',
           cashHanded: '450.50',
-          receivedBy: 'Ravi',
           electric: true,
           checks: {for (final q in defaultChecklist) q: false},
           damage: [
@@ -221,7 +259,8 @@ void main() {
         expect(body['range_km'], 150);
         expect(body.containsKey('fuel_percent'), isFalse);
         expect(body['cash_handed_minor'], 45050);
-        expect((body['checklist'] as Map)['received_by'], 'Ravi');
+        expect((body['checklist'] as Map).containsKey('received_by'), isFalse);
+        expect(body.containsKey('cash_expected_minor'), isFalse);
         expect(body['damage'], [
           {'ref': 'd1', 'notes': 'Scratch'},
         ]);
@@ -323,9 +362,37 @@ void main() {
       await t.pumpAndSettle();
       expect(
         find.text(
-          'You drive for SaaradhiGo Fleet (QA) now. To use your own car, ask '
+          'Your car comes from SaaradhiGo Fleet (QA). To use your own car, ask '
           'SaaradhiGo Fleet (QA) to end your engagement first.',
         ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('the notice names the fleet from the engagement', (t) async {
+      final api = _FakeApi(
+        FleetState.fromJson({
+          'engagement': {'id': 3, 'fleet_owner_name': 'Ace Cabs'},
+          'shifts': [_shift()],
+        }),
+      );
+      await t.pumpWidget(
+        _host(
+          const AddVehicleGate(),
+          overrides: [fleetApiProvider.overrideWithValue(api)],
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(
+        find.textContaining('Your car comes from Ace Cabs.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('without a fleet name the notice falls back', (t) async {
+      await t.pumpWidget(_host(const FleetEngagedNotice(fleet: '')));
+      expect(
+        find.textContaining('You drive for your fleet now'),
         findsOneWidget,
       );
     });
@@ -389,11 +456,22 @@ void main() {
       expect(api.sentPhotos!.keys.toSet(), photoSides.toSet());
     });
 
-    testWidgets('end shift shows the cash due and asks who received it', (
+    testWidgets('end shift shows the expected cash, an empty amount, no name', (
       t,
     ) async {
       final api = await open(t, end: true);
       expect(find.textContaining('450'), findsWidgets);
+      expect(find.byKey(const Key('shift_received_by')), findsNothing);
+      expect(find.text('Received by'), findsNothing);
+      final cash = t.widget<TextField>(find.byKey(const Key('shift_cash')));
+      expect(cash.controller!.text, isEmpty);
+      expect(
+        find.textContaining('The person who receives the cash confirms'),
+        findsOneWidget,
+      );
+      expect(find.text('Interior'), findsOneWidget);
+      expect(find.text('Left'), findsOneWidget);
+      expect(find.textContaining('Petrol'), findsOneWidget);
       await t.enterText(find.byKey(const Key('shift_odometer')), '1300');
       await t.enterText(find.byKey(const Key('shift_fuel')), '30');
       await t.enterText(find.byKey(const Key('shift_cash')), '450');
@@ -406,13 +484,8 @@ void main() {
       final submit = find.byKey(const Key('shift_submit'));
       await t.ensureVisible(submit);
       await t.tap(submit);
-      await t.pump();
-      expect(find.text('Say who received the cash.'), findsOneWidget);
-      await t.enterText(find.byKey(const Key('shift_received_by')), 'Ravi');
-      await t.tap(submit);
       await t.pumpAndSettle();
       expect(api.sentCheckIn, isTrue);
-      expect(api.sent!.receivedBy, 'Ravi');
       expect(api.sent!.cashHandedMinor, 45000);
     });
   });

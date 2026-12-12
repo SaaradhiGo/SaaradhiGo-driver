@@ -2025,7 +2025,7 @@
   "@shiftPlannedTitle": {
     "description": "Fleet shift screens (L3, 12 Dec)"
   },
-  "shiftTimes": "{start} to {end}",
+  "shiftTimes": "{start} – {end}",
   "@shiftTimes": {
     "description": "Fleet shift screens (L3, 12 Dec)",
     "placeholders": {
@@ -2091,7 +2091,7 @@
   "@shiftStarted": {
     "description": "Fleet shift screens (L3, 12 Dec)"
   },
-  "shiftEnded": "Shift ended. Thank you.",
+  "shiftEnded": "Shift ended. The person who receives the cash will confirm the amount. Until then it shows as not yet received.",
   "@shiftEnded": {
     "description": "Fleet shift screens (L3, 12 Dec)"
   },
@@ -2147,15 +2147,15 @@
   "@shiftPhotoBack": {
     "description": "Fleet shift screens (L3, 12 Dec)"
   },
-  "shiftPhotoLeft": "Left side",
+  "shiftPhotoLeft": "Left",
   "@shiftPhotoLeft": {
     "description": "Fleet shift screens (L3, 12 Dec)"
   },
-  "shiftPhotoRight": "Right side",
+  "shiftPhotoRight": "Right",
   "@shiftPhotoRight": {
     "description": "Fleet shift screens (L3, 12 Dec)"
   },
-  "shiftPhotoInterior": "Inside",
+  "shiftPhotoInterior": "Interior",
   "@shiftPhotoInterior": {
     "description": "Fleet shift screens (L3, 12 Dec)"
   },
@@ -2196,12 +2196,8 @@
       }
     }
   },
-  "shiftCashHanded": "Cash you handed over",
+  "shiftCashHanded": "Cash you hand over",
   "@shiftCashHanded": {
-    "description": "Fleet shift screens (L3, 12 Dec)"
-  },
-  "shiftReceivedBy": "Received by",
-  "@shiftReceivedBy": {
     "description": "Fleet shift screens (L3, 12 Dec)"
   },
   "shiftFixOdometer": "Enter the odometer reading.",
@@ -2226,10 +2222,6 @@
   },
   "shiftFixCash": "Enter the cash you handed over (0 if none).",
   "@shiftFixCash": {
-    "description": "Fleet shift screens (L3, 12 Dec)"
-  },
-  "shiftFixReceivedBy": "Say who received the cash.",
-  "@shiftFixReceivedBy": {
     "description": "Fleet shift screens (L3, 12 Dec)"
   },
   "shiftErrNoPlanned": "You have no shift planned. Ask your fleet to plan one.",
@@ -2287,6 +2279,35 @@
   "shiftOneEngagement": "You drive for {fleet} now. To use your own car, ask {fleet} to end your engagement first.",
   "@shiftOneEngagement": {
     "description": "Fleet shift screens (L3, 12 Dec)",
+    "placeholders": {
+      "fleet": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftCashNote": "The person who receives the cash confirms the amount. Until then it shows as not yet received.",
+  "@shiftCashNote": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)"
+  },
+  "shiftFuelPetrol": "Petrol",
+  "@shiftFuelPetrol": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)"
+  },
+  "shiftFuelDiesel": "Diesel",
+  "@shiftFuelDiesel": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)"
+  },
+  "shiftFuelCng": "CNG",
+  "@shiftFuelCng": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)"
+  },
+  "shiftFuelElectric": "Electric",
+  "@shiftFuelElectric": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)"
+  },
+  "shiftCarFromFleet": "Your car comes from {fleet}. To use your own car, ask {fleet} to end your engagement first.",
+  "@shiftCarFromFleet": {
+    "description": "Fleet shift screens (L3 polish, 12 Dec)",
     "placeholders": {
       "fleet": {
         "type": "String"

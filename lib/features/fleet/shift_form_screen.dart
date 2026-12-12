@@ -48,7 +48,6 @@ String _problemText(AppLocalizations l, String key) => switch (key) {
   'range' => l.shiftFixRange,
   'photos' => l.shiftFixPhotos,
   'cash' => l.shiftFixCash,
-  'receivedBy' => l.shiftFixReceivedBy,
   _ => l.shiftFixChecklist,
 };
 
@@ -68,8 +67,7 @@ class _ShiftFormScreenState extends ConsumerState<ShiftFormScreen> {
   final _odometer = TextEditingController();
   final _fuel = TextEditingController();
   final _range = TextEditingController();
-  final _cash = TextEditingController(text: '0');
-  final _receivedBy = TextEditingController();
+  final _cash = TextEditingController();
   final _checks = List<bool>.filled(defaultChecklist.length, true);
   final _photos = <String, ShiftPhoto>{};
   final _damage = <TextEditingController>[];
@@ -79,14 +77,7 @@ class _ShiftFormScreenState extends ConsumerState<ShiftFormScreen> {
 
   @override
   void dispose() {
-    for (final c in [
-      _odometer,
-      _fuel,
-      _range,
-      _cash,
-      _receivedBy,
-      ..._damage,
-    ]) {
+    for (final c in [_odometer, _fuel, _range, _cash, ..._damage]) {
       c.dispose();
     }
     super.dispose();
@@ -112,7 +103,6 @@ class _ShiftFormScreenState extends ConsumerState<ShiftFormScreen> {
       fuel: _fuel.text,
       range: _range.text,
       cashHanded: _cash.text,
-      receivedBy: _receivedBy.text,
       electric: electric,
       checks: {
         for (var i = 0; i < defaultChecklist.length; i++)
@@ -264,7 +254,11 @@ class _ShiftFormScreenState extends ConsumerState<ShiftFormScreen> {
       padding: const EdgeInsets.all(SgSpace.s4),
       children: [
         Text(
-          '${shift.vehicle.title} · ${shift.vehicle.plate}',
+          [
+            shift.vehicle.title,
+            shift.vehicle.plate,
+            fuelTypeLabel(l, shift.vehicle.fuelType),
+          ].where((s) => s.isNotEmpty).join(' · '),
           style: SgText.small.copyWith(color: SgColors.inkMuted),
         ),
         _section(l.shiftCheckTitle),
@@ -339,11 +333,10 @@ class _ShiftFormScreenState extends ConsumerState<ShiftFormScreen> {
     ),
     const SizedBox(height: SgSpace.s3),
     _field(const Key('shift_cash'), _cash, l.shiftCashHanded),
-    _field(
-      const Key('shift_received_by'),
-      _receivedBy,
-      l.shiftReceivedBy,
-      number: false,
+    Text(
+      l.shiftCashNote,
+      key: const Key('shift_cash_note'),
+      style: SgText.small.copyWith(color: SgColors.inkMuted),
     ),
   ];
 }

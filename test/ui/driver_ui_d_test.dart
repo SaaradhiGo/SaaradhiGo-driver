@@ -105,6 +105,21 @@ void main() {
       expect(acted, 1);
     });
 
+    testWidgets('a blocker without an action shows only its title', (
+      tester,
+    ) async {
+      setPhoneSurface(tester);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(sgApp(homeFrame(
+        blocker: const HomeBlocker(
+          title: 'Start your shift',
+          body: 'Start your shift to go online.',
+        ),
+      )));
+      expect(find.text('Start your shift'), findsOneWidget);
+      expect(find.text('Start shift'), findsNothing);
+    });
+
     test('money is whole units with Indian grouping', () {
       expect(wholeMoney('247.80'), '₹248');
       expect(wholeMoney('124000.20'), '₹1,24,000');

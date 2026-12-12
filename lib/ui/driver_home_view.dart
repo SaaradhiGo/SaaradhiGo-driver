@@ -59,14 +59,16 @@ class HomeBlocker {
   const HomeBlocker({
     required this.title,
     required this.body,
-    required this.actionLabel,
-    required this.onAction,
+    this.actionLabel,
+    this.onAction,
   });
 
   final String title;
   final String body;
-  final String actionLabel;
-  final VoidCallback onAction;
+
+  /// Null when something else on screen already offers the fix.
+  final String? actionLabel;
+  final VoidCallback? onAction;
 }
 
 class SgSecondaryButton extends StatelessWidget {

@@ -464,13 +464,11 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       final hasVehicle =
           profile.activeVehicle != null || profile.activeVehicleDetails != null;
       if (!hasVehicle && onFleet) {
+        // The shift card on this screen already has the Start shift button.
         final planned = ref.read(fleetShiftProvider).value?.plannedShift;
         return HomeBlocker(
           title: planned == null ? l.shiftNoneTitle : l.shiftBlockerTitle,
           body: planned == null ? l.shiftNoneBody : l.shiftBlockerBody,
-          actionLabel: planned == null ? l.menuShift : l.shiftStart,
-          onAction: () =>
-              context.push(planned == null ? '/shift' : '/shift/start'),
         );
       }
       if (!hasVehicle) {
