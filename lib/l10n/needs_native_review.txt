@@ -973,3 +973,261 @@ loginCountryUsa
   en: USA
   te: అమెరికా
   hi: अमेरिका
+
+# Fleet shift screens (L3, 12 Dec).
+menuShift
+  en: Shift
+  te: షిఫ్ట్
+  hi: शिफ्ट
+shiftNoneTitle
+  en: No shift planned
+  te: షిఫ్ట్ ఏదీ ప్లాన్ చేయలేదు
+  hi: कोई शिफ्ट तय नहीं
+shiftNoneBody
+  en: Your fleet plans your shifts.
+  te: మీ ఫ్లీట్ మీ షిఫ్ట్‌లను ప్లాన్ చేస్తుంది.
+  hi: आपकी फ़्लीट आपकी शिफ्ट तय करती है।
+shiftPlannedTitle
+  en: Your shift
+  te: మీ షిఫ్ట్
+  hi: आपकी शिफ्ट
+shiftTimes
+  en: {start} to {end}
+  te: {start} నుండి {end} వరకు
+  hi: {start} से {end} तक
+shiftWithFleet
+  en: With {fleet}
+  te: {fleet}తో
+  hi: {fleet} के साथ
+shiftYourFleet
+  en: your fleet
+  te: మీ ఫ్లీట్
+  hi: आपकी फ़्लीट
+shiftStart
+  en: Start shift
+  te: షిఫ్ట్ ప్రారంభించండి
+  hi: शिफ्ट शुरू करें
+shiftEnd
+  en: End shift
+  te: షిఫ్ట్ ముగించండి
+  hi: शिफ्ट खत्म करें
+shiftOnShift
+  en: On shift · {plate}
+  te: షిఫ్ట్‌లో · {plate}
+  hi: शिफ्ट पर · {plate}
+shiftGoOfflineFirst
+  en: Go offline before you end your shift.
+  te: షిఫ్ట్ ముగించే ముందు ఆఫ్‌లైన్‌కు వెళ్లండి.
+  hi: शिफ्ट खत्म करने से पहले ऑफ़लाइन हों।
+shiftBlockerTitle
+  en: Start your shift
+  te: మీ షిఫ్ట్ ప్రారంభించండి
+  hi: अपनी शिफ्ट शुरू करें
+shiftBlockerBody
+  en: Start your shift to go online.
+  te: ఆన్‌లైన్‌కు వెళ్లడానికి షిఫ్ట్ ప్రారంభించండి.
+  hi: ऑनलाइन होने के लिए शिफ्ट शुरू करें।
+shiftStartTitle
+  en: Start your shift
+  te: మీ షిఫ్ట్ ప్రారంభించండి
+  hi: अपनी शिफ्ट शुरू करें
+shiftEndTitle
+  en: End your shift
+  te: మీ షిఫ్ట్ ముగించండి
+  hi: अपनी शिफ्ट खत्म करें
+shiftStarted
+  en: Shift started. You can go online now.
+  te: షిఫ్ట్ మొదలైంది. ఇప్పుడు ఆన్‌లైన్‌కు వెళ్లవచ్చు.
+  hi: शिफ्ट शुरू हो गई। अब आप ऑनलाइन हो सकते हैं।
+shiftEnded
+  en: Shift ended. Thank you.
+  te: షిఫ్ట్ ముగిసింది. ధన్యవాదాలు.
+  hi: शिफ्ट खत्म हुई। धन्यवाद।
+shiftCheckTitle
+  en: Check the car
+  te: కారును తనిఖీ చేయండి
+  hi: गाड़ी जाँचें
+shiftCheck1
+  en: Tyres look fine
+  te: టైర్లు బాగున్నాయి
+  hi: टायर ठीक हैं
+shiftCheck2
+  en: Lights work
+  te: లైట్లు పనిచేస్తున్నాయి
+  hi: लाइटें काम करती हैं
+shiftCheck3
+  en: Documents are in the car
+  te: పత్రాలు కారులో ఉన్నాయి
+  hi: कागज़ात गाड़ी में हैं
+shiftCheck4
+  en: The inside is clean
+  te: లోపల శుభ్రంగా ఉంది
+  hi: अंदर से साफ़ है
+shiftCheck5
+  en: No warning lights
+  te: హెచ్చరిక లైట్లు లేవు
+  hi: कोई चेतावनी लाइट नहीं
+shiftOdometer
+  en: Odometer (km)
+  te: ఓడోమీటర్ (కి.మీ)
+  hi: ओडोमीटर (किमी)
+shiftFuel
+  en: Fuel (%)
+  te: ఇంధనం (%)
+  hi: ईंधन (%)
+shiftBattery
+  en: Battery (%)
+  te: బ్యాటరీ (%)
+  hi: बैटरी (%)
+shiftRange
+  en: Range (km)
+  te: రేంజ్ (కి.మీ)
+  hi: रेंज (किमी)
+shiftPhotosTitle
+  en: Photos
+  te: ఫోటోలు
+  hi: फ़ोटो
+shiftPhotoFront
+  en: Front
+  te: ముందు
+  hi: आगे
+shiftPhotoBack
+  en: Back
+  te: వెనుక
+  hi: पीछे
+shiftPhotoLeft
+  en: Left side
+  te: ఎడమ వైపు
+  hi: बायाँ हिस्सा
+shiftPhotoRight
+  en: Right side
+  te: కుడి వైపు
+  hi: दायाँ हिस्सा
+shiftPhotoInterior
+  en: Inside
+  te: లోపల
+  hi: अंदर
+shiftPhotoDashboard
+  en: Dashboard
+  te: డ్యాష్‌బోర్డ్
+  hi: डैशबोर्ड
+shiftPhotoTake
+  en: Take photo
+  te: ఫోటో తీయండి
+  hi: फ़ोटो लें
+shiftPhotoRetake
+  en: Retake
+  te: మళ్లీ తీయండి
+  hi: दोबारा लें
+shiftDamageTitle
+  en: New damage
+  te: కొత్త నష్టం
+  hi: नई टूट-फूट
+shiftDamageAdd
+  en: Add damage
+  te: నష్టాన్ని జోడించండి
+  hi: टूट-फूट जोड़ें
+shiftDamageNotes
+  en: What is damaged?
+  te: ఏది దెబ్బతింది?
+  hi: क्या टूटा है?
+shiftCashTitle
+  en: Cash
+  te: నగదు
+  hi: नकद
+shiftCashToHand
+  en: Cash to hand over: {amount}
+  te: అప్పగించాల్సిన నగదు: {amount}
+  hi: सौंपने वाला नकद: {amount}
+shiftCashHanded
+  en: Cash you handed over
+  te: మీరు అప్పగించిన నగదు
+  hi: आपने जो नकद सौंपा
+shiftReceivedBy
+  en: Received by
+  te: తీసుకున్నవారు
+  hi: प्राप्त करने वाला
+shiftFixOdometer
+  en: Enter the odometer reading.
+  te: ఓడోమీటర్ రీడింగ్ నమోదు చేయండి.
+  hi: ओडोमीटर की रीडिंग भरें।
+shiftFixFuel
+  en: Enter a percentage from 0 to 100.
+  te: 0 నుండి 100 మధ్య శాతం నమోదు చేయండి.
+  hi: 0 से 100 के बीच प्रतिशत भरें।
+shiftFixRange
+  en: Enter the range in km.
+  te: రేంజ్ కి.మీలో నమోదు చేయండి.
+  hi: रेंज किमी में भरें।
+shiftFixChecklist
+  en: Answer every check.
+  te: ప్రతి తనిఖీకి సమాధానం ఇవ్వండి.
+  hi: हर जाँच का जवाब दें।
+shiftFixPhotos
+  en: Take all six photos.
+  te: ఆరు ఫోటోలూ తీయండి.
+  hi: सभी छह फ़ोटो लें।
+shiftFixCash
+  en: Enter the cash you handed over (0 if none).
+  te: అప్పగించిన నగదు నమోదు చేయండి (లేకపోతే 0).
+  hi: सौंपा गया नकद भरें (नहीं तो 0)।
+shiftFixReceivedBy
+  en: Say who received the cash.
+  te: నగదు ఎవరు తీసుకున్నారో రాయండి.
+  hi: बताएँ नकद किसने लिया।
+shiftErrNoPlanned
+  en: You have no shift planned. Ask your fleet to plan one.
+  te: మీకు షిఫ్ట్ ప్లాన్ చేయలేదు. ఫ్లీట్‌ను అడగండి.
+  hi: आपकी कोई शिफ्ट तय नहीं है। अपनी फ़्लीट से कहें।
+shiftErrOpen
+  en: You already have a shift open. End it first.
+  te: మీ షిఫ్ట్ ఇప్పటికే తెరిచి ఉంది. ముందు దాన్ని ముగించండి.
+  hi: आपकी एक शिफ्ट पहले से खुली है। पहले उसे खत्म करें।
+shiftErrVehicleOut
+  en: This car is still out with another driver. Ask your fleet.
+  te: ఈ కారు ఇంకా వేరే డ్రైవర్ వద్ద ఉంది. ఫ్లీట్‌ను అడగండి.
+  hi: यह गाड़ी अभी किसी और ड्राइवर के पास है। फ़्लीट से पूछें।
+shiftErrDocument
+  en: A document for this car expires before the shift ends. Ask your fleet to renew it.
+  te: ఈ కారు పత్రం షిఫ్ట్ ముగిసేలోపు గడువు ముగుస్తుంది. ఫ్లీట్‌కు చెప్పండి.
+  hi: इस गाड़ी का एक कागज़ शिफ्ट खत्म होने से पहले खत्म हो जाएगा। फ़्लीट से कहें।
+shiftErrNotReady
+  en: This car is not ready for use yet. Ask your fleet.
+  te: ఈ కారు ఇంకా సిద్ధంగా లేదు. ఫ్లీట్‌ను అడగండి.
+  hi: यह गाड़ी अभी तैयार नहीं है। फ़्लीट से पूछें।
+shiftErrTrip
+  en: Finish your trip before you end your shift.
+  te: షిఫ్ట్ ముగించే ముందు మీ ట్రిప్ పూర్తి చేయండి.
+  hi: शिफ्ट खत्म करने से पहले अपनी ट्रिप पूरी करें।
+shiftErrNoOpen
+  en: You have no open shift to end.
+  te: ముగించడానికి తెరిచిన షిఫ్ట్ లేదు.
+  hi: खत्म करने के लिए कोई खुली शिफ्ट नहीं है।
+shiftErrOdometer
+  en: The odometer reads less than when you started. Check the number.
+  te: ఓడోమీటర్ ప్రారంభంలో కంటే తక్కువగా ఉంది. సంఖ్యను చూడండి.
+  hi: ओडोमीटर शुरू से कम दिख रहा है। संख्या जाँचें।
+shiftErrPhoto
+  en: A photo could not be read. Take it again.
+  te: ఒక ఫోటో చదవలేకపోయాం. మళ్లీ తీయండి.
+  hi: एक फ़ोटो पढ़ी नहीं जा सकी। दोबारा लें।
+shiftErrDisabled
+  en: Fleet shifts are not switched on in your country yet.
+  te: మీ దేశంలో ఫ్లీట్ షిఫ్ట్‌లు ఇంకా ప్రారంభం కాలేదు.
+  hi: आपके देश में फ़्लीट शिफ्ट अभी चालू नहीं हैं।
+shiftErrRequired
+  en: Something is missing. Check every field.
+  te: ఏదో లేదు. అన్ని ఫీల్డ్‌లను చూడండి.
+  hi: कुछ छूट गया है। हर खाना जाँचें।
+shiftErrRange
+  en: A number is out of range. Check the odometer and percentages.
+  te: ఒక సంఖ్య పరిధి దాటింది. ఓడోమీటర్, శాతాలను చూడండి.
+  hi: कोई संख्या सीमा से बाहर है। ओडोमीटर और प्रतिशत जाँचें।
+shiftErrGeneral
+  en: We couldn't save that. Please try again.
+  te: సేవ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.
+  hi: सेव नहीं हो सका। फिर कोशिश करें।
+shiftOneEngagement
+  en: You drive for {fleet} now. To use your own car, ask {fleet} to end your engagement first.
+  te: మీరు ఇప్పుడు {fleet} కోసం నడుపుతున్నారు. మీ సొంత కారు వాడాలంటే, ముందుగా మీ ఎంగేజ్‌మెంట్ ముగించమని {fleet}ని అడగండి.
+  hi: आप अभी {fleet} के लिए चलाते हैं। अपनी गाड़ी चलाने के लिए पहले {fleet} से अपना जुड़ाव खत्म करने को कहें।

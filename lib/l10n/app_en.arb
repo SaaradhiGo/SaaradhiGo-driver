@@ -2008,5 +2008,289 @@
   "earnFeeTakenDaily": "Platform fee: taken daily",
   "@earnFeeTakenDaily": {
     "description": "8 Dec review: earnings card, a daily-fee plan (as the web and the statement)"
+  },
+  "menuShift": "Shift",
+  "@menuShift": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftNoneTitle": "No shift planned",
+  "@shiftNoneTitle": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftNoneBody": "Your fleet plans your shifts.",
+  "@shiftNoneBody": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftPlannedTitle": "Your shift",
+  "@shiftPlannedTitle": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftTimes": "{start} to {end}",
+  "@shiftTimes": {
+    "description": "Fleet shift screens (L3, 12 Dec)",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftWithFleet": "With {fleet}",
+  "@shiftWithFleet": {
+    "description": "Fleet shift screens (L3, 12 Dec)",
+    "placeholders": {
+      "fleet": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftYourFleet": "your fleet",
+  "@shiftYourFleet": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftStart": "Start shift",
+  "@shiftStart": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftEnd": "End shift",
+  "@shiftEnd": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftOnShift": "On shift · {plate}",
+  "@shiftOnShift": {
+    "description": "Fleet shift screens (L3, 12 Dec)",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftGoOfflineFirst": "Go offline before you end your shift.",
+  "@shiftGoOfflineFirst": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftBlockerTitle": "Start your shift",
+  "@shiftBlockerTitle": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftBlockerBody": "Start your shift to go online.",
+  "@shiftBlockerBody": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftStartTitle": "Start your shift",
+  "@shiftStartTitle": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftEndTitle": "End your shift",
+  "@shiftEndTitle": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftStarted": "Shift started. You can go online now.",
+  "@shiftStarted": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftEnded": "Shift ended. Thank you.",
+  "@shiftEnded": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftCheckTitle": "Check the car",
+  "@shiftCheckTitle": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftCheck1": "Tyres look fine",
+  "@shiftCheck1": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftCheck2": "Lights work",
+  "@shiftCheck2": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftCheck3": "Documents are in the car",
+  "@shiftCheck3": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftCheck4": "The inside is clean",
+  "@shiftCheck4": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftCheck5": "No warning lights",
+  "@shiftCheck5": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftOdometer": "Odometer (km)",
+  "@shiftOdometer": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftFuel": "Fuel (%)",
+  "@shiftFuel": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftBattery": "Battery (%)",
+  "@shiftBattery": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftRange": "Range (km)",
+  "@shiftRange": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftPhotosTitle": "Photos",
+  "@shiftPhotosTitle": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftPhotoFront": "Front",
+  "@shiftPhotoFront": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftPhotoBack": "Back",
+  "@shiftPhotoBack": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftPhotoLeft": "Left side",
+  "@shiftPhotoLeft": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftPhotoRight": "Right side",
+  "@shiftPhotoRight": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftPhotoInterior": "Inside",
+  "@shiftPhotoInterior": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftPhotoDashboard": "Dashboard",
+  "@shiftPhotoDashboard": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftPhotoTake": "Take photo",
+  "@shiftPhotoTake": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftPhotoRetake": "Retake",
+  "@shiftPhotoRetake": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftDamageTitle": "New damage",
+  "@shiftDamageTitle": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftDamageAdd": "Add damage",
+  "@shiftDamageAdd": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftDamageNotes": "What is damaged?",
+  "@shiftDamageNotes": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftCashTitle": "Cash",
+  "@shiftCashTitle": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftCashToHand": "Cash to hand over: {amount}",
+  "@shiftCashToHand": {
+    "description": "Fleet shift screens (L3, 12 Dec)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftCashHanded": "Cash you handed over",
+  "@shiftCashHanded": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftReceivedBy": "Received by",
+  "@shiftReceivedBy": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftFixOdometer": "Enter the odometer reading.",
+  "@shiftFixOdometer": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftFixFuel": "Enter a percentage from 0 to 100.",
+  "@shiftFixFuel": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftFixRange": "Enter the range in km.",
+  "@shiftFixRange": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftFixChecklist": "Answer every check.",
+  "@shiftFixChecklist": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftFixPhotos": "Take all six photos.",
+  "@shiftFixPhotos": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftFixCash": "Enter the cash you handed over (0 if none).",
+  "@shiftFixCash": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftFixReceivedBy": "Say who received the cash.",
+  "@shiftFixReceivedBy": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrNoPlanned": "You have no shift planned. Ask your fleet to plan one.",
+  "@shiftErrNoPlanned": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrOpen": "You already have a shift open. End it first.",
+  "@shiftErrOpen": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrVehicleOut": "This car is still out with another driver. Ask your fleet.",
+  "@shiftErrVehicleOut": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrDocument": "A document for this car expires before the shift ends. Ask your fleet to renew it.",
+  "@shiftErrDocument": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrNotReady": "This car is not ready for use yet. Ask your fleet.",
+  "@shiftErrNotReady": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrTrip": "Finish your trip before you end your shift.",
+  "@shiftErrTrip": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrNoOpen": "You have no open shift to end.",
+  "@shiftErrNoOpen": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrOdometer": "The odometer reads less than when you started. Check the number.",
+  "@shiftErrOdometer": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrPhoto": "A photo could not be read. Take it again.",
+  "@shiftErrPhoto": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrDisabled": "Fleet shifts are not switched on in your country yet.",
+  "@shiftErrDisabled": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrRequired": "Something is missing. Check every field.",
+  "@shiftErrRequired": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrRange": "A number is out of range. Check the odometer and percentages.",
+  "@shiftErrRange": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftErrGeneral": "We couldn't save that. Please try again.",
+  "@shiftErrGeneral": {
+    "description": "Fleet shift screens (L3, 12 Dec)"
+  },
+  "shiftOneEngagement": "You drive for {fleet} now. To use your own car, ask {fleet} to end your engagement first.",
+  "@shiftOneEngagement": {
+    "description": "Fleet shift screens (L3, 12 Dec)",
+    "placeholders": {
+      "fleet": {
+        "type": "String"
+      }
+    }
   }
 }

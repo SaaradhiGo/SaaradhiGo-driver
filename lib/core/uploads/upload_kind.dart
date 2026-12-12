@@ -19,7 +19,9 @@ enum UploadKind {
   // MVAG 2025 driver records (9 Nov): optional, reviewed in the console.
   healthInsuranceDoc('health_insurance_doc'),
   termInsuranceDoc('term_insurance_doc'),
-  inductionTrainingCertificate('induction_training_certificate');
+  inductionTrainingCertificate('induction_training_certificate'),
+  // Fleet shift handover and damage photos (L3): images only.
+  fleetPhoto('fleet_photo');
 
   const UploadKind(this.wireName);
 
@@ -40,7 +42,9 @@ enum UploadKind {
   static const Set<String> _documentExtraMimeTypes = {'application/pdf'};
 
   Set<String> get allowedMimeTypes => switch (this) {
-    UploadKind.avatar || UploadKind.vehiclePic => _imageMimeTypes,
+    UploadKind.avatar ||
+    UploadKind.vehiclePic ||
+    UploadKind.fleetPhoto => _imageMimeTypes,
     UploadKind.licenseDoc ||
     UploadKind.licenseDocBack ||
     UploadKind.rcDoc ||
@@ -57,7 +61,8 @@ enum UploadKind {
 
   String get friendlyTypeHint => switch (this) {
     UploadKind.avatar ||
-    UploadKind.vehiclePic => 'JPG, PNG, WebP or GIF images',
+    UploadKind.vehiclePic ||
+    UploadKind.fleetPhoto => 'JPG, PNG, WebP or GIF images',
     UploadKind.licenseDoc ||
     UploadKind.licenseDocBack ||
     UploadKind.rcDoc ||

@@ -234,6 +234,7 @@ class DriverHomeView extends StatelessWidget {
     this.onEarnings,
     this.mapButton,
     this.themeButton,
+    this.shiftCard,
   });
 
   final Widget map;
@@ -273,6 +274,9 @@ class DriverHomeView extends StatelessWidget {
 
   /// Unused on this home (appearance is in the profile); kept for callers.
   final Widget? themeButton;
+
+  /// The fleet shift card, for a driver with an engagement.
+  final Widget? shiftCard;
 
   @override
   Widget build(BuildContext context) {
@@ -419,6 +423,10 @@ class DriverHomeView extends StatelessWidget {
                 ],
               ),
             ),
+          if (shiftCard != null) ...[
+            const SizedBox(height: SgSpace.s3),
+            shiftCard!,
+          ],
           const SizedBox(height: SgSpace.s4),
           if (online)
             _NoirButton(
@@ -787,7 +795,8 @@ class EarningsNoirCard extends StatelessWidget {
                       ),
                     ),
                     // 19 Nov (owner): the commission line shows only where a plan takes one (not zero).
-          if (commission != null && RegExp(r'[1-9]').hasMatch(commission!)) ...[
+                    if (commission != null &&
+                        RegExp(r'[1-9]').hasMatch(commission!)) ...[
                       const SizedBox(width: SgSpace.s3),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,

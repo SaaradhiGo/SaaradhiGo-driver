@@ -1988,5 +1988,261 @@
   "earnFeeTakenDaily": "ప్లాట్‌ఫామ్ ఫీజు: రోజువారీగా తీసుకుంటాం",
   "@earnFeeTakenDaily": {
     "description": "needs native review"
+  },
+  "menuShift": "షిఫ్ట్",
+  "@menuShift": {
+    "description": "needs native review"
+  },
+  "shiftNoneTitle": "షిఫ్ట్ ఏదీ ప్లాన్ చేయలేదు",
+  "@shiftNoneTitle": {
+    "description": "needs native review"
+  },
+  "shiftNoneBody": "మీ ఫ్లీట్ మీ షిఫ్ట్‌లను ప్లాన్ చేస్తుంది.",
+  "@shiftNoneBody": {
+    "description": "needs native review"
+  },
+  "shiftPlannedTitle": "మీ షిఫ్ట్",
+  "@shiftPlannedTitle": {
+    "description": "needs native review"
+  },
+  "shiftTimes": "{start} నుండి {end} వరకు",
+  "@shiftTimes": {
+    "description": "needs native review"
+  },
+  "shiftWithFleet": "{fleet}తో",
+  "@shiftWithFleet": {
+    "description": "needs native review"
+  },
+  "shiftYourFleet": "మీ ఫ్లీట్",
+  "@shiftYourFleet": {
+    "description": "needs native review"
+  },
+  "shiftStart": "షిఫ్ట్ ప్రారంభించండి",
+  "@shiftStart": {
+    "description": "needs native review"
+  },
+  "shiftEnd": "షిఫ్ట్ ముగించండి",
+  "@shiftEnd": {
+    "description": "needs native review"
+  },
+  "shiftOnShift": "షిఫ్ట్‌లో · {plate}",
+  "@shiftOnShift": {
+    "description": "needs native review"
+  },
+  "shiftGoOfflineFirst": "షిఫ్ట్ ముగించే ముందు ఆఫ్‌లైన్‌కు వెళ్లండి.",
+  "@shiftGoOfflineFirst": {
+    "description": "needs native review"
+  },
+  "shiftBlockerTitle": "మీ షిఫ్ట్ ప్రారంభించండి",
+  "@shiftBlockerTitle": {
+    "description": "needs native review"
+  },
+  "shiftBlockerBody": "ఆన్‌లైన్‌కు వెళ్లడానికి షిఫ్ట్ ప్రారంభించండి.",
+  "@shiftBlockerBody": {
+    "description": "needs native review"
+  },
+  "shiftStartTitle": "మీ షిఫ్ట్ ప్రారంభించండి",
+  "@shiftStartTitle": {
+    "description": "needs native review"
+  },
+  "shiftEndTitle": "మీ షిఫ్ట్ ముగించండి",
+  "@shiftEndTitle": {
+    "description": "needs native review"
+  },
+  "shiftStarted": "షిఫ్ట్ మొదలైంది. ఇప్పుడు ఆన్‌లైన్‌కు వెళ్లవచ్చు.",
+  "@shiftStarted": {
+    "description": "needs native review"
+  },
+  "shiftEnded": "షిఫ్ట్ ముగిసింది. ధన్యవాదాలు.",
+  "@shiftEnded": {
+    "description": "needs native review"
+  },
+  "shiftCheckTitle": "కారును తనిఖీ చేయండి",
+  "@shiftCheckTitle": {
+    "description": "needs native review"
+  },
+  "shiftCheck1": "టైర్లు బాగున్నాయి",
+  "@shiftCheck1": {
+    "description": "needs native review"
+  },
+  "shiftCheck2": "లైట్లు పనిచేస్తున్నాయి",
+  "@shiftCheck2": {
+    "description": "needs native review"
+  },
+  "shiftCheck3": "పత్రాలు కారులో ఉన్నాయి",
+  "@shiftCheck3": {
+    "description": "needs native review"
+  },
+  "shiftCheck4": "లోపల శుభ్రంగా ఉంది",
+  "@shiftCheck4": {
+    "description": "needs native review"
+  },
+  "shiftCheck5": "హెచ్చరిక లైట్లు లేవు",
+  "@shiftCheck5": {
+    "description": "needs native review"
+  },
+  "shiftOdometer": "ఓడోమీటర్ (కి.మీ)",
+  "@shiftOdometer": {
+    "description": "needs native review"
+  },
+  "shiftFuel": "ఇంధనం (%)",
+  "@shiftFuel": {
+    "description": "needs native review"
+  },
+  "shiftBattery": "బ్యాటరీ (%)",
+  "@shiftBattery": {
+    "description": "needs native review"
+  },
+  "shiftRange": "రేంజ్ (కి.మీ)",
+  "@shiftRange": {
+    "description": "needs native review"
+  },
+  "shiftPhotosTitle": "ఫోటోలు",
+  "@shiftPhotosTitle": {
+    "description": "needs native review"
+  },
+  "shiftPhotoFront": "ముందు",
+  "@shiftPhotoFront": {
+    "description": "needs native review"
+  },
+  "shiftPhotoBack": "వెనుక",
+  "@shiftPhotoBack": {
+    "description": "needs native review"
+  },
+  "shiftPhotoLeft": "ఎడమ వైపు",
+  "@shiftPhotoLeft": {
+    "description": "needs native review"
+  },
+  "shiftPhotoRight": "కుడి వైపు",
+  "@shiftPhotoRight": {
+    "description": "needs native review"
+  },
+  "shiftPhotoInterior": "లోపల",
+  "@shiftPhotoInterior": {
+    "description": "needs native review"
+  },
+  "shiftPhotoDashboard": "డ్యాష్‌బోర్డ్",
+  "@shiftPhotoDashboard": {
+    "description": "needs native review"
+  },
+  "shiftPhotoTake": "ఫోటో తీయండి",
+  "@shiftPhotoTake": {
+    "description": "needs native review"
+  },
+  "shiftPhotoRetake": "మళ్లీ తీయండి",
+  "@shiftPhotoRetake": {
+    "description": "needs native review"
+  },
+  "shiftDamageTitle": "కొత్త నష్టం",
+  "@shiftDamageTitle": {
+    "description": "needs native review"
+  },
+  "shiftDamageAdd": "నష్టాన్ని జోడించండి",
+  "@shiftDamageAdd": {
+    "description": "needs native review"
+  },
+  "shiftDamageNotes": "ఏది దెబ్బతింది?",
+  "@shiftDamageNotes": {
+    "description": "needs native review"
+  },
+  "shiftCashTitle": "నగదు",
+  "@shiftCashTitle": {
+    "description": "needs native review"
+  },
+  "shiftCashToHand": "అప్పగించాల్సిన నగదు: {amount}",
+  "@shiftCashToHand": {
+    "description": "needs native review"
+  },
+  "shiftCashHanded": "మీరు అప్పగించిన నగదు",
+  "@shiftCashHanded": {
+    "description": "needs native review"
+  },
+  "shiftReceivedBy": "తీసుకున్నవారు",
+  "@shiftReceivedBy": {
+    "description": "needs native review"
+  },
+  "shiftFixOdometer": "ఓడోమీటర్ రీడింగ్ నమోదు చేయండి.",
+  "@shiftFixOdometer": {
+    "description": "needs native review"
+  },
+  "shiftFixFuel": "0 నుండి 100 మధ్య శాతం నమోదు చేయండి.",
+  "@shiftFixFuel": {
+    "description": "needs native review"
+  },
+  "shiftFixRange": "రేంజ్ కి.మీలో నమోదు చేయండి.",
+  "@shiftFixRange": {
+    "description": "needs native review"
+  },
+  "shiftFixChecklist": "ప్రతి తనిఖీకి సమాధానం ఇవ్వండి.",
+  "@shiftFixChecklist": {
+    "description": "needs native review"
+  },
+  "shiftFixPhotos": "ఆరు ఫోటోలూ తీయండి.",
+  "@shiftFixPhotos": {
+    "description": "needs native review"
+  },
+  "shiftFixCash": "అప్పగించిన నగదు నమోదు చేయండి (లేకపోతే 0).",
+  "@shiftFixCash": {
+    "description": "needs native review"
+  },
+  "shiftFixReceivedBy": "నగదు ఎవరు తీసుకున్నారో రాయండి.",
+  "@shiftFixReceivedBy": {
+    "description": "needs native review"
+  },
+  "shiftErrNoPlanned": "మీకు షిఫ్ట్ ప్లాన్ చేయలేదు. ఫ్లీట్‌ను అడగండి.",
+  "@shiftErrNoPlanned": {
+    "description": "needs native review"
+  },
+  "shiftErrOpen": "మీ షిఫ్ట్ ఇప్పటికే తెరిచి ఉంది. ముందు దాన్ని ముగించండి.",
+  "@shiftErrOpen": {
+    "description": "needs native review"
+  },
+  "shiftErrVehicleOut": "ఈ కారు ఇంకా వేరే డ్రైవర్ వద్ద ఉంది. ఫ్లీట్‌ను అడగండి.",
+  "@shiftErrVehicleOut": {
+    "description": "needs native review"
+  },
+  "shiftErrDocument": "ఈ కారు పత్రం షిఫ్ట్ ముగిసేలోపు గడువు ముగుస్తుంది. ఫ్లీట్‌కు చెప్పండి.",
+  "@shiftErrDocument": {
+    "description": "needs native review"
+  },
+  "shiftErrNotReady": "ఈ కారు ఇంకా సిద్ధంగా లేదు. ఫ్లీట్‌ను అడగండి.",
+  "@shiftErrNotReady": {
+    "description": "needs native review"
+  },
+  "shiftErrTrip": "షిఫ్ట్ ముగించే ముందు మీ ట్రిప్ పూర్తి చేయండి.",
+  "@shiftErrTrip": {
+    "description": "needs native review"
+  },
+  "shiftErrNoOpen": "ముగించడానికి తెరిచిన షిఫ్ట్ లేదు.",
+  "@shiftErrNoOpen": {
+    "description": "needs native review"
+  },
+  "shiftErrOdometer": "ఓడోమీటర్ ప్రారంభంలో కంటే తక్కువగా ఉంది. సంఖ్యను చూడండి.",
+  "@shiftErrOdometer": {
+    "description": "needs native review"
+  },
+  "shiftErrPhoto": "ఒక ఫోటో చదవలేకపోయాం. మళ్లీ తీయండి.",
+  "@shiftErrPhoto": {
+    "description": "needs native review"
+  },
+  "shiftErrDisabled": "మీ దేశంలో ఫ్లీట్ షిఫ్ట్‌లు ఇంకా ప్రారంభం కాలేదు.",
+  "@shiftErrDisabled": {
+    "description": "needs native review"
+  },
+  "shiftErrRequired": "ఏదో లేదు. అన్ని ఫీల్డ్‌లను చూడండి.",
+  "@shiftErrRequired": {
+    "description": "needs native review"
+  },
+  "shiftErrRange": "ఒక సంఖ్య పరిధి దాటింది. ఓడోమీటర్, శాతాలను చూడండి.",
+  "@shiftErrRange": {
+    "description": "needs native review"
+  },
+  "shiftErrGeneral": "సేవ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+  "@shiftErrGeneral": {
+    "description": "needs native review"
+  },
+  "shiftOneEngagement": "మీరు ఇప్పుడు {fleet} కోసం నడుపుతున్నారు. మీ సొంత కారు వాడాలంటే, ముందుగా మీ ఎంగేజ్‌మెంట్ ముగించమని {fleet}ని అడగండి.",
+  "@shiftOneEngagement": {
+    "description": "needs native review"
   }
 }
