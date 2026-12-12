@@ -478,8 +478,10 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
     final license = profile.licenseDoc != null ? 'Uploaded' : 'Not Uploaded';
     // 13 Nov: the market's date order (dd/mm/yyyy India, mm/dd/yyyy USA), as Documents shows it.
     final expiry = profile.licenseExpiry != null
-        ? sgMarketDateText(profile.licenseExpiry!.toIso8601String(),
-            ref.read(marketConfigProvider).countryCode)
+        ? sgMarketDateText(
+            profile.licenseExpiry!.toIso8601String(),
+            ref.read(marketConfigProvider).countryCode,
+          )
         : 'N/A';
 
     return GlassPanel(

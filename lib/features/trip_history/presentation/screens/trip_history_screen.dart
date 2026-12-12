@@ -372,11 +372,7 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.cloud_off_outlined,
-              size: 56,
-              color: AppColors.error,
-            ),
+            Icon(Icons.cloud_off_outlined, size: 56, color: AppColors.error),
             const SizedBox(height: AppSpacing.md),
             Text(
               'Unable to Load Trips',
@@ -421,11 +417,7 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.route_rounded,
-              size: 56,
-              color: AppColors.primaryText,
-            ),
+            Icon(Icons.route_rounded, size: 56, color: AppColors.primaryText),
             const SizedBox(height: AppSpacing.md),
             Text(
               isFiltered

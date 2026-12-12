@@ -58,7 +58,9 @@ class _IncentivesRewardsScreenState
         ),
         title: Text(
           'Incentives',
-          style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
+          style: AppTypography.headlineSm.copyWith(
+            color: AppColors.primaryText,
+          ),
         ),
         centerTitle: true,
       ),

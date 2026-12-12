@@ -220,7 +220,9 @@ class _SupportTicketDetailScreenState
                 const SizedBox(height: AppSpacing.lg),
                 if (state.isClosing)
                   Center(
-                    child: CircularProgressIndicator(color: AppColors.primaryText),
+                    child: CircularProgressIndicator(
+                      color: AppColors.primaryText,
+                    ),
                   ),
                 const SizedBox(height: AppSpacing.lg),
               ],

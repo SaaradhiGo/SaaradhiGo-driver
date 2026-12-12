@@ -13,12 +13,12 @@ import 'package:saaradhigo_driver/ui/sg_tokens.dart';
 import '../support/driver_ui_fixtures.dart';
 
 Widget _localized(String code, Widget child) => MaterialApp(
-      locale: Locale(code),
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      theme: sgDarkTheme(),
-      home: Scaffold(backgroundColor: SgColors.bg000, body: child),
-    );
+  locale: Locale(code),
+  supportedLocales: AppLocalizations.supportedLocales,
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  theme: sgDarkTheme(),
+  home: Scaffold(backgroundColor: SgColors.bg000, body: child),
+);
 
 void main() {
   setUpAll(loadSgFonts);
@@ -36,8 +36,13 @@ void main() {
         expect(t.takeException(), isNull);
       }
 
-      testWidgets('home', (t) => pump(t, homeFrame(online: true, commission: '₹173')));
-      testWidgets('offer', (t) => pump(
+      testWidgets(
+        'home',
+        (t) => pump(t, homeFrame(online: true, commission: '₹173')),
+      );
+      testWidgets(
+        'offer',
+        (t) => pump(
           t,
           IncomingOfferCard(
             payload: sampleOfferWithEarning,
@@ -46,25 +51,30 @@ void main() {
             onAccept: () {},
             onDecline: () {},
             onExpired: () {},
-          )));
+          ),
+        ),
+      );
       testWidgets('PIN', (t) async {
         final c = TextEditingController(text: '12');
         addTearDown(c.dispose);
         await pump(
-            t,
-            PinCheckView(
-              controller: c,
-              riderName: 'Raja Kumar',
-              riderRating: 4.8,
-              error: 'x',
-              onMessage: () {},
-              topActions: sosStandIn(),
-              onStart: () {},
-              onCancel: () {},
-            ));
+          t,
+          PinCheckView(
+            controller: c,
+            riderName: 'Raja Kumar',
+            riderRating: 4.8,
+            error: 'x',
+            onMessage: () {},
+            topActions: sosStandIn(),
+            onStart: () {},
+            onCancel: () {},
+          ),
+        );
       });
       testWidgets('on trip', (t) => pump(t, inTripFrame(night: true)));
-      testWidgets('documents', (t) => pump(
+      testWidgets(
+        'documents',
+        (t) => pump(
           t,
           DriverDocumentsView(
             overview: parseDocsOverview(sampleDocsBody)!,
@@ -72,7 +82,9 @@ void main() {
             onOpenCamera: (_) {},
             onAddPayout: () {},
             onCallSupport: () {},
-          )));
+          ),
+        ),
+      );
     });
   }
 }

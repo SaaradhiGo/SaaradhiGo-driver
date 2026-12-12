@@ -14,14 +14,18 @@ Future<void> pumpOffer(
 }) async {
   setPhoneSurface(tester);
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(sgApp(IncomingOfferCard(
-    payload: payload,
-    alert: false,
-    mapProvider: kPlaceholderMaps,
-    onAccept: onAccept ?? () {},
-    onDecline: onDecline ?? () {},
-    onExpired: onExpired ?? () {},
-  )));
+  await tester.pumpWidget(
+    sgApp(
+      IncomingOfferCard(
+        payload: payload,
+        alert: false,
+        mapProvider: kPlaceholderMaps,
+        onAccept: onAccept ?? () {},
+        onDecline: onDecline ?? () {},
+        onExpired: onExpired ?? () {},
+      ),
+    ),
+  );
   await tester.pump();
 }
 
@@ -29,15 +33,18 @@ void main() {
   setUpAll(loadSgFonts);
 
   group('home', () {
-    testWidgets('offline: the dark sheet, the pill and Go online',
-        (tester) async {
+    testWidgets('offline: the dark sheet, the pill and Go online', (
+      tester,
+    ) async {
       setPhoneSurface(tester);
       addTearDown(tester.view.reset);
       var tapped = 0;
       await tester.pumpWidget(sgApp(homeFrame(onGoOnline: () => tapped++)));
       expect(find.text("You're offline"), findsOneWidget);
-      expect(find.text('Requests appear here when you go online.'),
-          findsOneWidget);
+      expect(
+        find.text('Requests appear here when you go online.'),
+        findsOneWidget,
+      );
       expect(find.text('Offline'), findsOneWidget);
       expect(find.text('DRIVER'), findsOneWidget);
       expect(find.text('Go online'), findsOneWidget);
@@ -48,13 +55,15 @@ void main() {
       expect(tapped, 1);
     });
 
-    testWidgets('online: the title, the calm line and Go offline',
-        (tester) async {
+    testWidgets('online: the title, the calm line and Go offline', (
+      tester,
+    ) async {
       setPhoneSurface(tester);
       addTearDown(tester.view.reset);
       var tapped = 0;
       await tester.pumpWidget(
-          sgApp(homeFrame(online: true, onGoOffline: () => tapped++)));
+        sgApp(homeFrame(online: true, onGoOffline: () => tapped++)),
+      );
       expect(find.text("You're online"), findsOneWidget);
       expect(find.text('Looking for rides near you · 1h 12m'), findsOneWidget);
       expect(find.text('Online'), findsOneWidget);
@@ -64,14 +73,15 @@ void main() {
       expect(tapped, 1);
     });
 
-    testWidgets('today: earned in gold at 28, trips beside it',
-        (tester) async {
+    testWidgets('today: earned in gold at 28, trips beside it', (tester) async {
       setPhoneSurface(tester);
       addTearDown(tester.view.reset);
       await tester.pumpWidget(sgApp(homeFrame(commission: '₹310')));
       expect(find.text('Today you earned'), findsOneWidget);
       expect(find.text('Trips today'), findsOneWidget);
-      final amount = tester.widget<Text>(find.byKey(const Key('home_earnings')));
+      final amount = tester.widget<Text>(
+        find.byKey(const Key('home_earnings')),
+      );
       expect(amount.data, '₹1,240');
       expect(amount.style!.fontSize, 28);
     });
@@ -81,23 +91,30 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(sgApp(homeFrame()));
       expect(
-          tester.getSize(find.byKey(const Key('home_go_online'))).height, 48);
+        tester.getSize(find.byKey(const Key('home_go_online'))).height,
+        48,
+      );
     });
 
-    testWidgets('a blocker shows as a card and disables Go online',
-        (tester) async {
+    testWidgets('a blocker shows as a card and disables Go online', (
+      tester,
+    ) async {
       setPhoneSurface(tester);
       addTearDown(tester.view.reset);
       var acted = 0, online = 0;
-      await tester.pumpWidget(sgApp(homeFrame(
-        onGoOnline: () => online++,
-        blocker: HomeBlocker(
-          title: 'Verification in progress',
-          body: 'You can go online once your documents are approved.',
-          actionLabel: 'Check status',
-          onAction: () => acted++,
+      await tester.pumpWidget(
+        sgApp(
+          homeFrame(
+            onGoOnline: () => online++,
+            blocker: HomeBlocker(
+              title: 'Verification in progress',
+              body: 'You can go online once your documents are approved.',
+              actionLabel: 'Check status',
+              onAction: () => acted++,
+            ),
+          ),
         ),
-      )));
+      );
       expect(find.text('Verification in progress'), findsOneWidget);
       await tester.tap(find.text('Go online'));
       expect(online, 0);
@@ -110,12 +127,16 @@ void main() {
     ) async {
       setPhoneSurface(tester);
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(sgApp(homeFrame(
-        blocker: const HomeBlocker(
-          title: 'Start your shift',
-          body: 'Start your shift to go online.',
+      await tester.pumpWidget(
+        sgApp(
+          homeFrame(
+            blocker: const HomeBlocker(
+              title: 'Start your shift',
+              body: 'Start your shift to go online.',
+            ),
+          ),
         ),
-      )));
+      );
       expect(find.text('Start your shift'), findsOneWidget);
       expect(find.text('Start shift'), findsNothing);
     });
@@ -129,8 +150,10 @@ void main() {
 
   group('offer helpers', () {
     test('the area is the part before the first comma', () {
-      expect(splitArea('Ameerpet Metro Station, Gate 2, Hyderabad'),
-          ('Ameerpet Metro Station', 'Gate 2, Hyderabad'));
+      expect(splitArea('Ameerpet Metro Station, Gate 2, Hyderabad'), (
+        'Ameerpet Metro Station',
+        'Gate 2, Hyderabad',
+      ));
       expect(splitArea('Hitech City'), ('Hitech City', null));
       expect(splitArea(' Madhapur , '), ('Madhapur', null));
     });
@@ -158,8 +181,9 @@ void main() {
   });
 
   group('incoming offer', () {
-    testWidgets('without an earning: the fare row, no You earn',
-        (tester) async {
+    testWidgets('without an earning: the fare row, no You earn', (
+      tester,
+    ) async {
       await pumpOffer(tester);
       expect(find.text('NEW RIDE REQUEST'), findsOneWidget);
       expect(find.text('Sedan · 1.2 km · 4 min to pickup'), findsOneWidget);
@@ -170,32 +194,41 @@ void main() {
       expect(find.text('Drop · Hitech City'), findsOneWidget);
     });
 
-    testWidgets('with an earning: fare, commission and You earn',
-        (tester) async {
+    testWidgets('with an earning: fare, commission and You earn', (
+      tester,
+    ) async {
       await pumpOffer(tester, payload: sampleOfferWithEarning);
       expect(find.text('You earn'), findsOneWidget);
-      expect(tester.widget<Text>(find.byKey(const Key('offer_amount'))).data,
-          '₹198');
+      expect(
+        tester.widget<Text>(find.byKey(const Key('offer_amount'))).data,
+        '₹198',
+      );
       expect(find.text('₹248'), findsOneWidget);
       expect(find.text('− ₹50'), findsOneWidget);
       expect(tester.getSize(find.byKey(const Key('offer_accept'))).height, 64);
     });
 
-    testWidgets('without minutes the headline keeps the distance only',
-        (tester) async {
+    testWidgets('without minutes the headline keeps the distance only', (
+      tester,
+    ) async {
       await pumpOffer(tester, payload: {...sampleOffer, 'pickup_eta_min': ''});
       expect(find.text('Sedan · 1.2 km to pickup'), findsOneWidget);
     });
 
     testWidgets('leaves out what the frame does not carry', (tester) async {
-      await pumpOffer(tester, payload: const {
-        'trip_id': 3,
-        'estimated_fare': '90',
-        'pickup_address': 'A',
-        'destination_address': 'B',
-      });
-      expect(tester.widget<Text>(find.byKey(const Key('offer_amount'))).data,
-          '₹90');
+      await pumpOffer(
+        tester,
+        payload: const {
+          'trip_id': 3,
+          'estimated_fare': '90',
+          'pickup_address': 'A',
+          'destination_address': 'B',
+        },
+      );
+      expect(
+        tester.widget<Text>(find.byKey(const Key('offer_amount'))).data,
+        '₹90',
+      );
       expect(find.byKey(const Key('offer_headline')), findsNothing);
       expect(find.byKey(const Key('offer_earn_row')), findsNothing);
     });
@@ -208,13 +241,14 @@ void main() {
       expect(find.text('20s'), findsNothing);
     });
 
-    testWidgets('an expires_at in the frame sets the countdown',
-        (tester) async {
+    testWidgets('an expires_at in the frame sets the countdown', (
+      tester,
+    ) async {
       final soon = DateTime.now().add(const Duration(seconds: 31));
-      await pumpOffer(tester, payload: {
-        ...sampleOffer,
-        'expires_at': soon.toUtc().toIso8601String(),
-      });
+      await pumpOffer(
+        tester,
+        payload: {...sampleOffer, 'expires_at': soon.toUtc().toIso8601String()},
+      );
       expect(find.text('30s'), findsOneWidget);
     });
 

@@ -231,10 +231,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
         if (state.allVehicles.length > 1) ...[
           const SizedBox(height: AppSpacing.md),
           TextButton.icon(
-            icon: Icon(
-              Icons.swap_horiz_rounded,
-              color: AppColors.primaryText,
-            ),
+            icon: Icon(Icons.swap_horiz_rounded, color: AppColors.primaryText),
             label: const Text('Switch Active Fleet Vehicle'),
             onPressed: () => _showFleetSelectorSheet(context, state),
           ),
@@ -353,9 +350,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
                 const SizedBox(height: 2),
                 Text(
                   vehicle.vehicleType.toUpperCase(),
-                  style: SgText.eyebrow.copyWith(
-                    color: AppColors.primaryText,
-                  ),
+                  style: SgText.eyebrow.copyWith(color: AppColors.primaryText),
                 ),
               ],
             ),
@@ -627,10 +622,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
                       ),
                     ),
                     trailing: v.id == state.activeVehicle?.id
-                        ? Icon(
-                            Icons.check_circle,
-                            color: AppColors.primaryText,
-                          )
+                        ? Icon(Icons.check_circle, color: AppColors.primaryText)
                         : TextButton(
                             child: const Text('Activate'),
                             onPressed: () async {

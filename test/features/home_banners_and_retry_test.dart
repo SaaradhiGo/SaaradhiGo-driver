@@ -6,7 +6,6 @@ import 'package:saaradhigo_driver/domain/models/earnings_summary_model.dart';
 import 'package:saaradhigo_driver/domain/models/withdrawal_balance_model.dart';
 import 'package:saaradhigo_driver/domain/models/withdrawal_model.dart';
 import 'package:saaradhigo_driver/features/earnings/domain/repositories/earnings_repository.dart';
-import 'package:saaradhigo_driver/features/earnings/presentation/providers/earnings_notifier.dart';
 import 'package:saaradhigo_driver/features/earnings/presentation/providers/earnings_providers.dart';
 import 'package:saaradhigo_driver/ui/driver_home_view.dart';
 

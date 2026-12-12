@@ -116,11 +116,7 @@ class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
         borderColor: AppColors.error.withValues(alpha: 0.4),
         child: Column(
           children: [
-            Icon(
-              Icons.cloud_off_rounded,
-              color: AppColors.error,
-              size: 40,
-            ),
+            Icon(Icons.cloud_off_rounded, color: AppColors.error, size: 40),
             const SizedBox(height: AppSpacing.sm),
             Text(
               error,

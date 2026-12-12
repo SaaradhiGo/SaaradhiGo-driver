@@ -155,7 +155,9 @@ class _OnboardingPhotoBankScreenState
                         decoration: BoxDecoration(
                           color: AppColors.outlineVariant,
                           border: Border.all(
-                            color: AppColors.onBackground.withValues(alpha: 0.1),
+                            color: AppColors.onBackground.withValues(
+                              alpha: 0.1,
+                            ),
                           ),
                           borderRadius: BorderRadius.circular(12),
                         ),

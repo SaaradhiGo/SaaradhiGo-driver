@@ -75,8 +75,7 @@ const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     start: s == null ? '' : clock(s),
     end: e == null
         ? ''
-        : (otherDay ? '${_days[e.weekday - 1]} ' : '') +
-              clock(e),
+        : (otherDay ? '${_days[e.weekday - 1]} ' : '') + clock(e),
   );
 }
 

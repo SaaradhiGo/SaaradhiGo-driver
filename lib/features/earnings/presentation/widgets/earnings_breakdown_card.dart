@@ -14,6 +14,7 @@ class EarningsBreakdownCard extends StatelessWidget {
   final String? commission;
   final String? commissionRate;
   final String? netEarnings;
+
   /// Null means "none sent": shown as zero in the market's currency.
   final String? tips;
   final String? bonuses;
@@ -108,7 +109,8 @@ class EarningsBreakdownCard extends StatelessWidget {
             ),
           // Commission and net are shown only when the API sent a commission.
           // 19 Nov (owner): only where a plan takes a commission (not zero).
-          if (commission != null && RegExp(r'[1-9]').hasMatch('$commission')) ...[
+          if (commission != null &&
+              RegExp(r'[1-9]').hasMatch('$commission')) ...[
             Divider(
               color: AppColors.outlineVariant.withValues(alpha: 0.3),
               height: 16,

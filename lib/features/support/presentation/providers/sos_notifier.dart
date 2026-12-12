@@ -118,7 +118,8 @@ class SosNotifier extends Notifier<SosState> {
       AppLogger.w('SOS mistake report failed', e);
       state = state.copyWith(
         isReportingMistake: false,
-        errorMessage: 'That did not go through. Please try again, or call '
+        errorMessage:
+            'That did not go through. Please try again, or call '
             'our safety team.',
       );
     }

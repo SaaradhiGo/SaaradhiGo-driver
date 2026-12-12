@@ -28,7 +28,11 @@ class UpdateRequiredScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.system_update, color: AppColors.primaryText, size: 56),
+                Icon(
+                  Icons.system_update,
+                  color: AppColors.primaryText,
+                  size: 56,
+                ),
                 const SizedBox(height: 24),
                 Text(
                   'Update required',
@@ -113,9 +117,7 @@ class _NoticeBannerState extends State<NoticeBanner> {
         for (final n in visible)
           Material(
             key: Key('notice_${n.id}'),
-            color: n.severity == 'warning'
-                ? SgColors.gold500
-                : SgColors.bg300,
+            color: n.severity == 'warning' ? SgColors.gold500 : SgColors.bg300,
             child: Padding(
               padding: EdgeInsets.fromLTRB(
                 16,
@@ -129,14 +131,21 @@ class _NoticeBannerState extends State<NoticeBanner> {
                     n.severity == 'warning'
                         ? Icons.warning_amber_rounded
                         : Icons.info_outline,
-                    color: n.severity == 'warning' ? SgColors.onGold : SgColors.ink,
+                    color: n.severity == 'warning'
+                        ? SgColors.onGold
+                        : SgColors.ink,
                     size: 20,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       n.message,
-                      style: TextStyle(color: n.severity == 'warning' ? SgColors.onGold : SgColors.ink, fontSize: SgText.sizeSmall),
+                      style: TextStyle(
+                        color: n.severity == 'warning'
+                            ? SgColors.onGold
+                            : SgColors.ink,
+                        fontSize: SgText.sizeSmall,
+                      ),
                     ),
                   ),
                   if (!n.blocking)
@@ -144,7 +153,9 @@ class _NoticeBannerState extends State<NoticeBanner> {
                       key: Key('notice_dismiss_${n.id}'),
                       icon: Icon(
                         Icons.close,
-                        color: n.severity == 'warning' ? SgColors.onGold : SgColors.ink,
+                        color: n.severity == 'warning'
+                            ? SgColors.onGold
+                            : SgColors.ink,
                         size: 18,
                       ),
                       onPressed: () => setState(() => _dismissed.add(n.id)),

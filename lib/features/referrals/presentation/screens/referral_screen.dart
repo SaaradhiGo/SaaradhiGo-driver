@@ -59,7 +59,9 @@ class DriverReferralScreen extends ConsumerWidget {
         ),
         title: Text(
           'Refer & Earn',
-          style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
+          style: AppTypography.headlineSm.copyWith(
+            color: AppColors.primaryText,
+          ),
         ),
         centerTitle: true,
       ),

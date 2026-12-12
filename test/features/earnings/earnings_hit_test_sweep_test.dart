@@ -109,7 +109,7 @@ Widget _shellHarness(EarningsState seed) {
     overrides: [
       earningsNotifierProvider.overrideWith(() => FakeEarningsNotifier(seed)),
       dailyEarningsProvider.overrideWith((ref) async => null),
-    payoutDetailsOnFileProvider.overrideWith((ref) async => null),
+      payoutDetailsOnFileProvider.overrideWith((ref) async => null),
 
       driverProfileNotifierProvider.overrideWith(
         () => FakeProfileNotifier(ProfileState.loaded(_profile)),

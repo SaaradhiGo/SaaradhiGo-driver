@@ -45,15 +45,20 @@ class MarketConfigStore extends ChangeNotifier {
   /// Which layer the current value came from, for tests and diagnostics.
   String source = 'built-in';
 
-  Dio get _client => _dio ??= Dio(
-    BaseOptions(
-      baseUrl: ApiEndpoints.baseUrl,
-      connectTimeout: timeout,
-      receiveTimeout: timeout,
-      // 404 (unknown country) is an answer, not an exception.
-      validateStatus: (_) => true,
-    ),
-  )..interceptors.addAll([const ActiveHostInterceptor(), AppHeadersInterceptor()]);
+  Dio get _client => _dio ??=
+      Dio(
+          BaseOptions(
+            baseUrl: ApiEndpoints.baseUrl,
+            connectTimeout: timeout,
+            receiveTimeout: timeout,
+            // 404 (unknown country) is an answer, not an exception.
+            validateStatus: (_) => true,
+          ),
+        )
+        ..interceptors.addAll([
+          const ActiveHostInterceptor(),
+          AppHeadersInterceptor(),
+        ]);
 
   /// Loads the cached response (cheap, local). Call before the first frame.
   Future<void> restoreCached() async {

@@ -64,7 +64,9 @@ class PlatformFeeSection extends ConsumerWidget {
     if (data != null && plan == null && note != null) {
       return _noteOnly(l.earnPlatformFee, note);
     }
-    final mine = data?['my_amounts'] is Map ? data!['my_amounts'] as Map : const {};
+    final mine = data?['my_amounts'] is Map
+        ? data!['my_amounts'] as Map
+        : const {};
     // 22 Nov: a commission plan with its own percentage is shown like the other plan types.
     if (plan is! Map ||
         (plan['plan_type'] == 'percent_commission' &&

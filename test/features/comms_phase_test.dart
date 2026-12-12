@@ -84,8 +84,14 @@ Map<String, dynamic> heldIncentiveRow() => {
   'currency': 'INR',
   'reward': '₹300.00',
   // Relative to today: a fixed window ended on 1 Dec 2026 and the row read "Ended".
-  'starts_at': DateTime.now().toUtc().subtract(const Duration(days: 30)).toIso8601String(),
-  'ends_at': DateTime.now().toUtc().add(const Duration(days: 30)).toIso8601String(),
+  'starts_at': DateTime.now()
+      .toUtc()
+      .subtract(const Duration(days: 30))
+      .toIso8601String(),
+  'ends_at': DateTime.now()
+      .toUtc()
+      .add(const Duration(days: 30))
+      .toIso8601String(),
   'filters': <String, dynamic>{},
   'budget_used_up': false,
   'reward_status': 'pending_review',
@@ -289,7 +295,11 @@ void main() {
       final adapter = _PrefsAdapter();
       await _pumpPrefs(tester, adapter);
 
-      expect(adapter.puts, isEmpty, reason: 'consent is never saved unprompted');
+      expect(
+        adapter.puts,
+        isEmpty,
+        reason: 'consent is never saved unprompted',
+      );
       for (final key in [
         'pref_push_promotional',
         'pref_sms_promotional',
@@ -304,28 +314,32 @@ void main() {
       expect(find.textContaining('fraud'), findsNothing);
     });
 
-    testWidgets('trip and account updates in the app and by push are fixed on', (
-      tester,
-    ) async {
-      final adapter = _PrefsAdapter();
-      await _pumpPrefs(tester, adapter);
+    testWidgets(
+      'trip and account updates in the app and by push are fixed on',
+      (tester) async {
+        final adapter = _PrefsAdapter();
+        await _pumpPrefs(tester, adapter);
 
-      for (final key in ['pref_in_app_transactional', 'pref_push_transactional']) {
-        final s = _switchOf(tester, key);
-        expect(s.value, isTrue, reason: key);
-        expect(s.onChanged, isNull, reason: '$key is disabled');
-      }
-      expect(
-        find.text('Always on. Needed for your trips and your safety.'),
-        findsNWidgets(2),
-      );
-      await tester.tap(
-        find.byKey(const Key('pref_in_app_transactional')),
-        warnIfMissed: false,
-      );
-      await tester.pumpAndSettle();
-      expect(adapter.puts, isEmpty);
-    });
+        for (final key in [
+          'pref_in_app_transactional',
+          'pref_push_transactional',
+        ]) {
+          final s = _switchOf(tester, key);
+          expect(s.value, isTrue, reason: key);
+          expect(s.onChanged, isNull, reason: '$key is disabled');
+        }
+        expect(
+          find.text('Always on. Needed for your trips and your safety.'),
+          findsNWidgets(2),
+        );
+        await tester.tap(
+          find.byKey(const Key('pref_in_app_transactional')),
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+        expect(adapter.puts, isEmpty);
+      },
+    );
 
     testWidgets('a toggle is saved as one explicit PUT and sticks', (
       tester,
@@ -371,12 +385,17 @@ void main() {
       await _pumpPrefs(tester, adapter);
 
       expect(find.text('WhatsApp'), findsNothing);
-      expect(find.byKey(const Key('pref_whatsapp_transactional')), findsNothing);
+      expect(
+        find.byKey(const Key('pref_whatsapp_transactional')),
+        findsNothing,
+      );
       expect(find.byKey(const Key('pref_whatsapp_promotional')), findsNothing);
       expect(find.byKey(const Key('pref_push_promotional')), findsOneWidget);
     });
 
-    testWidgets('a failed save puts the switch back and says so', (tester) async {
+    testWidgets('a failed save puts the switch back and says so', (
+      tester,
+    ) async {
       final adapter = _PrefsAdapter(putStatus: 500);
       await _pumpPrefs(tester, adapter);
 
@@ -415,7 +434,10 @@ void main() {
 
     testWidgets('zero or absent: no new line appears', (tester) async {
       await tester.pumpWidget(_host(_card(summaryNothingNew())));
-      expect(find.byKey(const Key('breakdown_rewards_pending_review')), findsNothing);
+      expect(
+        find.byKey(const Key('breakdown_rewards_pending_review')),
+        findsNothing,
+      );
       expect(find.byKey(const Key('breakdown_reward_recovery')), findsNothing);
       expect(
         find.byKey(const Key('breakdown_reward_recovery_remaining')),
@@ -432,7 +454,10 @@ void main() {
 
     testWidgets('a held reward reads Pending review', (tester) async {
       await tester.pumpWidget(_host(_card(summaryHeld())));
-      expect(find.byKey(const Key('breakdown_rewards_pending_review')), findsOneWidget);
+      expect(
+        find.byKey(const Key('breakdown_rewards_pending_review')),
+        findsOneWidget,
+      );
       expect(find.text('Pending review'), findsOneWidget);
       expect(find.text('₹300.00'), findsOneWidget);
       expect(find.byKey(const Key('breakdown_reward_recovery')), findsNothing);
@@ -445,14 +470,19 @@ void main() {
       expect(find.text('-₹150.00'), findsOneWidget);
       expect(find.text('Still to be recovered'), findsOneWidget);
       expect(find.text('₹300.00'), findsOneWidget);
-      expect(find.byKey(const Key('breakdown_rewards_pending_review')), findsNothing);
+      expect(
+        find.byKey(const Key('breakdown_rewards_pending_review')),
+        findsNothing,
+      );
       expect(find.textContaining('raud'), findsNothing);
     });
   });
 
   group('D8 incentive rows', () {
     PromoIncentive parse(Map<String, dynamic> row) =>
-        PromoIncentive.listFromData({'incentives': [row]}).single;
+        PromoIncentive.listFromData({
+          'incentives': [row],
+        }).single;
 
     testWidgets('a held reward shows the API label and nothing about why', (
       tester,
@@ -484,31 +514,34 @@ void main() {
   });
 
   group('D8 payout on hold', () {
-    test('PAYOUT_ON_HOLD becomes the neutral message, never the API wording', () async {
-      final container = ProviderContainer(
-        overrides: [
-          earningsRepositoryProvider.overrideWithValue(
-            _HoldRepo('PAYOUT_ON_HOLD', _heldMessageFromApi),
-          ),
-        ],
-      );
-      addTearDown(container.dispose);
-      final notifier = container.read(earningsNotifierProvider.notifier);
-      await notifier.loadInitialData();
-      final ok = await notifier.requestWithdrawal(600.0);
+    test(
+      'PAYOUT_ON_HOLD becomes the neutral message, never the API wording',
+      () async {
+        final container = ProviderContainer(
+          overrides: [
+            earningsRepositoryProvider.overrideWithValue(
+              _HoldRepo('PAYOUT_ON_HOLD', _heldMessageFromApi),
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+        final notifier = container.read(earningsNotifierProvider.notifier);
+        await notifier.loadInitialData();
+        final ok = await notifier.requestWithdrawal(600.0);
 
-      expect(ok, isFalse);
-      final state = container.read(earningsNotifierProvider);
-      expect(state.isSubmittingWithdrawal, isFalse);
-      expect(state.errorMessage, kPayoutOnHoldMessage);
-      expect(
-        state.errorMessage,
-        "Your payout is being checked. We'll let you know when it's released.",
-      );
-      expect(state.errorMessage!.toLowerCase(), isNot(contains('fraud')));
-      expect(state.errorMessage, isNot(contains('contact support')));
-      expect(state.withdrawalSuccessMessage, isNull);
-    });
+        expect(ok, isFalse);
+        final state = container.read(earningsNotifierProvider);
+        expect(state.isSubmittingWithdrawal, isFalse);
+        expect(state.errorMessage, kPayoutOnHoldMessage);
+        expect(
+          state.errorMessage,
+          "Your payout is being checked. We'll let you know when it's released.",
+        );
+        expect(state.errorMessage!.toLowerCase(), isNot(contains('fraud')));
+        expect(state.errorMessage, isNot(contains('contact support')));
+        expect(state.withdrawalSuccessMessage, isNull);
+      },
+    );
 
     test('another refusal still reads as a failed request', () async {
       final container = ProviderContainer(
@@ -528,7 +561,9 @@ void main() {
       );
     });
 
-    testWidgets('the withdrawal sheet shows the neutral message', (tester) async {
+    testWidgets('the withdrawal sheet shows the neutral message', (
+      tester,
+    ) async {
       tester.view.devicePixelRatio = 1.0;
       await tester.binding.setSurfaceSize(const Size(412, 915));
       addTearDown(() {

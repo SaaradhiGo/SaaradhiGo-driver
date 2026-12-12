@@ -43,8 +43,9 @@ void main() {
       // A source check on purpose: the throw happens inside a real socket
       // sink that a fake channel does not reproduce, so what is worth
       // pinning is that no forbidden close code is reachable at all.
-      final source =
-          File('lib/core/network/websocket_service.dart').readAsStringSync();
+      final source = File(
+        'lib/core/network/websocket_service.dart',
+      ).readAsStringSync();
 
       expect(
         source.contains('close(status.goingAway)'),

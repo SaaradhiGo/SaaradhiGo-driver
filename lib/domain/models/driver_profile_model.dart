@@ -99,6 +99,7 @@ abstract class DriverProfileModel with _$DriverProfileModel {
     @Default(DriverStatus.offline)
     DriverStatus status,
     @SafeBoolConverter() @Default(false) bool approved,
+
     /// MAY THIS DRIVER OPERATE RIGHT NOW.
     ///
     /// Not the same question as `approved`, which means a human reviewed

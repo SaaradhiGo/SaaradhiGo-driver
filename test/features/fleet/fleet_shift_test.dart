@@ -162,7 +162,7 @@ void main() {
       expect(find.textContaining('Petrol'), findsOneWidget);
       expect(find.textContaining(RegExp(r'\d:\d\d [AP]M – ')), findsOneWidget);
       final details = t.widget<Text>(find.textContaining('Maruti Dzire'));
-      expect(details.maxLines, isNull);            // the times wrap, never cut off
+      expect(details.maxLines, isNull); // the times wrap, never cut off
       expect(details.overflow, isNot(TextOverflow.ellipsis));
       await t.tap(find.byKey(const Key('shift_start')));
       expect(started, isTrue);
