@@ -11,22 +11,16 @@ import 'package:saaradhigo_driver/ui/driver_trip_views.dart';
 import '../support/driver_ui_fixtures.dart';
 
 void main() {
-  testWidgets('with an earning: the earning, labelled You earn', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      sgApp(
-        const Material(
-          child: InTripSheet(
-            destination: 'Inorbit Mall, Hitech City',
-            riderName: 'Aarav Sharma',
-            fare: '₹102',
-            earning: '₹86.70',
-            payment: 'Cash',
-          ),
-        ),
+  testWidgets('with an earning: the earning, labelled You earn', (tester) async {
+    await tester.pumpWidget(sgApp(const Material(
+      child: InTripSheet(
+        destination: 'Inorbit Mall, Hitech City',
+        riderName: 'Aarav Sharma',
+        fare: '₹102',
+        earning: '₹86.70',
+        payment: 'Cash',
       ),
-    );
+    )));
     expect(find.byKey(const Key('trip_earning')), findsOneWidget);
     expect(find.text('₹86.70'), findsOneWidget);
     expect(find.textContaining('You earn'), findsOneWidget);
@@ -34,31 +28,21 @@ void main() {
   });
 
   testWidgets('without one: the fare, labelled Fare', (tester) async {
-    await tester.pumpWidget(
-      sgApp(
-        const Material(
-          child: InTripSheet(
-            destination: 'Inorbit Mall, Hitech City',
-            riderName: 'Aarav Sharma',
-            fare: '₹102',
-            payment: 'Cash',
-          ),
-        ),
+    await tester.pumpWidget(sgApp(const Material(
+      child: InTripSheet(
+        destination: 'Inorbit Mall, Hitech City',
+        riderName: 'Aarav Sharma',
+        fare: '₹102',
+        payment: 'Cash',
       ),
-    );
+    )));
     expect(find.byKey(const Key('trip_fare')), findsOneWidget);
     expect(find.textContaining('Fare'), findsOneWidget);
   });
 
   test('the trip reads the earning from the REST trip or from the offer', () {
-    expect(
-      TripModel.fromJson({'id': 1, 'driver_earning': '86.70'}).driverEarning,
-      '86.70',
-    );
-    expect(
-      TripModel.fromJson({'trip_id': 2, 'earning': '89.25'}).driverEarning,
-      '89.25',
-    );
+    expect(TripModel.fromJson({'id': 1, 'driver_earning': '86.70'}).driverEarning, '86.70');
+    expect(TripModel.fromJson({'trip_id': 2, 'earning': '89.25'}).driverEarning, '89.25');
     expect(TripModel.fromJson({'id': 3}).driverEarning, isNull);
   });
 }

@@ -21,9 +21,7 @@ void main() {
     );
     await t.pumpWidget(
       MaterialApp(
-        home: Scaffold(
-          body: TripHistoryCard(trip: trip, onTap: () {}),
-        ),
+        home: Scaffold(body: TripHistoryCard(trip: trip, onTap: () {})),
       ),
     );
     expect(find.text('39m'), findsOneWidget);

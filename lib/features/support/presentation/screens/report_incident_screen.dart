@@ -106,7 +106,10 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
                 borderColor: AppColors.error.withValues(alpha: 0.4),
                 child: Row(
                   children: [
-                    Icon(Icons.error_outline_rounded, color: AppColors.error),
+                    Icon(
+                      Icons.error_outline_rounded,
+                      color: AppColors.error,
+                    ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(

@@ -121,7 +121,12 @@ class DriverTopBar extends StatelessWidget {
 
 /// A warn card under the top bar: bold line, muted line, chevron.
 class DriverWarnCard extends StatelessWidget {
-  const DriverWarnCard({super.key, required this.title, this.body, this.onTap});
+  const DriverWarnCard({
+    super.key,
+    required this.title,
+    this.body,
+    this.onTap,
+  });
 
   final String title;
   final String? body;

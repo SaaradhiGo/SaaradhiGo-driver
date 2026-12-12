@@ -121,22 +121,22 @@ class TripSosButton extends ConsumerWidget {
           enabled: !state.isRaising,
           onConfirmed: () => triggerSos(context, ref, tripId: tripId),
           child: Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              // Flat danger fill: no gradients or glows on mobile.
-              color: AppColors.error,
-            ),
-            child: state.isRaising
-                ? Padding(
-                    padding: EdgeInsets.all(12),
-                    child: CircularProgressIndicator(
-                      color: AppColors.onError,
-                      strokeWidth: 2,
-                    ),
-                  )
-                : Icon(Icons.sos, color: AppColors.onError, size: 22),
+              width: size,
+              height: size,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                // Flat danger fill: no gradients or glows on mobile.
+                color: AppColors.error,
+              ),
+              child: state.isRaising
+                  ? Padding(
+                      padding: EdgeInsets.all(12),
+                      child: CircularProgressIndicator(
+                        color: AppColors.onError,
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : Icon(Icons.sos, color: AppColors.onError, size: 22),
           ),
         ),
         const SosFeedbackListener(),

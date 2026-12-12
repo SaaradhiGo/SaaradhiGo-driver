@@ -26,8 +26,7 @@ Future<void> callRider(BuildContext context, WidgetRef ref, int tripId) async {
     if (number == null || number.isEmpty) throw StateError('no bridge number');
     if (session is int) _CallCloser.watch(dio, session);
     final ok = await launchUrl(Uri(scheme: 'tel', path: number));
-    if (!ok)
-      messenger?.showSnackBar(SnackBar(content: Text(l.callUnavailable)));
+    if (!ok) messenger?.showSnackBar(SnackBar(content: Text(l.callUnavailable)));
   } on Exception {
     messenger?.showSnackBar(SnackBar(content: Text(l.callUnavailable)));
   } on StateError {

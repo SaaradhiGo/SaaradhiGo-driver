@@ -151,10 +151,7 @@ void main() {
 
           // Before the bound, we are still waiting — we do not give up early.
           async.elapse(const Duration(seconds: 10));
-          expect(
-            container.read(tripSessionNotifierProvider).offerLost,
-            isFalse,
-          );
+          expect(container.read(tripSessionNotifierProvider).offerLost, isFalse);
 
           // Past the bound: reconcile and release.
           async.elapse(const Duration(seconds: 10));
@@ -211,12 +208,10 @@ void main() {
         async.flushMicrotasks();
 
         // The backend confirms normally.
-        consumer.emit(
-          const TripStatusChanged(
-            status: TripStatus.accepted,
-            raw: <String, dynamic>{'status': 'accept'},
-          ),
-        );
+        consumer.emit(const TripStatusChanged(
+          status: TripStatus.accepted,
+          raw: <String, dynamic>{'status': 'accept'},
+        ));
         async.flushMicrotasks();
 
         // Well past the bound.
@@ -224,11 +219,8 @@ void main() {
         async.flushMicrotasks();
 
         final state = container.read(tripSessionNotifierProvider);
-        expect(
-          state.offerLost,
-          isFalse,
-          reason: 'a real ride must survive the timeout window',
-        );
+        expect(state.offerLost, isFalse,
+            reason: 'a real ride must survive the timeout window');
         expect(state.status, TripStatus.accepted);
         expect(repo.calls, 0, reason: 'nothing to reconcile');
       });
@@ -250,11 +242,8 @@ void main() {
         final state = container.read(tripSessionNotifierProvider);
         expect(state.offerLost, isTrue);
         expect(state.trip, isNull);
-        expect(
-          consumer.disposed,
-          isTrue,
-          reason: 'the trip socket must be let go',
-        );
+        expect(consumer.disposed, isTrue,
+            reason: 'the trip socket must be let go');
       });
     });
 
@@ -273,7 +262,7 @@ void main() {
       // there re-accepting rides that could never succeed.
       fakeAsync((async) {
         late _FakeConsumer consumer;
-        final repo = _FakeTripRepository(); // no active trip: refusal stands
+        final repo = _FakeTripRepository();  // no active trip: refusal stands
         final container = _container(repo, (c) => consumer = c);
         addTearDown(container.dispose);
 
@@ -299,8 +288,7 @@ void main() {
         expect(
           state.refusedByBackend,
           isTrue,
-          reason:
-              'so the screen does not title this "ride no longer '
+          reason: 'so the screen does not title this "ride no longer '
               'available" over a message saying the driver is locked out',
         );
       });
@@ -321,11 +309,8 @@ void main() {
         unawaited(notifier.acceptFromRequest(_offer));
         async.flushMicrotasks();
 
-        expect(
-          consumers.length,
-          1,
-          reason: 'a second accept must not open a second trip channel',
-        );
+        expect(consumers.length, 1,
+            reason: 'a second accept must not open a second trip channel');
       });
     });
   });

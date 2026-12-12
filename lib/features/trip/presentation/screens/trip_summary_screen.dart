@@ -119,9 +119,7 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
         if (endedBySupport) _supportEarnings(),
         // 1 Dec (apps catch-up): what the driver keeps, beside what was collected;
         // the full lines (fee, tolls paid back) are on the trip's detail.
-        if (!endedBySupport &&
-            !needsCash &&
-            isPositiveAmount(trip.driverEarning))
+        if (!endedBySupport && !needsCash && isPositiveAmount(trip.driverEarning))
           TripNote(
             key: const Key('summary_you_earned'),
             text: 'You earned',

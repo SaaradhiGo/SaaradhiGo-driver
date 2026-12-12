@@ -143,7 +143,9 @@ class PromoIncentive {
   String get rewardText {
     final code = currency.isEmpty ? null : currency;
     final amount = rewardMinor / 100;
-    return code == null ? marketAmount(amount) : formatMoney(amount, code);
+    return code == null
+        ? marketAmount(amount)
+        : formatMoney(amount, code);
   }
 
   /// "Ends 5 Nov" style text; null when the row has no end.

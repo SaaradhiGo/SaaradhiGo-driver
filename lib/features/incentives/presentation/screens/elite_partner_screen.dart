@@ -41,9 +41,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
         ),
         title: Text(
           'SaaradhiGo Elite',
-          style: AppTypography.headlineSm.copyWith(
-            color: AppColors.primaryText,
-          ),
+          style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
         ),
         centerTitle: true,
       ),

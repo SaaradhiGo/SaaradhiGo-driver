@@ -227,7 +227,10 @@ class _ContactCard extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Edit contact',
-            icon: Icon(Icons.edit_rounded, color: AppColors.primaryText),
+            icon: Icon(
+              Icons.edit_rounded,
+              color: AppColors.primaryText,
+            ),
             onPressed: onEdit,
           ),
         ],

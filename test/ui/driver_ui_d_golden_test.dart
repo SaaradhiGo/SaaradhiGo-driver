@@ -17,9 +17,7 @@ class _TolerantComparator extends LocalFileComparator {
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
     final result = await GoldenFileComparator.compareLists(
-      imageBytes,
-      await getGoldenBytes(golden),
-    );
+        imageBytes, await getGoldenBytes(golden));
     if (result.passed || result.diffPercent <= 0.01) return true;
     throw FlutterError(await generateFailureOutput(result, golden, basedir));
   }
@@ -28,10 +26,9 @@ class _TolerantComparator extends LocalFileComparator {
 void main() {
   setUpAll(() async {
     goldenFileComparator = _TolerantComparator(
-      (goldenFileComparator as LocalFileComparator).basedir.resolve(
-        'driver_ui_d_golden_test.dart',
-      ),
-    );
+        (goldenFileComparator as LocalFileComparator)
+            .basedir
+            .resolve('driver_ui_d_golden_test.dart'));
     await loadSgFonts();
   });
 
@@ -41,9 +38,7 @@ void main() {
     await tester.pumpWidget(sgApp(homeFrame()));
     await tester.pump(const Duration(milliseconds: 200));
     await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/home_offline.png'),
-    );
+        find.byType(MaterialApp), matchesGoldenFile('goldens/home_offline.png'));
   });
 
   testWidgets('home online', (tester) async {
@@ -52,31 +47,23 @@ void main() {
     await tester.pumpWidget(sgApp(homeFrame(online: true)));
     await tester.pump(const Duration(milliseconds: 200));
     await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/home_online.png'),
-    );
+        find.byType(MaterialApp), matchesGoldenFile('goldens/home_online.png'));
   });
 
   testWidgets('incoming offer', (tester) async {
     setPhoneSurface(tester);
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      sgApp(
-        IncomingOfferCard(
-          payload: sampleOfferWithEarning,
-          alert: false,
-          mapProvider: kPlaceholderMaps,
-          onAccept: () {},
-          onDecline: () {},
-          onExpired: () {},
-        ),
-      ),
-    );
+    await tester.pumpWidget(sgApp(IncomingOfferCard(
+      payload: sampleOfferWithEarning,
+      alert: false,
+      mapProvider: kPlaceholderMaps,
+      onAccept: () {},
+      onDecline: () {},
+      onExpired: () {},
+    )));
     await tester.pump(const Duration(seconds: 6));
     await tester.pump(const Duration(milliseconds: 900));
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/incoming_offer.png'),
-    );
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('goldens/incoming_offer.png'));
   });
 }

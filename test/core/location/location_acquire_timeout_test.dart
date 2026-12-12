@@ -135,11 +135,8 @@ void main() {
       async.flushMicrotasks();
 
       final state = container.read(locationNotifierProvider);
-      expect(
-        state,
-        isA<LocationStateTracking>(),
-        reason: 'a working driver must not be knocked into an error state',
-      );
+      expect(state, isA<LocationStateTracking>(),
+          reason: 'a working driver must not be knocked into an error state');
       expect(state.blocksGoingOnline, isFalse);
     });
   });
@@ -176,10 +173,7 @@ void main() {
       async.flushMicrotasks();
       async.elapse(const Duration(seconds: 30));
       async.flushMicrotasks();
-      expect(
-        container.read(locationNotifierProvider),
-        isA<LocationStateError>(),
-      );
+      expect(container.read(locationNotifierProvider), isA<LocationStateError>());
 
       // GPS finally locks on. The driver should not have to restart the app.
       geolocator.positions.add(_position());

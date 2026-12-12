@@ -107,10 +107,8 @@ void main() {
       // the marker is 'railway.app'. What the test is for is that the
       // refusal names WHICH rule it tripped.
       expect(evaluate(api: _qaApi), contains('railway.app'));
-      expect(
-        evaluate(api: 'https://dev.api.saaradhigo.com/'),
-        contains('dev.'),
-      );
+      expect(evaluate(api: 'https://dev.api.saaradhigo.com/'),
+          contains('dev.'));
     });
   });
 

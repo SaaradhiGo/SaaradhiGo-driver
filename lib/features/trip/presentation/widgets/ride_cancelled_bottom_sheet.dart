@@ -21,20 +21,21 @@ String cancelledTitle(AppLocalizations l, CancelActor actor) => switch (actor) {
 /// (`too_long`, `no_driver_accepted`, ...). Null for a missing, unknown or
 /// uninformative code ('other'): the screen then shows no reason line, and
 /// never the server's generic message.
-String? cancelReasonText(AppLocalizations l, String? code, CancelActor actor) =>
-    switch ((code ?? '').trim().toLowerCase()) {
-      'too_long' => l.cancelWhyTooLong,
-      'wrong_location' => l.cancelWhyWrongLocation,
-      'no_show' =>
-        actor == CancelActor.rider
-            ? l.cancelWhyDriverNoShow
-            : l.cancelReasonNoShow,
-      'safety' => l.cancelReasonSafety,
-      'vehicle_issue' => l.cancelReasonVehicle,
-      'personal' => l.cancelReasonPersonal,
-      'no_driver_accepted' => l.cancelWhyNoDriver,
-      _ => null,
-    };
+String? cancelReasonText(
+  AppLocalizations l,
+  String? code,
+  CancelActor actor,
+) => switch ((code ?? '').trim().toLowerCase()) {
+  'too_long' => l.cancelWhyTooLong,
+  'wrong_location' => l.cancelWhyWrongLocation,
+  'no_show' =>
+    actor == CancelActor.rider ? l.cancelWhyDriverNoShow : l.cancelReasonNoShow,
+  'safety' => l.cancelReasonSafety,
+  'vehicle_issue' => l.cancelReasonVehicle,
+  'personal' => l.cancelReasonPersonal,
+  'no_driver_accepted' => l.cancelWhyNoDriver,
+  _ => null,
+};
 
 /// Modal bottom sheet shown when an in-flight ride is cancelled.
 ///

@@ -471,7 +471,11 @@ class _ChatErrorBanner extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.wifi_off_rounded, color: AppColors.error, size: 48),
+            Icon(
+              Icons.wifi_off_rounded,
+              color: AppColors.error,
+              size: 48,
+            ),
             const SizedBox(height: AppSpacing.md),
             Text(
               message,

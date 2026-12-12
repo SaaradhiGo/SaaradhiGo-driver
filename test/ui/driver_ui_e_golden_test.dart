@@ -17,9 +17,7 @@ class _TolerantComparator extends LocalFileComparator {
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
     final result = await GoldenFileComparator.compareLists(
-      imageBytes,
-      await getGoldenBytes(golden),
-    );
+        imageBytes, await getGoldenBytes(golden));
     if (result.passed || result.diffPercent <= 0.01) return true;
     throw FlutterError(await generateFailureOutput(result, golden, basedir));
   }
@@ -31,18 +29,15 @@ Future<void> shoot(WidgetTester tester, Widget frame, String name) async {
   await tester.pumpWidget(sgApp(frame));
   await tester.pump(const Duration(milliseconds: 200));
   await expectLater(
-    find.byType(MaterialApp),
-    matchesGoldenFile('goldens/$name.png'),
-  );
+      find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
 }
 
 void main() {
   setUpAll(() async {
     goldenFileComparator = _TolerantComparator(
-      (goldenFileComparator as LocalFileComparator).basedir.resolve(
-        'driver_ui_e_golden_test.dart',
-      ),
-    );
+        (goldenFileComparator as LocalFileComparator)
+            .basedir
+            .resolve('driver_ui_e_golden_test.dart'));
     await loadSgFonts();
   });
 
@@ -69,10 +64,8 @@ void main() {
 
   testWidgets('in trip', (t) => shoot(t, inTripFrame(), 'in_trip'));
 
-  testWidgets(
-    'in trip at night',
-    (t) => shoot(t, inTripFrame(night: true), 'in_trip_night'),
-  );
+  testWidgets('in trip at night',
+      (t) => shoot(t, inTripFrame(night: true), 'in_trip_night'));
 
   testWidgets('earnings', (t) async {
     await shoot(
@@ -107,13 +100,10 @@ void main() {
     );
   });
 
-  testWidgets(
-    'complete, collect cash',
-    (t) => shoot(t, completeFrame(), 'complete_cash'),
-  );
 
-  testWidgets(
-    'complete, paid online',
-    (t) => shoot(t, completeFrame(cash: false), 'complete_paid'),
-  );
+  testWidgets('complete, collect cash',
+      (t) => shoot(t, completeFrame(), 'complete_cash'));
+
+  testWidgets('complete, paid online',
+      (t) => shoot(t, completeFrame(cash: false), 'complete_paid'));
 }

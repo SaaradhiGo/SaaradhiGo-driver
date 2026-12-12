@@ -32,8 +32,7 @@ void main() {
     setPhoneSurface(tester);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      sgApp(homeFrame(earnings: '₹979', commission: '₹173')),
-    );
+        sgApp(homeFrame(earnings: '₹979', commission: '₹173')));
     expect(find.text('Today you earned'), findsOneWidget);
     expect(find.text('₹979'), findsOneWidget);
   });

@@ -227,5 +227,4 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
 /// A claim's amount as money ("₹30"), in the claim's currency when the API
 /// names one, else the market's; the API's text when it does not parse.
 String _claimMoney(TollClaim c) =>
-    sgMoney(c.amount, currency: c.currency.isEmpty ? null : c.currency) ??
-    c.amount;
+    sgMoney(c.amount, currency: c.currency.isEmpty ? null : c.currency) ?? c.amount;

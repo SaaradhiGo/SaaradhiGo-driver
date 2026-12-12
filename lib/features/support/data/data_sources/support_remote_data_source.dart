@@ -112,10 +112,7 @@ class SupportRemoteDataSourceImpl implements SupportRemoteDataSource {
 
   @override
   Future<void> reportSosMistake(int sosId) async {
-    await dio.post(
-      ApiEndpoints.sosMistake(sosId),
-      data: const <String, dynamic>{},
-    );
+    await dio.post(ApiEndpoints.sosMistake(sosId), data: const <String, dynamic>{});
   }
 
   @override

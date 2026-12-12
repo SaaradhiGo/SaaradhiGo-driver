@@ -33,11 +33,8 @@ void main() {
     test('follows roads rather than running straight', () {
       final points = decodePolyline(qaRoute);
       // A straight line needs two points. A road does not.
-      expect(
-        points.length,
-        greaterThan(10),
-        reason: 'this is meant to be the road, not a line between two pins',
-      );
+      expect(points.length, greaterThan(10),
+          reason: 'this is meant to be the road, not a line between two pins');
     });
 
     test('an empty or malformed string yields nothing, never a crash', () {

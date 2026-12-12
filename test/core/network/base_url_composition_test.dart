@@ -191,11 +191,8 @@ void main() {
       expect(qaHost, isNotEmpty);
       expect(qaHost, isNot(prodHost));
       expect(prodHost, 'api.saaradhigo.com');
-      expect(
-        Uri.parse(value('QA_WS')).host,
-        qaHost,
-        reason: 'REST and WebSocket must address the same QA server',
-      );
+      expect(Uri.parse(value('QA_WS')).host, qaHost,
+          reason: 'REST and WebSocket must address the same QA server');
       expect(Uri.parse(value('PROD_WS')).host, prodHost);
     });
 
@@ -211,11 +208,8 @@ void main() {
         api: qa,
         ws: value('QA_WS'),
       );
-      expect(
-        refusal,
-        isNotNull,
-        reason: 'a release build pointed at $qa must be refused',
-      );
+      expect(refusal, isNotNull,
+          reason: 'a release build pointed at $qa must be refused');
     });
   });
 

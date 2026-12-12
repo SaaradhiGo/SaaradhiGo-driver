@@ -11,10 +11,10 @@ import 'package:saaradhigo_driver/ui/sg_tokens.dart';
 const kPlaceholderMaps = PlaceholderMapsProvider();
 
 Widget sgApp(Widget child) => MaterialApp(
-  debugShowCheckedModeBanner: false,
-  theme: sgDarkTheme(),
-  home: Scaffold(backgroundColor: SgColors.bg000, body: child),
-);
+      debugShowCheckedModeBanner: false,
+      theme: sgDarkTheme(),
+      home: Scaffold(backgroundColor: SgColors.bg000, body: child),
+    );
 
 void setPhoneSurface(dynamic tester) {
   tester.view.physicalSize = const Size(1170, 2532);
@@ -51,33 +51,34 @@ Widget homeFrame({
   VoidCallback? onGoOffline,
   String? earnings,
   String? commission,
-}) => DriverHomeView(
-  map: SgMap(
-    provider: kPlaceholderMaps,
-    initialCenter: LatLng(17.44, 78.38),
-    markers: [
-      SgMarker(
-        id: 'me',
-        point: LatLng(17.44, 78.38),
-        icon: SgIconMarker(Icons.circle, SgColors.pickup, size: 20),
-        anchor: Offset(0.5, 0.5),
+}) =>
+    DriverHomeView(
+      map: SgMap(
+        provider: kPlaceholderMaps,
+        initialCenter: LatLng(17.44, 78.38),
+        markers: [
+          SgMarker(
+            id: 'me',
+            point: LatLng(17.44, 78.38),
+            icon: SgIconMarker(Icons.circle, SgColors.pickup, size: 20),
+            anchor: Offset(0.5, 0.5),
+          ),
+        ],
       ),
-    ],
-  ),
-  online: online,
-  statusLabel: statusLabel ?? (online ? 'Online' : 'Offline'),
-  earnings: earnings ?? '₹1,240',
-  commission: commission,
-  trips: 6,
-  onlineFor: online ? const Duration(hours: 1, minutes: 12) : null,
-  blocker: blocker,
-  onMenu: () {},
-  onSafety: () {},
-  onInbox: () {},
-  onEarnings: () {},
-  onGoOnline: onGoOnline ?? () {},
-  onGoOffline: onGoOffline ?? () {},
-);
+      online: online,
+      statusLabel: statusLabel ?? (online ? 'Online' : 'Offline'),
+      earnings: earnings ?? '₹1,240',
+      commission: commission,
+      trips: 6,
+      onlineFor: online ? const Duration(hours: 1, minutes: 12) : null,
+      blocker: blocker,
+      onMenu: () {},
+      onSafety: () {},
+      onInbox: () {},
+      onEarnings: () {},
+      onGoOnline: onGoOnline ?? () {},
+      onGoOffline: onGoOffline ?? () {},
+    );
 
 const sampleOffer = <String, dynamic>{
   'type': 'ride_request',
@@ -122,13 +123,13 @@ final _tripMap = SgMap(
 
 /// Stand-in for the SOS hold button, which needs the app's providers.
 Widget sosStandIn() => SizedBox(
-  width: 48,
-  height: 48,
-  child: DecoratedBox(
-    decoration: BoxDecoration(color: SgColors.danger, shape: BoxShape.circle),
-    child: Center(child: Text('SOS')),
-  ),
-);
+      width: 48,
+      height: 48,
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: SgColors.danger, shape: BoxShape.circle),
+        child: Center(child: Text('SOS')),
+      ),
+    );
 
 Widget toPickupFrame({VoidCallback? onArrived, VoidCallback? onCancel}) =>
     DriverTripScaffold(
@@ -196,36 +197,12 @@ const sampleDocsBody = <String, dynamic>{
     'doc_rejection_reason': 'The licence photo is blurred.',
     'vehicle': {'id': 7},
     'driver_documents': [
-      {
-        'key': 'license_front',
-        'label': 'Driving licence (front)',
-        'required': true,
-        'present': true,
-        'status': 'rejected',
-        'reason': 'The photo is blurred.',
-      },
-      {
-        'key': 'license_back',
-        'label': 'Driving licence (back)',
-        'required': true,
-        'present': true,
-        'status': 'approved',
-      },
+      {'key': 'license_front', 'label': 'Driving licence (front)', 'required': true, 'present': true, 'status': 'rejected', 'reason': 'The photo is blurred.'},
+      {'key': 'license_back', 'label': 'Driving licence (back)', 'required': true, 'present': true, 'status': 'approved'},
     ],
     'vehicle_documents': [
-      {
-        'key': 'rc',
-        'label': 'Registration (RC)',
-        'required': true,
-        'present': true,
-        'status': 'in_review',
-      },
-      {
-        'key': 'insurance',
-        'label': 'Insurance',
-        'required': true,
-        'present': false,
-      },
+      {'key': 'rc', 'label': 'Registration (RC)', 'required': true, 'present': true, 'status': 'in_review'},
+      {'key': 'insurance', 'label': 'Insurance', 'required': true, 'present': false},
       {'key': 'permit', 'label': 'Permit', 'required': true, 'present': true},
     ],
   },
@@ -233,54 +210,12 @@ const sampleDocsBody = <String, dynamic>{
 
 const sampleDailyBody = <String, dynamic>{
   'days': [
-    {
-      'date': '2026-11-06',
-      'trips': 3,
-      'gross': '428.00',
-      'commission': '64.00',
-      'net': '364.00',
-    },
-    {
-      'date': '2026-10-31',
-      'trips': 5,
-      'gross': '700.00',
-      'commission': '105.00',
-      'net': '595.00',
-    },
-    {
-      'date': '2026-11-01',
-      'trips': 0,
-      'gross': '0',
-      'commission': '0',
-      'net': '0',
-    },
-    {
-      'date': '2026-11-02',
-      'trips': 2,
-      'gross': '300',
-      'commission': '45',
-      'net': '255',
-    },
-    {
-      'date': '2026-11-03',
-      'trips': 4,
-      'gross': '520',
-      'commission': '78',
-      'net': '442',
-    },
-    {
-      'date': '2026-11-04',
-      'trips': 6,
-      'gross': '900',
-      'commission': '135',
-      'net': '765',
-    },
-    {
-      'date': '2026-11-05',
-      'trips': 1,
-      'gross': '150',
-      'commission': '22.5',
-      'net': '127.5',
-    },
+    {'date': '2026-11-06', 'trips': 3, 'gross': '428.00', 'commission': '64.00', 'net': '364.00'},
+    {'date': '2026-10-31', 'trips': 5, 'gross': '700.00', 'commission': '105.00', 'net': '595.00'},
+    {'date': '2026-11-01', 'trips': 0, 'gross': '0', 'commission': '0', 'net': '0'},
+    {'date': '2026-11-02', 'trips': 2, 'gross': '300', 'commission': '45', 'net': '255'},
+    {'date': '2026-11-03', 'trips': 4, 'gross': '520', 'commission': '78', 'net': '442'},
+    {'date': '2026-11-04', 'trips': 6, 'gross': '900', 'commission': '135', 'net': '765'},
+    {'date': '2026-11-05', 'trips': 1, 'gross': '150', 'commission': '22.5', 'net': '127.5'},
   ],
 };

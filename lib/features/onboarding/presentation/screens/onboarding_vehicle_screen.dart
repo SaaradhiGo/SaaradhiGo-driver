@@ -216,9 +216,7 @@ class _OnboardingVehicleScreenState
                         decoration: BoxDecoration(
                           color: AppColors.surfaceContainerHigh,
                           border: Border.all(
-                            color: AppColors.onBackground.withValues(
-                              alpha: 0.05,
-                            ),
+                            color: AppColors.onBackground.withValues(alpha: 0.05),
                           ),
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -527,9 +525,7 @@ class _OnboardingVehicleScreenState
                         decoration: BoxDecoration(
                           color: AppColors.surfaceContainerHigh,
                           border: Border.all(
-                            color: AppColors.onBackground.withValues(
-                              alpha: 0.05,
-                            ),
+                            color: AppColors.onBackground.withValues(alpha: 0.05),
                           ),
                           borderRadius: BorderRadius.circular(12),
                         ),

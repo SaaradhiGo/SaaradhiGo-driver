@@ -319,7 +319,10 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
         appBar: AppBar(
           elevation: 0,
           leading: IconButton(
-            icon: Icon(Icons.arrow_back_rounded, color: AppColors.onBackground),
+            icon: Icon(
+              Icons.arrow_back_rounded,
+              color: AppColors.onBackground,
+            ),
             onPressed: _handlePop,
           ),
           title: Text(
@@ -641,7 +644,10 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-              borderSide: BorderSide(color: AppColors.primaryText, width: 1.5),
+              borderSide: BorderSide(
+                color: AppColors.primaryText,
+                width: 1.5,
+              ),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppSpacing.radiusMd),

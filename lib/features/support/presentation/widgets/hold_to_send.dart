@@ -34,7 +34,6 @@ class HoldToSend extends StatefulWidget {
 
   /// A ring around a round button; otherwise a bar along the bottom edge.
   final bool circular;
-
   /// Defaults to on-danger: the ring is drawn over the SOS fill.
   final Color? ringColor;
 
