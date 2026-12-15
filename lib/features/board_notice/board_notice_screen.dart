@@ -93,7 +93,10 @@ class _BoardNoticeScreenState extends ConsumerState<BoardNoticeScreen> {
     return Scaffold(
       backgroundColor: SgColors.bg000,
       appBar: AppBar(
-        title: Text(l.boardNoticeTitle),
+        title: Text(
+          l.boardNoticeTitle,
+          style: SgText.title.copyWith(color: SgNoir.onBar),
+        ),
         leading: BackButton(
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
         ),
@@ -294,7 +297,13 @@ Future<void> maybeShowBoardNoticePrompt(
             TextButton(
               key: const Key('board_notice_prompt_later'),
               onPressed: () => Navigator.pop(c, false),
-              child: Text(l.boardNoticeLater),
+              child: Text(
+                l.boardNoticeLater,
+                style: SgText.body.copyWith(
+                  color: SgColors.goldText,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ],
         ),

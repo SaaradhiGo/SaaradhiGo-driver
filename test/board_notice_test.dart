@@ -246,4 +246,43 @@ void main() {
       throwsA(isA<BoardNoticeVersionChanged>()),
     );
   });
+
+  testWidgets(
+    'the Personal-step tile reads Read until accepted, then Approved',
+    (t) async {
+      for (final done in [false, true]) {
+        await t.pumpWidget(
+          ProviderScope(
+            child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              routerConfig: GoRouter(
+                routes: [
+                  GoRoute(
+                    path: '/',
+                    builder: (_, _) =>
+                        Scaffold(body: BoardNoticeTile(done: done)),
+                  ),
+                  GoRoute(
+                    path: '/onboarding/board-notice',
+                    builder: (_, _) => const Text('notice opened'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        expect(find.text('Welfare Board notice'), findsOneWidget);
+        expect(
+          find.byKey(Key('board_notice_tile_${done ? 'done' : 'todo'}')),
+          findsOneWidget,
+        );
+        expect(find.text(done ? 'Approved' : 'Read notice'), findsOneWidget);
+      }
+      await t.tap(find.byKey(const Key('board_notice_tile')));
+      await t.pumpAndSettle();
+      expect(find.text('notice opened'), findsOneWidget);
+    },
+  );
 }
