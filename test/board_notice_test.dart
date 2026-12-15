@@ -7,6 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:saaradhigo_driver/features/board_notice/board_notice_api.dart';
 import 'package:saaradhigo_driver/features/board_notice/board_notice_screen.dart';
+import 'package:saaradhigo_driver/domain/models/trip_model.dart';
+import 'package:saaradhigo_driver/features/dashboard/presentation/providers/availability_notifier.dart';
+import 'package:saaradhigo_driver/features/dashboard/presentation/providers/dashboard_providers.dart';
+import 'package:saaradhigo_driver/features/trip/presentation/providers/trip_providers.dart';
+import 'package:saaradhigo_driver/features/trip/presentation/providers/trip_session_notifier.dart';
 import 'package:saaradhigo_driver/l10n/app_localizations.dart';
 
 /// Welfare Board notice (14 Dec): screen states against a mocked API.
@@ -285,4 +290,126 @@ void main() {
       expect(find.text('notice opened'), findsOneWidget);
     },
   );
+
+  group('the prompt never covers live work', () {
+    Future<void> press(
+      WidgetTester t,
+      _FakeApi api, {
+      AvailabilityState avail = const AvailabilityState.offline(),
+      TripSessionState? trip,
+      bool Function()? busy,
+      int presses = 1,
+    }) async {
+      await t.pumpWidget(
+        ProviderScope(
+          overrides: [
+            boardNoticeApiProvider.overrideWithValue(api),
+            availabilityNotifierProvider.overrideWith(
+              () => _FakeAvailability(avail),
+            ),
+            if (trip != null)
+              tripSessionNotifierProvider.overrideWith(() => _FakeTrip(trip)),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Consumer(
+              builder: (c, ref, _) => TextButton(
+                key: const Key('go'),
+                onPressed: () => maybeShowBoardNoticePrompt(c, ref, busy: busy),
+                child: const Text('go'),
+              ),
+            ),
+          ),
+        ),
+      );
+      for (var i = 0; i < presses; i++) {
+        await t.tap(find.byKey(const Key('go')));
+        await t.pumpAndSettle();
+      }
+    }
+
+    testWidgets('one fetch per app start even when nothing is pending', (
+      t,
+    ) async {
+      final api = _FakeApi([_body(pending: false)]);
+      await press(t, api, presses: 3);
+      expect(api.getCount, 1);
+      expect(find.byKey(const Key('board_notice_prompt')), findsNothing);
+    });
+
+    testWidgets('online: no fetch, no sheet', (t) async {
+      final api = _FakeApi([_body()]);
+      await press(
+        t,
+        api,
+        avail: AvailabilityState.online(since: DateTime(2026)),
+      );
+      expect(api.getCount, 0);
+      expect(find.byKey(const Key('board_notice_prompt')), findsNothing);
+    });
+
+    testWidgets('on a trip: no fetch, no sheet', (t) async {
+      final api = _FakeApi([_body()]);
+      await press(
+        t,
+        api,
+        trip: const TripSessionState(
+          trip: TripModel(id: 7, status: TripStatus.accepted),
+          status: TripStatus.accepted,
+        ),
+      );
+      expect(api.getCount, 0);
+      expect(find.byKey(const Key('board_notice_prompt')), findsNothing);
+    });
+
+    testWidgets('an offer up while fetching: checked, but no sheet', (t) async {
+      final api = _FakeApi([_body()]);
+      var offer = false;
+      api.gate = Completer();
+      await t.pumpWidget(
+        ProviderScope(
+          overrides: [
+            boardNoticeApiProvider.overrideWithValue(api),
+            availabilityNotifierProvider.overrideWith(
+              () => _FakeAvailability(const AvailabilityState.offline()),
+            ),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Consumer(
+              builder: (c, ref, _) => TextButton(
+                key: const Key('go'),
+                onPressed: () =>
+                    maybeShowBoardNoticePrompt(c, ref, busy: () => offer),
+                child: const Text('go'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.byKey(const Key('go')));
+      await t.pump();
+      offer = true;
+      api.gate!.complete();
+      await t.pumpAndSettle();
+      expect(api.getCount, 1);
+      expect(find.byKey(const Key('board_notice_prompt')), findsNothing);
+    });
+  });
+}
+
+class _FakeAvailability extends AvailabilityNotifier {
+  _FakeAvailability(this.s);
+  final AvailabilityState s;
+  @override
+  AvailabilityState build() => s;
+}
+
+class _FakeTrip extends TripSessionNotifier {
+  _FakeTrip(this.s);
+  final TripSessionState s;
+  @override
+  TripSessionState build() => s;
 }

@@ -7,7 +7,9 @@ import '../../ui/sg_load_state.dart';
 import '../../ui/sg_text.dart';
 import '../../ui/sg_tokens.dart';
 import '../../ui/sg_widgets.dart';
+import '../dashboard/presentation/providers/dashboard_providers.dart';
 import '../requirements/requirements_api.dart' show requirementsProvider;
+import '../trip/presentation/providers/trip_providers.dart';
 import 'board_notice_api.dart';
 
 /// `/onboarding/board-notice`: the Welfare Board notice, in the app language, with one accept
@@ -260,11 +262,29 @@ class BoardNoticeTile extends StatelessWidget {
 
 /// Existing drivers: once per app start, when the server says the notice is pending, a sheet
 /// with Read and Later. Never blocks; failures are silent (the Personal step still has it).
+///
+/// One successful check per app start (pending or not). It never covers the driver's live
+/// work: nothing is fetched or shown while online, on a trip, or while [busy] says an offer is
+/// up, and that is checked again after the fetch before the sheet opens.
 Future<void> maybeShowBoardNoticePrompt(
   BuildContext context,
-  WidgetRef ref,
-) async {
-  if (ref.read(boardNoticePromptShownProvider)) return;
+  WidgetRef ref, {
+  bool Function()? busy,
+}) async {
+  bool blocked() {
+    final trip = ref.read(tripSessionNotifierProvider);
+    final a = ref.read(availabilityNotifierProvider);
+    final offline =
+        a is AvailabilityStateOffline ||
+        a is AvailabilityStateBlocked ||
+        a is AvailabilityStateError;
+    return !offline ||
+        trip.isActive ||
+        trip.connecting ||
+        (busy?.call() ?? false);
+  }
+
+  if (ref.read(boardNoticePromptShownProvider) || blocked()) return;
   final lang = Localizations.localeOf(context).languageCode;
   BoardNotice n;
   try {
@@ -272,8 +292,9 @@ Future<void> maybeShowBoardNoticePrompt(
   } catch (_) {
     return;
   }
-  if (!context.mounted || !n.required || !n.pending) return;
+  if (!context.mounted) return;
   ref.read(boardNoticePromptShownProvider.notifier).mark();
+  if (!n.required || !n.pending || blocked()) return;
   final l = sgL10n(context);
   final read = await showModalBottomSheet<bool>(
     context: context,

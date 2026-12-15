@@ -94,7 +94,11 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
         earnings.refresh();
       }
 
-      maybeShowBoardNoticePrompt(context, ref);
+      maybeShowBoardNoticePrompt(
+        context,
+        ref,
+        busy: () => !mounted || _showingRideModal,
+      );
       _subscribeToRideRequests();
       _checkForActiveTrip();
     });
