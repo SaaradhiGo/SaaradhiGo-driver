@@ -2289,5 +2289,21 @@
   "boardNoticeRead": "सूचना पढ़ें",
   "@boardNoticeRead": {"description": "needs native review"},
   "boardNoticeLater": "बाद में",
-  "@boardNoticeLater": {"description": "needs native review"}
+  "@boardNoticeLater": {"description": "needs native review"},
+  "bgLocTitle": "बैकग्राउंड में लोकेशन",
+  "@bgLocTitle": {"description": "needs native review"},
+  "bgLocWhat": "ऐप बंद होने या स्क्रीन पर न होने पर भी SaaradhiGo Driver आपकी लोकेशन एकत्र करता है।",
+  "@bgLocWhat": {"description": "needs native review"},
+  "bgLocWhy": "इसका उपयोग आपको पास की राइड रिक्वेस्ट भेजने और डिस्पैच व ट्रिप की सुरक्षा के लिए राइडर के साथ आपकी लाइव लोकेशन साझा करने में होता है।",
+  "@bgLocWhy": {"description": "needs native review"},
+  "bgLocWhen": "केवल तब, जब आप ऑनलाइन हों। ऑफ़लाइन होते ही संग्रह बंद हो जाता है।",
+  "@bgLocWhen": {"description": "needs native review"},
+  "bgLocNoAds": "आपकी लोकेशन का उपयोग कभी विज्ञापन के लिए नहीं होता और इसे कभी बेचा नहीं जाता।",
+  "@bgLocNoAds": {"description": "needs native review"},
+  "bgLocAccept": "स्वीकार करें",
+  "@bgLocAccept": {"description": "needs native review"},
+  "bgLocNotNow": "अभी नहीं",
+  "@bgLocNotNow": {"description": "needs native review"},
+  "bgLocNext": "अगली स्क्रीन पर “हमेशा अनुमति दें” चुनें।",
+  "@bgLocNext": {"description": "needs native review"}
 }
