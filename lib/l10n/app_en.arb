@@ -2313,5 +2313,29 @@
         "type": "String"
       }
     }
-  }
+  },
+  "boardNoticeTitle": "Welfare Board notice",
+  "@boardNoticeTitle": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticeTranslationPending": "A translation in your language is coming. Until then, this notice is in English.",
+  "@boardNoticeTranslationPending": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticeLoadFailed": "We couldn't load the notice.",
+  "@boardNoticeLoadFailed": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticeRetry": "Try again",
+  "@boardNoticeRetry": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticeSaveFailed": "We could not save that. Try again.",
+  "@boardNoticeSaveFailed": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticeUpdated": "This notice has changed. Please read the new version.",
+  "@boardNoticeUpdated": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticeAccepted": "You have accepted this notice.",
+  "@boardNoticeAccepted": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticeTileHint": "How your details are shared with the Board",
+  "@boardNoticeTileHint": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticePromptTitle": "A notice about your details",
+  "@boardNoticePromptTitle": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticePromptBody": "Please read how your details are shared with the Telangana Gig Workers Welfare Board. You can keep driving meanwhile.",
+  "@boardNoticePromptBody": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticeRead": "Read notice",
+  "@boardNoticeRead": {"description": "Welfare Board notice (14 Dec)"},
+  "boardNoticeLater": "Later",
+  "@boardNoticeLater": {"description": "Welfare Board notice (14 Dec)"}
 }

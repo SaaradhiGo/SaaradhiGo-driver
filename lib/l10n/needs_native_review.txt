@@ -1279,3 +1279,54 @@ shiftCarFromFleet
   en: Your car comes from {fleet}. To use your own car, ask {fleet} to end your engagement first.
   te: మీ కారు {fleet} నుండి వచ్చింది. మీ సొంత కారు వాడాలంటే, ముందుగా మీ ఎంగేజ్‌మెంట్ ముగించమని {fleet}ని అడగండి.
   hi: आपकी गाड़ी {fleet} से आती है। अपनी गाड़ी चलाने के लिए पहले {fleet} से अपना जुड़ाव खत्म करने को कहें।
+
+# Welfare Board notice (14 Dec): UI strings only; the notice text itself comes from the backend.
+
+boardNoticeTitle
+  en: Welfare Board notice
+  te: వెల్ఫేర్ బోర్డ్ నోటీసు
+  hi: वेलफेयर बोर्ड सूचना
+boardNoticeTranslationPending
+  en: A translation in your language is coming. Until then, this notice is in English.
+  te: మీ భాషలో అనువాదం త్వరలో వస్తుంది. అప్పటివరకు ఈ నోటీసు ఇంగ్లీషులో ఉంటుంది.
+  hi: आपकी भाषा में अनुवाद जल्द आ रहा है। तब तक यह सूचना अंग्रेज़ी में है।
+boardNoticeLoadFailed
+  en: We couldn't load the notice.
+  te: నోటీసును లోడ్ చేయలేకపోయాము.
+  hi: हम सूचना लोड नहीं कर सके।
+boardNoticeRetry
+  en: Try again
+  te: మళ్ళీ ప్రయత్నించండి
+  hi: फिर कोशिश करें
+boardNoticeSaveFailed
+  en: We could not save that. Try again.
+  te: దాన్ని సేవ్ చేయలేకపోయాము. మళ్ళీ ప్రయత్నించండి.
+  hi: हम इसे सहेज नहीं सके। फिर कोशिश करें।
+boardNoticeUpdated
+  en: This notice has changed. Please read the new version.
+  te: ఈ నోటీసు మారింది. దయచేసి కొత్త వెర్షన్ చదవండి.
+  hi: यह सूचना बदल गई है। कृपया नया संस्करण पढ़ें।
+boardNoticeAccepted
+  en: You have accepted this notice.
+  te: మీరు ఈ నోటీసును అంగీకరించారు.
+  hi: आपने यह सूचना स्वीकार कर ली है।
+boardNoticeTileHint
+  en: How your details are shared with the Board
+  te: మీ వివరాలు బోర్డ్‌తో ఎలా పంచుకుంటారు
+  hi: आपकी जानकारी बोर्ड के साथ कैसे साझा होती है
+boardNoticePromptTitle
+  en: A notice about your details
+  te: మీ వివరాల గురించి నోటీసు
+  hi: आपकी जानकारी के बारे में सूचना
+boardNoticePromptBody
+  en: Please read how your details are shared with the Telangana Gig Workers Welfare Board. You can keep driving meanwhile.
+  te: మీ వివరాలు తెలంగాణ గిగ్ వర్కర్స్ వెల్ఫేర్ బోర్డ్‌తో ఎలా పంచుకుంటారో దయచేసి చదవండి. ఈలోగా మీరు డ్రైవింగ్ కొనసాగించవచ్చు.
+  hi: कृपया पढ़ें कि आपकी जानकारी तेलंगाना गिग वर्कर्स वेलफेयर बोर्ड के साथ कैसे साझा होती है। इस बीच आप गाड़ी चलाते रह सकते हैं।
+boardNoticeRead
+  en: Read notice
+  te: నోటీసు చదవండి
+  hi: सूचना पढ़ें
+boardNoticeLater
+  en: Later
+  te: తర్వాత
+  hi: बाद में

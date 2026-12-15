@@ -19,6 +19,7 @@ import '../../../ui/sg_text.dart';
 import '../../../ui/sg_tokens.dart';
 import '../../../ui/sg_widgets.dart';
 import '../../earnings/presentation/earnings_display.dart';
+import '../../board_notice/board_notice_screen.dart';
 import '../../fleet/fleet_api.dart';
 import '../../fleet/shift_card.dart';
 import '../../earnings/presentation/providers/earnings_providers.dart';
@@ -93,6 +94,11 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
         earnings.refresh();
       }
 
+      maybeShowBoardNoticePrompt(
+        context,
+        ref,
+        busy: () => !mounted || _showingRideModal,
+      );
       _subscribeToRideRequests();
       _checkForActiveTrip();
     });
