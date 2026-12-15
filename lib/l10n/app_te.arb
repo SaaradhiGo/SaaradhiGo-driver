@@ -2289,5 +2289,21 @@
   "boardNoticeRead": "నోటీసు చదవండి",
   "@boardNoticeRead": {"description": "needs native review"},
   "boardNoticeLater": "తర్వాత",
-  "@boardNoticeLater": {"description": "needs native review"}
+  "@boardNoticeLater": {"description": "needs native review"},
+  "bgLocTitle": "నేపథ్యంలో లొకేషన్",
+  "@bgLocTitle": {"description": "needs native review"},
+  "bgLocWhat": "యాప్ మూసివేసినా లేదా స్క్రీన్‌పై లేకపోయినా SaaradhiGo Driver మీ లొకేషన్‌ను సేకరిస్తుంది.",
+  "@bgLocWhat": {"description": "needs native review"},
+  "bgLocWhy": "సమీపంలోని రైడ్ అభ్యర్థనలు పంపడానికి, డిస్పాచ్ మరియు ట్రిప్ భద్రత కోసం మీ ప్రత్యక్ష స్థానాన్ని రైడర్‌తో పంచుకోవడానికి ఇది ఉపయోగిస్తారు.",
+  "@bgLocWhy": {"description": "needs native review"},
+  "bgLocWhen": "మీరు ఆన్‌లైన్‌లో ఉన్నప్పుడు మాత్రమే. ఆఫ్‌లైన్‌కు వెళ్లగానే సేకరణ ఆగిపోతుంది.",
+  "@bgLocWhen": {"description": "needs native review"},
+  "bgLocNoAds": "మీ లొకేషన్ ప్రకటనల కోసం ఎప్పుడూ ఉపయోగించబడదు, ఎప్పుడూ అమ్మబడదు.",
+  "@bgLocNoAds": {"description": "needs native review"},
+  "bgLocAccept": "అంగీకరిస్తున్నాను",
+  "@bgLocAccept": {"description": "needs native review"},
+  "bgLocNotNow": "ఇప్పుడు కాదు",
+  "@bgLocNotNow": {"description": "needs native review"},
+  "bgLocNext": "తర్వాతి స్క్రీన్‌లో “ఎల్లప్పుడూ అనుమతించు” ఎంచుకోండి.",
+  "@bgLocNext": {"description": "needs native review"}
 }

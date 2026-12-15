@@ -2337,5 +2337,21 @@
   "boardNoticeRead": "Read notice",
   "@boardNoticeRead": {"description": "Welfare Board notice (14 Dec)"},
   "boardNoticeLater": "Later",
-  "@boardNoticeLater": {"description": "Welfare Board notice (14 Dec)"}
+  "@boardNoticeLater": {"description": "Welfare Board notice (14 Dec)"},
+  "bgLocTitle": "Location in the background",
+  "@bgLocTitle": {"description": "Background location disclosure (15 Dec)"},
+  "bgLocWhat": "SaaradhiGo Driver collects your location, including when the app is closed or not on screen.",
+  "@bgLocWhat": {"description": "Background location disclosure (15 Dec)"},
+  "bgLocWhy": "It is used to send you nearby ride requests, and to share your live position with the rider, for dispatch and trip safety.",
+  "@bgLocWhy": {"description": "Background location disclosure (15 Dec)"},
+  "bgLocWhen": "Only while you are online. When you go offline, collection stops.",
+  "@bgLocWhen": {"description": "Background location disclosure (15 Dec)"},
+  "bgLocNoAds": "Your location is never used for advertising and is never sold.",
+  "@bgLocNoAds": {"description": "Background location disclosure (15 Dec)"},
+  "bgLocAccept": "Accept",
+  "@bgLocAccept": {"description": "Background location disclosure (15 Dec)"},
+  "bgLocNotNow": "Not now",
+  "@bgLocNotNow": {"description": "Background location disclosure (15 Dec)"},
+  "bgLocNext": "On the next screen, choose “Allow all the time”.",
+  "@bgLocNext": {"description": "Background location disclosure (15 Dec)"}
 }
