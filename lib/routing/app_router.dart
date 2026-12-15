@@ -52,6 +52,12 @@ import 'page_not_found_screen.dart';
 
 enum AppRoute { splash, login, otp, home, ride }
 
+/// Onboarding pages an approved driver may still open: one setup step from
+/// Profile > Edit, and the Telangana Board notice (the Home prompt and the
+/// Profile row both push it). Every other onboarding page sends them Home.
+bool isOnboardingPageForApprovedDriver(String path) =>
+    path.startsWith('/onboarding/step/') || path == '/onboarding/board-notice';
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/splash',
@@ -149,8 +155,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             if (profile.approved || profile.dispatchEligible) {
               // 13 Nov: Profile > Edit opens one setup step (/onboarding/step/<key>) for an
               // approved driver too; only the rest of the wizard sends them home.
-              final editingAStep = state.uri.path.startsWith(
-                '/onboarding/step/',
+              final editingAStep = isOnboardingPageForApprovedDriver(
+                state.uri.path,
               );
               return (isGoingToLogin ||
                       isGoingToSplash ||
