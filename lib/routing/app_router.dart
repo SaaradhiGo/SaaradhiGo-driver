@@ -1,3 +1,5 @@
+import '../features/board_notice/board_notice_screen.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -302,6 +304,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/paused',
         builder: (context, state) => const PausedScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding/board-notice',
+        builder: (context, state) => const BoardNoticeScreen(),
       ),
       GoRoute(
         path: '/onboarding/step/:key',

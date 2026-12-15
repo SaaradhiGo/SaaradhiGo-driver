@@ -2265,5 +2265,29 @@
         "type": "String"
       }
     }
-  }
+  },
+  "boardNoticeTitle": "వెల్ఫేర్ బోర్డ్ నోటీసు",
+  "@boardNoticeTitle": {"description": "needs native review"},
+  "boardNoticeTranslationPending": "మీ భాషలో అనువాదం త్వరలో వస్తుంది. అప్పటివరకు ఈ నోటీసు ఇంగ్లీషులో ఉంటుంది.",
+  "@boardNoticeTranslationPending": {"description": "needs native review"},
+  "boardNoticeLoadFailed": "నోటీసును లోడ్ చేయలేకపోయాము.",
+  "@boardNoticeLoadFailed": {"description": "needs native review"},
+  "boardNoticeRetry": "మళ్ళీ ప్రయత్నించండి",
+  "@boardNoticeRetry": {"description": "needs native review"},
+  "boardNoticeSaveFailed": "దాన్ని సేవ్ చేయలేకపోయాము. మళ్ళీ ప్రయత్నించండి.",
+  "@boardNoticeSaveFailed": {"description": "needs native review"},
+  "boardNoticeUpdated": "ఈ నోటీసు మారింది. దయచేసి కొత్త వెర్షన్ చదవండి.",
+  "@boardNoticeUpdated": {"description": "needs native review"},
+  "boardNoticeAccepted": "మీరు ఈ నోటీసును అంగీకరించారు.",
+  "@boardNoticeAccepted": {"description": "needs native review"},
+  "boardNoticeTileHint": "మీ వివరాలు బోర్డ్‌తో ఎలా పంచుకుంటారు",
+  "@boardNoticeTileHint": {"description": "needs native review"},
+  "boardNoticePromptTitle": "మీ వివరాల గురించి నోటీసు",
+  "@boardNoticePromptTitle": {"description": "needs native review"},
+  "boardNoticePromptBody": "మీ వివరాలు తెలంగాణ గిగ్ వర్కర్స్ వెల్ఫేర్ బోర్డ్‌తో ఎలా పంచుకుంటారో దయచేసి చదవండి. ఈలోగా మీరు డ్రైవింగ్ కొనసాగించవచ్చు.",
+  "@boardNoticePromptBody": {"description": "needs native review"},
+  "boardNoticeRead": "నోటీసు చదవండి",
+  "@boardNoticeRead": {"description": "needs native review"},
+  "boardNoticeLater": "తర్వాత",
+  "@boardNoticeLater": {"description": "needs native review"}
 }

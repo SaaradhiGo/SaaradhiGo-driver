@@ -2265,5 +2265,29 @@
         "type": "String"
       }
     }
-  }
+  },
+  "boardNoticeTitle": "वेलफेयर बोर्ड सूचना",
+  "@boardNoticeTitle": {"description": "needs native review"},
+  "boardNoticeTranslationPending": "आपकी भाषा में अनुवाद जल्द आ रहा है। तब तक यह सूचना अंग्रेज़ी में है।",
+  "@boardNoticeTranslationPending": {"description": "needs native review"},
+  "boardNoticeLoadFailed": "हम सूचना लोड नहीं कर सके।",
+  "@boardNoticeLoadFailed": {"description": "needs native review"},
+  "boardNoticeRetry": "फिर कोशिश करें",
+  "@boardNoticeRetry": {"description": "needs native review"},
+  "boardNoticeSaveFailed": "हम इसे सहेज नहीं सके। फिर कोशिश करें।",
+  "@boardNoticeSaveFailed": {"description": "needs native review"},
+  "boardNoticeUpdated": "यह सूचना बदल गई है। कृपया नया संस्करण पढ़ें।",
+  "@boardNoticeUpdated": {"description": "needs native review"},
+  "boardNoticeAccepted": "आपने यह सूचना स्वीकार कर ली है।",
+  "@boardNoticeAccepted": {"description": "needs native review"},
+  "boardNoticeTileHint": "आपकी जानकारी बोर्ड के साथ कैसे साझा होती है",
+  "@boardNoticeTileHint": {"description": "needs native review"},
+  "boardNoticePromptTitle": "आपकी जानकारी के बारे में सूचना",
+  "@boardNoticePromptTitle": {"description": "needs native review"},
+  "boardNoticePromptBody": "कृपया पढ़ें कि आपकी जानकारी तेलंगाना गिग वर्कर्स वेलफेयर बोर्ड के साथ कैसे साझा होती है। इस बीच आप गाड़ी चलाते रह सकते हैं।",
+  "@boardNoticePromptBody": {"description": "needs native review"},
+  "boardNoticeRead": "सूचना पढ़ें",
+  "@boardNoticeRead": {"description": "needs native review"},
+  "boardNoticeLater": "बाद में",
+  "@boardNoticeLater": {"description": "needs native review"}
 }

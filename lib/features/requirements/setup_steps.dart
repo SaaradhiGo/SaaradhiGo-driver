@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../board_notice/board_notice_screen.dart';
 import '../../ui/sg_text.dart';
 import '../../ui/sg_tokens.dart';
 import '../../ui/sg_widgets.dart';
@@ -447,6 +448,13 @@ class _SetupStepScreenState extends ConsumerState<SetupStepScreen> {
                       if (files.isNotEmpty && form != null)
                         const SizedBox(height: SgSpace.s3),
                       ?form,
+                      if (r.asks('gig_board_notice') &&
+                          step.items.contains('gig_board_notice')) ...[
+                        const SizedBox(height: SgSpace.s3),
+                        BoardNoticeTile(
+                          done: r.item('gig_board_notice')?.isDone == true,
+                        ),
+                      ],
                     ],
                   ),
                 ),
