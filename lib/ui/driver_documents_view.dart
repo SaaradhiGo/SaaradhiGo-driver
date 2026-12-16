@@ -6,6 +6,7 @@ library;
 import 'package:flutter/material.dart';
 
 import 'driver_f_logic.dart';
+import 'sg_format.dart';
 import 'sg_l10n.dart';
 import 'sg_text.dart';
 import 'sg_tokens.dart';
@@ -123,7 +124,9 @@ class DriverDocumentsView extends StatelessWidget {
           _NoticeCard(
             key: const Key('docs_payout_missing'),
             title: l.docsPayoutTitle,
-            body: l.earnPayoutMissing,
+            body: sgIsUsTrip(null)
+                ? l.earnPayoutMissingUs
+                : l.earnPayoutMissing,
             actionLabel: l.earnAddPayout,
             onAction: onAddPayout,
           ),

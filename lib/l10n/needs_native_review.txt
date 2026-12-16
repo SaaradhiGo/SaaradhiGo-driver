@@ -1364,3 +1364,7 @@ bgLocNext
   en: On the next screen, choose “Allow all the time”.
   te: తర్వాతి స్క్రీన్‌లో “ఎల్లప్పుడూ అనుమతించు” ఎంచుకోండి.
   hi: अगली स्क्रीन पर “हमेशा अनुमति दें” चुनें।
+earnPayoutMissingUs
+  en: Add your bank account to withdraw.
+  te: విత్‌డ్రా చేయడానికి మీ బ్యాంక్ ఖాతా జోడించండి.
+  hi: निकालने के लिए अपना बैंक खाता जोड़ें।
