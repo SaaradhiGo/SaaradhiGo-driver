@@ -3,14 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:saaradhigo_driver/core/market/market_config.dart';
 import 'package:saaradhigo_driver/core/market/market_config_store.dart';
-import 'package:saaradhigo_driver/core/market/market_config.dart';
-import 'package:saaradhigo_driver/core/market/market_config_store.dart';
 import 'package:saaradhigo_driver/domain/models/trip_model.dart';
 import 'package:saaradhigo_driver/features/trip_history/presentation/widgets/trip_history_card.dart';
 import 'package:saaradhigo_driver/ui/driver_trip_views.dart';
 import 'package:saaradhigo_driver/ui/sg_format.dart';
-
-import '../support/app_config_fixtures.dart';
 
 import '../support/app_config_fixtures.dart';
 
@@ -100,16 +96,6 @@ void main() {
     addTearDown(
       () => MarketConfigStore.instance.debugSet(MarketConfig.builtIn),
     );
-    expect(sgShortDate(d), '10/31');
-  });
-
-  test('the spoken chart date follows the market', () {
-    final d = DateTime(2026, 10, 31);
-    expect(sgShortDate(d), '31/10');
-    MarketConfigStore.instance.debugSet(MarketConfig.fromData(
-        (usBody()['data'] as Map).cast<String, dynamic>()));
-    addTearDown(
-        () => MarketConfigStore.instance.debugSet(MarketConfig.builtIn));
     expect(sgShortDate(d), '10/31');
   });
 }
