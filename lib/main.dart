@@ -198,7 +198,10 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
   }
 
   static Widget _withEnvironmentBanner(Widget child) {
-    if (EnvironmentConfig.environmentLabel != 'non-production') return child;
+    if (EnvironmentConfig.environmentLabel != 'non-production' ||
+        EnvironmentConfig.hideEnvironmentBanner) {
+      return child;
+    }
     return Banner(
       message: 'QA',
       location: BannerLocation.topEnd,

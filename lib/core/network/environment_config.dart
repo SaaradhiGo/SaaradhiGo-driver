@@ -96,6 +96,16 @@ class EnvironmentConfig {
     'ALLOW_NON_PRODUCTION_HOST',
   );
 
+  /// Hides the QA corner banner on a build that still talks to QA.
+  ///
+  /// Only for the CI "store screenshots" dispatch, so Play Store listing
+  /// screenshots can be taken against QA data without the banner. It changes
+  /// nothing but the banner: the host, [environmentLabel] and every guard are
+  /// untouched, and a store release build never passes it.
+  static const bool hideEnvironmentBanner = bool.fromEnvironment(
+    'HIDE_ENV_BADGE',
+  );
+
   /// Load a local `.env` if the developer has one. Never throws.
   ///
   /// `.env` is no longer a declared asset, so on a device this simply finds
