@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'driver_f_logic.dart';
 import 'driver_home_view.dart';
+import 'sg_format.dart';
 import 'sg_l10n.dart';
 import 'sg_text.dart';
 import 'sg_tokens.dart';
@@ -207,7 +208,7 @@ class EarningsWeekChart extends StatelessWidget {
                   Expanded(
                     child: Semantics(
                       label:
-                          '${days[i].date.day}/${days[i].date.month}: '
+                          '${sgShortDate(days[i].date)}: '
                           '${money(days[i].net)}',
                       excludeSemantics: true,
                       child: Column(
@@ -302,7 +303,7 @@ class WithdrawPanel extends StatelessWidget {
           if (payoutMissing) ...[
             const SizedBox(height: SgSpace.s2),
             Text(
-              l.earnPayoutMissing,
+              sgIsUsTrip(null) ? l.earnPayoutMissingUs : l.earnPayoutMissing,
               key: const Key('earnings_payout_missing'),
               style: SgText.body.copyWith(color: SgColors.danger),
             ),

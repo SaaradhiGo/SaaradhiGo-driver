@@ -280,6 +280,10 @@
   "@earnPayoutMissing": {
     "description": "needs native review"
   },
+  "earnPayoutMissingUs": "విత్‌డ్రా చేయడానికి మీ బ్యాంక్ ఖాతా జోడించండి.",
+  "@earnPayoutMissingUs": {
+    "description": "needs native review"
+  },
   "earnAddPayout": "పేఅవుట్ వివరాలు జోడించండి",
   "@earnAddPayout": {
     "description": "needs native review"

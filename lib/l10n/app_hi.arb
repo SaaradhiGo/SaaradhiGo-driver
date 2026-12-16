@@ -280,6 +280,10 @@
   "@earnPayoutMissing": {
     "description": "needs native review"
   },
+  "earnPayoutMissingUs": "निकालने के लिए अपना बैंक खाता जोड़ें।",
+  "@earnPayoutMissingUs": {
+    "description": "needs native review"
+  },
   "earnAddPayout": "भुगतान विवरण जोड़ें",
   "@earnAddPayout": {
     "description": "needs native review"

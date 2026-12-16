@@ -349,6 +349,10 @@
   "@earnPayoutMissing": {
     "description": "Why Withdraw is blocked"
   },
+  "earnPayoutMissingUs": "Add your bank account to withdraw.",
+  "@earnPayoutMissingUs": {
+    "description": "Why Withdraw is blocked, US drivers (bank only, no UPI)"
+  },
   "earnAddPayout": "Add payout details",
   "@earnAddPayout": {
     "description": "Opens the bank details step"

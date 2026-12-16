@@ -2,10 +2,13 @@
 // and documents views.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:saaradhigo_driver/core/market/market_config.dart';
+import 'package:saaradhigo_driver/core/market/market_config_store.dart';
 import 'package:saaradhigo_driver/ui/driver_documents_view.dart';
 import 'package:saaradhigo_driver/ui/driver_earnings_view.dart';
 import 'package:saaradhigo_driver/ui/driver_f_logic.dart';
 
+import '../support/app_config_fixtures.dart';
 import '../support/driver_ui_fixtures.dart';
 
 void main() {
@@ -165,6 +168,36 @@ void main() {
       await tester.tap(find.byKey(const Key('earnings_withdraw')));
       expect(withdrew, 0);
       expect(find.text('Add payout details'), findsOneWidget);
+    });
+
+    testWidgets('a US driver is never told about UPI, and the chart reads month/day',
+        (tester) async {
+      MarketConfigStore.instance.debugSet(MarketConfig.fromData(
+        (usBody()['data'] as Map).cast<String, dynamic>()));
+      addTearDown(
+          () => MarketConfigStore.instance.debugSet(MarketConfig.builtIn));
+      setPhoneSurface(tester);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(sgApp(ListView(children: [
+        EarningsWeekChart(
+          days: parseDailyEarnings(sampleDailyBody)!,
+          money: (v) => 'USD ${v.round()}',
+        ),
+        WithdrawPanel(
+            balance: 'USD 12',
+            canWithdraw: true,
+            payoutMissing: true,
+            onWithdraw: () {},
+            onAddPayout: () {}),
+      ])));
+      expect(find.text('Add your bank account to withdraw.'), findsOneWidget);
+      expect(find.textContaining('UPI'), findsNothing);
+      // 31 Oct is "10/31", never "31/10".
+      expect(
+          find.byWidgetPredicate((w) =>
+              w is Semantics &&
+              (w.properties.label ?? '').startsWith('10/31: ')),
+          findsOneWidget);
     });
   });
 }

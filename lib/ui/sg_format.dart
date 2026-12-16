@@ -82,6 +82,10 @@ bool sgIsUsTrip(String? currency) {
   return c == 'USD';
 }
 
+/// "8/11" in India, "11/8" in the US market: the spoken day label of a chart bar.
+String sgShortDate(DateTime d) =>
+    sgIsUsTrip(null) ? '${d.month}/${d.day}' : '${d.day}/${d.month}';
+
 /// One distance for every trip screen: "7.6 mi" for a US trip, "12.3 km" else.
 String sgDistance(double km, {String? currency}) => sgIsUsTrip(currency)
     ? '${(km * 0.621371).toStringAsFixed(1)} mi'
