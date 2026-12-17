@@ -1,4 +1,12 @@
+import '../../../../core/network/environment_config.dart';
 import '../../../../l10n/app_localizations.dart';
+
+/// Store-screenshot builds (HIDE_ENV_BADGE) leave out the "payouts start once we
+/// activate your payout account" note; normal builds always show it.
+bool payoutActivationNoteHidden(
+  Map<String, dynamic>? s, {
+  bool hide = EnvironmentConfig.hideEnvironmentBanner,
+}) => hide && s?['step'] == 'activation';
 
 /// 2 Dec review: the one payout step still missing, in the driver's language,
 /// from the server's `payout_method.setup` (backend payout_setup.py).

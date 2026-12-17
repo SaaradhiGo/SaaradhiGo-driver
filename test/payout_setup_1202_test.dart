@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:saaradhigo_driver/features/earnings/presentation/providers/payout_plan.dart';
 import 'package:saaradhigo_driver/features/earnings/presentation/widgets/payout_plan_line.dart';
+import 'package:saaradhigo_driver/features/earnings/presentation/widgets/payout_step.dart';
 import 'package:saaradhigo_driver/core/utils/date_range_utils.dart';
 import 'package:saaradhigo_driver/features/requirements/requirements_api.dart';
 import 'package:saaradhigo_driver/ui/sg_format.dart';
@@ -24,6 +25,7 @@ Future<void> _pump(
   WidgetTester tester, {
   required bool? ready,
   Map<String, dynamic>? setup,
+  bool hideActivationNote = false,
 }) async {
   setPhoneSurface(tester);
   await tester.pumpWidget(
@@ -33,7 +35,14 @@ Future<void> _pump(
         payoutSetupProvider.overrideWith((ref) => setup),
         payoutPlanProvider.overrideWith((ref) async => _plan),
       ],
-      child: sgApp(const Scaffold(body: PayoutPlanLine(available: 186))),
+      child: sgApp(
+        Scaffold(
+          body: PayoutPlanLine(
+            available: 186,
+            hideActivationNote: hideActivationNote,
+          ),
+        ),
+      ),
     ),
   );
   await tester.pump();
@@ -76,6 +85,27 @@ void main() {
     );
     expect(find.byKey(const Key('earn_setup_payouts')), findsNothing);
     expect(find.byKey(const Key('earn_next_payout')), findsNothing);
+  });
+
+  testWidgets('store-screenshot build: the activation note is hidden', (
+    t,
+  ) async {
+    await _pump(
+      t,
+      ready: false,
+      setup: {'step': 'activation', 'method': 'UPI ••orpay', 'action': null},
+      hideActivationNote: true,
+    );
+    expect(find.byKey(const Key('earn_payout_step')), findsNothing);
+    expect(find.textContaining('payouts start once'), findsNothing);
+  });
+
+  test('the note is hidden only for the activation step in those builds', () {
+    final activation = {'step': 'activation'};
+    expect(payoutActivationNoteHidden(activation, hide: true), isTrue);
+    expect(payoutActivationNoteHidden(activation, hide: false), isFalse);
+    expect(payoutActivationNoteHidden({'step': 'fix'}, hide: true), isFalse);
+    expect(payoutActivationNoteHidden(null, hide: true), isFalse);
   });
 
   testWidgets('2 Dec review: a failed check asks for a fix', (t) async {

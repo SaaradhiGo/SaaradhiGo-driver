@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/network/environment_config.dart';
 import '../../../../ui/sg_format.dart';
 import '../../../../ui/sg_l10n.dart';
 import '../../../../ui/sg_text.dart';
@@ -16,9 +17,16 @@ import 'payout_step.dart';
 /// Hidden entirely when the balance call fails. Until payouts are set up
 /// (2 Dec review) neither shows: one "Set up payouts" button instead.
 class PayoutPlanLine extends ConsumerWidget {
-  const PayoutPlanLine({super.key, required this.available});
+  const PayoutPlanLine({
+    super.key,
+    required this.available,
+    this.hideActivationNote = EnvironmentConfig.hideEnvironmentBanner,
+  });
 
   final double? available;
+
+  /// Store-screenshot builds only; see [payoutActivationNoteHidden].
+  final bool hideActivationNote;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,6 +34,9 @@ class PayoutPlanLine extends ConsumerWidget {
     if (ref.watch(payoutReadyProvider) == false) {
       // 2 Dec review: only the step still missing; a button only when the driver can act.
       final setup = ref.watch(payoutSetupProvider);
+      if (payoutActivationNoteHidden(setup, hide: hideActivationNote)) {
+        return const SizedBox.shrink();
+      }
       final line = payoutStepLine(l, setup);
       final action = setup == null
           ? l.reqStripeSetup

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/network/environment_config.dart';
 import '../../../../ui/driver_home_view.dart';
 import '../../../../ui/sg_l10n.dart';
 import '../../../earnings/presentation/widgets/payout_step.dart';
@@ -11,7 +12,14 @@ import '../../../requirements/requirements_api.dart';
 /// payout setup). Shown only when the server says payouts are not ready; the
 /// payouts step itself picks Stripe (US) or bank/UPI (India).
 class PayoutSetupBanner extends ConsumerWidget {
-  const PayoutSetupBanner({super.key, this.onOpen});
+  const PayoutSetupBanner({
+    super.key,
+    this.onOpen,
+    this.hideActivationNote = EnvironmentConfig.hideEnvironmentBanner,
+  });
+
+  /// Store-screenshot builds only; see [payoutActivationNoteHidden].
+  final bool hideActivationNote;
 
   /// Opens the payouts step; defaults to the onboarding route.
   final VoidCallback? onOpen;
@@ -22,6 +30,9 @@ class PayoutSetupBanner extends ConsumerWidget {
     final l = sgL10n(context);
     // 2 Dec review: when there is nothing for the driver to do, say which step is missing, untappable.
     final setup = ref.watch(payoutSetupProvider);
+    if (payoutActivationNoteHidden(setup, hide: hideActivationNote)) {
+      return const SizedBox.shrink();
+    }
     if (setup != null && payoutStepAction(l, setup) == null) {
       final line = payoutStepLine(l, setup) ?? l.payNotOnYet;
       return Semantics(
