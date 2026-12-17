@@ -772,6 +772,14 @@
   "@summaryCashCollected": {
     "description": "Trip summary paid line on a cash trip"
   },
+  "summaryRiderPaysOnline": "Rider pays online",
+  "@summaryRiderPaysOnline": {
+    "description": "Trip summary line while the rider has yet to pay an online fare"
+  },
+  "summaryPaidOnline": "Paid online",
+  "@summaryPaidOnline": {
+    "description": "Trip summary paid line when the online method is unknown"
+  },
   "summaryPaidBy": "Paid by {method}",
   "@summaryPaidBy": {
     "description": "Trip summary paid line",

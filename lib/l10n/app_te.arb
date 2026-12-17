@@ -672,6 +672,14 @@
   "@summaryCashCollected": {
     "description": "needs native review"
   },
+  "summaryRiderPaysOnline": "రైడర్ ఆన్‌లైన్‌లో చెల్లిస్తారు",
+  "@summaryRiderPaysOnline": {
+    "description": "needs native review"
+  },
+  "summaryPaidOnline": "ఆన్‌లైన్‌లో చెల్లించబడింది",
+  "@summaryPaidOnline": {
+    "description": "needs native review"
+  },
   "summaryPaidBy": "{method} ద్వారా చెల్లించబడింది",
   "@summaryPaidBy": {
     "description": "needs native review"

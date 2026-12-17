@@ -672,6 +672,14 @@
   "@summaryCashCollected": {
     "description": "needs native review"
   },
+  "summaryRiderPaysOnline": "राइडर ऑनलाइन भुगतान करेंगे",
+  "@summaryRiderPaysOnline": {
+    "description": "needs native review"
+  },
+  "summaryPaidOnline": "ऑनलाइन भुगतान हुआ",
+  "@summaryPaidOnline": {
+    "description": "needs native review"
+  },
   "summaryPaidBy": "{method} से भुगतान हुआ",
   "@summaryPaidBy": {
     "description": "needs native review"

@@ -216,6 +216,7 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
             finalFare: ended.finalFare ?? state.trip?.finalFare,
             paymentMethod: ended.paymentMethod ?? state.trip?.paymentMethod,
             paymentStatus: ended.paymentStatus ?? state.trip?.paymentStatus,
+            paidWith: ended.paidWith ?? state.trip?.paidWith,
             riderPayable: ended.riderPayable ?? state.trip?.riderPayable,
             promoDiscount: ended.promoDiscount ?? state.trip?.promoDiscount,
             driverEarning: ended.driverEarning ?? state.trip?.driverEarning,
@@ -446,6 +447,10 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
     }
   }
 
+  /// The summary asks again while an online fare is still unpaid, so it says
+  /// "Paid" only once the server does.
+  Future<void> refreshCompletedTrip() => _refreshCompletedTrip(state.trip?.id);
+
   /// Reads the finished trip back and merges the money fields into the
   /// session's trip. Best effort: on any failure the summary keeps what it had.
   Future<void> _refreshCompletedTrip(int? tripId) async {
@@ -459,6 +464,7 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
           finalFare: fresh.finalFare ?? current.finalFare,
           paymentMethod: fresh.paymentMethod ?? current.paymentMethod,
           paymentStatus: fresh.paymentStatus ?? current.paymentStatus,
+          paidWith: fresh.paidWith ?? current.paidWith,
           distanceKm: fresh.distanceKm ?? current.distanceKm,
           durationMin: fresh.durationMin ?? current.durationMin,
           promoDiscount: fresh.promoDiscount,
