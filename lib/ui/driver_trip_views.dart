@@ -1219,6 +1219,7 @@ class TripCompleteView extends StatelessWidget {
     this.amountCaption,
     this.cashToCollect,
     this.paidLine,
+    this.paidLinePending = false,
     this.facts = const [],
     this.notes = const [],
     this.busy = false,
@@ -1239,6 +1240,9 @@ class TripCompleteView extends StatelessWidget {
 
   /// "Paid by UPI" once nothing is owed.
   final String? paidLine;
+
+  /// [paidLine] says the rider has yet to pay ("Rider pays online"): no tick.
+  final bool paidLinePending;
 
   /// Distance, time, payment.
   final List<(String, String)> facts;
@@ -1294,12 +1298,18 @@ class TripCompleteView extends StatelessWidget {
                           Row(
                             children: [
                               SgIcon(
-                                SgIcons.check,
+                                paidLinePending ? SgIcons.clock : SgIcons.check,
                                 size: 18,
-                                color: SgColors.pickup,
+                                color: paidLinePending
+                                    ? SgColors.inkMuted
+                                    : SgColors.pickup,
                               ),
                               const SizedBox(width: SgSpace.s2),
-                              Text(paidLine!, style: SgText.body),
+                              Text(
+                                paidLine!,
+                                key: const Key('summary_paid_line'),
+                                style: SgText.body,
+                              ),
                             ],
                           ),
                         ],

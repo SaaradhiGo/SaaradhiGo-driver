@@ -241,6 +241,9 @@ abstract class TripModel with _$TripModel {
     @JsonKey(readValue: _readFinalFare) String? finalFare,
     @JsonKey(name: 'payment_method') String? paymentMethod,
     @JsonKey(name: 'payment_status') String? paymentStatus,
+    // What an online fare was paid with ('card', 'upi', ...), once the server
+    // says it is paid; null before (backend `paid_with`, 17 Dec).
+    @JsonKey(name: 'paid_with') String? paidWith,
     @JsonKey(name: 'vehicle_type') String? vehicleType,
     String? otp,
     @JsonKey(readValue: _readDistanceKm) double? distanceKm,

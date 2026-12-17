@@ -1368,3 +1368,11 @@ earnPayoutMissingUs
   en: Add your bank account to withdraw.
   te: విత్‌డ్రా చేయడానికి మీ బ్యాంక్ ఖాతా జోడించండి.
   hi: निकालने के लिए अपना बैंक खाता जोड़ें।
+summaryRiderPaysOnline
+  en: Rider pays online
+  te: రైడర్ ఆన్‌లైన్‌లో చెల్లిస్తారు
+  hi: राइडर ऑनलाइन भुगतान करेंगे
+summaryPaidOnline
+  en: Paid online
+  te: ఆన్‌లైన్‌లో చెల్లించబడింది
+  hi: ऑनलाइन भुगतान हुआ

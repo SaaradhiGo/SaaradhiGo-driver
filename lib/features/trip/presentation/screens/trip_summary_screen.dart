@@ -1,6 +1,8 @@
 import '../../../../core/market/market_format.dart';
 import '../../../../core/market/market_config_store.dart';
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +15,41 @@ import '../../../earnings/presentation/earnings_display.dart';
 import '../providers/support_end_provider.dart';
 import '../providers/trip_providers.dart';
 import '../widgets/rate_passenger_sheet.dart';
+
+/// The summary's payment line and whether the rider has yet to pay, or null.
+///
+/// An online fare reads paid only once the server says so (`payment_status`
+/// completed), then by what it was paid with (`paid_with`). An India card trip
+/// is paid by checkout after the ride: it read "Paid by Card" before (17 Dec).
+(String, bool)? summaryPaidLine(
+  TripModel trip,
+  AppLocalizations l, {
+  required bool needsCash,
+}) {
+  if (needsCash || trip.paymentStatus == 'waived') return null;
+  final method = (trip.paymentMethod ?? '').toLowerCase();
+  if (method == 'cash') return (l.summaryCashCollected, false);
+  if (trip.paymentStatus != 'completed') {
+    return (l.summaryRiderPaysOnline, true);
+  }
+  final usCard = method == 'card' && trip.currency?.toUpperCase() == 'USD';
+  final paidWith = switch ((trip.paidWith ?? '').toLowerCase()) {
+    'card' => l.payCard,
+    'upi' => l.payUpi,
+    _ when method == 'wallet' => l.payWallet,
+    // A US card held at booking is the card, whatever the gateway reports.
+    _ when usCard => l.payCard,
+    _ => null,
+  };
+  return (
+    paidWith == null ? l.summaryPaidOnline : l.summaryPaidBy(paidWith),
+    false,
+  );
+}
+
+/// How often, and how many times, the summary re-reads an unpaid online trip.
+const kSummaryPaymentPoll = Duration(seconds: 10);
+const kSummaryPaymentPolls = 60;
 
 /// State `completed` — post-drop-off confirmation and earnings. For a cash trip
 /// the driver must confirm collection (`{"action":"confirm_cash"}`) before
@@ -28,6 +65,31 @@ class TripSummaryScreen extends ConsumerStatefulWidget {
 
 class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
   bool _rated = false;
+  Timer? _paymentPoll;
+
+  @override
+  void initState() {
+    super.initState();
+    var polls = 0;
+    _paymentPoll = Timer.periodic(kSummaryPaymentPoll, (t) {
+      final current = ref.read(tripSessionNotifierProvider).trip ?? trip;
+      final online = (current.paymentMethod ?? '').toLowerCase() != 'cash';
+      if (!mounted ||
+          !online ||
+          current.paymentStatus == 'completed' ||
+          ++polls > kSummaryPaymentPolls) {
+        t.cancel();
+        return;
+      }
+      ref.read(tripSessionNotifierProvider.notifier).refreshCompletedTrip();
+    });
+  }
+
+  @override
+  void dispose() {
+    _paymentPoll?.cancel();
+    super.dispose();
+  }
 
   Future<void> _ratePassenger() async {
     final rated = await showRatePassengerSheet(
@@ -71,9 +133,9 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
     final needsCash = session.needsCashCollection;
     final endedBySupport = session.endedBySupport;
     final platformPaid = trip.paymentStatus == 'waived';
-    final cash = (trip.paymentMethod ?? '').toLowerCase() == 'cash';
     final l = sgL10n(context);
     final payment = paymentLabel(trip.paymentMethod, l);
+    final paid = summaryPaidLine(trip, l, needsCash: needsCash);
 
     return TripCompleteView(
       title: endedBySupport ? l.tripSupportEndedTitle : l.summaryTripComplete,
@@ -89,11 +151,8 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
       cashToCollect: needsCash
           ? exactMoney('$_cashAmount', currency: trip.currency)
           : null,
-      paidLine: needsCash || platformPaid
-          ? null
-          : cash
-          ? l.summaryCashCollected
-          : l.summaryPaidBy(payment),
+      paidLine: paid?.$1,
+      paidLinePending: paid?.$2 ?? false,
       facts: [
         if (trip.distanceKm != null)
           (
@@ -119,7 +178,9 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
         if (endedBySupport) _supportEarnings(),
         // 1 Dec (apps catch-up): what the driver keeps, beside what was collected;
         // the full lines (fee, tolls paid back) are on the trip's detail.
-        if (!endedBySupport && !needsCash && isPositiveAmount(trip.driverEarning))
+        if (!endedBySupport &&
+            !needsCash &&
+            isPositiveAmount(trip.driverEarning))
           TripNote(
             key: const Key('summary_you_earned'),
             text: 'You earned',
