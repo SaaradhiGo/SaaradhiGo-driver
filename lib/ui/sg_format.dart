@@ -239,7 +239,12 @@ String sgMarketDateText(String? iso, String? country) {
 String sgDocDateText(String? iso, {String? languageCode}) {
   final raw = (iso ?? '').trim();
   if (raw.isEmpty) return '';
-  final d = DateTime.tryParse(raw);
+  // The calendar date as written: "2028-10-31T00:00:00+05:30" is 31 Oct, never
+  // shifted through UTC into 30 Oct.
+  final day = raw.length >= 10 ? raw.substring(0, 10) : raw;
+  final d = RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day)
+      ? DateTime.tryParse(day)
+      : DateTime.tryParse(raw);
   if (d == null) return raw;
   return DateFormat('d MMM yyyy', languageCode ?? SgText.languageCode).format(d);
 }
