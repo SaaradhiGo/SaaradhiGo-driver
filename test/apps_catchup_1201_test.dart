@@ -24,7 +24,7 @@ void main() {
     test('sgMoney2 reads India in whole rupees; ledger lines drop empty paise', () {
       expect(sgMoney2('845.00', currency: 'INR'), '₹845');
       expect(ledgerMoney('845.00', symbol: '₹'), '₹845');
-      expect(ledgerMoney('-845.00', symbol: '₹'), '-₹845');
+      expect(ledgerMoney('-845.00', symbol: '₹'), '−₹845');
       expect(ledgerMoney('12.40', symbol: r'$'), r'$12.40');
     });
   });

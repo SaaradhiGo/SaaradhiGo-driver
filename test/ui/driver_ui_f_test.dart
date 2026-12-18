@@ -10,7 +10,7 @@ void main() {
     expect(ledgerMoney('978.60', symbol: '₹'), '₹978.60');
     expect(ledgerMoney('979.00', symbol: '₹'), '₹979');
     expect(ledgerMoney('125000', symbol: '₹'), '₹1,25,000');
-    expect(ledgerMoney('-600', symbol: '₹'), '-₹600');
+    expect(ledgerMoney('-600', symbol: '₹'), '−₹600');
     expect(ledgerMoney('1240.5', symbol: r'$'), r'$1,240.50');
     expect(ledgerMoney(null, symbol: '₹'), '₹0');
   });

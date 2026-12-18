@@ -48,14 +48,20 @@ String? sgMoney(Object? raw, {String? currency, bool whole = true}) {
   );
   final shown = asWhole ? sgRoundHalfUp(value) : value;
   // 2 Dec review: ₹0, never "-₹0" (-0.4 rounds to -0.0).
-  return f.format(shown == 0 ? 0.0 : shown);
+  return sgSignedMinus(f.format(shown == 0 ? 0.0 : shown));
 }
 
-/// "− ₹30" for an amount taken off; an amount that shows as zero carries no
-/// sign, so a fee that rounds to nothing reads "₹0", never "− ₹0".
+/// The one minus style for money: the true minus sign (U+2212) before the
+/// symbol, "−₹120" / "−$4.50". [text] with a leading ASCII hyphen gets it.
+const String sgMinusSign = '\u2212';
+String sgSignedMinus(String text) =>
+    text.startsWith('-') ? '$sgMinusSign${text.substring(1)}' : text;
+
+/// "−₹30" for an amount taken off; an amount that shows as zero carries no
+/// sign, so a fee that rounds to nothing reads "₹0", never "−₹0".
 String sgMinus(String? v) {
   if (v == null) return '';
-  return RegExp(r'[1-9]').hasMatch(v) ? '− $v' : v;
+  return RegExp(r'[1-9]').hasMatch(v) ? '$sgMinusSign$v' : v;
 }
 
 /// "Sun, 8 Nov" (with the year when it is not this year); "Sun, Nov 8" when
@@ -226,6 +232,31 @@ String sgMarketDateText(String? iso, String? country) {
   final d = DateTime.tryParse(raw);
   return d == null ? raw : sgMarketDate(d, country);
 }
+
+/// A document's expiry or issue date, "31 Oct 2028", in every market; the month
+/// name follows the app language. The text unchanged when it is not a date;
+/// empty for null.
+String sgDocDateText(String? iso, {String? languageCode}) {
+  final raw = (iso ?? '').trim();
+  if (raw.isEmpty) return '';
+  // The calendar date as written: "2028-10-31T00:00:00+05:30" is 31 Oct, never
+  // shifted through UTC into 30 Oct.
+  final day = raw.length >= 10 ? raw.substring(0, 10) : raw;
+  final d = RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day)
+      ? DateTime.tryParse(day)
+      : DateTime.tryParse(raw);
+  if (d == null) return raw;
+  return DateFormat('d MMM yyyy', languageCode ?? SgText.languageCode).format(d);
+}
+
+/// A vehicle colour as people read it: stored lower-case ("silver"), shown
+/// "Silver"; each word of "dark grey" is capitalised. Empty stays empty.
+String sgColour(String? raw) => (raw ?? '')
+    .trim()
+    .split(RegExp(r'\s+'))
+    .where((w) => w.isNotEmpty)
+    .map((w) => w[0].toUpperCase() + w.substring(1).toLowerCase())
+    .join(' ');
 
 /// The hint for a date input in the market's order.
 String sgDateHint(String? country) =>

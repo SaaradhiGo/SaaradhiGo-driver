@@ -80,7 +80,7 @@ String ledgerMoney(String? raw, {String? symbol}) {
       : whole.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
   final cents = ((abs - abs.truncate()) * 100).round();
   final tail = cents == 0 ? '' : '.${cents.toString().padLeft(2, '0')}';
-  return '${negative ? '-' : ''}$sym$grouped$tail';
+  return '${negative ? '\u2212' : ''}$sym$grouped$tail';
 }
 
 String _indian(String d) {

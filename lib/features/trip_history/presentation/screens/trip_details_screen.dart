@@ -517,7 +517,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
             const SizedBox(height: AppSpacing.sm),
             _buildBreakdownRow(
               'Cancellation Adjustment',
-              '-${marketSymbol()}0',
+              '\u2212${marketSymbol()}0',
               isDeduction: true,
             ),
           ] else if (breakdown != null && breakdown.isNotEmpty) ...[

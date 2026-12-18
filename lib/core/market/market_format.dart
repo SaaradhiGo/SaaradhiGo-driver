@@ -16,9 +16,11 @@ String marketSymbol() => MarketConfigStore.instance.current.currencySymbol;
 String marketAmount(num value) {
   final inr =
       MarketConfigStore.instance.current.currencyCode.toUpperCase() == 'INR';
-  return inr
-      ? '${marketSymbol()}${value.round()}'
-      : '${marketSymbol()}${value.toStringAsFixed(2)}';
+  final digits = inr
+      ? value.round().abs().toString()
+      : value.abs().toStringAsFixed(2);
+  final neg = value < 0 && RegExp(r'[1-9]').hasMatch(digits);
+  return '${neg ? '\u2212' : ''}${marketSymbol()}$digits';
 }
 
 /// The symbol for an amount: the API's own currency when it named one,

@@ -118,7 +118,7 @@ class EarningsBreakdownCard extends StatelessWidget {
               label: commissionRate == null
                   ? l.breakdownCommission
                   : '${l.breakdownCommission} ($commissionRate)',
-              amount: '-${marketSymbol()}$commission',
+              amount: '\u2212${marketSymbol()}$commission',
               color: AppColors.error,
             ),
           ],
@@ -211,7 +211,7 @@ class EarningsBreakdownCard extends StatelessWidget {
                   rewardRecoveryLabel,
                   'Recovery of reward (reviewed)',
                 ),
-                amount: '-${marketSymbol()}$rewardRecovery',
+                amount: '\u2212${marketSymbol()}$rewardRecovery',
                 color: AppColors.error,
               ),
             if (isPositiveAmount(rewardRecoveryRemaining))

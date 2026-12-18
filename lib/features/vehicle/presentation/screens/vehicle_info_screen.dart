@@ -1,3 +1,4 @@
+import '../../../../ui/sg_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -504,7 +505,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
             label: 'Model Year',
             value: vehicle.year != null ? '${vehicle.year}' : 'N/A',
           ),
-          _buildSpecRow(label: 'Exterior Color', value: vehicle.color ?? 'N/A'),
+          _buildSpecRow(label: 'Exterior Color', value: sgColour(vehicle.color).isEmpty ? 'N/A' : sgColour(vehicle.color)),
           _buildSpecRow(
             label: 'Seating Capacity',
             value: vehicle.capacity != null

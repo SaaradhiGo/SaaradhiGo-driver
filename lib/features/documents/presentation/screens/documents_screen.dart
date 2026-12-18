@@ -72,11 +72,8 @@ class DocumentsScreen extends ConsumerWidget {
               overview: overview,
               expiries: {
                 for (final i in overview.items)
-                  if (sgMarketDateText(
-                    i.expires,
-                    market.countryCode,
-                  ).isNotEmpty)
-                    i.key: sgMarketDateText(i.expires, market.countryCode),
+                  if (sgDocDateText(i.expires).isNotEmpty)
+                    i.key: sgDocDateText(i.expires),
               },
               payoutMissing: payoutOnFile == false,
               uploadingKey: vault.isUploading

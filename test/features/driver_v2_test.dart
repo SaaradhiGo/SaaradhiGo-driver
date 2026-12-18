@@ -172,7 +172,7 @@ void main() {
 
     expect(find.text('₹1,248'), findsOneWidget);
     expect(find.text('Avg ₹114 per trip'), findsOneWidget);
-    expect(find.text('− ₹120'), findsOneWidget);
+    expect(find.text('−₹120'), findsOneWidget);
     expect(find.text('Capped at ₹149.00 a day'), findsOneWidget);
     // 1 Dec review: no Tips card at all where the market has no tips.
     expect(find.byKey(const Key('hist_tips')), findsNothing);

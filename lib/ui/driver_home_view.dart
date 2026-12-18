@@ -29,7 +29,7 @@ String? wholeMoney(String? raw, {String? currency}) {
   final grouped = market.currencySymbol == '₹'
       ? _indianGroups(digits)
       : _westernGroups(digits);
-  return '${value.round() < 0 ? '-' : ''}${market.currencySymbol}$grouped';
+  return '${value.round() < 0 ? '\u2212' : ''}${market.currencySymbol}$grouped';
 }
 
 String _westernGroups(String d) =>

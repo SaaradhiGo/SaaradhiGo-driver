@@ -25,7 +25,10 @@ String formatMoney(double amount, String? currency, {int decimals = 2}) {
   // the gateway charged (a provider fee) stay exact.
   final inr = (currency ?? '').trim().toUpperCase() == 'INR';
   final d = inr && amount == amount.roundToDouble() ? 0 : decimals;
-  return '${currencySymbol(currency)}${amount.toStringAsFixed(d)}';
+  final digits = amount.abs().toStringAsFixed(d);
+  // One minus style: "−₹120", never "₹-120" or "-₹120".
+  final neg = amount < 0 && RegExp(r'[1-9]').hasMatch(digits);
+  return '${neg ? '\u2212' : ''}${currencySymbol(currency)}$digits';
 }
 
 /// A threshold such as a minimum: no decimals when it is a whole number.
