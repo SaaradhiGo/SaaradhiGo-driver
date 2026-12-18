@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'sg_brand.dart';
@@ -10,6 +11,16 @@ import 'sg_l10n.dart';
 import 'sg_text.dart';
 import 'sg_tokens.dart';
 import 'sg_widgets.dart';
+
+/// Status-bar style over the black bar: light icons and clock in both themes.
+/// The app-wide style follows the theme (dark icons on a light screen), which
+/// left the clock unreadable on this bar in light mode. Status bar only: the
+/// navigation bar keeps the app-wide style.
+const SystemUiOverlayStyle kDriverBarOverlay = SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarIconBrightness: Brightness.light,
+  statusBarBrightness: Brightness.dark,
+);
 
 /// 72px dark bar under the status bar. Home: logo, DRIVER, menu on the right.
 /// A tab: [title] (and a back chevron when [onBack] is set).
@@ -24,96 +35,99 @@ class DriverTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = sgL10n(context);
     final top = MediaQuery.paddingOf(context).top;
-    return Container(
-      key: const Key('driver_top_bar'),
-      color: SgNoir.bar,
-      padding: EdgeInsets.only(top: top, left: SgSpace.s4, right: SgSpace.s4),
-      height: 72 + top,
-      child: Row(
-        children: [
-          if (onBack != null) ...[
-            Semantics(
-              button: true,
-              label: MaterialLocalizations.of(context).backButtonTooltip,
-              child: InkWell(
-                onTap: onBack,
-                child: SizedBox(
-                  width: 44,
-                  height: 44,
-                  child: Center(
-                    child: SgIcon(SgIcons.back, color: SgNoir.onBar),
-                  ),
-                ),
-              ),
-            ),
-          ],
-          if (title != null)
-            Expanded(
-              child: Text(
-                title!,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: SgText.title.copyWith(color: SgNoir.onBar),
-              ),
-            )
-          else ...[
-            Semantics(
-              label: 'SaaradhiGo',
-              image: true,
-              child: SvgPicture.asset(
-                SgBrandAssets.badgeSmallGold,
-                width: 44,
-                height: 39,
-                excludeFromSemantics: true,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Container(
-              key: const Key('driver_badge'),
-              height: 24,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: SgNoir.amber,
-                borderRadius: BorderRadius.circular(SgRadius.pill),
-              ),
-              child: Text(
-                l.shellDriverBadge,
-                style: SgText.small.copyWith(
-                  color: SgNoir.onAmber,
-                  fontWeight: FontWeight.w600,
-                  height: 1.2,
-                ),
-              ),
-            ),
-            const Spacer(),
-          ],
-          if (onMenu != null)
-            Semantics(
-              button: true,
-              label: l.commonMenu,
-              excludeSemantics: true,
-              child: InkWell(
-                key: const Key('driver_menu'),
-                customBorder: const CircleBorder(),
-                onTap: onMenu,
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: SgNoir.barLine),
-                  ),
-                  child: Center(
-                    child: SgIcon(
-                      '<path d="M4 7h16M4 12h16M4 17h16"/>',
-                      color: SgNoir.onBar,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: kDriverBarOverlay,
+      child: Container(
+        key: const Key('driver_top_bar'),
+        color: SgNoir.bar,
+        padding: EdgeInsets.only(top: top, left: SgSpace.s4, right: SgSpace.s4),
+        height: 72 + top,
+        child: Row(
+          children: [
+            if (onBack != null) ...[
+              Semantics(
+                button: true,
+                label: MaterialLocalizations.of(context).backButtonTooltip,
+                child: InkWell(
+                  onTap: onBack,
+                  child: SizedBox(
+                    width: 44,
+                    height: 44,
+                    child: Center(
+                      child: SgIcon(SgIcons.back, color: SgNoir.onBar),
                     ),
                   ),
                 ),
               ),
-            ),
-        ],
+            ],
+            if (title != null)
+              Expanded(
+                child: Text(
+                  title!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: SgText.title.copyWith(color: SgNoir.onBar),
+                ),
+              )
+            else ...[
+              Semantics(
+                label: 'SaaradhiGo',
+                image: true,
+                child: SvgPicture.asset(
+                  SgBrandAssets.badgeSmallGold,
+                  width: 44,
+                  height: 39,
+                  excludeFromSemantics: true,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Container(
+                key: const Key('driver_badge'),
+                height: 24,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: SgNoir.amber,
+                  borderRadius: BorderRadius.circular(SgRadius.pill),
+                ),
+                child: Text(
+                  l.shellDriverBadge,
+                  style: SgText.small.copyWith(
+                    color: SgNoir.onAmber,
+                    fontWeight: FontWeight.w600,
+                    height: 1.2,
+                  ),
+                ),
+              ),
+              const Spacer(),
+            ],
+            if (onMenu != null)
+              Semantics(
+                button: true,
+                label: l.commonMenu,
+                excludeSemantics: true,
+                child: InkWell(
+                  key: const Key('driver_menu'),
+                  customBorder: const CircleBorder(),
+                  onTap: onMenu,
+                  child: Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: SgNoir.barLine),
+                    ),
+                    child: Center(
+                      child: SgIcon(
+                        '<path d="M4 7h16M4 12h16M4 17h16"/>',
+                        color: SgNoir.onBar,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

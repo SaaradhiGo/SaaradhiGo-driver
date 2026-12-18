@@ -155,26 +155,34 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
       // and a QA corner banner when this build does not talk to production --
       // so a test build on a driver's phone can never be mistaken for the
       // real thing during an acceptance pass.
-      builder: (context, child) => _withEnvironmentBanner(
-        MarketOverlays(
-          child: AppConnectivityHost(child: child ?? const SizedBox.shrink()),
+      // The root region keeps a style at the top edge on every screen, so
+      // leaving the black bar (light icons) never leaves stale light icons.
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: overlayStyleFor(appearance.palette),
+        child: _withEnvironmentBanner(
+          MarketOverlays(
+            child: AppConnectivityHost(child: child ?? const SizedBox.shrink()),
+          ),
         ),
       ),
     );
   }
 
-  static void _applySystemBars(SgPalette p) {
+  /// The app-wide system-bar style for a palette: dark icons on light, light on dark.
+  @visibleForTesting
+  static SystemUiOverlayStyle overlayStyleFor(SgPalette p) {
     final icons = p.isDark ? Brightness.light : Brightness.dark;
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: icons,
-        statusBarBrightness: p.brightness,
-        systemNavigationBarColor: p.bg000,
-        systemNavigationBarIconBrightness: icons,
-      ),
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: icons,
+      statusBarBrightness: p.brightness,
+      systemNavigationBarColor: p.bg000,
+      systemNavigationBarIconBrightness: icons,
     );
   }
+
+  static void _applySystemBars(SgPalette p) =>
+      SystemChrome.setSystemUIOverlayStyle(overlayStyleFor(p));
 
   /// Mark the whole tree dirty (what hot reload does), keeping all state.
   static void _rebuildAll(BuildContext context) {
