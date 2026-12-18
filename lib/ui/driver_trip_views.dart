@@ -45,9 +45,9 @@ String exactMoney(String? raw, {String? currency}) {
   if (value == value.roundToDouble()) return wholeMoney('$value') ?? '';
   // 23 Nov (owner): India in whole rupees; other currencies keep their cents.
   if (market.currencyCode.toUpperCase() == 'INR') {
-    return '${market.currencySymbol}${value.round()}';
+    return '${value < 0 ? '\u2212' : ''}${market.currencySymbol}${value.abs().round()}';
   }
-  return '${market.currencySymbol}${value.toStringAsFixed(2)}';
+  return '${value < 0 ? '\u2212' : ''}${market.currencySymbol}${value.abs().toStringAsFixed(2)}';
 }
 
 /// "8.4 km · 20 min" ("5.2 mi" for a US trip); null when neither is known.

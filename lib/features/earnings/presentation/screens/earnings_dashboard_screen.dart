@@ -454,7 +454,7 @@ class _EarningsDashboardScreenState
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  '-${marketSymbol()}${withdrawal.amount}',
+                  '\u2212${marketSymbol()}${withdrawal.amount}',
                   style: AppTypography.dataMono.copyWith(
                     color: AppColors.onBackground,
                     fontWeight: FontWeight.w600,

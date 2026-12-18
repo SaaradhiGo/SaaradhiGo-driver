@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../../core/market/market_config_store.dart';
 import '../../ui/sg_format.dart';
 import '../../ui/sg_text.dart';
 import '../../ui/sg_tokens.dart';
@@ -200,10 +199,7 @@ class StatusChip extends StatelessWidget {
       'done' => (l.reqStatusDone, SgColors.success),
       'expiring' => (
         l.reqStatusExpiring(
-          sgMarketDateText(
-            item.expires,
-            MarketConfigStore.instance.current.countryCode,
-          ),
+          sgDocDateText(item.expires),
         ),
         SgColors.gold500,
       ),

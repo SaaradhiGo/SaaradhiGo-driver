@@ -302,7 +302,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
               vehicleTypeMap['type']?.toString() ??
               'N/A')
         : 'N/A';
-    final color = vehicle['color']?.toString() ?? '';
+    final color = sgColour(vehicle['color']?.toString());
     final year = vehicle['year']?.toString() ?? '';
     final colorYearStr = [color, year].where((s) => s.isNotEmpty).join(' • ');
 
@@ -476,10 +476,9 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
     final phone = profile.user?.phoneNumber ?? 'N/A';
     final email = profile.user?.email ?? 'N/A';
     final license = profile.licenseDoc != null ? 'Uploaded' : 'Not Uploaded';
-    // 13 Nov: the market's date order (dd/mm/yyyy India, mm/dd/yyyy USA), as Documents shows it.
+    // Documents dates read "31 Oct 2028" everywhere, as Documents shows them.
     final expiry = profile.licenseExpiry != null
-        ? sgMarketDateText(profile.licenseExpiry!.toIso8601String(),
-            ref.read(marketConfigProvider).countryCode)
+        ? sgDocDateText(profile.licenseExpiry!.toIso8601String())
         : 'N/A';
 
     return GlassPanel(

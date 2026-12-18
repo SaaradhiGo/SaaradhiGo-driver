@@ -177,7 +177,7 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const Key('offer_amount'))).data,
           '₹198');
       expect(find.text('₹248'), findsOneWidget);
-      expect(find.text('− ₹50'), findsOneWidget);
+      expect(find.text('−₹50'), findsOneWidget);
       expect(tester.getSize(find.byKey(const Key('offer_accept'))).height, 64);
     });
 

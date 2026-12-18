@@ -469,7 +469,7 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
     final commission = o.onDailyFee
         ? null
         : (o.commissionAmount != null
-              ? '− ${o.commissionAmount}'
+              ? '\u2212${o.commissionAmount}'
               : widget.commissionRate);
     // Under a daily fee plan the trip's earning is the whole fare; the card says
     // what today's platform fee stands at instead of a commission.

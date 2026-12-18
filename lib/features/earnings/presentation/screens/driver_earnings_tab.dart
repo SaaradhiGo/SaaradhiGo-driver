@@ -492,10 +492,10 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
     return RegExp(r'[1-9]').hasMatch(v) ? '+ $v' : v;
   }
 
-  /// "− ₹860.00"; a zero amount carries no minus.
+  /// "−₹860.00"; a zero amount carries no minus.
   String? _minus(String? v) {
     if (v == null) return null;
-    return RegExp(r'[1-9]').hasMatch(v) ? '− $v' : v;
+    return RegExp(r'[1-9]').hasMatch(v) ? '\u2212$v' : v;
   }
 
   /// Lines between the breakdown rows, none above the first (11 Dec: an
