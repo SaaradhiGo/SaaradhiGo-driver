@@ -442,7 +442,7 @@ void main() {
     testWidgets('a recovery shows the line and what remains', (tester) async {
       await tester.pumpWidget(_host(_card(summaryRecovered())));
       expect(find.text('Recovery of reward (reviewed)'), findsOneWidget);
-      expect(find.text('-₹150.00'), findsOneWidget);
+      expect(find.text('−₹150.00'), findsOneWidget);
       expect(find.text('Still to be recovered'), findsOneWidget);
       expect(find.text('₹300.00'), findsOneWidget);
       expect(find.byKey(const Key('breakdown_rewards_pending_review')), findsNothing);

@@ -391,7 +391,7 @@ void main() {
     testWidgets('with every new key empty, nothing new appears', (t) async {
       await t.pumpWidget(_host(card(summaryNothingNew())));
       expect(find.text('Trip Fares (Gross)'), findsOneWidget);
-      expect(find.text('-₹187.50'), findsOneWidget);
+      expect(find.text('−₹187.50'), findsOneWidget);
       expect(find.text('₹1062.50'), findsOneWidget);
       expect(find.textContaining('Promo paid'), findsNothing);
       expect(find.textContaining('rewards'), findsNothing);
@@ -414,7 +414,7 @@ void main() {
       );
       expect(find.text('Today ₹50.00'), findsOneWidget);
       // Gross, commission and net are exactly the API's.
-      expect(find.text('-₹187.50'), findsOneWidget);
+      expect(find.text('−₹187.50'), findsOneWidget);
       expect(find.text('₹1062.50'), findsOneWidget);
     });
 

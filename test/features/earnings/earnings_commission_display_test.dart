@@ -47,7 +47,7 @@ void main() {
         ),
       );
       expect(find.text('Platform Commission (15%)'), findsOneWidget);
-      expect(find.text('-₹150.00'), findsOneWidget);
+      expect(find.text('−₹150.00'), findsOneWidget);
       expect(find.text('Net Driver Earnings'), findsOneWidget);
     });
 
