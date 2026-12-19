@@ -34,7 +34,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const SgFullLogo(height: 160),
+            const SgBrandMark(size: 160),
             const SizedBox(height: 48),
             CircularProgressIndicator(color: SgColors.goldText),
           ],

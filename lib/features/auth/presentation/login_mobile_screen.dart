@@ -153,7 +153,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: SgSpace.s6),
-            const Center(child: SgFullLogo(height: 112)),
+            const Center(child: SgBrandMark(size: 112)),
             const SizedBox(height: SgSpace.s5),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: SgSpace.s4),
@@ -267,6 +267,12 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               onPressed: isLoading ? () {} : _submitPhone,
             ),
             const SizedBox(height: AppSpacing.sm),
+            Text(
+              "We'll text you a one-time code. Msg & data rates may apply.",
+              key: const Key('login_sms_consent'),
+              textAlign: TextAlign.center,
+              style: SgText.small.copyWith(height: 1.4),
+            ),
             const _LegalLinks(),
           ],
         ),

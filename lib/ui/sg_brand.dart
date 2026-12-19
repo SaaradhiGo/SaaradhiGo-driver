@@ -1,32 +1,30 @@
-/// Brand marks (Tier 1): the header lockup (badge, small cut, beside
-/// "Saaradhi Go" in Cinzel 600) and the full logo for sign-in and splash.
-///
-/// The badge and logo assets are DRAFTS from the design handoff
-/// (design/logos), to be redrawn by an illustrator; swapping the files in
-/// assets/brand/ is all a redraw needs.
+/// Brand v1 marks: the mark tile (the launcher icon) and the header lockup
+/// (mark beside "Saaradhi Go" in Cinzel 600).
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import 'sg_text.dart';
 import 'sg_tokens.dart';
 
-class SgBrandAssets {
-  SgBrandAssets._();
+const kBrandMarkAsset = 'assets/brand/app-icon.png';
 
-  /// Small cut of the badge (33-95 px; used at 32-48 in headers).
-  static String get badgeSmall => SgColors.isDark
-      ? badgeSmallGold
-      : 'assets/brand/badge-small-deep-gold.svg';
+/// The brand v1 driver mark: the launcher icon tile (gold "S." on near-black).
+class SgBrandMark extends StatelessWidget {
+  const SgBrandMark({super.key, this.size = 32});
+  final double size;
 
-  /// The bright gold cut, for the dark basemap in either theme.
-  static const badgeSmallGold = 'assets/brand/badge-small-gold.svg';
-
-  /// Full logo: gold on dark, dark gold on light.
-  static String get fullLogo => SgColors.isDark
-      ? 'assets/brand/saaradhigo-logo-gold.svg'
-      : 'assets/brand/saaradhigo-logo-dark-gold.svg';
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(size * 0.22),
+    child: Image.asset(
+      kBrandMarkAsset,
+      width: size,
+      height: size,
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
+    ),
+  );
 }
 
 /// Header lockup: badge + "Saaradhi Go" in gold-text. Scales down, never
@@ -48,12 +46,7 @@ class SgBrandLockup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final badge = SvgPicture.asset(
-      overDarkMap ? SgBrandAssets.badgeSmallGold : SgBrandAssets.badgeSmall,
-      width: badgeSize,
-      height: badgeSize,
-      excludeFromSemantics: true,
-    );
+    final badge = SgBrandMark(size: badgeSize);
     return Semantics(
       label: 'Saaradhi Go',
       image: true,
@@ -80,18 +73,4 @@ class SgBrandLockup extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The full logo, for the sign-in screen and splash.
-class SgFullLogo extends StatelessWidget {
-  const SgFullLogo({super.key, this.height = 112});
-
-  final double height;
-
-  @override
-  Widget build(BuildContext context) => SvgPicture.asset(
-    SgBrandAssets.fullLogo,
-    height: height,
-    semanticsLabel: 'Saaradhi Go',
-  );
 }

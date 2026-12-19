@@ -4,7 +4,6 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import 'sg_brand.dart';
 import 'sg_l10n.dart';
@@ -73,12 +72,7 @@ class DriverTopBar extends StatelessWidget {
               Semantics(
                 label: 'SaaradhiGo',
                 image: true,
-                child: SvgPicture.asset(
-                  SgBrandAssets.badgeSmallGold,
-                  width: 44,
-                  height: 39,
-                  excludeFromSemantics: true,
-                ),
+                child: const SgBrandMark(size: 38),
               ),
               const SizedBox(width: 10),
               Container(
