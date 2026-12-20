@@ -2828,5 +2828,17 @@
   "classMini": "మినీ",
   "classSedan": "సెడాన్",
   "classSuv": "ఎస్‌యూవీ",
-  "classBike": "బైక్"
+  "classBike": "బైక్",
+  "loginEnterMobileHeading": "మీ మొబైల్ నంబర్ నమోదు చేయండి",
+  "@loginEnterMobileHeading": {"description": "needs native review"},
+  "loginContinue": "కొనసాగించండి",
+  "@loginContinue": {"description": "needs native review"},
+  "loginUseEmail": "బదులుగా ఇమెయిల్ ఉపయోగించండి",
+  "@loginUseEmail": {"description": "needs native review"},
+  "loginUseMobile": "బదులుగా మొబైల్ నంబర్ ఉపయోగించండి",
+  "@loginUseMobile": {"description": "needs native review"},
+  "loginDataRates": "సందేశం మరియు డేటా ఛార్జీలు వర్తించవచ్చు.",
+  "@loginDataRates": {"description": "needs native review"},
+  "loginCountryUnitedStates": "యునైటెడ్ స్టేట్స్",
+  "@loginCountryUnitedStates": {"description": "needs native review"}
 }

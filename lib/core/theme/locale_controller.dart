@@ -1,6 +1,9 @@
 /// The app language: English, Telugu or Hindi. Persisted on the device;
-/// English until the driver picks another in Profile.
+/// A first launch follows the phone's language when it is Telugu, Hindi or
+/// English (anything else starts in English); a saved choice always wins.
 library;
+
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,14 +20,24 @@ class LocaleController extends Notifier<Locale> {
   static Locale _restored = const Locale('en');
 
   /// Load the persisted language before the first frame. Never throws.
-  static Future<void> restore() async {
+  ///
+  /// [systemLanguage] stands in for the phone's language in tests.
+  static Future<void> restore({String? systemLanguage}) async {
+    final system = _parse(
+      systemLanguage ?? PlatformDispatcher.instance.locale.languageCode,
+    );
     try {
       final prefs = await SharedPreferences.getInstance();
-      _restored = _parse(prefs.getString(prefsKey));
+      final saved = prefs.getString(prefsKey);
+      _restored = saved == null ? system : _parse(saved);
     } catch (_) {
-      _restored = const Locale('en');
+      _restored = system;
     }
   }
+
+  /// The language the app currently starts in (after [restore]).
+  @visibleForTesting
+  static Locale get restored => _restored;
 
   static Locale _parse(String? code) => supported.firstWhere(
     (l) => l.languageCode == code,

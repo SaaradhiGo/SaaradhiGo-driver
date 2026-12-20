@@ -75,6 +75,7 @@ void main() {
     Future<SignInCountry> detect({String? sim, String? locale}) =>
         detectSignInCountry(
           simIso: () async => sim,
+          networkIso: () async => null,
           localeCountry: () => locale,
         );
 
@@ -87,6 +88,20 @@ void main() {
       expect(await detect(sim: null, locale: 'US'), SignInCountry.usa);
       expect(await detect(sim: '', locale: 'IN'), SignInCountry.india);
     });
+
+    test(
+      'no SIM country: the network country decides, before the locale',
+      () async {
+        expect(
+          await detectSignInCountry(
+            simIso: () async => '',
+            networkIso: () async => 'us',
+            localeCountry: () => 'IN',
+          ),
+          SignInCountry.usa,
+        );
+      },
+    );
 
     test('anything else, or nothing, is India', () async {
       expect(await detect(sim: 'gb', locale: 'US'), SignInCountry.india);
@@ -119,19 +134,32 @@ void main() {
     }
 
     String? prefix(WidgetTester tester) => tester
-        .widget<TextField>(find.byType(TextField).first)
-        .decoration
-        ?.prefixText;
+        .widgetList<Text>(
+          find.descendant(
+            of: find.byKey(const Key('login_country_prefix')),
+            matching: find.byType(Text),
+          ),
+        )
+        .map((w) => w.data)
+        .whereType<String>()
+        .firstWhere((s) => s.startsWith('+'));
+
+    Future<void> choose(WidgetTester tester, String code) async {
+      await tester.tap(find.byKey(const Key('login_country_prefix')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key('country_option_$code')));
+      await tester.pumpAndSettle();
+    }
 
     testWidgets('a US device starts on USA and sends +1 numbers', (
       tester,
     ) async {
       await pump(tester, SignInCountry.usa);
       expect(store.current.countryCode, 'US');
-      expect(prefix(tester), '+1 ');
+      expect(prefix(tester), '+1');
 
       await tester.enterText(find.byType(TextFormField).last, '2125550123');
-      await tester.tap(find.text('Send code'));
+      await tester.tap(find.text('Continue'));
       await tester.pump();
       expect(repo.otpRequests, ['+12125550123']);
     });
@@ -144,7 +172,7 @@ void main() {
       expect(store.source, 'built-in');
 
       await tester.enterText(find.byType(TextFormField).last, '9876543210');
-      await tester.tap(find.text('Send code'));
+      await tester.tap(find.text('Continue'));
       await tester.pump();
       expect(repo.otpRequests, ['+919876543210']);
     });
@@ -154,29 +182,23 @@ void main() {
     ) async {
       await pump(tester, SignInCountry.india);
 
-      await tester.tap(find.byType(DropdownButtonFormField<SignInCountry>));
-      await tester.pumpAndSettle();
-      await tester.tap(find.textContaining('USA (+1)').last);
-      await tester.pumpAndSettle();
+      await choose(tester, 'US');
 
       expect(store.current.countryCode, 'US');
       expect(store.current.dialPrefix, '+1');
       expect(store.current.distanceUnit, 'mi');
-      expect(prefix(tester), '+1 ');
+      expect(prefix(tester), '+1');
 
       await tester.enterText(find.byType(TextFormField).last, '2125550123');
-      await tester.tap(find.text('Send code'));
+      await tester.tap(find.text('Continue'));
       await tester.pump();
       expect(repo.otpRequests, ['+12125550123']);
       expect(maskedPhone(repo.otpRequests.single), startsWith('+1'));
 
       // And back: India is exactly as before.
-      await tester.tap(find.byType(DropdownButtonFormField<SignInCountry>));
-      await tester.pumpAndSettle();
-      await tester.tap(find.textContaining('India (+91)').last);
-      await tester.pumpAndSettle();
+      await choose(tester, 'IN');
       expect(store.current.countryCode, 'IN');
-      expect(prefix(tester), '+91 ');
+      expect(prefix(tester), '+91');
     });
 
     testWidgets('a returning driver keeps the market they had', (tester) async {
@@ -188,7 +210,7 @@ void main() {
     testWidgets('a short US number is rejected', (tester) async {
       await pump(tester, SignInCountry.usa);
       await tester.enterText(find.byType(TextFormField).last, '212555');
-      await tester.tap(find.text('Send code'));
+      await tester.tap(find.text('Continue'));
       await tester.pump();
       expect(find.text('Please enter a valid 10-digit number'), findsOneWidget);
       expect(repo.otpRequests, isEmpty);

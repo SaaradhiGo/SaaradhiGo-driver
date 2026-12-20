@@ -17,6 +17,9 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saaradhigo_driver/core/market/device_country.dart';
+import 'package:saaradhigo_driver/core/market/market_config.dart';
+import 'package:saaradhigo_driver/core/market/market_config_store.dart';
+import 'package:saaradhigo_driver/core/market/market_providers.dart';
 import 'package:saaradhigo_driver/core/storage/secure_storage_service.dart';
 import 'package:saaradhigo_driver/core/theme/app_theme.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/login_mobile_screen.dart';
@@ -37,6 +40,9 @@ import '../support/driver_ui_fixtures.dart';
 
 final _dir = Platform.environment['ADAPTIVE_PROOF_DIR'];
 
+/// ADAPTIVE_PROOF_ONLY=signin-v2 renders just the sign-in matrix.
+final _onlySignIn = Platform.environment['ADAPTIVE_PROOF_ONLY'] == 'signin-v2';
+
 const _devices = <(String, Size, double)>[
   ('360x640', Size(360, 640), 1.0),
   ('393x852', Size(393, 852), 1.0),
@@ -51,9 +57,16 @@ Widget _host(
   Widget screen,
   String lang, {
   double keyboard = 0,
+  bool us = false,
 }) => ProviderScope(
   overrides: <Override>[
-    deviceCountryProvider.overrideWith((ref) => SignInCountry.india),
+    deviceCountryProvider.overrideWith(
+      (ref) => us ? SignInCountry.usa : SignInCountry.india,
+    ),
+    if (us)
+      marketConfigStoreProvider.overrideWithValue(
+        MarketConfigStore()..debugSet(MarketConfig.usFallback),
+      ),
   ],
   child: RepaintBoundary(
     key: _key,
@@ -97,6 +110,8 @@ Future<void> _shoot(
   double keyboard = 0,
   bool signIn = false,
   bool emailTab = false,
+  bool us = false,
+  String? outDir,
 }) async {
   t.view.devicePixelRatio = 2.0;
   t.view.physicalSize = size * 2.0;
@@ -112,6 +127,7 @@ Future<void> _shoot(
       signIn ? const LoginMobileScreen() : screen,
       lang,
       keyboard: keyboard,
+      us: us,
     ),
   );
   await t.runAsync(
@@ -119,7 +135,7 @@ Future<void> _shoot(
   );
   await t.pump(const Duration(milliseconds: 400));
   if (emailTab) {
-    await t.tap(find.byType(Tab).last);
+    await t.tap(find.byKey(const Key('login_use_email')));
     await t.pump(const Duration(milliseconds: 400));
   }
   await t.pump(const Duration(milliseconds: 900));
@@ -130,7 +146,9 @@ Future<void> _shoot(
         _key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final image = await boundary.toImage(pixelRatio: 1.5);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    final file = File('$_dir/$device/$name-$lang.png');
+    final file = File(
+      outDir == null ? '$_dir/$device/$name-$lang.png' : '$outDir/$name.png',
+    );
     file.parent.createSync(recursive: true);
     file.writeAsBytesSync(bytes!.buffer.asUint8List());
   });
@@ -265,7 +283,7 @@ void main() {
     ),
   };
 
-  for (final d in _devices) {
+  for (final d in _onlySignIn ? <(String, Size, double)>[] : _devices) {
     for (final lang in ['en', 'te']) {
       for (final e in screens.entries) {
         testWidgets('${d.$1} ${e.key} $lang', (t) async {
@@ -287,7 +305,7 @@ void main() {
     }
   }
 
-  for (final lang in ['en', 'te']) {
+  for (final lang in _onlySignIn ? <String>[] : ['en', 'te']) {
     for (final kbSize in const [Size(393, 852), Size(360, 640)]) {
       testWidgets(
         '${kbSize.width.toInt()}x${kbSize.height.toInt()} signin keyboard open $lang',
@@ -325,6 +343,37 @@ void main() {
           );
         },
       );
+    }
+  }
+
+  // Sign-in v2: 360x640 and 393x852, en and te, keyboard closed and open,
+  // +91 and +1. Flat files in <dir>/signin-v2/.
+  for (final size in const [Size(360, 640), Size(393, 852)]) {
+    for (final lang in ['en', 'te']) {
+      for (final kb in [false, true]) {
+        for (final us in [false, true]) {
+          final name =
+              '${size.width.toInt()}x${size.height.toInt()}-$lang-'
+              'keyboard-${kb ? 'open' : 'closed'}-${us ? 'plus1' : 'plus91'}';
+          testWidgets('signin-v2 $name', (t) async {
+            addTearDown(t.view.reset);
+            addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+            await _shoot(
+              t,
+              device: 'signin-v2',
+              size: size,
+              scale: 1.0,
+              name: name,
+              lang: lang,
+              screen: const SizedBox(),
+              signIn: true,
+              keyboard: kb ? 310 : 0,
+              us: us,
+              outDir: '$_dir/signin-v2',
+            );
+          });
+        }
+      }
     }
   }
 }

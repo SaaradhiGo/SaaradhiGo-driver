@@ -2426,3 +2426,29 @@ classMini
 classSedan
 classSuv
 classBike
+
+# Sign-in redesign (one number field, globe language sheet)
+loginEnterMobileHeading
+  en: Enter your mobile number
+  te: మీ మొబైల్ నంబర్ నమోదు చేయండి
+  hi: अपना मोबाइल नंबर दर्ज करें
+loginContinue
+  en: Continue
+  te: కొనసాగించండి
+  hi: जारी रखें
+loginUseEmail
+  en: Use email instead
+  te: బదులుగా ఇమెయిల్ ఉపయోగించండి
+  hi: इसके बजाय ईमेल का उपयोग करें
+loginUseMobile
+  en: Use mobile number instead
+  te: బదులుగా మొబైల్ నంబర్ ఉపయోగించండి
+  hi: इसके बजाय मोबाइल नंबर का उपयोग करें
+loginDataRates
+  en: Msg & data rates may apply.
+  te: సందేశం మరియు డేటా ఛార్జీలు వర్తించవచ్చు.
+  hi: संदेश और डेटा शुल्क लागू हो सकते हैं।
+loginCountryUnitedStates
+  en: United States
+  te: యునైటెడ్ స్టేట్స్
+  hi: संयुक्त राज्य अमेरिका

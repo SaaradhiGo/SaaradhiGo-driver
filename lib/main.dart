@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import 'package:flutter/material.dart';
@@ -213,34 +214,43 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
         EnvironmentConfig.hideEnvironmentBanner) {
       return child;
     }
-    // A small pill at top-centre, just below the status bar: the diagonal
-    // Banner at the top-right sat on the status-bar icons, and a bottom
-    // corner can cover the tab bar.
+    return withQaBadge(child);
+  }
+
+  /// [child] with the QA pill drawn over it.
+  @visibleForTesting
+  static Widget withQaBadge(Widget child) {
+    // A small pill in the bottom-left corner, above the navigation / gesture
+    // inset. The top edge holds the logo, the globe and the app bars, so it
+    // is the one corner no screen puts a control in.
     return Stack(
       textDirection: TextDirection.ltr,
       children: [
         Positioned.fill(child: child),
         Positioned.fill(
           child: SafeArea(
-            bottom: false,
             child: Align(
-              alignment: Alignment.topCenter,
-              child: IgnorePointer(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: SgColors.danger,
-                    borderRadius: BorderRadius.circular(SgRadius.sm),
-                  ),
-                  child: Text(
-                    'QA',
-                    textDirection: TextDirection.ltr,
-                    style: SgText.label.copyWith(
-                      color: SgColors.onDanger,
-                      decoration: TextDecoration.none,
+              alignment: Alignment.bottomLeft,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 4),
+                child: IgnorePointer(
+                  child: Container(
+                    key: const Key('qa_badge'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 1,
+                    ),
+                    decoration: BoxDecoration(
+                      color: SgColors.danger,
+                      borderRadius: BorderRadius.circular(SgRadius.sm),
+                    ),
+                    child: Text(
+                      'QA',
+                      textDirection: TextDirection.ltr,
+                      style: SgText.label.copyWith(
+                        color: SgColors.onDanger,
+                        decoration: TextDecoration.none,
+                      ),
                     ),
                   ),
                 ),

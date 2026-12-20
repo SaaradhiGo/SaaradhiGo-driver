@@ -3057,5 +3057,17 @@
   "classMini": "Mini",
   "classSedan": "Sedan",
   "classSuv": "SUV",
-  "classBike": "Bike"
+  "classBike": "Bike",
+  "loginEnterMobileHeading": "Enter your mobile number",
+  "@loginEnterMobileHeading": {"description": "Sign-in screen"},
+  "loginContinue": "Continue",
+  "@loginContinue": {"description": "Sign-in screen"},
+  "loginUseEmail": "Use email instead",
+  "@loginUseEmail": {"description": "Sign-in screen"},
+  "loginUseMobile": "Use mobile number instead",
+  "@loginUseMobile": {"description": "Sign-in screen"},
+  "loginDataRates": "Msg & data rates may apply.",
+  "@loginDataRates": {"description": "Sign-in screen"},
+  "loginCountryUnitedStates": "United States",
+  "@loginCountryUnitedStates": {"description": "Sign-in screen"}
 }

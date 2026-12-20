@@ -2828,5 +2828,17 @@
   "classMini": "मिनी",
   "classSedan": "सेडान",
   "classSuv": "एसयूवी",
-  "classBike": "बाइक"
+  "classBike": "बाइक",
+  "loginEnterMobileHeading": "अपना मोबाइल नंबर दर्ज करें",
+  "@loginEnterMobileHeading": {"description": "needs native review"},
+  "loginContinue": "जारी रखें",
+  "@loginContinue": {"description": "needs native review"},
+  "loginUseEmail": "इसके बजाय ईमेल का उपयोग करें",
+  "@loginUseEmail": {"description": "needs native review"},
+  "loginUseMobile": "इसके बजाय मोबाइल नंबर का उपयोग करें",
+  "@loginUseMobile": {"description": "needs native review"},
+  "loginDataRates": "संदेश और डेटा शुल्क लागू हो सकते हैं।",
+  "@loginDataRates": {"description": "needs native review"},
+  "loginCountryUnitedStates": "संयुक्त राज्य अमेरिका",
+  "@loginCountryUnitedStates": {"description": "needs native review"}
 }

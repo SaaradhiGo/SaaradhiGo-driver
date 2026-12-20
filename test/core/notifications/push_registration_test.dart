@@ -77,6 +77,20 @@ void main() {
   PushRegistrar registrar({PushTransport? override}) =>
       PushRegistrar(transport: override ?? transport, dioClient: client);
 
+  group('notification permission timing', () {
+    test('starting the push stack at launch does not ask', () async {
+      await registrar().initialize();
+      expect(transport.permissionRequests, 0);
+    });
+
+    test('it is asked once, when sign-in asks for the token', () async {
+      final push = registrar();
+      await push.initialize();
+      await push.deviceTokenForLogin();
+      expect(transport.permissionRequests, 1);
+    });
+  });
+
   group('obtaining a token', () {
     test('a configured device yields one, after asking permission', () async {
       final push = registrar();

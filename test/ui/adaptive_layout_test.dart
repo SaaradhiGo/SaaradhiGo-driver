@@ -240,7 +240,7 @@ void main() {
   for (final size in const [Size(360, 640), Size(393, 852)]) {
     testWidgets(
       'keyboard open at ${size.width.toInt()}x${size.height.toInt()}: the '
-      'phone field (counter included) and Send code are both visible',
+      'phone field and Continue are both visible',
       (t) async {
         SgColors.use(SgPalette.light);
         _surface(t, size);
@@ -250,20 +250,19 @@ void main() {
         await t.pump(const Duration(milliseconds: 400));
         final visibleBottom = size.height - 300;
         final field = t.getRect(find.byType(TextFormField));
-        final counter = t.getRect(find.text('0/10'));
         final button = t.getRect(find.byType(PrimaryButton));
         expect(field.top, greaterThanOrEqualTo(0));
-        expect(counter.bottom, lessThanOrEqualTo(visibleBottom));
+        expect(field.bottom, lessThanOrEqualTo(visibleBottom));
         expect(button.bottom, lessThanOrEqualTo(visibleBottom));
-        expect(button.top, greaterThan(counter.bottom - 1));
+        expect(button.top, greaterThan(field.bottom - 1));
         expect(t.takeException(), isNull);
       },
     );
   }
 
   testWidgets(
-    'the keyboard growing in steps (100 to 300) still ends with Send code '
-    'visible, and so does a tab switch while it is open',
+    'the keyboard growing in steps (100 to 300) still ends with Continue '
+    'visible, and so does the email switch while it is open',
     (t) async {
       SgColors.use(SgPalette.light);
       const size = Size(360, 640);
@@ -281,7 +280,8 @@ void main() {
         lessThanOrEqualTo(visibleBottom),
       );
       // Email tab while the keyboard stays open.
-      await t.tap(find.byType(Tab).last);
+      await t.ensureVisible(find.byKey(const Key('login_use_email')));
+      await t.tap(find.byKey(const Key('login_use_email')));
       await t.pump(const Duration(milliseconds: 500));
       await t.pump(const Duration(milliseconds: 400));
       expect(
@@ -319,12 +319,12 @@ void main() {
         final ctx = t.element(consent);
         expect(
           (t.widget(consent) as Text).data,
-          AppLocalizations.of(ctx).smsConsentLine,
+          AppLocalizations.of(ctx).loginDataRates,
         );
         if (lang != 'en') {
           expect(
-            AppLocalizations.of(ctx).smsConsentLine,
-            isNot(lookupAppLocalizations(const Locale('en')).smsConsentLine),
+            AppLocalizations.of(ctx).loginDataRates,
+            isNot(lookupAppLocalizations(const Locale('en')).loginDataRates),
           );
         }
       });
@@ -346,7 +346,8 @@ void main() {
           );
           await t.pump(const Duration(milliseconds: 300));
           if (email) {
-            await t.tap(find.byType(Tab).last);
+            await t.ensureVisible(find.byKey(const Key('login_use_email')));
+            await t.tap(find.byKey(const Key('login_use_email')));
             await t.pump(const Duration(milliseconds: 400));
           }
           expect(t.takeException(), isNull);
