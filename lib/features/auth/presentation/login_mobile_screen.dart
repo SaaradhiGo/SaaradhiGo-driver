@@ -1,5 +1,7 @@
-import '../../about/about_screen.dart' show kDriverPolicyLinks, openPolicy;
+import '../../about/about_screen.dart'
+    show PolicyLink, kDriverPolicyLinks, openPolicy;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -152,10 +154,20 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
     );
   }
 
+  /// A sheet closing hands focus back to the field it came from; choosing a
+  /// country or language must not pop the keyboard.
+  void _dropFocus() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => FocusManager.instance.primaryFocus?.unfocus(),
+    );
+  }
+
   Future<void> _openCountrySheet() async {
     final selected = SignInCountry.fromIso(
       ref.read(marketConfigProvider).countryCode,
     );
+    FocusManager.instance.primaryFocus?.unfocus();
     final picked = await showModalBottomSheet<SignInCountry>(
       context: context,
       builder: (sheet) => _ChoiceSheet<SignInCountry>(
@@ -171,12 +183,14 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
         ],
       ),
     );
+    _dropFocus();
     if (picked == null || !mounted) return;
     await ref.read(marketConfigStoreProvider).selectCountry(picked.code);
   }
 
   Future<void> _openLanguageSheet() async {
     final current = ref.read(localeControllerProvider).languageCode;
+    FocusManager.instance.primaryFocus?.unfocus();
     final picked = await showModalBottomSheet<String>(
       context: context,
       builder: (sheet) => _ChoiceSheet<String>(
@@ -193,6 +207,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
         ],
       ),
     );
+    _dropFocus();
     if (picked == null || !mounted) return;
     await ref.read(localeControllerProvider.notifier).setLocale(Locale(picked));
   }
@@ -227,71 +242,97 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
     final gutter = SgLayout.sideInset(context, layout.gutter);
     return Scaffold(
       body: SafeArea(
-        child: Stack(
-          children: [
-            SgContentColumn(
-              child: CustomScrollView(
-                // The floating label pokes above the field; never slice it.
-                clipBehavior: Clip.none,
-                slivers: [
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        gutter,
-                        keyboardOpen ? 12 : layout.block,
-                        gutter,
-                        0,
+        child: SgContentColumn(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // The top row stays with the keyboard open: logo, DRIVER, globe.
+              Padding(
+                padding: EdgeInsets.only(
+                  left: gutter,
+                  right: gutter > 8 ? gutter - 8 : 0,
+                  top: 4,
+                ),
+                child: Row(
+                  children: [
+                    const Flexible(child: SgBrandLockup(badgeSize: 36)),
+                    const SizedBox(width: 8),
+                    Container(
+                      key: const Key('login_driver_pill'),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 2,
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (!keyboardOpen) ...[
-                            SizedBox(height: layout.block),
-                            Center(child: SgBrandMark(size: layout.hero)),
-                            SizedBox(height: layout.section),
-                          ] else
-                            // Keep the heading clear of the globe.
-                            const SizedBox(height: 48),
-                          Text(
-                            _emailMode
-                                ? l.loginEmailHeadline
-                                : l.loginEnterMobileHeading,
-                            key: const Key('login_heading'),
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.headlineSmall,
-                          ),
-                          SizedBox(height: layout.section),
-                          if (_emailMode)
-                            _emailForm(isLoading, keyboardOpen)
-                          else
-                            _mobileForm(isLoading, keyboardOpen, market),
-                          const Spacer(),
-                          SizedBox(height: layout.block),
-                          const _LegalLinks(),
-                          SizedBox(height: layout.block),
-                        ],
+                      decoration: BoxDecoration(
+                        color: SgNoir.amber,
+                        borderRadius: BorderRadius.circular(SgRadius.pill),
+                      ),
+                      child: Text(
+                        l.shellDriverBadge,
+                        style: SgText.small.copyWith(
+                          color: SgNoir.onAmber,
+                          fontWeight: FontWeight.w600,
+                          height: 1.2,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            Positioned(
-              top: 4,
-              right: gutter > 8 ? gutter - 8 : 0,
-              child: IconButton(
-                key: const Key('login_language_button'),
-                tooltip: l.languageTitle,
-                constraints: BoxConstraints(
-                  minWidth: layout.touch,
-                  minHeight: layout.touch,
+                    const Spacer(),
+                    IconButton(
+                      key: const Key('login_language_button'),
+                      tooltip: l.languageTitle,
+                      constraints: BoxConstraints(
+                        minWidth: layout.touch,
+                        minHeight: layout.touch,
+                      ),
+                      onPressed: _openLanguageSheet,
+                      icon: const Icon(Icons.language, size: 22),
+                    ),
+                  ],
                 ),
-                onPressed: _openLanguageSheet,
-                icon: const Icon(Icons.language, size: 22),
               ),
-            ),
-          ],
+              Expanded(
+                child: CustomScrollView(
+                  slivers: [
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          gutter,
+                          keyboardOpen ? 4 : layout.section,
+                          gutter,
+                          0,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              _emailMode
+                                  ? l.loginEmailHeadline
+                                  : l.loginEnterMobileHeading,
+                              key: const Key('login_heading'),
+                              textAlign: TextAlign.start,
+                              style: Theme.of(context).textTheme.headlineSmall,
+                            ),
+                            SizedBox(
+                              height: keyboardOpen ? 12 : layout.section,
+                            ),
+                            if (_emailMode)
+                              _emailForm(isLoading, keyboardOpen)
+                            else
+                              _mobileForm(isLoading, keyboardOpen, market),
+                            const Spacer(),
+                            SizedBox(height: layout.block),
+                            const _TermsLine(),
+                            SizedBox(height: layout.block),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -372,7 +413,13 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
             child: TextButton(
               key: const Key('login_use_email'),
               onPressed: () => setState(() => _emailMode = true),
-              child: Text(l.loginUseEmail, style: SgText.small),
+              child: Text(
+                l.loginUseEmail,
+                style: SgText.small.copyWith(
+                  color: SgColors.goldText,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ),
         ],
@@ -458,7 +505,13 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
             child: TextButton(
               key: const Key('login_use_mobile'),
               onPressed: () => setState(() => _emailMode = false),
-              child: Text(l.loginUseMobile, style: SgText.small),
+              child: Text(
+                l.loginUseMobile,
+                style: SgText.small.copyWith(
+                  color: SgColors.goldText,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ),
         ],
@@ -514,30 +567,76 @@ class _ChoiceSheet<T> extends StatelessWidget {
   }
 }
 
-/// "Driver terms" and "Privacy policy" under the sign-in button.
-class _LegalLinks extends StatelessWidget {
-  const _LegalLinks();
+/// "By continuing you agree to the Driver terms and Privacy Policy." with the
+/// two names as links. One translated sentence with two slots, so each
+/// language keeps its own word order.
+class _TermsLine extends StatefulWidget {
+  const _TermsLine();
+
+  @override
+  State<_TermsLine> createState() => _TermsLineState();
+}
+
+class _TermsLineState extends State<_TermsLine> {
+  final _terms = TapGestureRecognizer();
+  final _privacy = TapGestureRecognizer();
+
+  @override
+  void initState() {
+    super.initState();
+    PolicyLink find(String path) =>
+        kDriverPolicyLinks.firstWhere((l) => l.path == path);
+    _terms.onTap = () => openPolicy(find('/driver-terms'));
+    _privacy.onTap = () => openPolicy(find('/privacy'));
+  }
+
+  @override
+  void dispose() {
+    _terms.dispose();
+    _privacy.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      alignment: WrapAlignment.center,
-      children: [
-        for (final link in kDriverPolicyLinks.where(
-          (l) => l.path == '/driver-terms' || l.path == '/privacy',
-        ))
-          TextButton(
-            key: Key('login_link_${link.path.substring(1)}'),
-            onPressed: () => openPolicy(link),
-            child: Text(
-              link.label,
-              style: SgText.small.copyWith(
-                color: SgColors.goldText,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-      ],
+    const a = '\u0001';
+    const b = '\u0002';
+    final line = sgL10n(context).loginTermsLine(a, b);
+    final plain = SgText.small.copyWith(height: 1.5);
+    final link = plain.copyWith(
+      color: SgColors.goldText,
+      fontWeight: FontWeight.w600,
+    );
+    final spans = <InlineSpan>[];
+    var rest = line;
+    while (rest.isNotEmpty) {
+      final ia = rest.indexOf(a);
+      final ib = rest.indexOf(b);
+      final next = [
+        ia,
+        ib,
+      ].where((i) => i >= 0).fold<int>(-1, (m, i) => m < 0 || i < m ? i : m);
+      if (next < 0) {
+        spans.add(TextSpan(text: rest));
+        break;
+      }
+      if (next > 0) spans.add(TextSpan(text: rest.substring(0, next)));
+      final isTerms = next == ia;
+      spans.add(
+        TextSpan(
+          text: isTerms
+              ? sgStrings().txDriverTerms
+              : sgStrings().txPrivacyPolicy,
+          style: link,
+          recognizer: isTerms ? _terms : _privacy,
+        ),
+      );
+      rest = rest.substring(next + 1);
+    }
+    return Text.rich(
+      TextSpan(style: plain, children: spans),
+      key: const Key('login_terms_line'),
+      textAlign: TextAlign.center,
     );
   }
 }

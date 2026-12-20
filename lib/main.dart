@@ -11,6 +11,7 @@ import 'core/network/environment_config.dart';
 import 'core/market/market_config_store.dart';
 import 'core/market/market_hosts.dart';
 import 'core/notifications/push_providers.dart';
+import 'core/notifications/push_registrar.dart';
 import 'core/utils/app_logger.dart';
 import 'core/maps/map_style.dart';
 import 'core/theme/app_theme.dart';
@@ -87,6 +88,19 @@ void main() async {
   );
 }
 
+/// Ask for the notification permission (and register the token) on the
+/// transition into a signed-in session, and at no other moment.
+@visibleForTesting
+Future<void> askPushAfterSignIn(
+  AuthState? previous,
+  AuthState next,
+  PushRegistrar registrar,
+) async {
+  if (next is AuthAuthenticated && previous is! AuthAuthenticated) {
+    await registrar.askAfterSignIn();
+  }
+}
+
 /// Bring up FCM, if this build has it. Never throws.
 ///
 /// Push is the fallback channel for a ride offer -- the dispatch WebSocket
@@ -138,6 +152,11 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
       if (next is AuthAuthenticated && previous is! AuthAuthenticated) {
         unawaited(
           MarketConfigStore.instance.refreshForPhone(next.user?.phoneNumber),
+        );
+        // The notification permission is asked here, once the sign-in has
+        // succeeded, and only then is the push token registered.
+        unawaited(
+          askPushAfterSignIn(previous, next, ref.read(pushRegistrarProvider)),
         );
       }
     });
@@ -217,39 +236,46 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
     return withQaBadge(child);
   }
 
-  /// [child] with the QA pill drawn over it.
+  /// [child] with the QA tab drawn over it: a slim vertical tab on the left
+  /// screen edge, about 40% of the way down. The top holds the header and
+  /// logo and the bottom holds the nav bar, so the middle of the left edge is
+  /// the one strip no screen puts a control in. At most 14dp wide, which fits
+  /// inside every screen's side margin, and it never takes a touch.
   @visibleForTesting
   static Widget withQaBadge(Widget child) {
-    // A small pill in the bottom-left corner, above the navigation / gesture
-    // inset. The top edge holds the logo, the globe and the app bars, so it
-    // is the one corner no screen puts a control in.
     return Stack(
       textDirection: TextDirection.ltr,
       children: [
         Positioned.fill(child: child),
         Positioned.fill(
           child: SafeArea(
+            top: false,
+            bottom: false,
+            right: false,
             child: Align(
-              alignment: Alignment.bottomLeft,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 4, bottom: 4),
-                child: IgnorePointer(
-                  child: Container(
-                    key: const Key('qa_badge'),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 1,
+              alignment: const Alignment(-1, -0.2),
+              child: IgnorePointer(
+                child: Container(
+                  key: const Key('qa_badge'),
+                  width: 14,
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  decoration: BoxDecoration(
+                    color: SgColors.danger,
+                    borderRadius: const BorderRadius.horizontal(
+                      right: Radius.circular(SgRadius.sm),
                     ),
-                    decoration: BoxDecoration(
-                      color: SgColors.danger,
-                      borderRadius: BorderRadius.circular(SgRadius.sm),
-                    ),
+                  ),
+                  child: RotatedBox(
+                    quarterTurns: 3,
                     child: Text(
                       'QA',
                       textDirection: TextDirection.ltr,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
                       style: SgText.label.copyWith(
                         color: SgColors.onDanger,
                         decoration: TextDecoration.none,
+                        height: 1.0,
                       ),
                     ),
                   ),

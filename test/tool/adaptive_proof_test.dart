@@ -23,6 +23,7 @@ import 'package:saaradhigo_driver/core/market/market_providers.dart';
 import 'package:saaradhigo_driver/core/storage/secure_storage_service.dart';
 import 'package:saaradhigo_driver/core/theme/app_theme.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/login_mobile_screen.dart';
+import 'package:saaradhigo_driver/main.dart' show SaaradhiGoDriverApp;
 import 'package:saaradhigo_driver/features/auth/presentation/otp_verification_screen.dart';
 import 'package:saaradhigo_driver/ui/driver_documents_view.dart';
 import 'package:saaradhigo_driver/ui/driver_earnings_view.dart';
@@ -58,6 +59,7 @@ Widget _host(
   String lang, {
   double keyboard = 0,
   bool us = false,
+  bool badge = false,
 }) => ProviderScope(
   overrides: <Override>[
     deviceCountryProvider.overrideWith(
@@ -78,7 +80,11 @@ Widget _host(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       builder: (context, child) => Stack(
         children: [
-          Positioned.fill(child: SgLayoutScope(child: child!)),
+          Positioned.fill(
+            child: badge
+                ? SaaradhiGoDriverApp.withQaBadge(SgLayoutScope(child: child!))
+                : SgLayoutScope(child: child!),
+          ),
           // Grey block where the keyboard sits, so the proof shows the edge.
           if (keyboard > 0)
             Positioned(
@@ -128,6 +134,7 @@ Future<void> _shoot(
       lang,
       keyboard: keyboard,
       us: us,
+      badge: outDir != null,
     ),
   );
   await t.runAsync(

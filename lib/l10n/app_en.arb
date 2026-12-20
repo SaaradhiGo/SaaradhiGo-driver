@@ -3069,5 +3069,7 @@
   "loginDataRates": "Msg & data rates may apply.",
   "@loginDataRates": {"description": "Sign-in screen"},
   "loginCountryUnitedStates": "United States",
-  "@loginCountryUnitedStates": {"description": "Sign-in screen"}
+  "@loginCountryUnitedStates": {"description": "Sign-in screen"},
+  "loginTermsLine": "By continuing you agree to the {terms} and {privacy}.",
+  "@loginTermsLine": {"description": "Sign-in screen", "placeholders": {"terms": {"type": "String"}, "privacy": {"type": "String"}}}
 }

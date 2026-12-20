@@ -131,7 +131,13 @@ void main() {
     expect(find.text('Use email instead'), findsOneWidget);
     expect(find.byType(Tab), findsNothing);
     expect(find.byType(DropdownButtonFormField<SignInCountry>), findsNothing);
-    expect(find.byType(SgBrandMark), findsOneWidget);
+    expect(find.byType(SgBrandLockup), findsOneWidget);
+    expect(find.byKey(const Key('login_driver_pill')), findsOneWidget);
+    expect(find.byKey(const Key('login_terms_line')), findsOneWidget);
+    expect(
+      find.textContaining('By continuing you agree to the'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the prefix sheet switches India and United States', (
@@ -202,6 +208,15 @@ void main() {
               expect(r.left, greaterThanOrEqualTo(0));
               expect(r.right, lessThanOrEqualTo(size.width));
             }
+            expect(
+              tester.getRect(find.byType(SgBrandLockup)).top,
+              greaterThanOrEqualTo(top),
+              reason: 'the top row stays with the keyboard open',
+            );
+            expect(
+              find.byKey(const Key('login_language_button')),
+              findsOneWidget,
+            );
             expect(tester.takeException(), isNull);
           });
         }
@@ -209,47 +224,88 @@ void main() {
     }
   });
 
-  group('large text, keyboard closed', () {
+  group('large text', () {
     for (final size in const [Size(360, 640), Size(393, 852)]) {
-      testWidgets('1.3x at ${size.width.toInt()}x${size.height.toInt()} '
-          'does not overflow', (tester) async {
+      testWidgets('1.3x at ${size.width.toInt()}x${size.height.toInt()}: no '
+          'overflow, and Continue stays visible with the keyboard open', (
+        tester,
+      ) async {
         await pump(tester, size: size, scale: 1.3, lang: 'te');
         expect(tester.takeException(), isNull);
         await pump(tester, size: size, scale: 1.3, country: SignInCountry.usa);
+        expect(tester.takeException(), isNull);
+        await pump(tester, size: size, scale: 1.3, keyboard: 310);
+        await tester.pumpAndSettle();
+        final r = tester.getRect(find.text('Continue'));
+        expect(r.bottom, lessThanOrEqualTo(size.height - 310));
+        expect(r.top, greaterThanOrEqualTo(28));
+        final f = tester.getRect(phoneField());
+        expect(f.bottom, lessThanOrEqualTo(size.height - 310));
         expect(tester.takeException(), isNull);
       });
     }
   });
 
-  group('the QA badge', () {
+  group('sheets leave the keyboard alone', () {
+    testWidgets('picking a country does not focus the field', (tester) async {
+      await pump(tester);
+      await tester.tap(find.byKey(const Key('login_country_prefix')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('country_option_US')));
+      await tester.pumpAndSettle();
+      expect(tester.testTextInput.isVisible, isFalse);
+      expect(
+        tester
+            .widget<EditableText>(find.byType(EditableText))
+            .focusNode
+            .hasFocus,
+        isFalse,
+      );
+    });
+
+    testWidgets('picking a language does not focus the field', (tester) async {
+      final c = await pump(tester);
+      await tester.tap(find.byKey(const Key('login_language_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('language_option_hi')));
+      await tester.pumpAndSettle();
+      expect(tester.testTextInput.isVisible, isFalse);
+      await c
+          .read(localeControllerProvider.notifier)
+          .setLocale(const Locale('en'));
+    });
+  });
+
+  group('the QA tab', () {
     for (final size in const [Size(360, 640), Size(393, 852)]) {
       for (final keyboard in const [0.0, 310.0]) {
-        testWidgets('stays off the logo, globe and controls at '
+        testWidgets('is a slim left-edge tab clear of everything at '
             '${size.width.toInt()}x${size.height.toInt()} kb=$keyboard', (
           tester,
         ) async {
           await pump(tester, size: size, keyboard: keyboard, badge: true);
           final badge = tester.getRect(find.byKey(const Key('qa_badge')));
-          expect(badge.left, lessThan(60), reason: 'bottom-left corner');
+          expect(badge.width, lessThanOrEqualTo(14));
+          expect(badge.left, 0);
+          // Clear of the header band at the top and the nav band at the bottom.
+          expect(badge.top, greaterThan(56 + 72));
+          expect(badge.bottom, lessThan(size.height - 100));
           final others = <Finder>[
             find.byKey(const Key('login_language_button')),
+            find.byType(SgBrandLockup),
+            find.byKey(const Key('login_driver_pill')),
             phoneField(),
             find.text('Continue'),
             find.text('Use email instead'),
-            if (keyboard == 0) find.byType(SgBrandMark),
+            find.byKey(const Key('login_terms_line')),
           ];
           for (final f in others) {
             expect(
               badge.overlaps(tester.getRect(f)),
               isFalse,
-              reason: '$f overlaps the QA badge',
+              reason: '$f overlaps the QA tab',
             );
           }
-          expect(
-            badge.bottom,
-            lessThanOrEqualTo(size.height - 24),
-            reason: 'above the gesture inset',
-          );
         });
       }
     }

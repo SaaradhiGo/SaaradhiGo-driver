@@ -2840,5 +2840,7 @@
   "loginDataRates": "संदेश और डेटा शुल्क लागू हो सकते हैं।",
   "@loginDataRates": {"description": "needs native review"},
   "loginCountryUnitedStates": "संयुक्त राज्य अमेरिका",
-  "@loginCountryUnitedStates": {"description": "needs native review"}
+  "@loginCountryUnitedStates": {"description": "needs native review"},
+  "loginTermsLine": "जारी रखकर आप {terms} और {privacy} से सहमत होते हैं।",
+  "@loginTermsLine": {"description": "needs native review", "placeholders": {"terms": {"type": "String"}, "privacy": {"type": "String"}}}
 }
