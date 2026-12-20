@@ -2798,5 +2798,9 @@
   "ixMinWithdrawalIs": "न्यूनतम निकासी {amount} है।",
   "ixAmountExceeds": "राशि उपलब्ध बैलेंस {amount} से ज़्यादा है",
   "ixWithdrawalSubmitted": "{amount} की निकासी का अनुरोध जमा हो गया!",
-  "ixTodayAmount": "आज {amount}"
+  "ixTodayAmount": "आज {amount}",
+  "unitKm": "किमी",
+  "unitMi": "मील",
+  "ixCreated": "बनाया गया {date}",
+  "ixCreatedOn": "{date} को बनाया गया"
 }

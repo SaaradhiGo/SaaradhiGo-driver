@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -350,22 +351,7 @@ class _TicketCard extends ConsumerWidget {
     final parsed = DateTime.tryParse(raw);
     if (parsed == null) return raw;
     final local = parsed.toLocal();
-    const months = <String>[
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final month = months[local.month - 1];
-    return 'Created $month ${local.day}, ${local.year}';
+    return sgStrings().ixCreated(DateFormat.yMMMd(SgText.languageCode).format(local));
   }
 }
 

@@ -11,6 +11,7 @@
 library;
 
 import 'dart:math' as math;
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import 'package:latlong2/latlong.dart';
 
@@ -201,9 +202,9 @@ class MarketConfig {
   /// A short distance string in this market's unit: "12.3 km" / "7.6 mi".
   String formatDistanceKm(double km, {int decimals = 1}) {
     if (distanceUnit == 'mi') {
-      return '${(km * 0.621371).toStringAsFixed(decimals)} mi';
+      return '${(km * 0.621371).toStringAsFixed(decimals)} ${sgStrings().unitMi}';
     }
-    return '${km.toStringAsFixed(decimals)} km';
+    return '${km.toStringAsFixed(decimals)} ${sgStrings().unitKm}';
   }
 
   /// Display form of the app's internal distance string ("12.3 km"). The

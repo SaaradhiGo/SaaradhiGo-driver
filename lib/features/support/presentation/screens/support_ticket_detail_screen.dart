@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -337,22 +338,7 @@ class _StatusHeader extends StatelessWidget {
     final parsed = DateTime.tryParse(raw);
     if (parsed == null) return raw;
     final local = parsed.toLocal();
-    const months = <String>[
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final month = months[local.month - 1];
-    return 'Created on $month ${local.day}, ${local.year}';
+    return sgStrings().ixCreatedOn(DateFormat.yMMMd(SgText.languageCode).format(local));
   }
 }
 
@@ -497,26 +483,7 @@ class _ThreadBubble extends StatelessWidget {
     final parsed = DateTime.tryParse(raw);
     if (parsed == null) return '';
     final local = parsed.toLocal();
-    const months = <String>[
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final hour = local.hour;
-    final minute = local.minute.toString().padLeft(2, '0');
-    final period = hour >= 12 ? 'PM' : 'AM';
-    final displayHour = hour % 12 == 0 ? 12 : hour % 12;
-    return '${months[local.month - 1]} ${local.day}, '
-        '$displayHour:$minute $period';
+    return DateFormat.MMMd(SgText.languageCode).add_jm().format(local);
   }
 }
 

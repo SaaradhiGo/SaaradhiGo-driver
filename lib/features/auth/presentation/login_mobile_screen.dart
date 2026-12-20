@@ -252,9 +252,13 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
     final tightForm = MediaQuery.viewInsetsOf(context).bottom > 0;
     final market = ref.watch(marketConfigProvider);
     return SingleChildScrollView(
+      // The floating label pokes above the field; never slice it at the edge.
+      clipBehavior: Clip.none,
       padding: EdgeInsets.symmetric(
         horizontal: SgLayout.sideInset(context, layout.gutter),
-        vertical: layout.gutter,
+        // Room for the floating label (Telugu glyphs are tall) and, with the
+        // keyboard up, no scrolling so nothing sits half-cut at the edge.
+        vertical: tightForm ? 12 : layout.gutter,
       ),
       child: Form(
         key: _phoneFormKey,
@@ -281,6 +285,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               initialValue: selected,
               decoration: InputDecoration(
                 labelText: sgL10n(context).loginCountryLabel,
+                labelStyle: const TextStyle(height: 1.6),
                 border: const OutlineInputBorder(),
               ),
               items: [
@@ -294,13 +299,14 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               ],
               onChanged: _pickCountry,
             ),
-            SizedBox(height: layout.block),
+            SizedBox(height: tightForm ? 8 : layout.block),
             TextFormField(
               controller: _phoneController,
               keyboardType: TextInputType.phone,
               maxLength: 10,
               decoration: InputDecoration(
                 labelText: l.loginMobileLabel,
+                labelStyle: const TextStyle(height: 1.6),
                 prefixText: '${market.dialPrefix} ',
                 border: const OutlineInputBorder(),
               ),
@@ -314,7 +320,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
                 return null;
               },
             ),
-            SizedBox(height: layout.section),
+            SizedBox(height: tightForm ? 8 : layout.section),
             KeyedSubtree(
               key: _phoneSendKey,
               child: PrimaryButton(
@@ -344,9 +350,13 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
     final l = sgL10n(context);
     final tightForm = MediaQuery.viewInsetsOf(context).bottom > 0;
     return SingleChildScrollView(
+      // The floating label pokes above the field; never slice it at the edge.
+      clipBehavior: Clip.none,
       padding: EdgeInsets.symmetric(
         horizontal: SgLayout.sideInset(context, layout.gutter),
-        vertical: layout.gutter,
+        // Room for the floating label (Telugu glyphs are tall) and, with the
+        // keyboard up, no scrolling so nothing sits half-cut at the edge.
+        vertical: tightForm ? 12 : layout.gutter,
       ),
       child: Form(
         key: _emailFormKey,
@@ -374,6 +384,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(
                 labelText: l.loginEmailLabel,
+                labelStyle: const TextStyle(height: 1.6),
                 border: const OutlineInputBorder(),
               ),
               validator: (value) {
@@ -397,6 +408,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               onFieldSubmitted: (_) => isLoading ? null : _submitEmail(),
               decoration: InputDecoration(
                 labelText: l.loginPasswordLabel,
+                labelStyle: const TextStyle(height: 1.6),
                 border: const OutlineInputBorder(),
                 suffixIcon: IconButton(
                   icon: Icon(

@@ -2798,5 +2798,9 @@
   "ixMinWithdrawalIs": "కనీస విత్‌డ్రా {amount}.",
   "ixAmountExceeds": "మొత్తం అందుబాటులో ఉన్న బ్యాలెన్స్ {amount} కంటే ఎక్కువ",
   "ixWithdrawalSubmitted": "{amount} విత్‌డ్రా అభ్యర్థన సమర్పించబడింది!",
-  "ixTodayAmount": "ఈ రోజు {amount}"
+  "ixTodayAmount": "ఈ రోజు {amount}",
+  "unitKm": "కి.మీ",
+  "unitMi": "మై",
+  "ixCreated": "సృష్టించిన తేదీ {date}",
+  "ixCreatedOn": "{date}న సృష్టించబడింది"
 }

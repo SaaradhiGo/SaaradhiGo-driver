@@ -3040,5 +3040,11 @@
   "ixWithdrawalSubmitted": "Withdrawal request of {amount} submitted!",
   "@ixWithdrawalSubmitted": {"placeholders": {"amount": {"type": "String"}}},
   "ixTodayAmount": "Today {amount}",
-  "@ixTodayAmount": {"placeholders": {"amount": {"type": "String"}}}
+  "@ixTodayAmount": {"placeholders": {"amount": {"type": "String"}}},
+  "unitKm": "km",
+  "unitMi": "mi",
+  "ixCreated": "Created {date}",
+  "@ixCreated": {"placeholders":{"date":{"type":"String"}}},
+  "ixCreatedOn": "Created on {date}",
+  "@ixCreatedOn": {"placeholders":{"date":{"type":"String"}}}
 }
