@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -54,13 +55,13 @@ class _WithdrawalRequestBottomSheetState
 
     setState(() {
       if (amt <= 0) {
-        _validationError = 'Enter a valid withdrawal amount.';
+        _validationError = sgStrings().txEnterAValidWithdrawal;
       } else if (amt < minAmount) {
         _validationError =
-            'Minimum withdrawal amount is ${formatThreshold(minAmount, currency)}';
+            sgStrings().ixMinWithdrawalAmount(formatThreshold(minAmount, currency));
       } else if (amt > availBalance) {
         _validationError =
-            'Amount exceeds available balance of ${formatMoney(availBalance, currency)}';
+            sgStrings().ixAmountExceeds(formatMoney(availBalance, currency));
       } else {
         _validationError = null;
       }
@@ -94,7 +95,12 @@ class _WithdrawalRequestBottomSheetState
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            'Withdrawal request of ${formatMoney(amt, ref.read(earningsNotifierProvider).withdrawalBalance?.currency)} submitted!',
+            sgStrings().ixWithdrawalSubmitted(
+              formatMoney(
+                amt,
+                ref.read(earningsNotifierProvider).withdrawalBalance?.currency,
+              ),
+            ),
             style: AppTypography.bodyMd.copyWith(color: AppColors.darkText),
           ),
           backgroundColor: AppColors.primary,
@@ -133,7 +139,7 @@ class _WithdrawalRequestBottomSheetState
                 children: [
                   Expanded(
                     child: Text(
-                      'Payout Withdrawal',
+                      sgStrings().txPayoutWithdrawal,
                       style: AppTypography.headlineSm.copyWith(
                         color: AppColors.onBackground,
                       ),
@@ -161,7 +167,7 @@ class _WithdrawalRequestBottomSheetState
                 child: Column(
                   children: [
                     Text(
-                      'AVAILABLE WITHDRAWABLE BALANCE',
+                      sgStrings().txAvailableWithdrawableBalance,
                       style: AppTypography.labelCaps.copyWith(
                         color: AppColors.onSurfaceVariant,
                       ),
@@ -188,7 +194,7 @@ class _WithdrawalRequestBottomSheetState
                           ),
                         ),
                         child: Text(
-                          'Withdrawals Locked',
+                          sgStrings().txWithdrawalsLocked,
                           style: AppTypography.labelCaps.copyWith(
                             color: AppColors.error,
                           ),
@@ -202,7 +208,7 @@ class _WithdrawalRequestBottomSheetState
 
               // Quick Amount Chips
               Text(
-                'Select Quick Amount',
+                sgStrings().txSelectQuickAmount,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -286,8 +292,8 @@ class _WithdrawalRequestBottomSheetState
                 onChanged: (_) => _validate(null),
                 decoration: InputDecoration(
                   labelText: currency == null
-                      ? 'Withdrawal Amount'
-                      : 'Withdrawal Amount (${currencySymbol(currency).trim()})',
+                      ? sgStrings().txWithdrawalAmount
+                      : sgStrings().ixWithdrawalAmountCur(currencySymbol(currency).trim()),
                   labelStyle: AppTypography.bodyMd.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -315,7 +321,7 @@ class _WithdrawalRequestBottomSheetState
               Text(
                 [
                   if (minAmount > 0)
-                    'Minimum withdrawal is ${formatThreshold(minAmount, currency)}.',
+                    sgStrings().ixMinWithdrawalIs(formatThreshold(minAmount, currency)),
                 ].join(' '),
                 style: AppTypography.labelCaps.copyWith(
                   color: AppColors.onSurfaceVariant,
@@ -339,7 +345,7 @@ class _WithdrawalRequestBottomSheetState
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Transfer fee',
+                        sgStrings().txTransferFee,
                         style: AppTypography.bodyMd.copyWith(
                           color: AppColors.onBackground,
                         ),
@@ -361,7 +367,7 @@ class _WithdrawalRequestBottomSheetState
               PrimaryButton(
                 text: state.isSubmittingWithdrawal
                     ? 'PROCESSING...'
-                    : (isBlocked ? 'WITHDRAWALS LOCKED' : 'CONFIRM WITHDRAWAL'),
+                    : (isBlocked ? sgStrings().txWithdrawalsLocked2 : sgStrings().txConfirmWithdrawal),
                 isLoading: state.isSubmittingWithdrawal,
                 onPressed: state.isSubmittingWithdrawal
                     ? null
@@ -370,7 +376,7 @@ class _WithdrawalRequestBottomSheetState
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                'Withdrawals are currently locked for your account. Please contact support.',
+                                sgStrings().txWithdrawalsAreCurrentlyLocked2,
                               ),
                               backgroundColor: AppColors.error,
                             ),

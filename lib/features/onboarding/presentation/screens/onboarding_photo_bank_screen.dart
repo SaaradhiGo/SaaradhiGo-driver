@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -107,7 +108,7 @@ class _OnboardingPhotoBankScreenState
                             ),
                           ),
                           Text(
-                            'Bank Details',
+                            sgStrings().txBankDetails,
                             style: AppTypography.labelCaps.copyWith(
                               color: AppColors.onSurfaceVariant,
                             ),
@@ -135,14 +136,14 @@ class _OnboardingPhotoBankScreenState
                       const SizedBox(height: AppSpacing.xl),
 
                       Text(
-                        'Final Details',
+                        sgStrings().txFinalDetails,
                         style: AppTypography.displayLg.copyWith(
                           color: AppColors.onBackground,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Add your payout account to start earning.',
+                        sgStrings().txAddYourPayoutAccount,
                         style: AppTypography.bodyMd.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -170,7 +171,7 @@ class _OnboardingPhotoBankScreenState
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  'Bank Information',
+                                  sgStrings().txBankInformation,
                                   style: AppTypography.headlineSm.copyWith(
                                     color: AppColors.primaryText,
                                   ),
@@ -185,7 +186,7 @@ class _OnboardingPhotoBankScreenState
                               ),
                               textCapitalization: TextCapitalization.words,
                               decoration: InputDecoration(
-                                labelText: 'Bank Name',
+                                labelText: sgStrings().obBankName,
                                 enabledBorder: UnderlineInputBorder(
                                   borderSide: BorderSide(
                                     color: AppColors.outlineVariant,
@@ -210,7 +211,7 @@ class _OnboardingPhotoBankScreenState
                                 color: AppColors.onBackground,
                               ),
                               decoration: InputDecoration(
-                                labelText: 'Account Number',
+                                labelText: sgStrings().obAccountNumber,
                                 enabledBorder: UnderlineInputBorder(
                                   borderSide: BorderSide(
                                     color: AppColors.outlineVariant,
@@ -327,7 +328,7 @@ class _OnboardingPhotoBankScreenState
             ),
           ),
           child: PrimaryButton(
-            text: 'Submit for Verification',
+            text: sgStrings().obSubmit,
             isLoading: isLoading,
             onPressed: _submit,
           ),

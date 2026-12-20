@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -21,6 +22,7 @@ import 'features/auth/presentation/providers/auth_state.dart';
 import 'routing/app_router.dart';
 import 'shared/widgets/app_connectivity_host.dart';
 import 'shared/widgets/market_overlays.dart';
+import 'ui/sg_layout.dart';
 import 'ui/sg_tokens.dart';
 
 void main() async {
@@ -120,11 +122,8 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
     // losing any state (a trip in progress keeps its screen).
     SgColors.use(appearance.palette);
     SgText.useLanguage(locale.languageCode);
-    // The type scale's size class, from the window's shortest side (Tier 1).
-    final window = MediaQuery.maybeSizeOf(context);
-    if (window != null && SgText.useShortestSide(window.shortestSide)) {
-      _rebuildAll(context);
-    }
+    // The size class and layout tokens follow the window on every change:
+    // SgLayoutScope (below, in the MaterialApp builder) recomputes them.
     ref.listen(appearanceControllerProvider, (previous, next) {
       if (previous?.brightness != next.brightness) _rebuildAll(context);
     });
@@ -159,9 +158,13 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
       // leaving the black bar (light icons) never leaves stale light icons.
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: overlayStyleFor(appearance.palette),
-        child: _withEnvironmentBanner(
-          MarketOverlays(
-            child: AppConnectivityHost(child: child ?? const SizedBox.shrink()),
+        child: SgLayoutScope(
+          child: _withEnvironmentBanner(
+            MarketOverlays(
+              child: AppConnectivityHost(
+                child: child ?? const SizedBox.shrink(),
+              ),
+            ),
           ),
         ),
       ),
@@ -210,11 +213,42 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
         EnvironmentConfig.hideEnvironmentBanner) {
       return child;
     }
-    return Banner(
-      message: 'QA',
-      location: BannerLocation.topEnd,
-      color: SgColors.danger,
-      child: child,
+    // A small pill at top-centre, just below the status bar: the diagonal
+    // Banner at the top-right sat on the status-bar icons, and a bottom
+    // corner can cover the tab bar.
+    return Stack(
+      textDirection: TextDirection.ltr,
+      children: [
+        Positioned.fill(child: child),
+        Positioned.fill(
+          child: SafeArea(
+            bottom: false,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: IgnorePointer(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 1,
+                  ),
+                  decoration: BoxDecoration(
+                    color: SgColors.danger,
+                    borderRadius: BorderRadius.circular(SgRadius.sm),
+                  ),
+                  child: Text(
+                    'QA',
+                    textDirection: TextDirection.ltr,
+                    style: SgText.label.copyWith(
+                      color: SgColors.onDanger,
+                      decoration: TextDecoration.none,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -246,7 +280,7 @@ class MisconfiguredApp extends StatelessWidget {
                   const Icon(Icons.error_outline, size: 56),
                   const SizedBox(height: 16),
                   Text(
-                    'This build cannot be used',
+                    sgStrings().txThisBuildCannotBe,
                     style: Theme.of(context).textTheme.headlineSmall,
                     textAlign: TextAlign.center,
                   ),

@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -70,7 +71,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'Unable to load Elite Status',
+                sgStrings().txUnableToLoadElite2,
                 style: AppTypography.headlineSm.copyWith(
                   color: AppColors.onBackground,
                 ),
@@ -78,7 +79,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
               const SizedBox(height: AppSpacing.sm),
               Text(
                 state.errorMessage ??
-                    'Please check your connection and try again.',
+                    sgStrings().txPleaseCheckYourConnection,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
@@ -86,7 +87,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
               ),
               const SizedBox(height: AppSpacing.lg),
               PrimaryButton(
-                text: 'Retry',
+                text: sgStrings().cmRetry,
                 onPressed: () => ref
                     .read(eliteStatusNotifierProvider.notifier)
                     .fetchEliteStatus(),
@@ -126,7 +127,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
 
           // Action Button to Incentives
           PrimaryButton(
-            text: 'View Active Quests & Bonuses',
+            text: sgStrings().incViewQuests,
             onPressed: () => context.push('/incentives'),
           ),
           const SizedBox(height: 32),
@@ -174,7 +175,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'ACTIVE STATUS',
+                      sgStrings().txActiveStatus,
                       style: AppTypography.labelCaps.copyWith(
                         color: accent,
                         letterSpacing: 0,
@@ -267,7 +268,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
               ),
               const SizedBox(width: AppSpacing.sm),
               Text(
-                'Tier Maintenance Metrics',
+                sgStrings().txTierMaintenanceMetrics,
                 style: AppTypography.bodyLg.copyWith(
                   color: AppColors.onBackground,
                   fontWeight: FontWeight.w600,
@@ -280,7 +281,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
             children: [
               Expanded(
                 child: _buildMetricCol(
-                  title: 'Rating',
+                  title: sgStrings().incRating,
                   value: '${elite.rating}★',
                   req: 'Min 4.7★',
                   isQualified: elite.isRatingQualified,
@@ -289,7 +290,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
               Container(width: 1, height: 50, color: AppColors.outlineVariant),
               Expanded(
                 child: _buildMetricCol(
-                  title: 'Acceptance',
+                  title: sgStrings().incAcceptance,
                   value: elite.acceptanceRate,
                   req: 'Min 90%',
                   isQualified: elite.isAcceptanceQualified,
@@ -298,7 +299,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
               Container(width: 1, height: 50, color: AppColors.outlineVariant),
               Expanded(
                 child: _buildMetricCol(
-                  title: 'Cancellation',
+                  title: sgStrings().incCancellation,
                   value: elite.cancellationRate,
                   req: 'Max 4%',
                   isQualified: elite.isCancellationQualified,
@@ -344,7 +345,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
             borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
           ),
           child: Text(
-            isQualified ? 'QUALIFIED' : 'ACTION REQ',
+            isQualified ? sgStrings().txQualified : sgStrings().txActionReq,
             style: AppTypography.labelCaps.copyWith(
               color: isQualified ? AppColors.success : AppColors.error,
               fontWeight: FontWeight.w600,

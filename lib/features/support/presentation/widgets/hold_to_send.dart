@@ -10,6 +10,7 @@
 /// widget cancel each other at the long-press timeout.
 library;
 
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:saaradhigo_driver/ui/sg_tokens.dart';
@@ -77,7 +78,7 @@ class _HoldToSendState extends State<HoldToSend>
       button: true,
       enabled: widget.enabled,
       label: widget.semanticLabel,
-      hint: 'Press and hold for ${widget.holdFor.inSeconds} seconds to send',
+      hint: sgStrings().holdHint(widget.holdFor.inSeconds),
       excludeSemantics: true,
       onLongPress: widget.enabled ? widget.onConfirmed : null,
       child: Listener(

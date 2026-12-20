@@ -1,6 +1,7 @@
 // Claim a toll (trip charges step 3, 29 Nov): a toll the driver paid that was
 // not in the trip's fare, within 48 hours, with a photo of the receipt. Tolls in
 // the fare are already paid back with the trip and are never claimed here.
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -74,7 +75,7 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
       if (mounted) {
         setState(
           () => _error =
-              claimError(e) ?? 'We could not send this claim. Try again.',
+              claimError(e) ?? sgStrings().txWeCouldNotSend,
         );
       }
     } finally {
@@ -94,15 +95,15 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
     final forTrip = claims.where((c) => c.tripId == widget.tripId).toList();
     return Scaffold(
       backgroundColor: SgColors.bg000,
-      appBar: AppBar(title: const Text('Claim a toll')),
+      appBar: AppBar(title: Text(sgStrings().tollTitle)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(SgSpace.s4),
           children: [
             Text(
               widget.tripRef == null
-                  ? 'Trip ${widget.tripId}'
-                  : 'Trip ${widget.tripRef}',
+                  ? sgStrings().ixTripRef('${widget.tripId}')
+                  : sgStrings().ixTripRef('${widget.tripRef}'),
               style: SgText.title,
             ),
             const SizedBox(height: SgSpace.s2),
@@ -131,8 +132,8 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
                 key: const Key('toll_claim_plaza'),
                 controller: _plaza,
                 onChanged: (_) => setState(() {}),
-                decoration: const InputDecoration(
-                  labelText: 'Toll plaza or road',
+                decoration: InputDecoration(
+                  labelText: sgStrings().tollWhere,
                 ),
               ),
               const SizedBox(height: SgSpace.s3),
@@ -143,15 +144,15 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                decoration: const InputDecoration(
-                  labelText: 'Amount on the receipt',
+                decoration: InputDecoration(
+                  labelText: sgStrings().tollAmount,
                 ),
               ),
               const SizedBox(height: SgSpace.s3),
               TextField(
                 key: const Key('toll_claim_note'),
                 controller: _note,
-                decoration: const InputDecoration(labelText: 'Note (optional)'),
+                decoration: InputDecoration(labelText: sgStrings().tollNote),
               ),
               const SizedBox(height: SgSpace.s3),
               Row(
@@ -161,7 +162,7 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
                       key: const Key('toll_claim_camera'),
                       onPressed: _busy ? null : () => _pick(ImageSource.camera),
                       icon: const Icon(Icons.photo_camera_outlined),
-                      label: const Text('Take a photo'),
+                      label: Text(sgStrings().tollTakePhoto),
                     ),
                   ),
                   const SizedBox(width: SgSpace.s2),
@@ -172,7 +173,7 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
                           ? null
                           : () => _pick(ImageSource.gallery),
                       icon: const Icon(Icons.photo_library_outlined),
-                      label: const Text('Choose a photo'),
+                      label: Text(sgStrings().tollChoosePhoto),
                     ),
                   ),
                 ],
@@ -181,7 +182,7 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: SgSpace.s2),
                   child: Text(
-                    'Receipt added',
+                    sgStrings().txReceiptAdded,
                     key: const Key('toll_claim_receipt_added'),
                     style: SgText.small.copyWith(color: SgStatus.okInk),
                   ),
@@ -198,13 +199,13 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
               const SizedBox(height: SgSpace.s4),
               SgPrimaryButton(
                 key: const Key('toll_claim_send'),
-                label: _busy ? 'Sending…' : 'Send claim',
+                label: _busy ? sgStrings().ixSending : sgStrings().txSendClaim,
                 onPressed: ready ? _send : null,
               ),
             ],
             if (forTrip.isNotEmpty) ...[
               const SizedBox(height: SgSpace.s5),
-              Text('Claims for this trip', style: SgText.label),
+              Text(sgStrings().tollClaims, style: SgText.label),
               for (final c in forTrip)
                 ListTile(
                   key: Key('toll_claim_row_${c.id}'),

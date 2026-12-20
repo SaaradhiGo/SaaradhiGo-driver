@@ -2,6 +2,7 @@
 /// chart, and the withdrawable balance with its 64px Withdraw. Pure views.
 library;
 
+import 'sg_layout.dart';
 import 'package:flutter/material.dart';
 
 import 'driver_f_logic.dart';
@@ -47,8 +48,10 @@ class EarningsPeriodTabs extends StatelessWidget {
                     key: Key('earn_period_$i'),
                     borderRadius: BorderRadius.circular(SgRadius.md),
                     onTap: () => onSelect(i),
-                    child: SizedBox(
-                      height: 56,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: SgLayout.current.touch,
+                      ),
                       child: Center(
                         child: Text(
                           labels[i],
@@ -316,8 +319,9 @@ class WithdrawPanel extends StatelessWidget {
               key: const Key('earnings_withdraw'),
               borderRadius: BorderRadius.circular(SgRadius.md),
               onTap: enabled ? onWithdraw : null,
-              child: SizedBox(
-                height: kSgTouch,
+              child: Container(
+                constraints: BoxConstraints(minHeight: SgLayout.current.touch),
+                alignment: Alignment.center,
                 child: Center(
                   child: Text(
                     l.earnWithdraw(balance),
@@ -335,8 +339,9 @@ class WithdrawPanel extends StatelessWidget {
               key: const Key('earnings_add_payout'),
               onTap: onAddPayout,
               borderRadius: BorderRadius.circular(SgRadius.md),
-              child: SizedBox(
-                height: kSgTouch,
+              child: Container(
+                constraints: BoxConstraints(minHeight: SgLayout.current.touch),
+                alignment: Alignment.center,
                 child: Center(
                   child: Text(
                     l.earnAddPayout,

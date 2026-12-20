@@ -1,3 +1,4 @@
+import '../../../../ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -66,7 +67,7 @@ class DriverMap extends StatelessWidget {
             ),
             anchor: const Offset(0.5, 0.5),
             rotation: pointing ? h : 0,
-            label: 'You',
+            label: sgStrings().mapYou,
           ),
       ],
     );

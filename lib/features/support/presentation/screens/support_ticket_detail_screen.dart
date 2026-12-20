@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -62,7 +64,7 @@ class _SupportTicketDetailScreenState
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AppColors.surfaceContainerHigh,
         title: Text(
-          'Close ticket',
+          sgStrings().txCloseTicket,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),
@@ -77,7 +79,7 @@ class _SupportTicketDetailScreenState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: Text(sgStrings().cmCancel),
           ),
           TextButton(
             onPressed: () {
@@ -87,7 +89,7 @@ class _SupportTicketDetailScreenState
                   .closeTicket();
             },
             child: Text(
-              'Close Ticket',
+              sgStrings().txCloseTicket2,
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.error,
                 fontWeight: FontWeight.w600,
@@ -110,7 +112,7 @@ class _SupportTicketDetailScreenState
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          'Support ticket',
+          sgStrings().txSupportTicket,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
             fontSize: SgText.sizeTitle,
@@ -162,7 +164,7 @@ class _SupportTicketDetailScreenState
               ),
               const SizedBox(height: AppSpacing.md),
               PrimaryButton(
-                text: 'RETRY',
+                text: sgStrings().txRetry,
                 onPressed: () => ref
                     .read(supportTicketDetailNotifierProvider.notifier)
                     .open(widget.ticketId),
@@ -243,7 +245,7 @@ class _SupportTicketDetailScreenState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'YOUR REPORT',
+            sgStrings().txYourReport,
             style: AppTypography.labelCaps.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
@@ -284,7 +286,7 @@ class _StatusHeader extends StatelessWidget {
     final subject = ticket.subject?.trim();
     final category = ticket.category?.trim();
     final title = (subject == null || subject.isEmpty)
-        ? (category == null || category.isEmpty ? 'Support Request' : category)
+        ? (category == null || category.isEmpty ? sgStrings().txSupportRequest : category)
         : subject;
     final status = _normalize(ticket.status);
 
@@ -336,22 +338,7 @@ class _StatusHeader extends StatelessWidget {
     final parsed = DateTime.tryParse(raw);
     if (parsed == null) return raw;
     final local = parsed.toLocal();
-    const months = <String>[
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final month = months[local.month - 1];
-    return 'Created on $month ${local.day}, ${local.year}';
+    return sgStrings().ixCreatedOn(DateFormat.yMMMd(SgText.languageCode).format(local));
   }
 }
 
@@ -369,13 +356,13 @@ class _TicketStatusBadge extends StatelessWidget {
         return StatusBadge(text: status, status: BadgeStatus.success);
       case 'OPEN':
       case 'IN_PROGRESS':
-        return const StatusBadge(
-          text: 'IN PROGRESS',
+        return StatusBadge(
+          text: sgStrings().txInProgress,
           status: BadgeStatus.pending,
         );
       default:
         final display = (raw == null || raw!.trim().isEmpty)
-            ? 'PENDING'
+            ? sgStrings().txPending
             : status;
         return StatusBadge(text: display);
     }
@@ -457,7 +444,7 @@ class _ThreadBubble extends StatelessWidget {
                     : CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isMine ? 'You' : 'Support Agent',
+                    isMine ? sgStrings().ixYou : sgStrings().txSupportAgent,
                     style: AppTypography.labelCaps.copyWith(
                       color: isMine
                           ? AppColors.darkText.withValues(alpha: 0.7)
@@ -496,26 +483,7 @@ class _ThreadBubble extends StatelessWidget {
     final parsed = DateTime.tryParse(raw);
     if (parsed == null) return '';
     final local = parsed.toLocal();
-    const months = <String>[
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final hour = local.hour;
-    final minute = local.minute.toString().padLeft(2, '0');
-    final period = hour >= 12 ? 'PM' : 'AM';
-    final displayHour = hour % 12 == 0 ? 12 : hour % 12;
-    return '${months[local.month - 1]} ${local.day}, '
-        '$displayHour:$minute $period';
+    return DateFormat.MMMd(SgText.languageCode).add_jm().format(local);
   }
 }
 
@@ -567,7 +535,7 @@ class _ReplyComposer extends ConsumerWidget {
                   color: AppColors.onBackground,
                 ),
                 decoration: InputDecoration(
-                  hintText: 'Write a reply…',
+                  hintText: sgStrings().tkReply,
                   hintStyle: AppTypography.bodyLg.copyWith(
                     color: AppColors.onSurfaceVariant.withValues(alpha: 0.5),
                   ),

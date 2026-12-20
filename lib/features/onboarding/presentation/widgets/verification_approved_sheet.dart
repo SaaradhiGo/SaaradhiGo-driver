@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -77,7 +78,7 @@ class VerificationApprovedSheet extends StatelessWidget {
 
           // Title
           Text(
-            'Verification Approved!',
+            sgStrings().txVerificationApproved,
             style: AppTypography.headlineMd.copyWith(
               color: AppColors.primaryText,
               fontWeight: FontWeight.w600,
@@ -88,7 +89,7 @@ class VerificationApprovedSheet extends StatelessWidget {
 
           // Body text
           Text(
-            'Welcome to SaaradhiGo! Your profile and credentials have been verified by compliance. You are now officially cleared to accept dispatches and start driving.',
+            sgStrings().txWelcomeToSaaradhigoYour,
             style: AppTypography.bodyMd.copyWith(
               color: AppColors.onSurfaceVariant,
               height: 1.45,
@@ -99,7 +100,7 @@ class VerificationApprovedSheet extends StatelessWidget {
 
           // Primary CTA: Enter Dashboard
           PrimaryButton(
-            text: 'Enter Dashboard',
+            text: sgStrings().obEnterDashboard,
             onPressed: () {
               Navigator.of(context).pop();
               if (onEnterDashboard != null) {

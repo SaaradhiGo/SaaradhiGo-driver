@@ -2,6 +2,7 @@
 /// the size of the figure it stands for, and an error card with Try again.
 library;
 
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 
 import 'sg_text.dart';
@@ -22,7 +23,7 @@ class SgSkeletonBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Loading',
+    label: sgStrings().cmLoading,
     child: Container(
       width: width,
       height: height,

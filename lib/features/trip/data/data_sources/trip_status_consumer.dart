@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/network/websocket_service.dart';
@@ -270,7 +271,7 @@ class TripStatusConsumer {
         );
       case 'error':
         return TripStatusErrorEvent(
-          payload['message']?.toString() ?? 'Trip action failed.',
+          payload['message']?.toString() ?? sgStrings().txTripActionFailed,
         );
       default:
         return TripStatusUnknownEvent(typeName, payload);

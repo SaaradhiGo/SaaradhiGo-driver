@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import '../../../../core/market/market_format.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -57,7 +58,7 @@ class QuestCelebrationSheet extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
-              'Quest Completed!',
+              sgStrings().txQuestCompleted,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.onBackground,
                 fontWeight: FontWeight.w600,
@@ -85,7 +86,7 @@ class QuestCelebrationSheet extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    'BONUS REWARD',
+                    sgStrings().txBonusReward,
                     style: AppTypography.labelCaps.copyWith(
                       color: AppColors.onSurfaceVariant,
                       letterSpacing: 0,
@@ -111,7 +112,7 @@ class QuestCelebrationSheet extends StatelessWidget {
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        'Automatically credited to your driver wallet',
+                        sgStrings().txAutomaticallyCreditedToYour,
                         style: AppTypography.labelCaps.copyWith(
                           color: AppColors.success,
                           fontWeight: FontWeight.w600,
@@ -125,7 +126,7 @@ class QuestCelebrationSheet extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.lg),
             PrimaryButton(
-              text: 'View in Earnings',
+              text: sgStrings().incViewEarnings,
               onPressed: () {
                 Navigator.pop(context);
                 context.push('/earnings');
@@ -133,7 +134,7 @@ class QuestCelebrationSheet extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             SecondaryButton(
-              text: 'Done',
+              text: sgStrings().tripDone,
               onPressed: () => Navigator.pop(context),
             ),
             const SizedBox(height: AppSpacing.lg),

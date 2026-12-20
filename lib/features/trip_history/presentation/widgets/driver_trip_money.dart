@@ -1,6 +1,7 @@
 // A trip's money in the driver app, line for line with the website's driver
 // trip detail (1 Dec, apps catch-up): Fare, Platform fee, Tips, You earned,
 // then the tolls and fees paid back (never earnings) and the cash collected.
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -46,24 +47,24 @@ class _Lines extends StatelessWidget {
     final fee = double.tryParse(t.platformFee ?? '') ?? 0;
     final rows = <Widget>[
       _row('Fare', _m(t.fare), key: const Key('trip_line_fare')),
-      _row('Platform fee', fee > 0 ? '−${_m(t.platformFee)}' : _m('0'),
+      _row(sgStrings().earnPlatformFee, fee > 0 ? '−${_m(t.platformFee)}' : _m('0'),
           key: const Key('trip_line_platform_fee'), red: fee > 0),
       if (isPositiveAmount(t.platformFeeRefunded))
-        _row('Platform fee refunded', '+${_m(t.platformFeeRefunded)}', green: true),
+        _row(sgStrings().txPlatformFeeRefunded, '+${_m(t.platformFeeRefunded)}', green: true),
       // 1 Dec review: no Tips line where the market has no tips (the server sends none).
       if (t.tips != null) _row('Tips', _m(t.tips)),
       const Divider(height: AppSpacing.lg),
-      _row('You earned', _m(t.earned),
+      _row(sgStrings().earnYouEarned, _m(t.earned),
           key: const Key('trip_line_earned'), bold: true, green: true),
       if (isPositiveAmount(t.tollsPaidBack))
-        _row('Tolls and fees paid back', '+${_m(t.tollsPaidBack)}',
+        _row(sgStrings().txTollsAndFeesPaid, '+${_m(t.tollsPaidBack)}',
             key: const Key('trip_line_tolls_paid_back'),
             note: t.cashInHand != null
-                ? 'In the cash you collected'
-                : 'Paid to your balance with this trip',
+                ? sgStrings().txInTheCashYou
+                : sgStrings().txPaidToYourBalance,
             green: true),
       if (isPositiveAmount(t.tollsRemitted) && t.cashInHand != null)
-        _row('Airport and permit fees collected (paid by SaaradhiGo)',
+        _row(sgStrings().txAirportAndPermitFees,
             '−${_m(t.tollsRemitted)}', red: true),
       if (t.cashInHand != null)
         Padding(
@@ -102,7 +103,7 @@ class _Lines extends StatelessWidget {
           if (when != null)
             Padding(
               padding: const EdgeInsets.only(top: 2, bottom: AppSpacing.sm),
-              child: Text('Dropped $when',
+              child: Text(sgStrings().thDropped(when),
                   style: AppTypography.bodyMd.copyWith(color: AppColors.onSurfaceVariant)),
             ),
           ...rows,
@@ -115,7 +116,7 @@ class _Lines extends StatelessWidget {
                   '/earnings/toll-claim?trip=$tripId'
                   '${t.reference == null ? '' : '&ref=${Uri.encodeQueryComponent(t.reference!)}'}',
                 ),
-                child: const Text('Paid a toll not in the fare? Claim it'),
+                child: Text(sgStrings().earnClaimToll),
               ),
             ),
         ],

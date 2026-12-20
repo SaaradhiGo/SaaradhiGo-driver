@@ -1,3 +1,4 @@
+import '../../ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -31,7 +32,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                 Icon(Icons.system_update, color: AppColors.primaryText, size: 56),
                 const SizedBox(height: 24),
                 Text(
-                  'Update required',
+                  sgStrings().txUpdateRequired,
                   key: Key('update_required_title'),
                   style: TextStyle(
                     color: AppColors.onBackground,
@@ -41,7 +42,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  info.message ?? 'Please update the app to continue.',
+                  info.message ?? sgStrings().txPleaseUpdateTheApp,
                   key: const Key('update_required_message'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -70,7 +71,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                           );
                         }
                       },
-                      child: const Text('Update'),
+                      child: Text(sgStrings().marketUpdate),
                     ),
                   ),
                 ],

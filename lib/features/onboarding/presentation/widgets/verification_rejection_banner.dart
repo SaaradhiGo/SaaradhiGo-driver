@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -44,7 +45,7 @@ class VerificationRejectionBanner extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Please review the highlighted items below and submit updated documents to complete your verification.',
+                  sgStrings().txPleaseReviewTheHighlighted,
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onSurfaceVariant,
                     fontSize: SgText.sizeSmall,

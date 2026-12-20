@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:dio/dio.dart';
 
 import '../../../../core/network/api_endpoints.dart';
@@ -49,9 +50,9 @@ class RatingRemoteDataSourceImpl implements RatingRemoteDataSource {
     if (score < 1 || score > 5) {
       // Refused here so a mis-wired star widget cannot spend a round trip
       // learning what the server would have said.
-      return const RatingResult(
+      return RatingResult(
         RatingOutcome.failed,
-        message: 'Choose between 1 and 5 stars.',
+        message: sgStrings().rateChoose,
       );
     }
 
@@ -78,16 +79,16 @@ class RatingRemoteDataSourceImpl implements RatingRemoteDataSource {
       );
     } on DioException catch (e) {
       if (e.response == null) {
-        return const RatingResult(
+        return RatingResult(
           RatingOutcome.failed,
-          message: 'Could not reach the server. Your rating was not saved.',
+          message: sgStrings().rateNoServer,
         );
       }
       return _refusal(e.response?.statusCode ?? 0, e.response?.data);
     } catch (e) {
-      return const RatingResult(
+      return RatingResult(
         RatingOutcome.failed,
-        message: 'Could not save your rating.',
+        message: sgStrings().rateNotSaved,
       );
     }
   }

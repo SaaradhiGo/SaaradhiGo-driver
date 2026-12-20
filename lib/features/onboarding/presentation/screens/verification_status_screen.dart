@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -121,30 +122,30 @@ class _VerificationStatusScreenState
     final checklistItems = profile != null
         ? KycChecklistItem.fromProfile(profile)
         : <KycChecklistItem>[
-            const KycChecklistItem(
+            KycChecklistItem(
               id: 'identity',
-              title: 'Identity & Profile Photo',
+              title: sgStrings().kycIdentity,
               icon: Icons.badge,
               status: KycItemStatus.reviewing,
               targetRoute: '/onboarding/personal',
             ),
-            const KycChecklistItem(
+            KycChecklistItem(
               id: 'licence',
-              title: 'Driving Licence',
+              title: sgStrings().kycLicence,
               icon: Icons.credit_card,
               status: KycItemStatus.reviewing,
               targetRoute: '/onboarding/licence',
             ),
-            const KycChecklistItem(
+            KycChecklistItem(
               id: 'vehicle',
-              title: 'Vehicle Registration & RC',
+              title: sgStrings().kycVehicle,
               icon: Icons.directions_car,
               status: KycItemStatus.reviewing,
               targetRoute: '/onboarding/vehicle',
             ),
-            const KycChecklistItem(
+            KycChecklistItem(
               id: 'bank',
-              title: 'Bank Account & Payout Details',
+              title: sgStrings().kycBank,
               icon: Icons.account_balance,
               status: KycItemStatus.reviewing,
               targetRoute: '/onboarding/photo-bank',
@@ -162,7 +163,7 @@ class _VerificationStatusScreenState
         elevation: 0,
         centerTitle: false,
         title: Text(
-          'Verification Status',
+          sgStrings().txVerificationStatus,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),
@@ -185,7 +186,7 @@ class _VerificationStatusScreenState
                     Icon(Icons.logout, color: AppColors.error, size: 20),
                     const SizedBox(width: AppSpacing.sm),
                     Text(
-                      'Sign Out',
+                      sgStrings().txSignOut,
                       style: AppTypography.bodyMd.copyWith(
                         color: AppColors.error,
                       ),
@@ -270,8 +271,8 @@ class _VerificationStatusScreenState
                 // Header Title & Body
                 Text(
                   issuesCount > 0
-                      ? 'Action Needed on Verification'
-                      : 'Verification in Progress',
+                      ? sgStrings().txActionNeededOnVerification
+                      : sgStrings().txVerificationInProgress,
                   style: AppTypography.displayLg.copyWith(
                     color: AppColors.onBackground,
                   ),
@@ -280,8 +281,8 @@ class _VerificationStatusScreenState
                 const SizedBox(height: AppSpacing.sm),
                 Text(
                   issuesCount > 0
-                      ? 'Please correct the flagged documents below to allow our compliance team to resume review.'
-                      : 'Your documents are currently under review by our executive team. This process ensures the highest standards for our network.',
+                      ? sgStrings().txPleaseCorrectTheFlagged
+                      : sgStrings().txYourDocumentsAreCurrently,
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -310,7 +311,7 @@ class _VerificationStatusScreenState
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Submission Summary',
+                            sgStrings().txSubmissionSummary,
                             style: AppTypography.headlineSm.copyWith(
                               color: AppColors.onBackground,
                             ),
@@ -365,7 +366,7 @@ class _VerificationStatusScreenState
                 ),
                 const SizedBox(height: AppSpacing.md),
                 PrimaryButton(
-                  text: 'Refresh Status',
+                  text: sgStrings().obRefreshStatus,
                   isLoading: isLoading,
                   onPressed: () {
                     ref
@@ -375,12 +376,12 @@ class _VerificationStatusScreenState
                 ),
                 const SizedBox(height: AppSpacing.md),
                 SecondaryButton(
-                  text: 'Contact Support',
+                  text: sgStrings().obContactSupport,
                   onPressed: () => context.push('/support'),
                 ),
                 const SizedBox(height: AppSpacing.md),
                 Text(
-                  'We will notify you via SMS and Email once the verification is complete.',
+                  sgStrings().txWeWillNotifyYou,
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onSurfaceVariant,
                     fontSize: SgText.sizeSmall,

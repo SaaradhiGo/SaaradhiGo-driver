@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
+import 'package:saaradhigo_driver/ui/sg_layout.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
 /// The one gold button on a screen: flat gold, black label (design system).
@@ -31,7 +32,7 @@ class PrimaryButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         ),
-        minimumSize: const Size.fromHeight(AppSpacing.primaryButtonHeight),
+        minimumSize: Size.fromHeight(SgLayout.current.primaryAction),
         textStyle: AppTypography.bodyMd.copyWith(
           fontSize: SgText.sizeBody,
           fontWeight: FontWeight.w600,
@@ -48,8 +49,7 @@ class PrimaryButton extends StatelessWidget {
             )
           : Text(
               text,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
               style: TextStyle(
                 color: isEnabled ? AppColors.darkText : AppColors.secondaryGray,
               ),
@@ -79,13 +79,13 @@ class SecondaryButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         ),
-        minimumSize: const Size.fromHeight(AppSpacing.primaryButtonHeight),
+        minimumSize: Size.fromHeight(SgLayout.current.primaryAction),
         textStyle: AppTypography.bodyMd.copyWith(
           fontSize: SgText.sizeBody,
           fontWeight: FontWeight.w600,
         ),
       ),
-      child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis),
+      child: Text(text, textAlign: TextAlign.center),
     );
   }
 }
@@ -102,7 +102,7 @@ class GhostButton extends StatelessWidget {
       onPressed: onPressed,
       style: TextButton.styleFrom(
         foregroundColor: AppColors.onSurfaceVariant,
-        minimumSize: const Size.fromHeight(AppSpacing.touchTarget),
+        minimumSize: Size.fromHeight(SgLayout.current.touch),
         textStyle: AppTypography.bodyMd.copyWith(fontWeight: FontWeight.w600),
       ),
       child: Text(text),

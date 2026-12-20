@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -72,7 +73,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
         actions: [
           IconButton(
             icon: Icon(Icons.logout_rounded, color: AppColors.error),
-            tooltip: 'Log Out',
+            tooltip: sgStrings().profLogout,
             onPressed: () => _confirmLogout(context),
           ),
         ],
@@ -113,7 +114,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                     onPressed: () => ref
                         .read(driverProfileNotifierProvider.notifier)
                         .fetchProfile(),
-                    child: const Text('Retry'),
+                    child: Text(sgStrings().cmRetry),
                   ),
                 ],
               ),
@@ -157,7 +158,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
   Widget _buildHeader(BuildContext context, DriverProfileModel profile) {
     final fullName = profile.user?.fullName?.trim();
     final displayName = (fullName == null || fullName.isEmpty)
-        ? 'Driver Partner'
+        ? sgStrings().txDriverPartner
         : fullName;
     final avatarUrl = profile.user?.avatar;
 
@@ -228,7 +229,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                         children: [
                           Flexible(
                             child: Text(
-                              'No Active Vehicle Set',
+                              sgStrings().txNoActiveVehicleSet,
                               style: AppTypography.headlineSm.copyWith(
                                 color: AppColors.onBackground,
                                 fontSize: SgText.sizeBody,
@@ -253,7 +254,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                               ),
                             ),
                             child: Text(
-                              'REQUIRED',
+                              sgStrings().txRequired,
                               style: AppTypography.labelCaps.copyWith(
                                 color: AppColors.primaryText,
                                 fontSize: SgText.sizeSmall,
@@ -265,7 +266,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Register or assign your vehicle to start accepting rides and going online.',
+                        sgStrings().txRegisterOrAssignYour,
                         style: AppTypography.bodyMd.copyWith(
                           color: AppColors.onSurfaceVariant,
                           fontSize: SgText.sizeSmall,
@@ -279,7 +280,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
             const SizedBox(height: AppSpacing.lg),
             if (hasFleetVehicles)
               PrimaryButton(
-                text: 'Select Active Vehicle',
+                text: sgStrings().profSelectVehicle,
                 onPressed: () => _showFleetSelectorSheet(context, vehicleState),
               )
             else
@@ -295,13 +296,13 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
     final brand = vehicle['brand']?.toString() ?? '';
     final model = vehicle['model']?.toString() ?? '';
     final vehicleName = '$brand $model'.trim();
-    final vehicleNumber = vehicle['vehicle_number']?.toString() ?? 'N/A';
+    final vehicleNumber = vehicle['vehicle_number']?.toString() ?? sgStrings().vehNa;
     final vehicleTypeMap = vehicle['vehicle_type'];
     final vehicleType = vehicleTypeMap is Map
         ? (vehicleTypeMap['description']?.toString() ??
               vehicleTypeMap['type']?.toString() ??
-              'N/A')
-        : 'N/A';
+              sgStrings().vehNa)
+        : sgStrings().vehNa;
     final color = sgColour(vehicle['color']?.toString());
     final year = vehicle['year']?.toString() ?? '';
     final colorYearStr = [color, year].where((s) => s.isNotEmpty).join(' • ');
@@ -330,7 +331,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Text(
-                  'Active Vehicle Information',
+                  sgStrings().txActiveVehicleInformation,
                   style: AppTypography.headlineSm.copyWith(
                     color: AppColors.onBackground,
                     fontSize: SgText.sizeSmall,
@@ -340,14 +341,14 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
             ),
           ),
           _infoRow(
-            'Vehicle Model',
-            vehicleName.isNotEmpty ? vehicleName : 'N/A',
+            sgStrings().txVehicleModel,
+            vehicleName.isNotEmpty ? vehicleName : sgStrings().vehNa,
           ),
-          _infoRow('License Plate', vehicleNumber, isMono: true),
-          _infoRow('Category', vehicleType),
+          _infoRow(sgStrings().txLicensePlate, vehicleNumber, isMono: true),
+          _infoRow(sgStrings().vehCategory, vehicleType),
           _infoRow(
-            'Color & Year',
-            colorYearStr.isNotEmpty ? colorYearStr : 'N/A',
+            sgStrings().txColorYear,
+            colorYearStr.isNotEmpty ? colorYearStr : sgStrings().vehNa,
             isLast: true,
           ),
         ],
@@ -368,14 +369,14 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Select Active Vehicle',
+                sgStrings().profSelectVehicle,
                 style: AppTypography.headlineSm.copyWith(
                   color: AppColors.onBackground,
                 ),
               ),
               const SizedBox(height: AppSpacing.unit),
               Text(
-                'Select a vehicle to activate for your driving session.',
+                sgStrings().txSelectAVehicleTo,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -419,7 +420,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                               color: AppColors.primaryText,
                             )
                           : TextButton(
-                              child: const Text('Activate'),
+                              child: Text(sgStrings().cmActivate),
                               onPressed: () async {
                                 Navigator.pop(sheetCtx);
                                 await ref
@@ -450,7 +451,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
               const SizedBox(height: AppSpacing.sm),
               OutlinedButton.icon(
                 icon: Icon(Icons.add_rounded, color: AppColors.primaryText),
-                label: const Text('Add New Vehicle'),
+                label: Text(sgStrings().cmAddNewVehicle),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.primaryText,
                   side: BorderSide(color: AppColors.primaryText),
@@ -473,13 +474,13 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
   }
 
   Widget _buildPersonalDetails(DriverProfileModel profile) {
-    final phone = profile.user?.phoneNumber ?? 'N/A';
-    final email = profile.user?.email ?? 'N/A';
-    final license = profile.licenseDoc != null ? 'Uploaded' : 'Not Uploaded';
+    final phone = profile.user?.phoneNumber ?? sgStrings().vehNa;
+    final email = profile.user?.email ?? sgStrings().vehNa;
+    final license = profile.licenseDoc != null ? sgStrings().ixUploaded : sgStrings().txNotUploaded2;
     // Documents dates read "31 Oct 2028" everywhere, as Documents shows them.
     final expiry = profile.licenseExpiry != null
         ? sgDocDateText(profile.licenseExpiry!.toIso8601String())
-        : 'N/A';
+        : sgStrings().vehNa;
 
     return GlassPanel(
       padding: EdgeInsets.zero,
@@ -505,7 +506,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Text(
-                  'Personal Information',
+                  sgStrings().txPersonalInformation,
                   style: AppTypography.headlineSm.copyWith(
                     color: AppColors.onBackground,
                     fontSize: SgText.sizeSmall,
@@ -514,10 +515,10 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
               ],
             ),
           ),
-          _infoRow('Phone Number', phone, isMono: true),
+          _infoRow(sgStrings().txPhoneNumber, phone, isMono: true),
           _infoRow('Email', email),
-          _infoRow('Licence Document', license),
-          _infoRow('Licence Expiry', expiry, isLast: true),
+          _infoRow(sgStrings().txLicenceDocument, license),
+          _infoRow(sgStrings().txLicenceExpiry, expiry, isLast: true),
         ],
       ),
     );
@@ -576,13 +577,13 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 color: AppColors.primaryText,
               ),
               title: Text(
-                'Elite Tier',
+                sgStrings().txEliteTier,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onBackground,
                 ),
               ),
               subtitle: Text(
-                'Quality scores & qualification status',
+                sgStrings().txQualityScoresQualificationStatus,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
                   fontSize: SgText.sizeSmall,
@@ -607,7 +608,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 color: AppColors.primaryText,
               ),
               title: Text(
-                'Active Vehicle Information',
+                sgStrings().txActiveVehicleInformation,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onBackground,
                 ),
@@ -631,7 +632,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 color: AppColors.primaryText,
               ),
               title: Text(
-                'Compliance & Document Vault',
+                sgStrings().txComplianceDocumentVault,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onBackground,
                 ),
@@ -655,7 +656,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 color: AppColors.primaryText,
               ),
               title: Text(
-                'Notifications Center',
+                sgStrings().txNotificationsCenter,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onBackground,
                 ),
@@ -677,7 +678,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
               key: const Key('profile_notification_preferences'),
               leading: Icon(Icons.tune_rounded, color: AppColors.primaryText),
               title: Text(
-                'Notification preferences',
+                sgStrings().txNotificationPreferences,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onBackground,
                 ),
@@ -701,7 +702,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 color: AppColors.primaryText,
               ),
               title: Text(
-                'Safety & Emergency Center',
+                sgStrings().txSafetyEmergencyCenter,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onBackground,
                 ),
@@ -726,7 +727,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 color: AppColors.primaryText,
               ),
               title: Text(
-                'About',
+                sgStrings().aboutTitle,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onBackground,
                 ),
@@ -748,7 +749,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
               key: const Key('profile_delete_account'),
               leading: Icon(Icons.person_off_outlined, color: AppColors.error),
               title: Text(
-                'Delete account',
+                sgStrings().delTitle,
                 style: AppTypography.bodyMd.copyWith(color: AppColors.error),
               ),
               trailing: Icon(
@@ -774,13 +775,13 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                   color: AppColors.primaryText,
                 ),
                 title: Text(
-                  'Refer & Earn',
+                  sgStrings().txReferEarn,
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onBackground,
                   ),
                 ),
                 subtitle: Text(
-                  'Refer drivers and earn rewards',
+                  sgStrings().txReferDriversAndEarn,
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onSurfaceVariant,
                     fontSize: SgText.sizeSmall,
@@ -821,7 +822,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
       builder: (dialogCtx) => AlertDialog(
         backgroundColor: AppColors.surfaceContainerHigh,
         title: Text(
-          'Log Out',
+          sgStrings().profLogout,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),
@@ -835,7 +836,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx),
-            child: const Text('Cancel'),
+            child: Text(sgStrings().cmCancel),
           ),
           TextButton(
             onPressed: () {
@@ -843,7 +844,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
               ref.read(authNotifierProvider.notifier).logout();
             },
             child: Text(
-              'Log Out',
+              sgStrings().profLogout,
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.error,
                 fontWeight: FontWeight.w600,

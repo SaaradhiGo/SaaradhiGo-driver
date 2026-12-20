@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -62,7 +63,7 @@ class TripChatNotifier extends Notifier<TripChatState> {
       state = state.copyWith(
         isLoadingHistory: false,
         // Non-fatal: live socket can still start a fresh conversation.
-        errorMessage: 'Could not load earlier messages.',
+        errorMessage: sgStrings().txCouldNotLoadEarlier,
       );
     }
 
@@ -113,7 +114,7 @@ class TripChatNotifier extends Notifier<TripChatState> {
         state = state.copyWith(
           socketError: true,
           connecting: false,
-          errorMessage: 'Lost connection to chat. Reopen to reconnect.',
+          errorMessage: sgStrings().txLostConnectionToChat,
         );
     }
   }
@@ -125,7 +126,7 @@ class TripChatNotifier extends Notifier<TripChatState> {
     if (consumer == null || text.isEmpty) {
       if (consumer == null) {
         state = state.copyWith(
-          errorMessage: 'Chat is not connected yet. Try again.',
+          errorMessage: sgStrings().txChatIsNotConnected,
         );
       }
       return;

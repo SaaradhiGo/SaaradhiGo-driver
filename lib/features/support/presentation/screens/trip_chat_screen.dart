@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -131,12 +132,12 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: 'Call rider',
+            tooltip: sgStrings().chatCall,
             icon: Icon(Icons.call_rounded, color: AppColors.primaryText),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Calling is not available for this trip yet.'),
+                SnackBar(
+                  content: Text(sgStrings().chatNoCall),
                 ),
               );
             },
@@ -222,7 +223,7 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
                 const SizedBox(width: AppSpacing.sm),
                 _buildQuickReply('OK'),
                 const SizedBox(width: AppSpacing.sm),
-                _buildQuickReply('Please wait a moment'),
+                _buildQuickReply(sgStrings().txPleaseWaitAMoment),
               ],
             ),
           ),
@@ -249,7 +250,7 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
                       color: AppColors.onBackground,
                     ),
                     decoration: InputDecoration(
-                      hintText: 'Message $_riderLabel…',
+                      hintText: sgStrings().chatMessage(_riderLabel),
                       hintStyle: AppTypography.bodyLg.copyWith(
                         color: AppColors.onSurfaceVariant.withValues(
                           alpha: 0.5,
@@ -486,7 +487,7 @@ class _ChatErrorBanner extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             PrimaryButton(
-              text: 'RECONNECT',
+              text: sgStrings().txReconnect,
               onPressed: () {
                 onDismiss();
                 ref.read(tripChatNotifierProvider.notifier).open(tripId);
@@ -519,14 +520,14 @@ class _EmptyChat extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
-              'Say hello to $riderName',
+              sgStrings().ixSayHello(riderName),
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.onBackground,
               ),
             ),
             const SizedBox(height: AppSpacing.unit),
             Text(
-              'Messages sent here are visible to your passenger in real time.',
+              sgStrings().txMessagesSentHereAre,
               textAlign: TextAlign.center,
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.onSurfaceVariant,

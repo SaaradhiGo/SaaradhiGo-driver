@@ -11,20 +11,38 @@ const kBrandMarkAsset = 'assets/brand/app-icon.png';
 
 /// The brand v1 driver mark: the launcher icon tile (gold "S." on near-black).
 class SgBrandMark extends StatelessWidget {
-  const SgBrandMark({super.key, this.size = 32});
+  const SgBrandMark({super.key, this.size = 32, this.caption = true});
   final double size;
 
+  /// False crops the small "DRIVER" caption out of the tile (the top bar
+  /// already has the DRIVER pill beside it).
+  final bool caption;
+
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(size * 0.22),
-    child: Image.asset(
+  Widget build(BuildContext context) {
+    final image = Image.asset(
       kBrandMarkAsset,
       width: size,
       height: size,
       filterQuality: FilterQuality.medium,
       excludeFromSemantics: true,
-    ),
-  );
+    );
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.22),
+      // The "S." sits above centre and the caption at the bottom: scale about
+      // the "S." and nudge it down so it is centred without the caption.
+      child: caption
+          ? image
+          : Transform.translate(
+              offset: Offset(0, size * 0.06),
+              child: Transform.scale(
+                scale: 1.5,
+                alignment: const Alignment(0, -0.12),
+                child: image,
+              ),
+            ),
+    );
+  }
 }
 
 /// Header lockup: badge + "Saaradhi Go" in gold-text. Scales down, never

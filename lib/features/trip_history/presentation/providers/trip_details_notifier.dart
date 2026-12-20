@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../domain/repositories/trip_history_repository.dart';
 import 'trip_history_providers.dart';
@@ -24,9 +25,9 @@ class TripDetailsNotifier extends Notifier<TripDetailsState> {
       state = TripDetailsState(status: TripDetailsStatus.success, trip: trip);
     } catch (_) {
       if (_tripId != tripId) return;
-      state = const TripDetailsState(
+      state = TripDetailsState(
         status: TripDetailsStatus.error,
-        errorMessage: 'Failed to load trip invoice details.',
+        errorMessage: sgStrings().txFailedToLoadTrip,
       );
     }
   }

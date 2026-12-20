@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/network/websocket_service.dart';
@@ -174,7 +175,7 @@ class TripChatConsumer {
         );
       case 'error':
         return TripChatErrorEvent(
-          payload['message']?.toString() ?? 'Chat action failed.',
+          payload['message']?.toString() ?? sgStrings().txChatActionFailed,
         );
       default:
         return TripChatUnknownEvent(typeName, payload);

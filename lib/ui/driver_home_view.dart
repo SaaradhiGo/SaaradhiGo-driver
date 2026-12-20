@@ -2,6 +2,7 @@
 /// one bottom sheet with today's earnings and the single control that matters.
 library;
 
+import 'sg_layout.dart';
 import 'package:flutter/material.dart';
 
 import '../core/market/market_config_store.dart';
@@ -47,11 +48,11 @@ String _indianGroups(String d) {
 }
 
 /// "1h 12m", "12m", "Just started".
-String onlineTimeLabel(Duration d, {String justStarted = 'Just started'}) {
+String onlineTimeLabel(Duration d, {String? justStarted}) {
   final h = d.inHours, m = d.inMinutes % 60;
   if (h > 0) return '${h}h ${m}m';
   if (m > 0) return '${m}m';
-  return justStarted;
+  return justStarted ?? sgStrings().homeJustStarted;
 }
 
 /// Why the driver cannot go online yet, with the one action that fixes it.
@@ -76,14 +77,14 @@ class SgSecondaryButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.height = kSgTouch,
+    this.height,
   });
 
   final String label;
   final VoidCallback? onPressed;
 
   /// The minimum height; grows when the text wraps.
-  final double height;
+  final double? height;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -93,7 +94,9 @@ class SgSecondaryButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(SgRadius.md),
       onTap: onPressed,
       child: Container(
-        constraints: BoxConstraints(minHeight: height),
+        constraints: BoxConstraints(
+          minHeight: height ?? SgLayout.current.touch,
+        ),
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(
           horizontal: SgSpace.s5,
@@ -177,7 +180,8 @@ class OnlinePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    height: kSgTouch,
+    constraints: BoxConstraints(minHeight: SgLayout.current.touch),
+    alignment: Alignment.center,
     padding: const EdgeInsets.symmetric(horizontal: SgSpace.s4),
     decoration: BoxDecoration(
       color: SgColors.bg100,
@@ -296,10 +300,10 @@ class DriverHomeView extends StatelessWidget {
             children: [
               DriverTopBar(onMenu: onMenu),
               Padding(
-                padding: const EdgeInsets.fromLTRB(
+                padding: EdgeInsets.fromLTRB(
+                  SgLayout.sideInset(context, SgSpace.s4),
                   SgSpace.s4,
-                  SgSpace.s4,
-                  SgSpace.s4,
+                  SgLayout.sideInset(context, SgSpace.s4),
                   0,
                 ),
                 child: Column(
@@ -344,7 +348,16 @@ class DriverHomeView extends StatelessWidget {
                     child: mapButton,
                   ),
                 ),
-              _sheet(context, l),
+              // A 560dp sheet over the full-bleed map on a tablet.
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: SgLayout.current.maxContentWidth,
+                  ),
+                  child: _sheet(context, l),
+                ),
+              ),
             ],
           ),
         ),

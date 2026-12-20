@@ -5,6 +5,7 @@ library;
 import 'package:intl/intl.dart';
 import 'package:timezone/data/latest_10y.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import 'sg_l10n.dart';
 
 import '../core/market/market_config_store.dart';
 import 'sg_text.dart';
@@ -94,11 +95,13 @@ String sgShortDate(DateTime d) =>
 
 /// One distance for every trip screen: "7.6 mi" for a US trip, "12.3 km" else.
 String sgDistance(double km, {String? currency}) => sgIsUsTrip(currency)
-    ? '${(km * 0.621371).toStringAsFixed(1)} mi'
-    : '${km.toStringAsFixed(1)} km';
+    ? '${(km * 0.621371).toStringAsFixed(1)} ${sgStrings().unitMi}'
+    : '${km.toStringAsFixed(1)} ${sgStrings().unitKm}';
 
 /// The unit alone ("mi" / "km"), for a placeholder or a stat label.
-String sgDistanceUnit({String? currency}) => sgIsUsTrip(currency) ? 'mi' : 'km';
+String sgDistanceUnit({String? currency}) => sgIsUsTrip(currency)
+    ? sgStrings().unitMi
+    : sgStrings().unitKm;
 
 bool _tzReady = false;
 

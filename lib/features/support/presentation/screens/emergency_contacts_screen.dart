@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import '../../../../core/market/market_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -37,7 +38,7 @@ class _EmergencyContactsScreenState
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          'Emergency Contacts',
+          sgStrings().safeContacts,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),
@@ -52,7 +53,7 @@ class _EmergencyContactsScreenState
             const SizedBox(height: AppSpacing.sm),
             const _SavedBanner(),
             Text(
-              'Trusted Contact',
+              sgStrings().txTrustedContact,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.primaryText,
               ),
@@ -78,8 +79,8 @@ class _EmergencyContactsScreenState
             const SizedBox(height: AppSpacing.lg),
             SecondaryButton(
               text: contact.trim().isEmpty
-                  ? 'ADD EMERGENCY CONTACT'
-                  : 'EDIT EMERGENCY CONTACT',
+                  ? sgStrings().txAddEmergencyContact
+                  : sgStrings().txEditEmergencyContact,
               onPressed: sos.isSavingContact
                   ? null
                   : () => _openEditSheet(context, contact),
@@ -102,7 +103,7 @@ class _EmergencyContactsScreenState
     if (result == null) return;
     if (result.trim().isEmpty) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Please enter a phone number to save.')),
+        SnackBar(content: Text(sgStrings().ecEnterPhone)),
       );
       return;
     }
@@ -160,7 +161,7 @@ class _NoContactCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'No emergency contact added yet',
+            sgStrings().txNoEmergencyContactAdded,
             textAlign: TextAlign.center,
             style: AppTypography.bodyMd.copyWith(
               color: AppColors.onBackground,
@@ -209,7 +210,7 @@ class _ContactCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Emergency Contact',
+                  sgStrings().txEmergencyContact,
                   style: AppTypography.labelCaps.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -226,7 +227,7 @@ class _ContactCard extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Edit contact',
+            tooltip: sgStrings().ecEdit,
             icon: Icon(
               Icons.edit_rounded,
               color: AppColors.primaryText,
@@ -314,15 +315,14 @@ class _ContactSheetState extends ConsumerState<_ContactSheet> {
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'Emergency Contact',
+                sgStrings().txEmergencyContact,
                 style: AppTypography.headlineSm.copyWith(
                   color: AppColors.onBackground,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
-                'A family member or friend we can notify during an SOS alert. '
-                'They will receive your live trip location.',
+                sgStrings().txSosContactNote,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
                   fontSize: SgText.sizeSmall,
@@ -363,7 +363,7 @@ class _ContactSheetState extends ConsumerState<_ContactSheet> {
               ),
               const SizedBox(height: AppSpacing.lg),
               PrimaryButton(
-                text: 'SAVE CONTACT',
+                text: sgStrings().txSaveContact,
                 isLoading: sos.isSavingContact,
                 onPressed: sos.isSavingContact ? null : _submit,
               ),

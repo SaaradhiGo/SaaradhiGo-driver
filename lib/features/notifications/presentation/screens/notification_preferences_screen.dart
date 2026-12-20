@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,11 +13,11 @@ import 'package:saaradhigo_driver/ui/sg_text.dart';
 const String kPrefsSaveFailed =
     "We couldn't save that change. Your setting has not changed.";
 
-const Map<String, String> _channelNames = {
-  'in_app': 'In the app',
-  'push': 'Push notifications',
+Map<String, String> get _channelNames => {
+  'in_app': sgStrings().txInTheApp,
+  'push': sgStrings().txPushNotifications,
   'sms': 'SMS',
-  'email': 'Email',
+  'email': sgStrings().loginTabEmail,
 };
 
 /// Notification preferences (D5): GET and PUT /notifications/preferences/.
@@ -170,7 +171,7 @@ class _NotificationPreferencesScreenState
             channel: channel,
             category: kTransactional,
             title: _channelNames[channel]!,
-            subtitle: 'Always on. Needed for your trips and your safety.',
+            subtitle: sgStrings().notifAlwaysOn,
             fixed: true,
           ),
     ];
@@ -181,7 +182,7 @@ class _NotificationPreferencesScreenState
             channel: channel,
             category: kPromotional,
             title: _channelNames[channel]!,
-            subtitle: 'Off unless you turn it on.',
+            subtitle: sgStrings().notifOffDefault,
             fixed: prefs.isLocked(channel, kPromotional),
           ),
     ];
@@ -190,16 +191,16 @@ class _NotificationPreferencesScreenState
         _row(
           channel: 'whatsapp',
           category: kTransactional,
-          title: 'Trip updates on WhatsApp',
-          subtitle: 'Off unless you turn it on.',
+          title: sgStrings().notifWaTrips,
+          subtitle: sgStrings().notifOffDefault,
           fixed: prefs.isLocked('whatsapp', kTransactional),
         ),
       if (prefs.has('whatsapp', kPromotional))
         _row(
           channel: 'whatsapp',
           category: kPromotional,
-          title: 'Offers on WhatsApp',
-          subtitle: 'Off unless you turn it on.',
+          title: sgStrings().notifWaOffers,
+          subtitle: sgStrings().notifOffDefault,
           fixed: prefs.isLocked('whatsapp', kPromotional),
         ),
     ];
@@ -214,12 +215,11 @@ class _NotificationPreferencesScreenState
           ),
         ),
       if (transactional.isNotEmpty)
-        _section('Trip and account updates', null, transactional),
+        _section(sgStrings().txTripAndAccountUpdates, null, transactional),
       if (promotional.isNotEmpty)
         _section(
-          'Offers and news',
-          'Choose where you would like to hear about offers. '
-              'You can change this at any time.',
+          sgStrings().txOffersAndNews,
+          sgStrings().txPromoChooseWhere,
           promotional,
         ),
       if (whatsapp.isNotEmpty) _section('WhatsApp', null, whatsapp),
@@ -237,7 +237,7 @@ class _NotificationPreferencesScreenState
           onPressed: () => context.pop(),
         ),
         title: Text(
-          'Notification preferences',
+          sgStrings().txNotificationPreferences,
           style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
         ),
         centerTitle: true,
@@ -265,7 +265,7 @@ class _NotificationPreferencesScreenState
                       OutlinedButton(
                         key: const Key('prefs_retry'),
                         onPressed: _load,
-                        child: const Text('Try again'),
+                        child: Text(sgStrings().earnRetry),
                       ),
                     ],
                   ),

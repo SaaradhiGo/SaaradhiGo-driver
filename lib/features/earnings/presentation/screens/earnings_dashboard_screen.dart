@@ -26,6 +26,7 @@ import '../../../../core/market/market_config_store.dart';
 import '../../../../ui/sg_format.dart';
 import '../../../../ui/driver_earnings_view.dart';
 import '../../../../ui/sg_l10n.dart';
+import '../../../../ui/sg_layout.dart';
 import '../../../../ui/sg_tokens.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
@@ -124,7 +125,7 @@ class _EarningsDashboardScreenState
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'Unable to load financial data',
+                sgStrings().txUnableToLoadFinancial,
                 style: AppTypography.headlineSm.copyWith(
                   color: AppColors.onBackground,
                 ),
@@ -139,7 +140,7 @@ class _EarningsDashboardScreenState
               ),
               const SizedBox(height: AppSpacing.lg),
               PrimaryButton(
-                text: 'RETRY',
+                text: sgStrings().txRetry,
                 onPressed: () {
                   ref.read(earningsNotifierProvider.notifier).loadInitialData();
                 },
@@ -181,8 +182,8 @@ class _EarningsDashboardScreenState
 
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.margin,
+      padding: EdgeInsets.symmetric(
+        horizontal: SgLayout.sideInset(context, AppSpacing.margin),
         vertical: AppSpacing.md,
       ),
       child: Column(
@@ -300,7 +301,7 @@ class _EarningsDashboardScreenState
                         Row(
                           children: [
                             Text(
-                              'Incentives & Quests',
+                              sgStrings().txIncentivesQuests,
                               style: AppTypography.bodyLg.copyWith(
                                 color: AppColors.onBackground,
                                 fontWeight: FontWeight.w600,
@@ -321,7 +322,7 @@ class _EarningsDashboardScreenState
                                 ),
                               ),
                               child: Text(
-                                'BONUS',
+                                sgStrings().txBonus,
                                 style: AppTypography.labelCaps.copyWith(
                                   color: AppColors.onBackground,
                                   fontSize: SgText.sizeSmall,
@@ -337,7 +338,7 @@ class _EarningsDashboardScreenState
                                 ref.watch(promoIncentivesProvider),
                                 DateTime.now(),
                               ) ??
-                              'Complete ride milestones & unlock weekly cash bonuses',
+                              sgStrings().txCompleteRideMilestonesUnlock,
                           key: const Key('incentives_card_summary'),
                           style: AppTypography.labelCaps.copyWith(
                             color: AppColors.onSurfaceVariant,
@@ -361,7 +362,7 @@ class _EarningsDashboardScreenState
 
           // Recent Transactions & Withdrawals History
           Text(
-            'Recent Transactions',
+            sgStrings().txRecentTransactions,
             style: AppTypography.headlineSm.copyWith(
               color: AppColors.onBackground,
             ),
@@ -372,7 +373,7 @@ class _EarningsDashboardScreenState
               padding: const EdgeInsets.all(AppSpacing.lg),
               child: Center(
                 child: Text(
-                  'No transaction history found.',
+                  sgStrings().txNoTransactionHistoryFound,
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -424,7 +425,7 @@ class _EarningsDashboardScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Payout Withdrawal',
+                      sgStrings().txPayoutWithdrawal,
                       style: AppTypography.bodyMd.copyWith(
                         color: AppColors.onBackground,
                         fontWeight: FontWeight.w600,

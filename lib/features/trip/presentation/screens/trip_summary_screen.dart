@@ -183,7 +183,7 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
             isPositiveAmount(trip.driverEarning))
           TripNote(
             key: const Key('summary_you_earned'),
-            text: 'You earned',
+            text: sgStrings().earnYouEarned,
             trailing: exactMoney(trip.driverEarning, currency: trip.currency),
           ),
       ],

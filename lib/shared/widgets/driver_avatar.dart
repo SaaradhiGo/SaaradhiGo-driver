@@ -101,10 +101,13 @@ class DriverAvatar extends StatelessWidget {
     return Container(
       color: AppColors.surfaceContainerHigh,
       child: Center(
-        child: Text(
-          initial,
-          style: (size >= 56 ? SgText.title : SgText.label).copyWith(
-            color: AppColors.primaryText,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            initial,
+            style: (size >= 56 ? SgText.title : SgText.label).copyWith(
+              color: AppColors.primaryText,
+            ),
           ),
         ),
       ),

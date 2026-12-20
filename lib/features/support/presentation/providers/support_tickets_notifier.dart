@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/utils/app_logger.dart';
 import '../../domain/repositories/support_repository.dart';
@@ -50,7 +51,7 @@ class SupportTicketsNotifier extends Notifier<SupportTicketsState> {
       AppLogger.w('Support ticket list refresh failed', e);
       state = state.copyWith(
         isRefreshing: false,
-        errorMessage: 'Could not refresh your tickets. Try again.',
+        errorMessage: sgStrings().txCouldNotRefreshYour,
       );
     }
   }

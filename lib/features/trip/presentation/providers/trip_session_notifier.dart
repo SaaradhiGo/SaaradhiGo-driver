@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:ui' show Locale;
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -403,7 +404,7 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
         unawaited(LocalStorageService.clearActiveTripId());
 
       case TripTakenEvent():
-        AppLogger.i('Trip taken by another driver');
+        AppLogger.i(sgStrings().txTripTakenByAnother);
         _cancelAcceptWatchdog();
         _detachConsumer();
         unawaited(LocalStorageService.clearActiveTripId());

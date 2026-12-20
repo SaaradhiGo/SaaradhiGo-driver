@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import '../widgets/hold_to_send.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -33,7 +34,7 @@ class SafetyCenterScreen extends ConsumerWidget {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          'Safety Center',
+          sgStrings().txSafetyCenter,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),
@@ -53,7 +54,7 @@ class SafetyCenterScreen extends ConsumerWidget {
               borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
               child: HoldToSend(
                 key: const Key('safety_center_sos_hold'),
-                semanticLabel: 'Emergency SOS',
+                semanticLabel: sgStrings().safeSos,
                 enabled: !sos.isRaising,
                 onConfirmed: () => triggerSos(context, ref, tripId: tripId),
                 child: Ink(
@@ -92,7 +93,7 @@ class SafetyCenterScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Emergency SOS',
+                              sgStrings().safeSos,
                               style: AppTypography.headlineSm.copyWith(
                                 color: AppColors.onError,
                               ),
@@ -120,7 +121,7 @@ class SafetyCenterScreen extends ConsumerWidget {
 
             // Help lines.
             Text(
-              'Immediate Help',
+              sgStrings().txImmediateHelp,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.primaryText,
               ),
@@ -136,7 +137,7 @@ class SafetyCenterScreen extends ConsumerWidget {
                       case final support?) ...[
                     _buildHelpRow(
                       icon: Icons.phone_in_talk_rounded,
-                      title: 'SaaradhiGo support',
+                      title: sgStrings().safeSupport,
                       subtitle: support,
                       color: AppColors.success,
                       onTap: () => _dial(context, support),
@@ -161,7 +162,7 @@ class SafetyCenterScreen extends ConsumerWidget {
 
             // Safety tools list.
             Text(
-              'Safety Tools',
+              sgStrings().txSafetyTools,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.primaryText,
               ),
@@ -173,22 +174,22 @@ class SafetyCenterScreen extends ConsumerWidget {
                 children: [
                   _buildSafetyTile(
                     icon: Icons.contacts_rounded,
-                    title: 'Emergency Contacts',
-                    subtitle: 'Manage the trusted contact notified during SOS',
+                    title: sgStrings().safeContacts,
+                    subtitle: sgStrings().safeContactsSub,
                     onTap: () => context.push('/emergency-contacts'),
                   ),
                   _buildDivider(),
                   _buildSafetyTile(
                     icon: Icons.report_problem_rounded,
-                    title: 'Report an Incident',
-                    subtitle: 'Report safety concerns, crashes or disputes',
+                    title: sgStrings().safeReport,
+                    subtitle: sgStrings().safeReportSub,
                     onTap: () => context.push('/report-incident'),
                   ),
                   _buildDivider(),
                   _buildSafetyTile(
                     icon: Icons.support_agent_rounded,
-                    title: 'Help & Support',
-                    subtitle: 'View your tickets or raise a new one',
+                    title: sgStrings().safeHelp,
+                    subtitle: sgStrings().safeHelpSub,
                     onTap: () => context.push('/support'),
                   ),
                 ],
@@ -217,7 +218,7 @@ class SafetyCenterScreen extends ConsumerWidget {
     );
     if (!ok && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Please dial $number from your phone.')),
+        SnackBar(content: Text(sgStrings().safeDial(number))),
       );
     }
   }

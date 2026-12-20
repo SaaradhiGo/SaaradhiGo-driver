@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/network/dio_client.dart';
@@ -86,7 +87,7 @@ final promoIncentivesProvider =
 String? incentivesCardSummary(PromoIncentivesState state, DateTime now) {
   if (!state.loaded) return null;
   final active = state.activeAt(now);
-  if (active.isEmpty) return 'No active incentives right now';
+  if (active.isEmpty) return sgStrings().txNoActiveIncentivesRight;
   final first = active.first;
   final more = active.length - 1;
   final text = '${first.name}: ${first.progressText}';

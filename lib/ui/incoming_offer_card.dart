@@ -16,6 +16,7 @@ import '../domain/models/trip_model.dart';
 import 'driver_home_view.dart';
 import 'sg_format.dart';
 import 'sg_l10n.dart';
+import 'sg_layout.dart';
 import 'sg_text.dart';
 import 'sg_tokens.dart';
 
@@ -329,10 +330,12 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
           ),
         ],
       ),
-      padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + (tablet ? 0 : bottom)),
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + bottom),
       child: _expired
-          ? SizedBox(
-              height: 200,
+          ? ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: SgLayout.current.card * 2.25,
+              ),
               child: Center(
                 child: Text(
                   l.offerExpired,
@@ -399,45 +402,33 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
           left: 0,
           right: 0,
           bottom: 0,
-          child: SingleChildScrollView(
-            key: const Key('offer_scroll'),
-            child: sheet,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            // A 560dp sheet over the full-bleed map on a tablet.
+            child: ConstrainedBox(
+              key: tablet ? const Key('offer_tablet_card') : null,
+              constraints: BoxConstraints(
+                maxWidth: SgLayout.current.maxContentWidth,
+              ),
+              child: SingleChildScrollView(
+                key: const Key('offer_scroll'),
+                child: sheet,
+              ),
+            ),
           ),
         ),
       ],
     );
     return Material(
       color: SgColors.bg000,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: 480,
-            maxHeight: tablet ? 860 : double.infinity,
-          ),
-          child: tablet
-              ? Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    SgSpace.s5,
-                    SgSpace.s5,
-                    SgSpace.s5,
-                    SgSpace.s5 + bottom,
-                  ),
-                  child: DecoratedBox(
-                    key: const Key('offer_tablet_card'),
-                    decoration: BoxDecoration(
-                      color: SgColors.bg100,
-                      borderRadius: BorderRadius.circular(SgRadius.xl),
-                      border: Border.all(color: SgColors.line),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(SgRadius.xl),
-                      child: content,
-                    ),
-                  ),
-                )
-              : content,
-        ),
-      ),
+      child: tablet
+          ? content
+          : Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 480),
+                child: content,
+              ),
+            ),
     );
   }
 
@@ -446,7 +437,7 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
         ? null
         : sgDistance(o.pickupKm!, currency: o.currency);
     final headline = [
-      ?o.className,
+      ?_className(o),
       if (pickupDistance != null)
         o.pickupMin == null
             ? l.offerToPickupDistance(pickupDistance)
@@ -659,8 +650,10 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
                     key: const Key('offer_accept'),
                     onTap: widget.onAccept,
                     borderRadius: BorderRadius.circular(12),
-                    child: SizedBox(
-                      height: 64,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: SgLayout.current.primaryAction,
+                      ),
                       child: Center(
                         child: Text(
                           l.offerAccept,
@@ -881,3 +874,17 @@ class _FareRow extends StatelessWidget {
 /// currency: it has digits and none of them is non-zero.
 bool isZeroAmount(String text) =>
     RegExp(r'\d').hasMatch(text) && !RegExp(r'[1-9]').hasMatch(text);
+
+/// The ride class in the driver's language; an unknown class keeps the
+/// server's name.
+String? _className(OfferData o) {
+  final l = sgStrings();
+  return switch (o.classCode?.toLowerCase()) {
+    'auto' => l.classAuto,
+    'mini' => l.classMini,
+    'sedan' => l.classSedan,
+    'suv' => l.classSuv,
+    'bike' => l.classBike,
+    _ => o.className,
+  };
+}

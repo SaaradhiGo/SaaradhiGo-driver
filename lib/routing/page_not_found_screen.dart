@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme/app_spacing.dart';
@@ -13,7 +14,7 @@ class PageNotFoundScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Page Not Found')),
+      appBar: AppBar(title: Text(sgStrings().pnfTitle)),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.margin),
@@ -27,13 +28,13 @@ class PageNotFoundScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                errorMessage ?? 'The page you are looking for does not exist.',
+                errorMessage ?? sgStrings().txThePageYouAre,
                 style: Theme.of(context).textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: AppSpacing.lg),
               PrimaryButton(
-                text: 'Go to Home',
+                text: sgStrings().pnfHome,
                 onPressed: () {
                   context.goNamed(AppRoute.home.name);
                 },

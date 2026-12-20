@@ -1,3 +1,4 @@
+import '../../../../ui/sg_l10n.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -93,7 +94,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
             .setForegroundNotification(
               enabled: true,
               title: 'SaaradhiGo Driver • Online',
-              subtitle: 'Active & ready for ride dispatches',
+              subtitle: sgStrings().availNotifSubtitle,
             ),
       );
 
@@ -109,8 +110,8 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
               .setForegroundNotification(enabled: false),
         );
         await _detachConsumer();
-        state = const AvailabilityState.error(
-          'Unable to connect to dispatch. Please try again.',
+        state = AvailabilityState.error(
+          sgStrings().txUnableToConnectTo,
         );
       }
     } finally {
@@ -162,9 +163,9 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
   /// transient snackbars.
   Future<AvailabilityState?> _runPreflight() async {
     if (!ref.read(isOnlineNetworkProvider)) {
-      return const AvailabilityState.blocked(
+      return AvailabilityState.blocked(
         reason: AvailabilityBlockReason.noNetwork,
-        message: 'No internet connection. Reconnect to go online.',
+        message: sgStrings().availOffline,
       );
     }
 
@@ -178,14 +179,14 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
     switch (profileState) {
       case ProfileStateLoading():
       case ProfileStateInitial():
-        return const AvailabilityState.blocked(
+        return AvailabilityState.blocked(
           reason: AvailabilityBlockReason.profileLoading,
-          message: 'Loading your profile. Please wait…',
+          message: sgStrings().availLoadingProfile,
         );
       case ProfileStateError(:final message):
         return AvailabilityState.blocked(
           reason: AvailabilityBlockReason.profileUnavailable,
-          message: 'Could not load your profile: $message',
+          message: sgStrings().availProfileFailed(message),
         );
       case ProfileStateLoaded(:final profile):
         final profileBlock = _guardProfile(profile);
@@ -197,20 +198,19 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
 
   AvailabilityState? _guardProfile(DriverProfileModel profile) {
     if (!profile.approved && !profile.dispatchEligible) {
-      return const AvailabilityState.blocked(
+      return AvailabilityState.blocked(
         reason: AvailabilityBlockReason.notApproved,
         message:
-            'Your documents are pending verification. '
-            'You can go online once approved.',
+            sgStrings().txDocsPendingVerification,
       );
     }
 
     final hasVehicle =
         profile.activeVehicle != null || profile.activeVehicleDetails != null;
     if (!hasVehicle) {
-      return const AvailabilityState.blocked(
+      return AvailabilityState.blocked(
         reason: AvailabilityBlockReason.noActiveVehicle,
-        message: 'Add an active vehicle before going online.',
+        message: sgStrings().availAddVehicle,
       );
     }
 
@@ -230,14 +230,14 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
       case LocationStateTracking():
         return null;
       case LocationStateServiceDisabled():
-        return const AvailabilityState.blocked(
+        return AvailabilityState.blocked(
           reason: AvailabilityBlockReason.locationServiceDisabled,
-          message: 'Turn on device location services to go online.',
+          message: sgStrings().availLocationServices,
         );
       case LocationStatePermissionDenied():
-        return const AvailabilityState.blocked(
+        return AvailabilityState.blocked(
           reason: AvailabilityBlockReason.locationPermissionDenied,
-          message: 'Location permission is required to receive ride requests.',
+          message: sgStrings().availLocationPermission,
         );
       case LocationStateError(:final message):
         return AvailabilityState.blocked(
@@ -247,9 +247,9 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
       case LocationStateInitial():
       case LocationStateRequesting():
       case LocationStateAcquiring():
-        return const AvailabilityState.blocked(
+        return AvailabilityState.blocked(
           reason: AvailabilityBlockReason.awaitingGpsFix,
-          message: 'Getting your location. Please wait…',
+          message: sgStrings().availGettingLocation,
         );
     }
   }
@@ -332,7 +332,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
           ref
               .read(locationNotifierProvider.notifier)
               .updateNotificationText(
-                subtitle: 'Active & ready for ride dispatches',
+                subtitle: sgStrings().availNotifSubtitle,
               ),
         );
 
@@ -342,7 +342,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
         unawaited(
           ref
               .read(locationNotifierProvider.notifier)
-              .updateNotificationText(subtitle: 'Reconnecting to dispatch...'),
+              .updateNotificationText(subtitle: sgStrings().availNotifReconnecting),
         );
 
       case WebSocketState.error:
@@ -388,13 +388,13 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
       case LocationStateServiceDisabled():
         _confirmLocationLoss(
           AvailabilityBlockReason.locationServiceDisabled,
-          'Location services were turned off. You are now offline.',
+          sgStrings().txLocationServicesWereTurned,
         );
 
       case LocationStatePermissionDenied():
         _confirmLocationLoss(
           AvailabilityBlockReason.locationPermissionDenied,
-          'Location permission was revoked. You are now offline.',
+          sgStrings().txLocationPermissionWasRevoked,
         );
 
       case LocationStateTracking(:final position):

@@ -1,6 +1,7 @@
 /// Small design-system pieces shared by the home and booking screens.
 library;
 
+import 'sg_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -110,14 +111,14 @@ class SgPrimaryButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.height = kSgTouch,
+    this.height,
   });
   final String label;
   final VoidCallback? onPressed;
 
-  /// The minimum height: 56 by default, [kSgPrimaryAction] (64) for the
+  /// The minimum height: 56 by default, SgLayout.primaryAction for the
   /// driver's primary actions. The button grows when the text wraps.
-  final double height;
+  final double? height;
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +130,7 @@ class SgPrimaryButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(SgRadius.md),
         onTap: onPressed,
         child: Container(
-          constraints: BoxConstraints(minHeight: height),
+          constraints: BoxConstraints(minHeight: height ?? SgLayout.current.touch),
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(
             horizontal: SgSpace.s5,
