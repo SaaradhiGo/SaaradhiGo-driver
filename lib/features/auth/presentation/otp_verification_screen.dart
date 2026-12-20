@@ -25,6 +25,32 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
   final _otpController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  final _continueKey = GlobalKey();
+
+  /// The inset the form was last brought into view for. The keyboard opens
+  /// over many frames, so every change of inset scrolls again; the last one,
+  /// at the settled inset, wins (same rule as the sign-in screen).
+  double _handledInset = 0;
+
+  void _keepButtonVisible() {
+    final inset = MediaQuery.viewInsetsOf(context).bottom;
+    if (inset <= 0) {
+      _handledInset = 0;
+      return;
+    }
+    if (inset == _handledInset) return;
+    _handledInset = inset;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _continueKey.currentContext;
+      if (!mounted || target == null) return;
+      Scrollable.ensureVisible(
+        target,
+        alignment: 1.0,
+        duration: const Duration(milliseconds: 100),
+      );
+    });
+  }
+
   Timer? _timer;
   int _countdown = 60;
   bool _canResend = false;
@@ -91,11 +117,19 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
       }
     });
 
+    _keepButtonVisible();
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final gap = keyboardOpen ? AppSpacing.sm : AppSpacing.lg;
     return Scaffold(
       appBar: AppBar(),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.margin),
+        child: SingleChildScrollView(
+          // With the keyboard up there is room for the heading, the box and
+          // the button only: tight spacing keeps all of it in view.
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.margin,
+            vertical: keyboardOpen ? AppSpacing.sm : AppSpacing.margin,
+          ),
           child: Form(
             key: _formKey,
             child: Column(
@@ -112,7 +146,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
                     color: AppColors.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(height: AppSpacing.lg),
+                SizedBox(height: gap),
                 TextFormField(
                   controller: _otpController,
                   keyboardType: TextInputType.number,
@@ -134,8 +168,9 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
                     return null;
                   },
                 ),
-                const SizedBox(height: AppSpacing.lg),
+                SizedBox(height: gap),
                 PrimaryButton(
+                  key: _continueKey,
                   text: l.otpContinue,
                   isLoading: isLoading,
                   onPressed: isLoading ? () {} : _submit,
@@ -144,9 +179,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
                 TextButton(
                   onPressed: _canResend && !isLoading ? _resend : null,
                   child: Text(
-                    _canResend
-                        ? l.otpResend
-                        : l.otpResendIn(_countdown),
+                    _canResend ? l.otpResend : l.otpResendIn(_countdown),
                     style: AppTypography.bodyMd.copyWith(
                       fontWeight: FontWeight.w600,
                       color: _canResend
