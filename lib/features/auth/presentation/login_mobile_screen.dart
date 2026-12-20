@@ -2,8 +2,8 @@ import '../../about/about_screen.dart' show kDriverPolicyLinks, openPolicy;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_spacing.dart';
 import '../../../ui/sg_text.dart';
+import '../../../ui/sg_layout.dart';
 import '../../../ui/sg_tokens.dart';
 import '../../../shared/widgets/buttons.dart';
 import '../../../core/market/device_country.dart';
@@ -100,7 +100,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
   Future<void> _forgotPassword() async {
     final email = _emailController.text.trim();
     if (email.isEmpty || !email.contains('@')) {
-      _show('Enter your email address first, then tap Forgot password.');
+      _show(sgL10n(context).loginEnterEmailFirst);
       return;
     }
 
@@ -113,7 +113,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
       // The server answers the same way for a known and an unknown address;
       // only a transport failure reaches here.
       if (mounted) {
-        _show('Could not reach the server. Check your connection and retry.');
+        _show(sgL10n(context).loginServerUnreachable);
       }
     }
   }
@@ -147,18 +147,23 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
       }
     });
 
+    final layout = SgLayout.current;
+    final l = sgL10n(context);
+    // With the keyboard open the mark shrinks so the fields keep the room.
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final hero = keyboardOpen ? layout.hero * 0.5 : layout.hero;
     return Scaffold(
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: SgSpace.s6),
-            const Center(child: SgBrandMark(size: 112)),
-            const SizedBox(height: SgSpace.s5),
+            SizedBox(height: layout.block),
+            Center(child: SgBrandMark(size: hero)),
+            SizedBox(height: layout.block),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: SgSpace.s4),
+              padding: EdgeInsets.symmetric(horizontal: layout.gutter),
               child: Container(
-                height: 44,
+                constraints: BoxConstraints(minHeight: layout.touch - 12),
                 padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
                   color: SgColors.bg100,
@@ -176,9 +181,9 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
                   labelColor: SgColors.ink,
                   unselectedLabelColor: SgColors.inkMuted,
                   labelStyle: SgText.body.copyWith(fontWeight: FontWeight.w600),
-                  tabs: const [
-                    Tab(text: 'Mobile'),
-                    Tab(text: 'Email'),
+                  tabs: [
+                    Tab(text: l.loginTabMobile),
+                    Tab(text: l.loginTabEmail),
                   ],
                 ),
               ),
@@ -202,24 +207,27 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
     final selected = SignInCountry.fromIso(
       ref.watch(marketConfigProvider).countryCode,
     );
+    final layout = SgLayout.current;
+    final l = sgL10n(context);
+    final market = ref.watch(marketConfigProvider);
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.margin),
+      padding: EdgeInsets.all(layout.gutter),
       child: Form(
         key: _phoneFormKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: AppSpacing.lg),
+            SizedBox(height: layout.block),
             Text(
-              'Drive with SaaradhiGo',
+              l.loginHeadline,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: SgSpace.s2),
             Text(
-              'Enter your mobile number. We will text you a code.',
+              l.loginMobileIntro,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            const SizedBox(height: AppSpacing.lg),
+            SizedBox(height: layout.section),
             DropdownButtonFormField<SignInCountry>(
               // Keyed by market so the field follows a market change that did
               // not come from this picker (the device-country default).
@@ -240,39 +248,41 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               ],
               onChanged: _pickCountry,
             ),
-            const SizedBox(height: AppSpacing.md),
+            SizedBox(height: layout.block),
             TextFormField(
               controller: _phoneController,
               keyboardType: TextInputType.phone,
               maxLength: 10,
               decoration: InputDecoration(
-                labelText: 'Mobile number',
-                prefixText: '${ref.watch(marketConfigProvider).dialPrefix} ',
+                labelText: l.loginMobileLabel,
+                prefixText: '${market.dialPrefix} ',
                 border: const OutlineInputBorder(),
               ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter your mobile number';
+                  return l.loginPhoneRequired;
                 }
                 if (value.length != 10 || !RegExp(r'^\d+$').hasMatch(value)) {
-                  return 'Please enter a valid 10-digit number';
+                  return l.loginPhoneInvalid;
                 }
                 return null;
               },
             ),
-            const SizedBox(height: AppSpacing.lg),
+            SizedBox(height: layout.section),
             PrimaryButton(
-              text: 'Send code',
+              text: l.loginSendCode,
               isLoading: isLoading,
               onPressed: isLoading ? () {} : _submitPhone,
             ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              "We'll text you a one-time code. Msg & data rates may apply.",
-              key: const Key('login_sms_consent'),
-              textAlign: TextAlign.center,
-              style: SgText.small.copyWith(height: 1.4),
-            ),
+            const SizedBox(height: SgSpace.s2),
+            // The SMS consent line is a US (+1) requirement; India does not show it.
+            if (market.dialPrefix == '+1')
+              Text(
+                l.smsConsentLine,
+                key: const Key('login_sms_consent'),
+                textAlign: TextAlign.center,
+                style: SgText.small.copyWith(height: 1.4),
+              ),
             const _LegalLinks(),
           ],
         ),
@@ -281,47 +291,49 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
   }
 
   Widget _emailTab({required bool isLoading}) {
+    final layout = SgLayout.current;
+    final l = sgL10n(context);
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.margin),
+      padding: EdgeInsets.all(layout.gutter),
       child: Form(
         key: _emailFormKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: AppSpacing.lg),
+            SizedBox(height: layout.block),
             Text(
-              'Sign in with email',
+              l.loginEmailHeadline,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: SgSpace.s2),
             Text(
-              'Use the address your account was registered with.',
+              l.loginEmailIntro,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            const SizedBox(height: AppSpacing.lg),
+            SizedBox(height: layout.section),
             TextFormField(
               controller: _emailController,
               keyboardType: TextInputType.emailAddress,
               autofillHints: const [AutofillHints.username],
               autocorrect: false,
               textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(
-                labelText: 'Email',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: l.loginEmailLabel,
+                border: const OutlineInputBorder(),
               ),
               validator: (value) {
                 final email = value?.trim() ?? '';
-                if (email.isEmpty) return 'Please enter your email address';
+                if (email.isEmpty) return l.loginEmailRequired;
                 // Deliberately permissive: the server is the authority on
                 // which addresses exist, and a clever client-side pattern
                 // only ever rejects somebody's real address.
                 if (!email.contains('@') || !email.contains('.')) {
-                  return 'Please enter a valid email address';
+                  return l.loginEmailInvalid;
                 }
                 return null;
               },
             ),
-            const SizedBox(height: AppSpacing.md),
+            SizedBox(height: layout.block),
             TextFormField(
               controller: _passwordController,
               obscureText: _obscurePassword,
@@ -329,34 +341,36 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => isLoading ? null : _submitEmail(),
               decoration: InputDecoration(
-                labelText: 'Password',
+                labelText: l.loginPasswordLabel,
                 border: const OutlineInputBorder(),
                 suffixIcon: IconButton(
                   icon: Icon(
                     _obscurePassword ? Icons.visibility : Icons.visibility_off,
                   ),
-                  tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+                  tooltip: _obscurePassword
+                      ? l.loginShowPassword
+                      : l.loginHidePassword,
                   onPressed: () =>
                       setState(() => _obscurePassword = !_obscurePassword),
                 ),
               ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter your password';
+                  return l.loginPasswordRequired;
                 }
                 return null;
               },
             ),
-            const SizedBox(height: AppSpacing.lg),
+            SizedBox(height: layout.section),
             PrimaryButton(
-              text: 'Sign in',
+              text: l.loginSignIn,
               isLoading: isLoading,
               onPressed: isLoading ? () {} : _submitEmail,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: SgSpace.s2),
             TextButton(
               onPressed: isLoading ? null : _forgotPassword,
-              child: const Text('Forgot password?'),
+              child: Text(l.loginForgotPassword),
             ),
           ],
         ),

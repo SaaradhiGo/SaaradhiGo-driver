@@ -310,9 +310,7 @@ class SgSpace {
 /// Minimum touch target in the driver app (owner brief: 56).
 const double kSgTouch = 56;
 
-/// Minimum height of a primary driver action: Accept, Go online, Start,
-/// Complete, the PIN confirm (owner brief: 64). Grows with the text size.
-const double kSgPrimaryAction = 64;
+/// Primary action height now comes from SgLayout.current.primaryAction.
 
 /// Motion: press feedback and sheets, ease-out.
 const Duration kSgPress = Duration(milliseconds: 140);

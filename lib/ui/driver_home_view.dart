@@ -2,6 +2,7 @@
 /// one bottom sheet with today's earnings and the single control that matters.
 library;
 
+import 'sg_layout.dart';
 import 'package:flutter/material.dart';
 
 import '../core/market/market_config_store.dart';
@@ -76,14 +77,14 @@ class SgSecondaryButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.height = kSgTouch,
+    this.height,
   });
 
   final String label;
   final VoidCallback? onPressed;
 
   /// The minimum height; grows when the text wraps.
-  final double height;
+  final double? height;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -93,7 +94,7 @@ class SgSecondaryButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(SgRadius.md),
       onTap: onPressed,
       child: Container(
-        constraints: BoxConstraints(minHeight: height),
+        constraints: BoxConstraints(minHeight: height ?? SgLayout.current.touch),
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(
           horizontal: SgSpace.s5,
@@ -177,7 +178,8 @@ class OnlinePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    height: kSgTouch,
+    constraints: BoxConstraints(minHeight: SgLayout.current.touch),
+    alignment: Alignment.center,
     padding: const EdgeInsets.symmetric(horizontal: SgSpace.s4),
     decoration: BoxDecoration(
       color: SgColors.bg100,

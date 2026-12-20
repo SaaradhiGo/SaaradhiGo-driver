@@ -3,6 +3,7 @@
 /// the rest as a list with status words, then "Call driver support".
 library;
 
+import 'sg_layout.dart';
 import 'package:flutter/material.dart';
 
 import 'driver_f_logic.dart';
@@ -162,7 +163,7 @@ class DriverDocumentsView extends StatelessWidget {
               onTap: onCallSupport,
               borderRadius: BorderRadius.circular(SgRadius.md),
               child: Container(
-                height: kSgTouch,
+                constraints: BoxConstraints(minHeight: SgLayout.current.touch),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(SgRadius.md),
                   border: Border.all(color: SgColors.lineStrong),
@@ -326,7 +327,7 @@ class _RejectedCard extends StatelessWidget {
             SgPrimaryButton(
               key: Key('docs_open_camera_${item.key}'),
               label: uploading ? l.commonPleaseWait : l.docsOpenCamera,
-              height: kSgPrimaryAction,
+              height: SgLayout.current.primaryAction,
               onPressed: uploading ? null : onOpenCamera,
             ),
           ],

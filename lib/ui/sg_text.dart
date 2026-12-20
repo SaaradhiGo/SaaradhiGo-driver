@@ -16,11 +16,14 @@ import 'package:flutter/material.dart';
 
 import 'sg_tokens.dart';
 
-/// Size classes from the window's shortest side. Only the tablet class
-/// enlarges text (x1.12); the compact class changes display and heading only.
+/// Size classes from the window's shortest side. The compact class changes
+/// display and heading only; large (a mid-large phone, 412+) takes x1.06 and
+/// the tablet class x1.12. Height does not change the text scale: it is read
+/// through SgLayout (lib/ui/sg_layout.dart), which tightens spacing.
 enum SgSizeClass {
   compact(0.92),
   regular(1.0),
+  large(1.06),
   tablet(1.12);
 
   const SgSizeClass(this.factor);
@@ -31,6 +34,8 @@ enum SgSizeClass {
       ? compact
       : shortestSide >= 600
       ? tablet
+      : shortestSide >= 412
+      ? large
       : regular;
 }
 
@@ -69,7 +74,7 @@ class SgText {
   static String get sans => family;
 
   /// The size class, from the shortest side of the window: compact under
-  /// 360, regular to 599, tablet from 600. Set by the app root.
+  /// 360, regular to 411, large to 599, tablet from 600. Set by SgLayoutScope.
   static SgSizeClass _sizeClass = SgSizeClass.regular;
 
   static SgSizeClass get sizeClass => _sizeClass;

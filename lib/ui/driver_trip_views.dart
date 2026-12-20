@@ -3,6 +3,7 @@
 /// features/trip own the session and pass in what to show.
 library;
 
+import 'sg_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -155,7 +156,7 @@ class NavigateButton extends StatelessWidget {
       key: const Key('trip_navigate'),
       onTap: onTap,
       child: Container(
-        height: kSgTouch,
+        constraints: BoxConstraints(minHeight: SgLayout.current.touch),
         padding: const EdgeInsets.symmetric(horizontal: SgSpace.s4),
         decoration: BoxDecoration(
           color: SgColors.bg100,
@@ -611,9 +612,10 @@ class _Key extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(SgRadius.md),
-        child: SizedBox(
-          height: kSgTouch,
-          child: Center(child: child),
+        child: Container(
+          constraints: BoxConstraints(minHeight: SgLayout.current.touch),
+          alignment: Alignment.center,
+          child: child,
         ),
       ),
     ),
@@ -991,7 +993,7 @@ class OpenInMapsBanner extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(SgRadius.lg),
           child: Container(
-            height: kSgPrimaryAction,
+            constraints: BoxConstraints(minHeight: SgLayout.current.primaryAction),
             padding: const EdgeInsets.symmetric(horizontal: SgSpace.s4),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(SgRadius.lg),
@@ -1201,7 +1203,7 @@ class InTripSheet extends StatelessWidget {
         SgPrimaryButton(
           key: const Key('trip_complete'),
           label: busy ? l.commonPleaseWait : l.tripEndAtDrop,
-          height: kSgPrimaryAction,
+          height: SgLayout.current.primaryAction,
           onPressed: busy ? null : onComplete,
         ),
       ],

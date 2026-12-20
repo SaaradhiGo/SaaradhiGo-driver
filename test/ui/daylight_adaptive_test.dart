@@ -151,7 +151,9 @@ void main() {
       expect(SgSizeClass.of(320), SgSizeClass.compact);
       expect(SgSizeClass.of(359), SgSizeClass.compact);
       expect(SgSizeClass.of(360), SgSizeClass.regular);
-      expect(SgSizeClass.of(599), SgSizeClass.regular);
+      expect(SgSizeClass.of(411), SgSizeClass.regular);
+      expect(SgSizeClass.of(412), SgSizeClass.large);
+      expect(SgSizeClass.of(599), SgSizeClass.large);
       expect(SgSizeClass.of(600), SgSizeClass.tablet);
     });
 

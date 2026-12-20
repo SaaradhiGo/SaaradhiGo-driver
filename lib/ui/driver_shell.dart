@@ -2,6 +2,7 @@
 /// with the badge and a DRIVER pill, the same in both themes.
 library;
 
+import 'sg_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -72,14 +73,12 @@ class DriverTopBar extends StatelessWidget {
               Semantics(
                 label: 'SaaradhiGo',
                 image: true,
-                child: const SgBrandMark(size: 38),
+                child: SgBrandMark(size: SgLayout.current.badge),
               ),
               const SizedBox(width: 10),
               Container(
                 key: const Key('driver_badge'),
-                height: 24,
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                 decoration: BoxDecoration(
                   color: SgNoir.amber,
                   borderRadius: BorderRadius.circular(SgRadius.pill),
