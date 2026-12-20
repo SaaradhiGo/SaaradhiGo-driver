@@ -20,6 +20,7 @@ import 'package:saaradhigo_driver/core/market/device_country.dart';
 import 'package:saaradhigo_driver/core/storage/secure_storage_service.dart';
 import 'package:saaradhigo_driver/core/theme/app_theme.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/login_mobile_screen.dart';
+import 'package:saaradhigo_driver/features/auth/presentation/otp_verification_screen.dart';
 import 'package:saaradhigo_driver/ui/driver_documents_view.dart';
 import 'package:saaradhigo_driver/ui/driver_earnings_view.dart';
 import 'package:saaradhigo_driver/ui/driver_f_logic.dart';
@@ -78,7 +79,7 @@ Widget _host(
       ),
       // The sign-in screen has its own Scaffold: an outer one would swallow
       // the keyboard inset.
-      home: screen is LoginMobileScreen
+      home: screen is LoginMobileScreen || screen is OtpVerificationScreen
           ? screen
           : Scaffold(backgroundColor: SgColors.bg000, body: screen),
     ),
@@ -99,8 +100,10 @@ Future<void> _shoot(
 }) async {
   t.view.devicePixelRatio = 2.0;
   t.view.physicalSize = size * 2.0;
-  t.view.padding = const FakeViewPadding(top: 56, bottom: 48); // 28dp, 24dp
-  t.view.viewPadding = const FakeViewPadding(top: 56, bottom: 48);
+  // The gesture-bar padding is covered by the keyboard when it is open.
+  final bar = keyboard > 0 ? 0.0 : 48.0;
+  t.view.padding = FakeViewPadding(top: 56, bottom: bar); // 28dp, 24dp
+  t.view.viewPadding = FakeViewPadding(top: 56, bottom: bar);
   t.view.viewInsets = FakeViewPadding(bottom: keyboard * 2.0);
   t.platformDispatcher.textScaleFactorTestValue = scale;
   SgText.useLanguage(lang);
@@ -120,6 +123,7 @@ Future<void> _shoot(
     await t.pump(const Duration(milliseconds: 400));
   }
   await t.pump(const Duration(milliseconds: 900));
+  await t.pump(const Duration(milliseconds: 300));
   expect(t.takeException(), isNull, reason: '$device $name $lang');
   await t.runAsync(() async {
     final boundary =
@@ -299,6 +303,24 @@ void main() {
             lang: lang,
             screen: const SizedBox(),
             signIn: true,
+            keyboard: 310,
+          );
+        },
+      );
+      testWidgets(
+        '${kbSize.width.toInt()}x${kbSize.height.toInt()} otp keyboard open $lang',
+        (t) async {
+          addTearDown(t.view.reset);
+          addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+          await _shoot(
+            t,
+            device: '${kbSize.width.toInt()}x${kbSize.height.toInt()}',
+            size: kbSize,
+            scale: 1.0,
+            name: 'otp-keyboard',
+            lang: lang,
+            // Fixture number; the code boxes stay empty.
+            screen: const OtpVerificationScreen(phoneNumber: '+910000000000'),
             keyboard: 310,
           );
         },
