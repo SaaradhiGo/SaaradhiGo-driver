@@ -44,24 +44,23 @@ const _devices = <(String, Size, double)>[
 
 final _key = GlobalKey();
 
-Widget _host(Widget screen, String lang) =>
-    ProviderScope(
-      overrides: <Override>[
-        deviceCountryProvider.overrideWith((ref) => SignInCountry.india),
-      ],
-      child: RepaintBoundary(
-        key: _key,
-        child: MaterialApp(
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.of(SgPalette.light),
-          locale: Locale(lang),
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          builder: (context, child) => SgLayoutScope(child: child!),
-          home: Scaffold(backgroundColor: SgColors.bg000, body: screen),
-        ),
-      ),
-    );
+Widget _host(Widget screen, String lang) => ProviderScope(
+  overrides: <Override>[
+    deviceCountryProvider.overrideWith((ref) => SignInCountry.india),
+  ],
+  child: RepaintBoundary(
+    key: _key,
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.of(SgPalette.light),
+      locale: Locale(lang),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      builder: (context, child) => SgLayoutScope(child: child!),
+      home: Scaffold(backgroundColor: SgColors.bg000, body: screen),
+    ),
+  ),
+);
 
 Future<void> _shoot(
   WidgetTester t, {
@@ -161,31 +160,36 @@ void main() {
     ),
     'trip': (inTripFrame(), signIn: false, email: false, kb: 0),
     'earnings': (
-      ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const EarningsNoirPanel(
-            periodLabel: 'Today',
-            trips: 3,
-            amount: '₹364',
-            isNet: true,
-            commission: '₹64',
-            commissionRate: '15%',
+      Builder(
+        builder: (context) => ListView(
+          padding: EdgeInsets.symmetric(
+            horizontal: SgLayout.sideInset(context, 16),
+            vertical: 16,
           ),
-          const SizedBox(height: 16),
-          EarningsWeekChart(
-            days: parseDailyEarnings(sampleDailyBody)!,
-            money: (v) => '₹${v.round()}',
-          ),
-          const SizedBox(height: 16),
-          WithdrawPanel(
-            balance: '₹1,240',
-            canWithdraw: true,
-            payoutMissing: true,
-            onWithdraw: () {},
-            onAddPayout: () {},
-          ),
-        ],
+          children: [
+            const EarningsNoirPanel(
+              periodLabel: 'Today',
+              trips: 3,
+              amount: '₹364',
+              isNet: true,
+              commission: '₹64',
+              commissionRate: '15%',
+            ),
+            const SizedBox(height: 16),
+            EarningsWeekChart(
+              days: parseDailyEarnings(sampleDailyBody)!,
+              money: (v) => '₹${v.round()}',
+            ),
+            const SizedBox(height: 16),
+            WithdrawPanel(
+              balance: '₹1,240',
+              canWithdraw: true,
+              payoutMissing: true,
+              onWithdraw: () {},
+              onAddPayout: () {},
+            ),
+          ],
+        ),
       ),
       signIn: false,
       email: false,

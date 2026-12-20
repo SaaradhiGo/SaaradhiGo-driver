@@ -13,6 +13,10 @@ import 'package:saaradhigo_driver/core/storage/secure_storage_service.dart';
 import 'package:saaradhigo_driver/core/theme/app_theme.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/login_mobile_screen.dart';
 import 'package:saaradhigo_driver/l10n/app_localizations.dart';
+import 'package:saaradhigo_driver/core/maps/sg_map.dart';
+import 'package:saaradhigo_driver/ui/driver_documents_view.dart';
+import 'package:saaradhigo_driver/ui/driver_f_logic.dart';
+import 'package:saaradhigo_driver/ui/incoming_offer_card.dart';
 import 'package:saaradhigo_driver/ui/sg_layout.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 import 'package:saaradhigo_driver/ui/sg_tokens.dart';
@@ -132,10 +136,9 @@ void main() {
     expect(SgLayout.current.sizeClass, SgSizeClass.tablet);
     expect(SgText.sizeClass, SgSizeClass.tablet);
     // The content column is capped on a tablet.
-    expect(
-      t.getSize(find.byType(LoginMobileScreen)).width,
-      lessThanOrEqualTo(560),
-    );
+    // The screen spans the window; its form is a centred column.
+    expect(t.getSize(find.byType(LoginMobileScreen)).width, 600);
+    expect(t.getSize(find.byType(TextFormField)).width, lessThanOrEqualTo(560));
   });
 
   testWidgets('a resize inside one class does not rebuild the tree', (t) async {
@@ -164,6 +167,74 @@ void main() {
     await t.pump(); // the post-frame rebuild
     expect(builds, greaterThan(before));
   });
+
+  group(
+    'tablet 600x960: backgrounds stay full-bleed, content is a centred column',
+    () {
+      const w = 600.0;
+
+      testWidgets(
+        'home: map and top bar span the width, sheet is <= 560 and centred',
+        (t) async {
+          SgColors.use(SgPalette.light);
+          _surface(t, const Size(w, 960));
+          await t.pumpWidget(_app(Scaffold(body: homeFrame(online: true))));
+          await t.pump(const Duration(milliseconds: 300));
+          expect(t.getSize(find.byType(SgMap)).width, w);
+          final sheet = t.getRect(find.byKey(const Key('home_sheet')));
+          expect(sheet.width, lessThanOrEqualTo(560));
+          expect(sheet.center.dx, closeTo(w / 2, 1));
+        },
+      );
+
+      testWidgets('offer: map spans the width, sheet is <= 560 and centred', (
+        t,
+      ) async {
+        SgColors.use(SgPalette.light);
+        _surface(t, const Size(w, 960));
+        await t.pumpWidget(
+          _app(
+            IncomingOfferCard(
+              payload: sampleOfferWithEarning,
+              alert: false,
+              mapProvider: kPlaceholderMaps,
+              onAccept: () {},
+              onDecline: () {},
+              onExpired: () {},
+            ),
+          ),
+        );
+        await t.pump(const Duration(milliseconds: 300));
+        expect(t.getSize(find.byType(SgMap).first).width, w);
+        final sheet = t.getRect(find.byKey(const Key('offer_tablet_card')));
+        expect(sheet.width, lessThanOrEqualTo(560));
+        expect(sheet.center.dx, closeTo(w / 2, 1));
+        await t.pumpWidget(const SizedBox());
+      });
+
+      testWidgets('documents: list content is a centred column', (t) async {
+        SgColors.use(SgPalette.light);
+        _surface(t, const Size(w, 960));
+        await t.pumpWidget(
+          _app(
+            Scaffold(
+              body: DriverDocumentsView(
+                overview: parseDocsOverview(sampleDocsBody)!,
+                payoutMissing: true,
+                onOpenCamera: (_) {},
+                onAddPayout: () {},
+                onCallSupport: () {},
+              ),
+            ),
+          ),
+        );
+        await t.pump(const Duration(milliseconds: 300));
+        final head = t.getRect(find.byKey(const Key('docs_progress')));
+        expect(head.left, greaterThanOrEqualTo((w - 560) / 2 - 1));
+        expect(head.left, lessThan(w / 2));
+      });
+    },
+  );
 
   group('SMS consent line', () {
     final consent = find.byKey(const Key('login_sms_consent'));

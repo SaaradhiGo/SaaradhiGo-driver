@@ -161,7 +161,9 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
             Center(child: SgBrandMark(size: hero)),
             SizedBox(height: layout.block),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: layout.gutter),
+              padding: EdgeInsets.symmetric(
+                horizontal: SgLayout.sideInset(context, layout.gutter),
+              ),
               child: Container(
                 constraints: BoxConstraints(minHeight: layout.touch - 12),
                 padding: const EdgeInsets.all(3),
@@ -211,7 +213,10 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
     final l = sgL10n(context);
     final market = ref.watch(marketConfigProvider);
     return SingleChildScrollView(
-      padding: EdgeInsets.all(layout.gutter),
+      padding: EdgeInsets.symmetric(
+        horizontal: SgLayout.sideInset(context, layout.gutter),
+        vertical: layout.gutter,
+      ),
       child: Form(
         key: _phoneFormKey,
         child: Column(
@@ -294,7 +299,10 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
     final layout = SgLayout.current;
     final l = sgL10n(context);
     return SingleChildScrollView(
-      padding: EdgeInsets.all(layout.gutter),
+      padding: EdgeInsets.symmetric(
+        horizontal: SgLayout.sideInset(context, layout.gutter),
+        vertical: layout.gutter,
+      ),
       child: Form(
         key: _emailFormKey,
         child: Column(

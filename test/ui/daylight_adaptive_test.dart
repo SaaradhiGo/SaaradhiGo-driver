@@ -11,6 +11,7 @@ import 'package:saaradhigo_driver/ui/driver_f_logic.dart';
 import 'package:saaradhigo_driver/ui/driver_trip_views.dart';
 import 'package:saaradhigo_driver/ui/incoming_offer_card.dart';
 import 'package:saaradhigo_driver/l10n/app_localizations.dart';
+import 'package:saaradhigo_driver/ui/sg_layout.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 import 'package:saaradhigo_driver/ui/sg_tokens.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -89,7 +90,7 @@ Future<void> _pump(
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  SgText.useShortestSide(logical.shortestSide);
+  SgLayout.apply(logical, EdgeInsets.zero);
   await tester.pumpWidget(sgApp(child));
   await tester.pump();
   final ctx = tester.element(find.byType(Scaffold).first);
@@ -130,14 +131,14 @@ void main() {
     });
   }
 
-  testWidgets('tablet: the offer and the PIN are centred cards, 480 wide', (
+  testWidgets('tablet: the offer and the PIN are centred, at most 560 wide', (
     tester,
   ) async {
     SgColors.use(SgPalette.light);
     await _pump(tester, _screens['offer']!(), logical: const Size(800, 1280));
     expect(tester.takeException(), isNull);
     final offer = tester.getRect(find.byKey(const Key('offer_tablet_card')));
-    expect(offer.width, lessThanOrEqualTo(480));
+    expect(offer.width, lessThanOrEqualTo(560));
     expect(offer.center.dx, closeTo(400, 1));
 
     await _pump(tester, _pin(), logical: const Size(800, 1280));

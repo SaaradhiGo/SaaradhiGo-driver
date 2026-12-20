@@ -26,6 +26,7 @@ import '../../../../core/market/market_config_store.dart';
 import '../../../../ui/sg_format.dart';
 import '../../../../ui/driver_earnings_view.dart';
 import '../../../../ui/sg_l10n.dart';
+import '../../../../ui/sg_layout.dart';
 import '../../../../ui/sg_tokens.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
@@ -181,8 +182,8 @@ class _EarningsDashboardScreenState
 
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.margin,
+      padding: EdgeInsets.symmetric(
+        horizontal: SgLayout.sideInset(context, AppSpacing.margin),
         vertical: AppSpacing.md,
       ),
       child: Column(

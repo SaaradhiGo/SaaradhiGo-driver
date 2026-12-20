@@ -94,7 +94,9 @@ class SgSecondaryButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(SgRadius.md),
       onTap: onPressed,
       child: Container(
-        constraints: BoxConstraints(minHeight: height ?? SgLayout.current.touch),
+        constraints: BoxConstraints(
+          minHeight: height ?? SgLayout.current.touch,
+        ),
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(
           horizontal: SgSpace.s5,
@@ -298,10 +300,10 @@ class DriverHomeView extends StatelessWidget {
             children: [
               DriverTopBar(onMenu: onMenu),
               Padding(
-                padding: const EdgeInsets.fromLTRB(
+                padding: EdgeInsets.fromLTRB(
+                  SgLayout.sideInset(context, SgSpace.s4),
                   SgSpace.s4,
-                  SgSpace.s4,
-                  SgSpace.s4,
+                  SgLayout.sideInset(context, SgSpace.s4),
                   0,
                 ),
                 child: Column(
@@ -346,7 +348,16 @@ class DriverHomeView extends StatelessWidget {
                     child: mapButton,
                   ),
                 ),
-              _sheet(context, l),
+              // A 560dp sheet over the full-bleed map on a tablet.
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: SgLayout.current.maxContentWidth,
+                  ),
+                  child: _sheet(context, l),
+                ),
+              ),
             ],
           ),
         ),

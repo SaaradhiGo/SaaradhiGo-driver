@@ -330,7 +330,7 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
           ),
         ],
       ),
-      padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + (tablet ? 0 : bottom)),
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + bottom),
       child: _expired
           ? ConstrainedBox(
               constraints: BoxConstraints(
@@ -402,45 +402,33 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
           left: 0,
           right: 0,
           bottom: 0,
-          child: SingleChildScrollView(
-            key: const Key('offer_scroll'),
-            child: sheet,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            // A 560dp sheet over the full-bleed map on a tablet.
+            child: ConstrainedBox(
+              key: tablet ? const Key('offer_tablet_card') : null,
+              constraints: BoxConstraints(
+                maxWidth: SgLayout.current.maxContentWidth,
+              ),
+              child: SingleChildScrollView(
+                key: const Key('offer_scroll'),
+                child: sheet,
+              ),
+            ),
           ),
         ),
       ],
     );
     return Material(
       color: SgColors.bg000,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: 480,
-            maxHeight: tablet ? 860 : double.infinity,
-          ),
-          child: tablet
-              ? Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    SgSpace.s5,
-                    SgSpace.s5,
-                    SgSpace.s5,
-                    SgSpace.s5 + bottom,
-                  ),
-                  child: DecoratedBox(
-                    key: const Key('offer_tablet_card'),
-                    decoration: BoxDecoration(
-                      color: SgColors.bg100,
-                      borderRadius: BorderRadius.circular(SgRadius.xl),
-                      border: Border.all(color: SgColors.line),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(SgRadius.xl),
-                      child: content,
-                    ),
-                  ),
-                )
-              : content,
-        ),
-      ),
+      child: tablet
+          ? content
+          : Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 480),
+                child: content,
+              ),
+            ),
     );
   }
 

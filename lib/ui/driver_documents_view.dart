@@ -75,10 +75,10 @@ class DriverDocumentsView extends StatelessWidget {
         : null;
     final total = overview.total;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(
-        SgSpace.s4,
+      padding: EdgeInsets.fromLTRB(
+        SgLayout.sideInset(context, SgSpace.s4),
         SgSpace.s3,
-        SgSpace.s4,
+        SgLayout.sideInset(context, SgSpace.s4),
         SgSpace.s6,
       ),
       children: [

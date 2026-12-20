@@ -101,6 +101,14 @@ class SgLayout {
   /// Minimum touch target.
   double get touch => 56;
 
+  /// Side padding that keeps a full-width scroll view's content in the
+  /// centred column: at least [min], more on a wide tablet.
+  static double sideInset(BuildContext context, double min) {
+    final spare =
+        (MediaQuery.sizeOf(context).width - current.maxContentWidth) / 2;
+    return spare > min ? spare : min;
+  }
+
   /// Widest content column; tablets only, phones use the full width.
   double get maxContentWidth => tablet ? kSgMaxContentWidth : double.infinity;
 
@@ -113,8 +121,9 @@ class SgLayout {
 }
 
 /// Recomputes SgLayout whenever the window changes and rebuilds the tree
-/// below it (tokens are static, so widgets do not depend on them). On a
-/// tablet it centres the content in a column of at most 560dp.
+/// below it (tokens are static, so widgets do not depend on them). It does not
+/// box the app: maps, bars and backgrounds stay full-bleed, and screens wrap
+/// their content in [SgContentColumn] (560dp on a tablet).
 class SgLayoutScope extends StatelessWidget {
   const SgLayoutScope({super.key, required this.child});
 
@@ -127,24 +136,7 @@ class SgLayoutScope extends StatelessWidget {
     if (SgLayout.apply(size, MediaQuery.viewPaddingOf(context))) {
       _rebuildAll(context);
     }
-    final layout = SgLayout.current;
-    if (!layout.tablet || size.width <= layout.maxContentWidth) return child;
-    return ColoredBox(
-      color: Theme.of(context).scaffoldBackgroundColor,
-      child: Center(
-        child: SizedBox(
-          width: layout.maxContentWidth,
-          child: Builder(
-            builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(size: Size(layout.maxContentWidth, size.height)),
-              child: child,
-            ),
-          ),
-        ),
-      ),
-    );
+    return child;
   }
 
   /// Mark the whole tree dirty (what hot reload does), keeping all state.
@@ -167,4 +159,22 @@ class SgLayoutScope extends StatelessWidget {
       SchedulerBinding.instance.addPostFrameCallback((_) => run());
     }
   }
+}
+
+/// The content column: full width on a phone, centred and at most 560dp on a
+/// tablet. Wrap forms, lists and sheet content in it; never a map, a bar or
+/// a background.
+class SgContentColumn extends StatelessWidget {
+  const SgContentColumn({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.topCenter,
+    child: ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: SgLayout.current.maxContentWidth),
+      child: child,
+    ),
+  );
 }
