@@ -261,6 +261,37 @@ void main() {
     );
   }
 
+  testWidgets(
+    'the keyboard growing in steps (100 to 300) still ends with Send code '
+    'visible, and so does a tab switch while it is open',
+    (t) async {
+      SgColors.use(SgPalette.light);
+      const size = Size(360, 640);
+      _surface(t, size);
+      await t.pumpWidget(_app(const LoginMobileScreen()));
+      await t.pump(const Duration(milliseconds: 300));
+      for (final inset in [100.0, 150.0, 200.0, 250.0, 300.0]) {
+        t.view.viewInsets = FakeViewPadding(bottom: inset * 3.0);
+        await t.pump(const Duration(milliseconds: 16));
+      }
+      await t.pump(const Duration(milliseconds: 400));
+      final visibleBottom = size.height - 300;
+      expect(
+        t.getRect(find.byType(PrimaryButton)).bottom,
+        lessThanOrEqualTo(visibleBottom),
+      );
+      // Email tab while the keyboard stays open.
+      await t.tap(find.byType(Tab).last);
+      await t.pump(const Duration(milliseconds: 500));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(
+        t.getRect(find.byType(PrimaryButton).last).bottom,
+        lessThanOrEqualTo(visibleBottom),
+      );
+      expect(t.takeException(), isNull);
+    },
+  );
+
   group('SMS consent line', () {
     final consent = find.byKey(const Key('login_sms_consent'));
 

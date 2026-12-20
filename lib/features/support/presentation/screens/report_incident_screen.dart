@@ -212,7 +212,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
             Text(
               _tripId == null
                   ? sgStrings().txSubmittedAsAGeneral
-                  : 'This report will be linked to your active trip #$_tripId.',
+                  : sgStrings().ixReportLinkedTrip('$_tripId'),
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.onSurfaceVariant,
                 fontSize: SgText.sizeSmall,

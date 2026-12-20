@@ -41,20 +41,25 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
   final _phoneSendKey = GlobalKey();
   final _emailSendKey = GlobalKey();
 
-  /// True once the open keyboard has been dealt with, so the form is brought
-  /// into view once per keyboard, not on every frame (the user can still scroll).
-  bool _keyboardHandled = false;
+  /// The inset and tab the form was last brought into view for. The keyboard
+  /// opens over many frames, so every change of inset (and every tab switch
+  /// while it is open) scrolls again; the last one, at the settled inset, wins.
+  double _handledInset = 0;
+  int _handledTab = 0;
 
   /// With the keyboard open, scroll the active form so its button (and so the
   /// field above it, counter included) sits just above the keyboard.
   void _keepButtonVisible() {
-    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
-    if (!keyboardOpen) {
-      _keyboardHandled = false;
+    final inset = MediaQuery.viewInsetsOf(context).bottom;
+    final tab = _tabController.index;
+    if (inset <= 0) {
+      _handledInset = 0;
+      _handledTab = tab;
       return;
     }
-    if (_keyboardHandled) return;
-    _keyboardHandled = true;
+    if (inset == _handledInset && tab == _handledTab) return;
+    _handledInset = inset;
+    _handledTab = tab;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final target = (_tabController.index == 0 ? _phoneSendKey : _emailSendKey)
           .currentContext;
@@ -62,7 +67,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
       Scrollable.ensureVisible(
         target,
         alignment: 1.0,
-        duration: const Duration(milliseconds: 150),
+        duration: const Duration(milliseconds: 100),
       );
     });
   }
@@ -71,7 +76,10 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 2, vsync: this)
+      ..addListener(() {
+        if (!_tabController.indexIsChanging && mounted) setState(() {});
+      });
     _startOnDeviceCountry();
   }
 

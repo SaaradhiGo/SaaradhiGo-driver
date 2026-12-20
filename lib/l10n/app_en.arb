@@ -3046,5 +3046,16 @@
   "ixCreated": "Created {date}",
   "@ixCreated": {"placeholders":{"date":{"type":"String"}}},
   "ixCreatedOn": "Created on {date}",
-  "@ixCreatedOn": {"placeholders":{"date":{"type":"String"}}}
+  "@ixCreatedOn": {"placeholders":{"date":{"type":"String"}}},
+  "delKeptFallback": "Trips, payouts and tax records, kept for their legal periods.",
+  "ixUploaded": "Uploaded",
+  "ixSending": "Sending…",
+  "ixYou": "You",
+  "ixReportLinkedTrip": "This report will be linked to your active trip #{tripId}.",
+  "@ixReportLinkedTrip": {"placeholders": {"tripId": {"type": "String"}}},
+  "classAuto": "Auto",
+  "classMini": "Mini",
+  "classSedan": "Sedan",
+  "classSuv": "SUV",
+  "classBike": "Bike"
 }

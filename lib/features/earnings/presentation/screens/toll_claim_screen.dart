@@ -199,7 +199,7 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
               const SizedBox(height: SgSpace.s4),
               SgPrimaryButton(
                 key: const Key('toll_claim_send'),
-                label: _busy ? 'Sending…' : sgStrings().txSendClaim,
+                label: _busy ? sgStrings().ixSending : sgStrings().txSendClaim,
                 onPressed: ready ? _send : null,
               ),
             ],

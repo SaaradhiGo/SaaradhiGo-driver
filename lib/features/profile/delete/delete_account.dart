@@ -18,14 +18,16 @@ import '../../auth/presentation/providers/auth_notifier.dart';
 
 typedef Json = Map<String, dynamic>;
 
+/// The word the driver types and the value the server expects, in every
+/// language. Only the instruction around it is translated.
+const kDeleteWord = 'DELETE';
+
 List<String> get kFallbackDeleted => [
   sgStrings().txYourProfilePhotoAnd,
   sgStrings().txYourDocumentsAndBank,
   sgStrings().txYourSignInOn,
 ];
-List<String> get kFallbackKept => [
-  'Trips, payouts and tax records, kept for their legal periods.',
-];
+List<String> get kFallbackKept => [sgStrings().delKeptFallback];
 
 class PendingPayouts {
   PendingPayouts.fromJson(Json j)
@@ -41,26 +43,33 @@ class PendingPayouts {
 
 class DeleteInfo {
   const DeleteInfo({
-    required this.deleted,
-    required this.kept,
+    required List<String> deleted,
+    required List<String> kept,
     this.pending,
     this.closing = false,
     this.closureStatus,
     this.owedMessage,
     this.webUrl,
-  });
+  }) : _deleted = deleted,
+       _kept = kept;
 
-  factory DeleteInfo.fallback() =>
-      DeleteInfo(deleted: kFallbackDeleted, kept: kFallbackKept);
+  final List<String> _deleted, _kept;
+
+  /// The server's lines, or the fixed text in the language shown right now
+  /// (looked up on read, so a language switch is picked up).
+  List<String> get deleted => _deleted.isEmpty ? kFallbackDeleted : _deleted;
+  List<String> get kept => _kept.isEmpty ? kFallbackKept : _kept;
+
+  factory DeleteInfo.fallback() => const DeleteInfo(deleted: [], kept: []);
 
   factory DeleteInfo.fromJson(Json j) {
-    List<String> strings(Object? v, List<String> fallback) {
+    List<String> strings(Object? v) {
       final l = [
         if (v is List)
           for (final s in v)
             if ('$s'.trim().isNotEmpty) '$s',
       ];
-      return l.isEmpty ? fallback : l;
+      return l;
     }
 
     final p = j['pending_payouts'];
@@ -69,8 +78,8 @@ class DeleteInfo {
     final owe = j['owed_to_saaradhigo'];
     final oweMsg = owe is Map ? (owe['message'] as String?)?.trim() : null;
     return DeleteInfo(
-      deleted: strings(j['deleted'], kFallbackDeleted),
-      kept: strings(j['kept'], kFallbackKept),
+      deleted: strings(j['deleted']),
+      kept: strings(j['kept']),
       pending: p is Map ? PendingPayouts.fromJson(Json.from(p)) : null,
       closing: c is Map,
       closureStatus: c is Map ? c['status'] as String? : null,
@@ -79,7 +88,6 @@ class DeleteInfo {
     );
   }
 
-  final List<String> deleted, kept;
   final PendingPayouts? pending;
 
   /// The server's closure is set: waiting for earnings to be paid.
@@ -124,7 +132,7 @@ class DeleteAccountApi {
   Future<DeleteResult> delete(String reason) async {
     final r = await dio.post(
       '/auth/me/delete/',
-      data: {'confirm': sgStrings().txDelete, 'reason': reason},
+      data: {'confirm': kDeleteWord, 'reason': reason},
       options: Options(validateStatus: (s) => s != null && s < 300),
     );
     final d = _data(r);
@@ -169,7 +177,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     super.dispose();
   }
 
-  bool get _typed => _confirm.text.trim().toUpperCase() == sgStrings().txDelete;
+  bool get _typed => _confirm.text.trim().toUpperCase() == kDeleteWord;
 
   Future<void> _submit() async {
     setState(() {

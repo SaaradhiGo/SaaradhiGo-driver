@@ -444,7 +444,7 @@ class _ThreadBubble extends StatelessWidget {
                     : CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isMine ? 'You' : sgStrings().txSupportAgent,
+                    isMine ? sgStrings().ixYou : sgStrings().txSupportAgent,
                     style: AppTypography.labelCaps.copyWith(
                       color: isMine
                           ? AppColors.darkText.withValues(alpha: 0.7)

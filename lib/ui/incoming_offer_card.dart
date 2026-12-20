@@ -437,7 +437,7 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
         ? null
         : sgDistance(o.pickupKm!, currency: o.currency);
     final headline = [
-      ?o.className,
+      ?_className(o),
       if (pickupDistance != null)
         o.pickupMin == null
             ? l.offerToPickupDistance(pickupDistance)
@@ -874,3 +874,17 @@ class _FareRow extends StatelessWidget {
 /// currency: it has digits and none of them is non-zero.
 bool isZeroAmount(String text) =>
     RegExp(r'\d').hasMatch(text) && !RegExp(r'[1-9]').hasMatch(text);
+
+/// The ride class in the driver's language; an unknown class keeps the
+/// server's name.
+String? _className(OfferData o) {
+  final l = sgStrings();
+  return switch (o.classCode?.toLowerCase()) {
+    'auto' => l.classAuto,
+    'mini' => l.classMini,
+    'sedan' => l.classSedan,
+    'suv' => l.classSuv,
+    'bike' => l.classBike,
+    _ => o.className,
+  };
+}

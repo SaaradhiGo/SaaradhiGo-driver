@@ -476,7 +476,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
   Widget _buildPersonalDetails(DriverProfileModel profile) {
     final phone = profile.user?.phoneNumber ?? sgStrings().vehNa;
     final email = profile.user?.email ?? sgStrings().vehNa;
-    final license = profile.licenseDoc != null ? 'Uploaded' : sgStrings().txNotUploaded2;
+    final license = profile.licenseDoc != null ? sgStrings().ixUploaded : sgStrings().txNotUploaded2;
     // Documents dates read "31 Oct 2028" everywhere, as Documents shows them.
     final expiry = profile.licenseExpiry != null
         ? sgDocDateText(profile.licenseExpiry!.toIso8601String())
