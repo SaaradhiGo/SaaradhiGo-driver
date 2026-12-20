@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -68,7 +69,7 @@ class _TripRouteMiniMapState extends State<TripRouteMiniMap> {
           backgroundColor: AppColors.background,
           appBar: AppBar(
             title: Text(
-              'Route Map',
+              sgStrings().txRouteMap,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.onBackground,
               ),
@@ -116,7 +117,7 @@ class _TripRouteMiniMapState extends State<TripRouteMiniMap> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'Route coordinates unavailable for this archived trip',
+                sgStrings().txRouteCoordinatesUnavailableFor,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
                   fontSize: SgText.sizeSmall,
@@ -135,7 +136,7 @@ class _TripRouteMiniMapState extends State<TripRouteMiniMap> {
           point: pickup,
           icon: SgIconMarker(Icons.trip_origin, AppColors.primary, size: 28),
           anchor: const Offset(0.5, 0.5),
-          label: 'Pickup',
+          label: sgStrings().offerPickup,
         ),
       if (dest != null)
         SgMarker(
@@ -146,7 +147,7 @@ class _TripRouteMiniMapState extends State<TripRouteMiniMap> {
             AppColors.primaryContainer,
             size: 32,
           ),
-          label: 'Drop',
+          label: sgStrings().offerDrop,
         ),
     ];
 

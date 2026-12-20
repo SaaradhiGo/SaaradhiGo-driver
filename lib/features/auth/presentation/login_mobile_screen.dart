@@ -180,14 +180,23 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
     _keepButtonVisible();
     // With the keyboard open the mark shrinks so the fields keep the room.
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
-    final hero = keyboardOpen ? layout.hero * 0.5 : layout.hero;
+    // With the keyboard up there is room for the fields and the button only:
+    // drop the mark and the intro so nothing is left half-cut at the top.
+    final tightForm = keyboardOpen;
+    final hero = tightForm
+        ? 0.0
+        : keyboardOpen
+        ? layout.hero * 0.5
+        : layout.hero;
     return Scaffold(
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(height: layout.block),
-            Center(child: SgBrandMark(size: hero)),
+            if (hero > 0) ...[
+              SizedBox(height: layout.block),
+              Center(child: SgBrandMark(size: hero)),
+            ],
             SizedBox(height: layout.block),
             Padding(
               padding: EdgeInsets.symmetric(
@@ -240,6 +249,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
     );
     final layout = SgLayout.current;
     final l = sgL10n(context);
+    final tightForm = MediaQuery.viewInsetsOf(context).bottom > 0;
     final market = ref.watch(marketConfigProvider);
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(
@@ -251,17 +261,19 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(height: layout.block),
-            Text(
-              l.loginHeadline,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: SgSpace.s2),
-            Text(
-              l.loginMobileIntro,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            SizedBox(height: layout.section),
+            if (!tightForm) ...[
+              SizedBox(height: layout.block),
+              Text(
+                l.loginHeadline,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+              const SizedBox(height: SgSpace.s2),
+              Text(
+                l.loginMobileIntro,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              SizedBox(height: layout.section),
+            ],
             DropdownButtonFormField<SignInCountry>(
               // Keyed by market so the field follows a market change that did
               // not come from this picker (the device-country default).
@@ -330,6 +342,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
   Widget _emailTab({required bool isLoading}) {
     final layout = SgLayout.current;
     final l = sgL10n(context);
+    final tightForm = MediaQuery.viewInsetsOf(context).bottom > 0;
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(
         horizontal: SgLayout.sideInset(context, layout.gutter),
@@ -340,17 +353,19 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(height: layout.block),
-            Text(
-              l.loginEmailHeadline,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: SgSpace.s2),
-            Text(
-              l.loginEmailIntro,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            SizedBox(height: layout.section),
+            if (!tightForm) ...[
+              SizedBox(height: layout.block),
+              Text(
+                l.loginEmailHeadline,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+              const SizedBox(height: SgSpace.s2),
+              Text(
+                l.loginEmailIntro,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              SizedBox(height: layout.section),
+            ],
             TextFormField(
               controller: _emailController,
               keyboardType: TextInputType.emailAddress,

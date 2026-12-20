@@ -141,11 +141,11 @@ class EarningsBreakdownCard extends StatelessWidget {
               icon: Icons.local_offer,
               label: (promoPaidLabel?.trim().isNotEmpty ?? false)
                   ? promoPaidLabel!.trim()
-                  : 'Promo paid by SaaradhiGo',
+                  : sgStrings().summaryPromoPaid,
               amount: '${marketSymbol()}$promoPaid',
               color: AppColors.onBackground,
               note: isPositiveAmount(promoPaidToday)
-                  ? 'Today ${marketSymbol()}$promoPaidToday'
+                  ? sgStrings().ixTodayAmount('${marketSymbol()}$promoPaidToday')
                   : null,
             ),
           ],
@@ -198,10 +198,10 @@ class EarningsBreakdownCard extends StatelessWidget {
               _buildRow(
                 key: const Key('breakdown_rewards_pending_review'),
                 icon: Icons.hourglass_top_rounded,
-                label: _labelOr(rewardsPendingReviewLabel, 'Pending review'),
+                label: _labelOr(rewardsPendingReviewLabel, sgStrings().txPendingReview),
                 amount: '${marketSymbol()}$rewardsPendingReview',
                 color: AppColors.onSurfaceVariant,
-                note: 'Not included in what you can withdraw yet',
+                note: sgStrings().earnNotWithdrawable,
               ),
             if (isPositiveAmount(rewardRecovery))
               _buildRow(
@@ -209,7 +209,7 @@ class EarningsBreakdownCard extends StatelessWidget {
                 icon: Icons.undo_rounded,
                 label: _labelOr(
                   rewardRecoveryLabel,
-                  'Recovery of reward (reviewed)',
+                  sgStrings().txRecoveryOfRewardReviewed,
                 ),
                 amount: '\u2212${marketSymbol()}$rewardRecovery',
                 color: AppColors.error,
@@ -238,7 +238,7 @@ class EarningsBreakdownCard extends StatelessWidget {
                 icon: Icons.receipt_long,
                 label: (taxCollectedLabel?.trim().isNotEmpty ?? false)
                     ? taxCollectedLabel!.trim()
-                    : 'Sales tax collected (remitted by SaaradhiGo)',
+                    : sgStrings().earnSalesTaxRemitted,
                 amount: '${marketSymbol()}$taxCollected',
                 color: AppColors.onSurfaceVariant,
               ),

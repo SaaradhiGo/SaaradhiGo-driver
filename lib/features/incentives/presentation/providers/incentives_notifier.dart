@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../domain/repositories/incentives_repository.dart';
 import 'incentives_providers.dart';
@@ -37,7 +38,7 @@ class IncentivesNotifier extends Notifier<IncentivesState> {
     } catch (e) {
       state = state.copyWith(
         status: IncentivesStatus.error,
-        errorMessage: 'Unable to load incentives. Please try again.',
+        errorMessage: sgStrings().txUnableToLoadIncentives,
       );
     }
   }

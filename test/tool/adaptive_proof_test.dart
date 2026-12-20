@@ -20,12 +20,12 @@ import 'package:saaradhigo_driver/core/market/device_country.dart';
 import 'package:saaradhigo_driver/core/storage/secure_storage_service.dart';
 import 'package:saaradhigo_driver/core/theme/app_theme.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/login_mobile_screen.dart';
-import 'package:saaradhigo_driver/l10n/app_localizations.dart';
 import 'package:saaradhigo_driver/ui/driver_documents_view.dart';
 import 'package:saaradhigo_driver/ui/driver_earnings_view.dart';
 import 'package:saaradhigo_driver/ui/driver_f_logic.dart';
 import 'package:saaradhigo_driver/ui/incoming_offer_card.dart';
 import 'package:saaradhigo_driver/features/earnings/presentation/widgets/earnings_breakdown_card.dart';
+import 'package:saaradhigo_driver/ui/driver_trip_views.dart';
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:saaradhigo_driver/ui/sg_layout.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
@@ -46,7 +46,11 @@ const _devices = <(String, Size, double)>[
 
 final _key = GlobalKey();
 
-Widget _host(Widget screen, String lang) => ProviderScope(
+Widget _host(
+  Widget screen,
+  String lang, {
+  double keyboard = 0,
+}) => ProviderScope(
   overrides: <Override>[
     deviceCountryProvider.overrideWith((ref) => SignInCountry.india),
   ],
@@ -58,7 +62,20 @@ Widget _host(Widget screen, String lang) => ProviderScope(
       locale: Locale(lang),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
-      builder: (context, child) => SgLayoutScope(child: child!),
+      builder: (context, child) => Stack(
+        children: [
+          Positioned.fill(child: SgLayoutScope(child: child!)),
+          // Grey block where the keyboard sits, so the proof shows the edge.
+          if (keyboard > 0)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: keyboard,
+              child: const ColoredBox(color: Color(0xFFBDBDBD)),
+            ),
+        ],
+      ),
       // The sign-in screen has its own Scaffold: an outer one would swallow
       // the keyboard inset.
       home: screen is LoginMobileScreen
@@ -87,7 +104,13 @@ Future<void> _shoot(
   t.view.viewInsets = FakeViewPadding(bottom: keyboard * 2.0);
   t.platformDispatcher.textScaleFactorTestValue = scale;
   SgText.useLanguage(lang);
-  await t.pumpWidget(_host(signIn ? const LoginMobileScreen() : screen, lang));
+  await t.pumpWidget(
+    _host(
+      signIn ? const LoginMobileScreen() : screen,
+      lang,
+      keyboard: keyboard,
+    ),
+  );
   await t.runAsync(
     () => Future<void>.delayed(const Duration(milliseconds: 300)),
   );
@@ -167,7 +190,17 @@ void main() {
       email: false,
       kb: 0,
     ),
-    'trip': (inTripFrame(), signIn: false, email: false, kb: 0),
+    'trip': (
+      Builder(
+        builder: (c) => inTripFrame(
+          leftLine: distanceTimeLine(8.4, 20)!,
+          payment: paymentLabel('cash', sgL10n(c)),
+        ),
+      ),
+      signIn: false,
+      email: false,
+      kb: 0,
+    ),
     'earnings': (
       Builder(
         builder: (context) => ListView(

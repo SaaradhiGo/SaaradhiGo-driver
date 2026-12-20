@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../domain/repositories/incentives_repository.dart';
 import 'incentives_providers.dart';
@@ -35,7 +36,7 @@ class EliteStatusNotifier extends Notifier<EliteStatusState> {
     } catch (e) {
       state = state.copyWith(
         status: EliteStatusStatus.error,
-        errorMessage: 'Unable to load Elite status. Please try again.',
+        errorMessage: sgStrings().txUnableToLoadElite,
       );
     }
   }

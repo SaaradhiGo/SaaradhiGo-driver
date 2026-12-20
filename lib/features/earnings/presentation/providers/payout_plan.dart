@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/network/dio_client.dart';
@@ -92,7 +93,7 @@ InstantQuote? parseInstantQuote(Object? body) {
   return InstantQuote(
     amount: d['amount'].toString(),
     providerFee: d['provider_fee'].toString(),
-    providerFeeLabel: (d['provider_fee_label'] ?? 'Provider fee').toString(),
+    providerFeeLabel: (d['provider_fee_label'] ?? sgStrings().txProviderFee).toString(),
     saaradhigoFee: (d['saaradhigo_fee'] ?? '0').toString(),
     youReceive: d['you_receive'].toString(),
     currency: (d['currency'] ?? '').toString(),

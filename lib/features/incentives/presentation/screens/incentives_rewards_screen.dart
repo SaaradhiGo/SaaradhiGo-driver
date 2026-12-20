@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import '../../../../core/market/market_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -91,7 +92,7 @@ class _IncentivesRewardsScreenState
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'Something went wrong',
+                sgStrings().txSomethingWentWrong,
                 style: AppTypography.headlineSm.copyWith(
                   color: AppColors.onBackground,
                 ),
@@ -99,7 +100,7 @@ class _IncentivesRewardsScreenState
               const SizedBox(height: AppSpacing.sm),
               Text(
                 state.errorMessage ??
-                    'Please check your connection and try again.',
+                    sgStrings().txPleaseCheckYourConnection,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
@@ -107,7 +108,7 @@ class _IncentivesRewardsScreenState
               ),
               const SizedBox(height: AppSpacing.lg),
               PrimaryButton(
-                text: 'Retry',
+                text: sgStrings().cmRetry,
                 onPressed: () => ref
                     .read(incentivesNotifierProvider.notifier)
                     .fetchIncentives(),
@@ -144,7 +145,7 @@ class _IncentivesRewardsScreenState
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
-              'No Active Quests',
+              sgStrings().txNoActiveQuests,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.onBackground,
                 fontWeight: FontWeight.w600,
@@ -160,7 +161,7 @@ class _IncentivesRewardsScreenState
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
-            SecondaryButton(text: 'Refresh', onPressed: () => _refresh()),
+            SecondaryButton(text: sgStrings().cmRefresh, onPressed: () => _refresh()),
           ],
         ),
       );
@@ -192,7 +193,7 @@ class _IncentivesRewardsScreenState
 
             // Available / Active Bonuses
             Text(
-              'Available Bonuses',
+              sgStrings().txAvailableBonuses,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.onBackground,
                 fontWeight: FontWeight.w600,
@@ -204,7 +205,7 @@ class _IncentivesRewardsScreenState
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
                 child: Text(
-                  'All current quests completed! Great driving.',
+                  sgStrings().txAllCurrentQuestsCompleted,
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -229,7 +230,7 @@ class _IncentivesRewardsScreenState
             if (state.completedQuests.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.lg),
               Text(
-                'Completed Quests',
+                sgStrings().txCompletedQuests,
                 style: AppTypography.headlineSm.copyWith(
                   color: AppColors.onBackground,
                   fontWeight: FontWeight.w600,
@@ -265,7 +266,7 @@ class _IncentivesRewardsScreenState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Your incentives',
+          sgStrings().txYourIncentives,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
             fontWeight: FontWeight.w600,
@@ -287,9 +288,9 @@ class _IncentivesRewardsScreenState
         state.dailyGoalQuest ??
         (state.quests.isNotEmpty
             ? state.quests.first
-            : const IncentiveQuestModel(
+            : IncentiveQuestModel(
                 id: 0,
-                title: 'Daily Goal',
+                title: sgStrings().incDailyGoal,
                 targetTrips: 20,
                 progressTrips: 12,
               ));
@@ -298,9 +299,9 @@ class _IncentivesRewardsScreenState
         state.weeklyMilestoneQuest ??
         (state.quests.length > 1
             ? state.quests[1]
-            : const IncentiveQuestModel(
+            : IncentiveQuestModel(
                 id: 0,
-                title: 'Weekly Milestone',
+                title: sgStrings().incWeeklyMilestone,
                 targetTrips: 50,
                 progressTrips: 15,
               ));
@@ -309,7 +310,7 @@ class _IncentivesRewardsScreenState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Active Targets',
+          sgStrings().txActiveTargets,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
             fontWeight: FontWeight.w600,
@@ -320,7 +321,7 @@ class _IncentivesRewardsScreenState
           children: [
             Expanded(
               child: CircularGoalRing(
-                title: 'Daily Goal',
+                title: sgStrings().incDailyGoal,
                 valueText: '${daily.progressTrips}/${daily.targetTrips}',
                 progress: daily.progressFraction,
                 accentColor: AppColors.primaryText,
@@ -334,7 +335,7 @@ class _IncentivesRewardsScreenState
             const SizedBox(width: AppSpacing.gutter),
             Expanded(
               child: CircularGoalRing(
-                title: 'Weekly Milestone',
+                title: sgStrings().incWeeklyMilestone,
                 valueText: '${weekly.progressTrips}/${weekly.targetTrips}',
                 progress: weekly.progressFraction,
                 accentColor: AppColors.primaryText,
@@ -365,14 +366,14 @@ class _IncentivesRewardsScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Total earned this week',
+                  sgStrings().txTotalEarnedThisWeek,
                   style: AppTypography.labelCaps.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Incentives & Bonuses',
+                  sgStrings().txIncentivesBonuses,
                   style: AppTypography.bodyLg.copyWith(
                     color: AppColors.onBackground,
                     fontWeight: FontWeight.w600,

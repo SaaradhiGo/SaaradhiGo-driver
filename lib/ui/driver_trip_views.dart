@@ -55,7 +55,8 @@ String exactMoney(String? raw, {String? currency}) {
 String? distanceTimeLine(double? km, double? minutes, {String? currency}) {
   final parts = [
     if (km != null) sgDistance(km, currency: currency),
-    if (minutes != null) '${minutes.round().clamp(1, 999)} min',
+    if (minutes != null)
+      sgStrings().commonMinutes(minutes.round().clamp(1, 999)),
   ];
   return parts.isEmpty ? null : parts.join(' · ');
 }
@@ -993,7 +994,9 @@ class OpenInMapsBanner extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(SgRadius.lg),
           child: Container(
-            constraints: BoxConstraints(minHeight: SgLayout.current.primaryAction),
+            constraints: BoxConstraints(
+              minHeight: SgLayout.current.primaryAction,
+            ),
             padding: const EdgeInsets.symmetric(
               horizontal: SgSpace.s4,
               vertical: SgSpace.s2,

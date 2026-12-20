@@ -11,10 +11,10 @@ import 'package:saaradhigo_driver/ui/sg_tokens.dart';
 const kPlaceholderMaps = PlaceholderMapsProvider();
 
 Widget sgApp(Widget child) => MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: sgDarkTheme(),
-      home: Scaffold(backgroundColor: SgColors.bg000, body: child),
-    );
+  debugShowCheckedModeBanner: false,
+  theme: sgDarkTheme(),
+  home: Scaffold(backgroundColor: SgColors.bg000, body: child),
+);
 
 void setPhoneSurface(dynamic tester) {
   tester.view.physicalSize = const Size(1170, 2532);
@@ -51,34 +51,33 @@ Widget homeFrame({
   VoidCallback? onGoOffline,
   String? earnings,
   String? commission,
-}) =>
-    DriverHomeView(
-      map: SgMap(
-        provider: kPlaceholderMaps,
-        initialCenter: LatLng(17.44, 78.38),
-        markers: [
-          SgMarker(
-            id: 'me',
-            point: LatLng(17.44, 78.38),
-            icon: SgIconMarker(Icons.circle, SgColors.pickup, size: 20),
-            anchor: Offset(0.5, 0.5),
-          ),
-        ],
+}) => DriverHomeView(
+  map: SgMap(
+    provider: kPlaceholderMaps,
+    initialCenter: LatLng(17.44, 78.38),
+    markers: [
+      SgMarker(
+        id: 'me',
+        point: LatLng(17.44, 78.38),
+        icon: SgIconMarker(Icons.circle, SgColors.pickup, size: 20),
+        anchor: Offset(0.5, 0.5),
       ),
-      online: online,
-      statusLabel: statusLabel ?? (online ? 'Online' : 'Offline'),
-      earnings: earnings ?? '₹1,240',
-      commission: commission,
-      trips: 6,
-      onlineFor: online ? const Duration(hours: 1, minutes: 12) : null,
-      blocker: blocker,
-      onMenu: () {},
-      onSafety: () {},
-      onInbox: () {},
-      onEarnings: () {},
-      onGoOnline: onGoOnline ?? () {},
-      onGoOffline: onGoOffline ?? () {},
-    );
+    ],
+  ),
+  online: online,
+  statusLabel: statusLabel ?? (online ? 'Online' : 'Offline'),
+  earnings: earnings ?? '₹1,240',
+  commission: commission,
+  trips: 6,
+  onlineFor: online ? const Duration(hours: 1, minutes: 12) : null,
+  blocker: blocker,
+  onMenu: () {},
+  onSafety: () {},
+  onInbox: () {},
+  onEarnings: () {},
+  onGoOnline: onGoOnline ?? () {},
+  onGoOffline: onGoOffline ?? () {},
+);
 
 const sampleOffer = <String, dynamic>{
   'type': 'ride_request',
@@ -123,18 +122,18 @@ final _tripMap = SgMap(
 
 /// Stand-in for the SOS hold button, which needs the app's providers.
 Widget sosStandIn() => Container(
-      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: SgColors.danger,
-        borderRadius: BorderRadius.circular(SgRadius.pill),
-      ),
-      child: Center(
-        widthFactor: 1,
-        heightFactor: 1,
-        child: Text('SOS', style: SgText.label.copyWith(color: SgColors.onDanger)),
-      ),
-    );
+  constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+  decoration: BoxDecoration(
+    color: SgColors.danger,
+    borderRadius: BorderRadius.circular(SgRadius.pill),
+  ),
+  child: Center(
+    widthFactor: 1,
+    heightFactor: 1,
+    child: Text('SOS', style: SgText.label.copyWith(color: SgColors.onDanger)),
+  ),
+);
 
 Widget toPickupFrame({VoidCallback? onArrived, VoidCallback? onCancel}) =>
     DriverTripScaffold(
@@ -152,31 +151,35 @@ Widget toPickupFrame({VoidCallback? onArrived, VoidCallback? onCancel}) =>
       ),
     );
 
-Widget inTripFrame({VoidCallback? onComplete, bool night = false}) =>
-    DriverTripScaffold(
-      map: _tripMap,
-      top: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+Widget inTripFrame({
+  VoidCallback? onComplete,
+  bool night = false,
+  String leftLine = '8.4 km · 20 min',
+  String payment = 'Cash',
+}) => DriverTripScaffold(
+  map: _tripMap,
+  top: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Row(
         children: [
-          Row(
-            children: [
-              Expanded(child: OpenInMapsBanner(onTap: () {})),
-              const SizedBox(width: 8),
-              sosStandIn(),
-            ],
-          ),
-          if (night) ...[const SizedBox(height: 8), const NightModeChip()],
+          Expanded(child: OpenInMapsBanner(onTap: () {})),
+          const SizedBox(width: 8),
+          sosStandIn(),
         ],
       ),
-      sheet: InTripSheet(
-        destination: 'Hitech City, Madhapur, Hyderabad',
-        riderName: 'Raja Kumar',
-        leftLine: '8.4 km · 20 min',
-        fare: '₹248',
-        payment: 'Cash',
-        onComplete: onComplete ?? () {},
-      ),
-    );
+      if (night) ...[const SizedBox(height: 8), const NightModeChip()],
+    ],
+  ),
+  sheet: InTripSheet(
+    destination: 'Hitech City, Madhapur, Hyderabad',
+    riderName: 'Raja Kumar',
+    leftLine: leftLine,
+    fare: '₹248',
+    payment: payment,
+    onComplete: onComplete ?? () {},
+  ),
+);
 
 Widget completeFrame({bool cash = true, VoidCallback? onConfirmCash}) =>
     TripCompleteView(
@@ -202,12 +205,36 @@ const sampleDocsBody = <String, dynamic>{
     'doc_rejection_reason': 'The licence photo is blurred.',
     'vehicle': {'id': 7},
     'driver_documents': [
-      {'key': 'license_front', 'label': 'Driving licence (front)', 'required': true, 'present': true, 'status': 'rejected', 'reason': 'The photo is blurred.'},
-      {'key': 'license_back', 'label': 'Driving licence (back)', 'required': true, 'present': true, 'status': 'approved'},
+      {
+        'key': 'license_front',
+        'label': 'Driving licence (front)',
+        'required': true,
+        'present': true,
+        'status': 'rejected',
+        'reason': 'The photo is blurred.',
+      },
+      {
+        'key': 'license_back',
+        'label': 'Driving licence (back)',
+        'required': true,
+        'present': true,
+        'status': 'approved',
+      },
     ],
     'vehicle_documents': [
-      {'key': 'rc', 'label': 'Registration (RC)', 'required': true, 'present': true, 'status': 'in_review'},
-      {'key': 'insurance', 'label': 'Insurance', 'required': true, 'present': false},
+      {
+        'key': 'rc',
+        'label': 'Registration (RC)',
+        'required': true,
+        'present': true,
+        'status': 'in_review',
+      },
+      {
+        'key': 'insurance',
+        'label': 'Insurance',
+        'required': true,
+        'present': false,
+      },
       {'key': 'permit', 'label': 'Permit', 'required': true, 'present': true},
     ],
   },
@@ -215,12 +242,54 @@ const sampleDocsBody = <String, dynamic>{
 
 const sampleDailyBody = <String, dynamic>{
   'days': [
-    {'date': '2026-11-06', 'trips': 3, 'gross': '428.00', 'commission': '64.00', 'net': '364.00'},
-    {'date': '2026-10-31', 'trips': 5, 'gross': '700.00', 'commission': '105.00', 'net': '595.00'},
-    {'date': '2026-11-01', 'trips': 0, 'gross': '0', 'commission': '0', 'net': '0'},
-    {'date': '2026-11-02', 'trips': 2, 'gross': '300', 'commission': '45', 'net': '255'},
-    {'date': '2026-11-03', 'trips': 4, 'gross': '520', 'commission': '78', 'net': '442'},
-    {'date': '2026-11-04', 'trips': 6, 'gross': '900', 'commission': '135', 'net': '765'},
-    {'date': '2026-11-05', 'trips': 1, 'gross': '150', 'commission': '22.5', 'net': '127.5'},
+    {
+      'date': '2026-11-06',
+      'trips': 3,
+      'gross': '428.00',
+      'commission': '64.00',
+      'net': '364.00',
+    },
+    {
+      'date': '2026-10-31',
+      'trips': 5,
+      'gross': '700.00',
+      'commission': '105.00',
+      'net': '595.00',
+    },
+    {
+      'date': '2026-11-01',
+      'trips': 0,
+      'gross': '0',
+      'commission': '0',
+      'net': '0',
+    },
+    {
+      'date': '2026-11-02',
+      'trips': 2,
+      'gross': '300',
+      'commission': '45',
+      'net': '255',
+    },
+    {
+      'date': '2026-11-03',
+      'trips': 4,
+      'gross': '520',
+      'commission': '78',
+      'net': '442',
+    },
+    {
+      'date': '2026-11-04',
+      'trips': 6,
+      'gross': '900',
+      'commission': '135',
+      'net': '765',
+    },
+    {
+      'date': '2026-11-05',
+      'trips': 1,
+      'gross': '150',
+      'commission': '22.5',
+      'net': '127.5',
+    },
   ],
 };

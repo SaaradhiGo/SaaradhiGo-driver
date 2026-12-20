@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -118,7 +119,7 @@ class _OnboardingVehicleScreenState
       if (!_hasRcDoc) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Please upload RC Document'),
+            content: Text(sgStrings().obUploadRc),
             backgroundColor: AppColors.error,
           ),
         );
@@ -194,7 +195,7 @@ class _OnboardingVehicleScreenState
                     children: [
                       const SizedBox(height: AppSpacing.md),
                       Text(
-                        'Vehicle Setup',
+                        sgStrings().txVehicleSetup,
                         style: AppTypography.displayLg.copyWith(
                           color: AppColors.onBackground,
                         ),
@@ -224,7 +225,7 @@ class _OnboardingVehicleScreenState
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              'Vehicle Details',
+                              sgStrings().txVehicleDetails,
                               style: AppTypography.headlineSm.copyWith(
                                 color: AppColors.onBackground,
                               ),
@@ -233,7 +234,7 @@ class _OnboardingVehicleScreenState
                             _buildVehicleTypeDropdown(),
                             const SizedBox(height: AppSpacing.md),
                             FloatingTextField(
-                              label: 'Vehicle Make (e.g. Maruti)',
+                              label: sgStrings().obMake,
                               controller: _makeController,
                               validator: (value) =>
                                   value == null || value.isEmpty
@@ -242,7 +243,7 @@ class _OnboardingVehicleScreenState
                             ),
                             const SizedBox(height: AppSpacing.md),
                             FloatingTextField(
-                              label: 'Vehicle Model (e.g. Swift)',
+                              label: sgStrings().obModel,
                               controller: _modelController,
                               validator: (value) =>
                                   value == null || value.isEmpty
@@ -251,7 +252,7 @@ class _OnboardingVehicleScreenState
                             ),
                             const SizedBox(height: AppSpacing.md),
                             FloatingTextField(
-                              label: 'License Plate Number',
+                              label: sgStrings().obPlate,
                               controller: _plateController,
                               validator: (value) =>
                                   value == null || value.isEmpty
@@ -260,7 +261,7 @@ class _OnboardingVehicleScreenState
                             ),
                             const SizedBox(height: AppSpacing.md),
                             FloatingTextField(
-                              label: 'Registration Year',
+                              label: sgStrings().obYear,
                               controller: _yearController,
                               keyboardType: TextInputType.number,
                               validator: (value) =>
@@ -270,7 +271,7 @@ class _OnboardingVehicleScreenState
                             ),
                             const SizedBox(height: AppSpacing.md),
                             FloatingTextField(
-                              label: 'Vehicle Color',
+                              label: sgStrings().obColor,
                               controller: _colorController,
                               validator: (value) =>
                                   value == null || value.isEmpty
@@ -285,7 +286,7 @@ class _OnboardingVehicleScreenState
 
                       // Documents Section
                       Text(
-                        'Required Documents',
+                        sgStrings().txRequiredDocuments,
                         style: AppTypography.headlineSm.copyWith(
                           color: AppColors.onBackground,
                         ),
@@ -336,7 +337,7 @@ class _OnboardingVehicleScreenState
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Registration Certificate (RC)',
+                                        sgStrings().vehRcTitle,
                                         style: AppTypography.headlineSm
                                             .copyWith(
                                               color: AppColors.onBackground,
@@ -358,7 +359,7 @@ class _OnboardingVehicleScreenState
                                           Text(
                                             _hasRcDoc
                                                 ? 'Verified'
-                                                : 'Upload Required',
+                                                : sgStrings().txUploadRequired,
                                             style: AppTypography.labelCaps
                                                 .copyWith(
                                                   color: _hasRcDoc
@@ -391,7 +392,7 @@ class _OnboardingVehicleScreenState
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                   ),
-                                  child: Text(_hasRcDoc ? 'Edit' : 'Upload'),
+                                  child: Text(_hasRcDoc ? sgStrings().profEdit : sgStrings().reqUpload),
                                 ),
                               ],
                             ),
@@ -458,7 +459,7 @@ class _OnboardingVehicleScreenState
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Vehicle Photo',
+                                    sgStrings().txVehiclePhoto,
                                     style: AppTypography.headlineSm.copyWith(
                                       color: AppColors.onBackground,
                                     ),
@@ -509,7 +510,7 @@ class _OnboardingVehicleScreenState
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                               ),
-                              child: Text(_hasVehiclePic ? 'Edit' : 'Upload'),
+                              child: Text(_hasVehiclePic ? sgStrings().profEdit : sgStrings().reqUpload),
                             ),
                           ],
                         ),
@@ -541,13 +542,13 @@ class _OnboardingVehicleScreenState
                           activeColor: AppColors.primary,
                           checkColor: AppColors.darkText,
                           title: Text(
-                            'Set as my active vehicle',
+                            sgStrings().txSetAsMyActive,
                             style: AppTypography.headlineSm.copyWith(
                               color: AppColors.onBackground,
                             ),
                           ),
                           subtitle: Text(
-                            'Rides will be assigned to this vehicle.',
+                            sgStrings().txRidesWillBeAssigned,
                             style: AppTypography.bodyMd.copyWith(
                               color: AppColors.onSurfaceVariant,
                             ),
@@ -581,7 +582,7 @@ class _OnboardingVehicleScreenState
             ),
           ),
           child: PrimaryButton(
-            text: 'Continue',
+            text: sgStrings().otpContinue,
             isLoading: isLoading,
             onPressed: _submit,
           ),
@@ -604,7 +605,7 @@ class _OnboardingVehicleScreenState
         dropdownColor: AppColors.surfaceContainer,
         style: AppTypography.bodyLg.copyWith(color: AppColors.onBackground),
         decoration: InputDecoration(
-          labelText: 'Vehicle Type',
+          labelText: sgStrings().obVehicleType,
           labelStyle: AppTypography.bodyMd.copyWith(
             color: AppColors.onSurfaceVariant,
           ),

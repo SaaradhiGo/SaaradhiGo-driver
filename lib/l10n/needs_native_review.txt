@@ -1646,3 +1646,753 @@ docNameBackgroundCheck
   en: Background check
   te: బ్యాక్‌గ్రౌండ్ చెక్
   hi: बैकग्राउंड जाँच
+
+# Remaining hardcoded English moved to l10n (adaptive layout PR): te/hi drafts.
+cmRetry
+  en: Retry
+  te: మళ్లీ ప్రయత్నించండి
+  hi: फिर कोशिश करें
+cmRefresh
+  en: Refresh
+  te: రిఫ్రెష్ చేయండి
+  hi: रिफ़्रेश करें
+cmCancel
+  en: Cancel
+  te: రద్దు చేయండి
+  hi: रद्द करें
+cmActivate
+  en: Activate
+  te: యాక్టివేట్ చేయండి
+  hi: सक्रिय करें
+cmAddNewVehicle
+  en: Add New Vehicle
+  te: కొత్త వాహనాన్ని జోడించండి
+  hi: नया वाहन जोड़ें
+cmCopy
+  en: Copy
+  te: కాపీ చేయండి
+  hi: कॉपी करें
+cmShare
+  en: Share
+  te: షేర్ చేయండి
+  hi: शेयर करें
+cmAll
+  en: All
+  te: అన్నీ
+  hi: सभी
+cmCompleted
+  en: Completed
+  te: పూర్తయినవి
+  hi: पूर्ण
+cmCancelled
+  en: Cancelled
+  te: రద్దయినవి
+  hi: रद्द
+cmClearFilters
+  en: Clear Filters
+  te: ఫిల్టర్లను తొలగించండి
+  hi: फ़िल्टर हटाएँ
+cmLoading
+  en: Loading
+  te: లోడ్ అవుతోంది
+  hi: लोड हो रहा है
+aboutTitle
+  en: About
+  te: గురించి
+  hi: जानकारी
+aboutPolicies
+  en: POLICIES AND INFORMATION
+  te: విధానాలు మరియు సమాచారం
+  hi: नीतियाँ और जानकारी
+authTooMany
+  en: Too many attempts. Please try again later.
+  te: చాలా ప్రయత్నాలు జరిగాయి. దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.
+  hi: बहुत ज़्यादा कोशिशें हुईं। कृपया बाद में फिर कोशिश करें।
+tollTitle
+  en: Claim a toll
+  te: టోల్ క్లెయిమ్ చేయండి
+  hi: टोल का क्लेम करें
+tollWhere
+  en: Toll plaza or road
+  te: టోల్ ప్లాజా లేదా రోడ్డు
+  hi: टोल प्लाज़ा या सड़क
+tollAmount
+  en: Amount on the receipt
+  te: రసీదుపై మొత్తం
+  hi: रसीद पर राशि
+tollNote
+  en: Note (optional)
+  te: గమనిక (ఐచ్ఛికం)
+  hi: नोट (वैकल्पिक)
+tollTakePhoto
+  en: Take a photo
+  te: ఫోటో తీయండి
+  hi: फ़ोटो लें
+tollChoosePhoto
+  en: Choose a photo
+  te: ఫోటో ఎంచుకోండి
+  hi: फ़ोटो चुनें
+tollClaims
+  en: Claims for this trip
+  te: ఈ ట్రిప్ క్లెయిమ్‌లు
+  hi: इस ट्रिप के क्लेम
+earnNotWithdrawable
+  en: Not included in what you can withdraw yet
+  te: ఇంకా మీరు విత్‌డ్రా చేయగలదానిలో చేర్చలేదు
+  hi: अभी निकासी योग्य राशि में शामिल नहीं
+incViewQuests
+  en: View Active Quests & Bonuses
+  te: యాక్టివ్ క్వెస్ట్‌లు, బోనస్‌లు చూడండి
+  hi: सक्रिय क्वेस्ट और बोनस देखें
+incRating
+  en: Rating
+  te: రేటింగ్
+  hi: रेटिंग
+incAcceptance
+  en: Acceptance
+  te: అంగీకార రేటు
+  hi: स्वीकृति दर
+incCancellation
+  en: Cancellation
+  te: రద్దు రేటు
+  hi: रद्दीकरण दर
+incDailyGoal
+  en: Daily Goal
+  te: రోజువారీ లక్ష్యం
+  hi: दैनिक लक्ष्य
+incWeeklyMilestone
+  en: Weekly Milestone
+  te: వారపు మైలురాయి
+  hi: साप्ताहिक मील का पत्थर
+incViewEarnings
+  en: View in Earnings
+  te: ఆదాయంలో చూడండి
+  hi: कमाई में देखें
+notifAlwaysOn
+  en: Always on. Needed for your trips and your safety.
+  te: ఎల్లప్పుడూ ఆన్. మీ ట్రిప్‌లకు, భద్రతకు అవసరం.
+  hi: हमेशा चालू। आपकी ट्रिप और सुरक्षा के लिए ज़रूरी।
+notifOffDefault
+  en: Off unless you turn it on.
+  te: మీరు ఆన్ చేస్తే తప్ప ఆఫ్‌లో ఉంటుంది.
+  hi: जब तक आप चालू न करें, बंद रहेगा।
+notifWaTrips
+  en: Trip updates on WhatsApp
+  te: వాట్సాప్‌లో ట్రిప్ అప్‌డేట్‌లు
+  hi: व्हाट्सऐप पर ट्रिप अपडेट
+notifWaOffers
+  en: Offers on WhatsApp
+  te: వాట్సాప్‌లో ఆఫర్లు
+  hi: व्हाट्सऐप पर ऑफ़र
+kycIdentity
+  en: Identity & Profile Photo
+  te: గుర్తింపు మరియు ప్రొఫైల్ ఫోటో
+  hi: पहचान और प्रोफ़ाइल फ़ोटो
+kycLicence
+  en: Driving Licence
+  te: డ్రైవింగ్ లైసెన్స్
+  hi: ड्राइविंग लाइसेंस
+kycVehicle
+  en: Vehicle Registration & RC
+  te: వాహన రిజిస్ట్రేషన్ మరియు RC
+  hi: वाहन पंजीकरण और RC
+kycBank
+  en: Bank Account & Payout Details
+  te: బ్యాంక్ ఖాతా మరియు చెల్లింపు వివరాలు
+  hi: बैंक खाता और भुगतान विवरण
+obUploadLicenceFront
+  en: Please upload the front of your Driving Licence
+  te: దయచేసి మీ డ్రైవింగ్ లైసెన్స్ ముందు వైపు అప్‌లోడ్ చేయండి
+  hi: कृपया अपने ड्राइविंग लाइसेंस का अगला हिस्सा अपलोड करें
+obLicenceNumber
+  en: Licence Number
+  te: లైసెన్స్ నంబర్
+  hi: लाइसेंस नंबर
+obExpiry
+  en: Expiry Date (YYYY-MM-DD)
+  te: గడువు తేదీ (YYYY-MM-DD)
+  hi: समाप्ति तिथि (YYYY-MM-DD)
+obFullName
+  en: Full Name
+  te: పూర్తి పేరు
+  hi: पूरा नाम
+obEmail
+  en: Email Address
+  te: ఇమెయిల్ చిరునామా
+  hi: ईमेल पता
+obBankName
+  en: Bank Name
+  te: బ్యాంక్ పేరు
+  hi: बैंक का नाम
+obAccountNumber
+  en: Account Number
+  te: ఖాతా నంబర్
+  hi: खाता संख्या
+obSubmit
+  en: Submit for Verification
+  te: ధృవీకరణ కోసం సమర్పించండి
+  hi: सत्यापन के लिए जमा करें
+obUploadRc
+  en: Please upload RC Document
+  te: దయచేసి RC పత్రాన్ని అప్‌లోడ్ చేయండి
+  hi: कृपया RC दस्तावेज़ अपलोड करें
+obMake
+  en: Vehicle Make (e.g. Maruti)
+  te: వాహన తయారీదారు (ఉదా. మారుతి)
+  hi: वाहन निर्माता (जैसे मारुति)
+obModel
+  en: Vehicle Model (e.g. Swift)
+  te: వాహన మోడల్ (ఉదా. స్విఫ్ట్)
+  hi: वाहन मॉडल (जैसे स्विफ्ट)
+obPlate
+  en: License Plate Number
+  te: నంబర్ ప్లేట్
+  hi: नंबर प्लेट
+obYear
+  en: Registration Year
+  te: రిజిస్ట్రేషన్ సంవత్సరం
+  hi: पंजीकरण वर्ष
+obColor
+  en: Vehicle Color
+  te: వాహనం రంగు
+  hi: वाहन का रंग
+obVehicleType
+  en: Vehicle Type
+  te: వాహన రకం
+  hi: वाहन का प्रकार
+obRefreshStatus
+  en: Refresh Status
+  te: స్థితిని రిఫ్రెష్ చేయండి
+  hi: स्थिति रिफ़्रेश करें
+obContactSupport
+  en: Contact Support
+  te: సపోర్ట్‌ను సంప్రదించండి
+  hi: सहायता से संपर्क करें
+obEnterDashboard
+  en: Enter Dashboard
+  te: డాష్‌బోర్డ్‌లోకి వెళ్లండి
+  hi: डैशबोर्ड में जाएँ
+delTitle
+  en: Delete account
+  te: ఖాతాను తొలగించండి
+  hi: खाता हटाएँ
+delWhy
+  en: Why are you leaving? (optional)
+  te: ఎందుకు వెళ్తున్నారు? (ఐచ్ఛికం)
+  hi: आप क्यों जा रहे हैं? (वैकल्पिक)
+delTypeConfirm
+  en: Type DELETE to confirm
+  te: నిర్ధారించడానికి DELETE అని టైప్ చేయండి
+  hi: पुष्टि के लिए DELETE टाइप करें
+profLogout
+  en: Log Out
+  te: లాగ్ అవుట్
+  hi: लॉग आउट
+profSelectVehicle
+  en: Select Active Vehicle
+  te: యాక్టివ్ వాహనాన్ని ఎంచుకోండి
+  hi: सक्रिय वाहन चुनें
+refCopied
+  en: Copied. Paste it into any chat.
+  te: కాపీ అయింది. ఏదైనా చాట్‌లో పేస్ట్ చేయండి.
+  hi: कॉपी हो गया। किसी भी चैट में पेस्ट करें।
+refCodeCopied
+  en: Referral code copied
+  te: రిఫరల్ కోడ్ కాపీ అయింది
+  hi: रेफ़रल कोड कॉपी हुआ
+ecEnterPhone
+  en: Please enter a phone number to save.
+  te: సేవ్ చేయడానికి ఫోన్ నంబర్ ఇవ్వండి.
+  hi: सेव करने के लिए फ़ोन नंबर दर्ज करें।
+ecEdit
+  en: Edit contact
+  te: కాంటాక్ట్‌ను సవరించండి
+  hi: संपर्क बदलें
+incDescribe
+  en: Describe what happened in detail…
+  te: ఏం జరిగిందో వివరంగా రాయండి…
+  hi: विस्तार से बताएँ क्या हुआ…
+safeSos
+  en: Emergency SOS
+  te: అత్యవసర SOS
+  hi: आपातकालीन SOS
+safeSupport
+  en: SaaradhiGo support
+  te: SaaradhiGo సపోర్ట్
+  hi: SaaradhiGo सहायता
+safeContacts
+  en: Emergency Contacts
+  te: అత్యవసర కాంటాక్ట్‌లు
+  hi: आपातकालीन संपर्क
+safeContactsSub
+  en: Manage the trusted contact notified during SOS
+  te: SOS సమయంలో తెలియజేసే నమ్మకమైన కాంటాక్ట్‌ను నిర్వహించండి
+  hi: SOS के दौरान सूचित होने वाले भरोसेमंद संपर्क को संभालें
+safeReport
+  en: Report an Incident
+  te: సంఘటనను నివేదించండి
+  hi: घटना की रिपोर्ट करें
+safeReportSub
+  en: Report safety concerns, crashes or disputes
+  te: భద్రతా సమస్యలు, ప్రమాదాలు లేదా వివాదాలను నివేదించండి
+  hi: सुरक्षा संबंधी चिंता, दुर्घटना या विवाद की रिपोर्ट करें
+safeHelp
+  en: Help & Support
+  te: సహాయం మరియు సపోర్ట్
+  hi: सहायता और सपोर्ट
+safeHelpSub
+  en: View your tickets or raise a new one
+  te: మీ టికెట్‌లను చూడండి లేదా కొత్తది పెట్టండి
+  hi: अपने टिकट देखें या नया बनाएँ
+tkReply
+  en: Write a reply…
+  te: సమాధానం రాయండి…
+  hi: जवाब लिखें…
+chatCall
+  en: Call rider
+  te: రైడర్‌కు కాల్ చేయండి
+  hi: राइडर को कॉल करें
+chatNoCall
+  en: Calling is not available for this trip yet.
+  te: ఈ ట్రిప్‌కు ఇంకా కాలింగ్ అందుబాటులో లేదు.
+  hi: इस ट्रिप के लिए अभी कॉलिंग उपलब्ध नहीं है।
+rateChoose
+  en: Choose between 1 and 5 stars.
+  te: 1 నుండి 5 స్టార్‌ల మధ్య ఎంచుకోండి.
+  hi: 1 से 5 स्टार के बीच चुनें।
+rateNoServer
+  en: Could not reach the server. Your rating was not saved.
+  te: సర్వర్‌ను చేరుకోలేకపోయాము. మీ రేటింగ్ సేవ్ కాలేదు.
+  hi: सर्वर तक नहीं पहुँच सके। आपकी रेटिंग सेव नहीं हुई।
+rateNotSaved
+  en: Could not save your rating.
+  te: మీ రేటింగ్‌ను సేవ్ చేయలేకపోయాము.
+  hi: आपकी रेटिंग सेव नहीं हो सकी।
+vehBrand
+  en: Brand / Make
+  te: బ్రాండ్ / తయారీదారు
+  hi: ब्रांड / निर्माता
+vehModelName
+  en: Model Name
+  te: మోడల్ పేరు
+  hi: मॉडल का नाम
+vehPlateReg
+  en: License Plate / Registration Number
+  te: నంబర్ ప్లేట్ / రిజిస్ట్రేషన్ నంబర్
+  hi: नंबर प्लेट / पंजीकरण संख्या
+vehYear
+  en: Year
+  te: సంవత్సరం
+  hi: वर्ष
+vehColor
+  en: Exterior Color
+  te: బయటి రంగు
+  hi: बाहरी रंग
+vehColorHint
+  en: White, Silver, Black
+  te: తెలుపు, వెండి, నలుపు
+  hi: सफ़ेद, सिल्वर, काला
+vehRcTitle
+  en: Registration Certificate (RC)
+  te: రిజిస్ట్రేషన్ సర్టిఫికెట్ (RC)
+  hi: पंजीकरण प्रमाणपत्र (RC)
+vehPhotoTitle
+  en: Vehicle Front/Side Photo
+  te: వాహనం ముందు/పక్క ఫోటో
+  hi: वाहन की आगे/बगल की फ़ोटो
+vehPhotoSub
+  en: Clear daylight photo of the vehicle (Optional)
+  te: పగటి వెలుతురులో స్పష్టమైన వాహనం ఫోటో (ఐచ్ఛికం)
+  hi: दिन की रोशनी में वाहन की साफ़ फ़ोटो (वैकल्पिक)
+vehRegister
+  en: Register & Set Active Vehicle
+  te: నమోదు చేసి యాక్టివ్ వాహనంగా సెట్ చేయండి
+  hi: पंजीकरण करें और सक्रिय वाहन बनाएँ
+vehRemoveFile
+  en: Remove file
+  te: ఫైల్‌ను తొలగించండి
+  hi: फ़ाइल हटाएँ
+vehAdd
+  en: Add Vehicle
+  te: వాహనాన్ని జోడించండి
+  hi: वाहन जोड़ें
+vehUpdateDocs
+  en: Update Vehicle Documents
+  te: వాహన పత్రాలను అప్‌డేట్ చేయండి
+  hi: वाहन दस्तावेज़ अपडेट करें
+vehInspection
+  en: View Inspection Report
+  te: తనిఖీ నివేదిక చూడండి
+  hi: निरीक्षण रिपोर्ट देखें
+vehSwitch
+  en: Switch Active Fleet Vehicle
+  te: యాక్టివ్ ఫ్లీట్ వాహనాన్ని మార్చండి
+  hi: सक्रिय फ़्लीट वाहन बदलें
+vehPlate
+  en: Registration Plate
+  te: రిజిస్ట్రేషన్ ప్లేట్
+  hi: पंजीकरण प्लेट
+vehModelYear
+  en: Model Year
+  te: మోడల్ సంవత్సరం
+  hi: मॉडल वर्ष
+vehSeats
+  en: Seating Capacity
+  te: సీట్ల సామర్థ్యం
+  hi: बैठने की क्षमता
+vehFuel
+  en: Fuel Type
+  te: ఇంధన రకం
+  hi: ईंधन का प्रकार
+vehCategory
+  en: Category
+  te: వర్గం
+  hi: श्रेणी
+vehNa
+  en: N/A
+  te: వర్తించదు
+  hi: लागू नहीं
+pnfTitle
+  en: Page Not Found
+  te: పేజీ దొరకలేదు
+  hi: पेज नहीं मिला
+pnfHome
+  en: Go to Home
+  te: హోమ్‌కు వెళ్లండి
+  hi: होम पर जाएँ
+aboutVersion
+  en: Version {version}
+  te: వెర్షన్ {version}
+  hi: संस्करण {version}
+thDropped
+  en: Dropped {when}
+  te: {when} డ్రాప్ చేశారు
+  hi: {when} ड्रॉप किया
+safeDial
+  en: Please dial {number} from your phone.
+  te: దయచేసి మీ ఫోన్ నుండి {number} కు డయల్ చేయండి.
+  hi: कृपया अपने फ़ोन से {number} डायल करें।
+chatMessage
+  en: Message {name}…
+  te: {name} కు సందేశం…
+  hi: {name} को संदेश…
+vehPickRcFailed
+  en: Failed to pick RC document: {error}
+  te: RC పత్రాన్ని ఎంచుకోవడం విఫలమైంది: {error}
+  hi: RC दस्तावेज़ चुनना विफल: {error}
+vehPickPhotoFailed
+  en: Failed to pick vehicle photo: {error}
+  te: వాహనం ఫోటోను ఎంచుకోవడం విఫలమైంది: {error}
+  hi: वाहन की फ़ोटो चुनना विफल: {error}
+holdHint
+  en: Press and hold for {seconds} seconds to send
+  te: పంపడానికి {seconds} సెకన్లు నొక్కి పట్టుకోండి
+  hi: भेजने के लिए {seconds} सेकंड दबाए रखें
+docReviewerNote
+  en: Reviewer's note:
+  te: సమీక్షకుని గమనిక:
+  hi: समीक्षक का नोट:
+txPending
+txPendingReview
+txPaidInYourWeekly
+txAboutSaaradhigo
+txContactUs
+txDriverTerms
+txPrivacyPolicy
+txRefundsAndCancellations
+txTextMessages
+txGrievanceRedressal
+txUnableToConnectTo
+txLocationServicesWereTurned
+txLocationPermissionWasRevoked
+txUnableToLoadEarnings
+txFailedToFilterEarnings
+txUnableToRefreshEarnings
+txWithdrawalBalanceNotLoaded
+txWithdrawalsAreCurrentlyLocked
+txEnteredAmountExceedsAvailable
+txProviderFee
+txUnableToLoadFinancial
+txRetry
+txIncentivesQuests
+txBonus
+txCompleteRideMilestonesUnlock
+txRecentTransactions
+txNoTransactionHistoryFound
+txPayoutWithdrawal
+txWeCouldNotSend
+txReceiptAdded
+txSendClaim
+txCashCollectionRequired
+txCreditedToYourWallet
+txTollsAndFeesPaid
+txInTheCashYou
+txPaidToYourBalance
+txRecoveryOfRewardReviewed
+txEnterAValidWithdrawal
+txAvailableWithdrawableBalance
+txWithdrawalsLocked
+txSelectQuickAmount
+txWithdrawalAmount
+txTransferFee
+txWithdrawalsLocked2
+txConfirmWithdrawal
+txWithdrawalsAreCurrentlyLocked2
+txUnableToLoadElite
+txUnableToLoadIncentives
+txNoActiveIncentivesRight
+txUnableToLoadElite2
+txPleaseCheckYourConnection
+txActiveStatus
+txTierMaintenanceMetrics
+txQualified
+txActionReq
+txSomethingWentWrong
+txNoActiveQuests
+txAvailableBonuses
+txAllCurrentQuestsCompleted
+txCompletedQuests
+txYourIncentives
+txActiveTargets
+txTotalEarnedThisWeek
+txIncentivesBonuses
+txThisOfferHasUsed
+txGoalAchieved
+txQuestCompleted
+txBonusReward
+txAutomaticallyCreditedToYour
+txInTheApp
+txPushNotifications
+txTripAndAccountUpdates
+txOffersAndNews
+txNotificationPreferences
+txMarkAllRead
+txFailedToLoadNotifications
+txAllCaughtUp
+txNoNewNotificationsRight
+txNewToday
+txYesterday
+txEarlier
+txActionNeeded
+txNotUploaded2
+txLicenceHasExpiredPlease
+txLicenceDocumentWasDeclined
+txVehicleRegistrationDetailsRequire
+txPleaseAddYourFull
+txProfilePhotoUnclearOr
+txUploadDocuments
+txVehicleDetails
+txPleaseUploadClearPhotos
+txFrontOfLicence
+txBackOfLicence
+txTapToUpload
+txPleaseSelectACity
+txPleaseSelectYourGender
+txPleaseUploadAProfile
+txPersonalDetails
+txBankDetails
+txFinalDetails
+txAddYourPayoutAccount
+txBankInformation
+txVehicleSetup
+txRequiredDocuments
+txUploadRequired
+txVehiclePhoto
+txSetAsMyActive
+txRidesWillBeAssigned
+txVerificationStatus
+txSignOut
+txActionNeededOnVerification
+txVerificationInProgress
+txPleaseCorrectTheFlagged
+txSubmissionSummary
+txWeWillNotifyYou
+txVerificationApproved
+txPleaseReviewTheHighlighted
+txYourProfilePhotoAnd
+txYourDocumentsAndBank
+txYourSignInOn
+txDelete
+txYourAccountClosesAfter
+txCouldNotDeleteYour
+txCouldNotLoadThis
+txWhatIsDeleted
+txWhatWeMustKeep
+txDeleteMyAccount
+txDriverPartner
+txNoActiveVehicleSet
+txRequired
+txRegisterOrAssignYour
+txActiveVehicleInformation
+txVehicleModel
+txLicensePlate
+txColorYear
+txSelectAVehicleTo
+txPersonalInformation
+txPhoneNumber
+txLicenceDocument
+txLicenceExpiry
+txEliteTier
+txQualityScoresQualificationStatus
+txComplianceDocumentVault
+txNotificationsCenter
+txSafetyEmergencyCenter
+txReferEarn
+txReferDriversAndEarn
+txReferOtherDriversTo
+txYourReferralCode
+txThereIsNoReferral
+txYourReferrals
+txCompletedTrips
+txNoRewardsEarnedYet
+txNobodyHasUsedYour
+txYouJoinedWithA
+txYouJoinedWithA2
+txRewardOnItsWay
+txChatActionFailed
+txEmergencyContactSaved
+txCouldNotSaveThe
+txMarkedAsAMistake
+txCouldNotLoadThis2
+txYourReplyCouldNot
+txCouldNotCloseThis
+txCouldNotRefreshYour
+txCouldNotLoadEarlier
+txLostConnectionToChat
+txChatIsNotConnected
+txTrustedContact
+txAddEmergencyContact
+txEditEmergencyContact
+txNoEmergencyContactAdded
+txEmergencyContact
+txSaveContact
+txMySupportTickets
+txReportAnIncident
+txNoSupportTicketsYet
+txRaiseATicketAnd
+txSupportRequest
+txInProgress
+txVehicleCollision
+txRiderMisbehavior
+txPaymentDispute
+txSafetyConcern
+txNavigationAppIssue
+txPleaseDescribeWhatHappened
+txIncidentCategory
+txIncidentDetails
+txSubmittedAsAGeneral
+txSubmitIncidentReport
+txSafetyCenter
+txImmediateHelp
+txSafetyTools
+txCloseTicket
+txCloseTicket2
+txSupportTicket
+txYourReport
+txSupportAgent
+txPleaseWaitAMoment
+txReconnect
+txMessagesSentHereAre
+txYourLocationIsUnavailable
+txTripActionFailed
+txTripTakenByAnother
+txFailedToLoadTrip
+txFailedToLoadTrip2
+txTripDetails
+txFailedToLoadTrip3
+txNeedHelpWithThis
+txPickup
+txPickupAddress
+txDestination
+txDestinationAddress
+txPayment
+txTripCancelled
+txThisTripWasCancelled
+txEarningsBreakdown
+txTripFare
+txCancellationAdjustment
+txRiderPaid
+txDriverEarnings
+txYourRatingForPassenger
+txDateRange
+txUnableToLoadTrips
+txNoTripsFoundFor
+txNoRecentTrips
+txTrySelectingABroader
+txYourCompletedRideHistory
+txFilterByDate
+txSelectADatePreset
+txCustomDateRange
+txPlatformFeeRefunded
+txAirportAndPermitFees
+txRecentTrip
+txInProgress2
+txPickupLocation
+txDestinationLocation
+txRouteMap
+txRouteCoordinatesUnavailableFor
+txDiscardChanges
+txYouHaveUnsavedVehicle
+txKeepEditing
+txRegistrationCertificateRcDocument
+txPreparingVehicleDocuments
+txSynchronizingDriverProfileFleet
+txVehicleSuccessfullyRegisteredAnd
+txAddANewVehicle
+txCategoryType
+txBrandIsRequired
+txModelIsRequired
+txLicensePlateNumberIs
+txEnterAValidLicense
+txInvalidYear
+txVehicleDocuments
+txUploadDocument
+txUploadPhoto
+txVehicleAssets
+txFailedToLoadVehicle
+txNoActiveVehicleRegistered
+txAddYourVehicleDuring
+txActiveFleetVehicle
+txManageYourVehicleSpecifications
+txRegisteredVehicle
+txActiveVehicle
+txActiveCoverage
+txVerifiedCompliant
+txVehicleInspectionReport
+txBrakingSafetySystem
+txPassed
+txTyreTreadAlignment
+txLightsSignalIndicators
+txPollutionUnderControlPuc
+txValid
+txCommercialPermitStatus
+txApproved
+txThisBuildCannotBe
+txThePageYouAre
+txUpdateRequired
+txPleaseUpdateTheApp
+txYourDocumentsAreCurrently
+txWelcomeToSaaradhigoYour
+txDocsPendingVerification
+txPromoChooseWhere
+delOwed
+delOwedInFlight
+txSosContactNote
+txFares
+txCookies
+txSafety
+ixCollectCash
+ixSayHello
+ixFleetCount
+ixFleetVehiclesCount
+ixValidTill
+ixInspectionRecords
+ixRewardText
+ixExpires
+ixTripRef
+ixWithdrawalAmountCur
+ixMinWithdrawalAmount
+ixMinWithdrawalIs
+ixAmountExceeds
+ixWithdrawalSubmitted
+ixTodayAmount

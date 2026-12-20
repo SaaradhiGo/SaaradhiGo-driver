@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -17,9 +18,9 @@ enum KycItemStatus {
       case KycItemStatus.reviewing:
         return 'Reviewing';
       case KycItemStatus.actionRequired:
-        return 'Action Needed';
+        return sgStrings().txActionNeeded;
       case KycItemStatus.notUploaded:
-        return 'Not Uploaded';
+        return sgStrings().txNotUploaded2;
     }
   }
 
@@ -117,9 +118,9 @@ class KycChecklistItem {
                           : KycItemStatus.verified)
                     : KycItemStatus.notUploaded));
     final licenceRejection = isLicenceExpired
-        ? 'Licence has expired. Please re-upload a valid document.'
+        ? sgStrings().txLicenceHasExpiredPlease
         : (isGlobalRejected && licenceStatus == KycItemStatus.actionRequired
-              ? 'Licence document was declined during compliance review.'
+              ? sgStrings().txLicenceDocumentWasDeclined
               : null);
 
     // 3. Vehicle Registration & RC
@@ -136,7 +137,7 @@ class KycChecklistItem {
                     : KycItemStatus.notUploaded));
     final vehicleRejection =
         (isGlobalRejected && vehicleStatus == KycItemStatus.actionRequired)
-        ? 'Vehicle registration details require re-verification.'
+        ? sgStrings().txVehicleRegistrationDetailsRequire
         : null;
 
     // 4. Bank Account & Payouts
@@ -150,20 +151,20 @@ class KycChecklistItem {
     return [
       KycChecklistItem(
         id: 'identity',
-        title: 'Identity & Profile Photo',
+        title: sgStrings().kycIdentity,
         icon: Icons.badge,
         status: identityStatus,
         targetRoute: '/onboarding/personal',
         rejectionReason: nameMissing
-            ? 'Please add your full name.'
+            ? sgStrings().txPleaseAddYourFull
             : (isGlobalRejected &&
                   identityStatus == KycItemStatus.actionRequired)
-            ? 'Profile photo unclear or identity details incomplete.'
+            ? sgStrings().txProfilePhotoUnclearOr
             : null,
       ),
       KycChecklistItem(
         id: 'licence',
-        title: 'Driving Licence',
+        title: sgStrings().kycLicence,
         icon: Icons.credit_card,
         status: licenceStatus,
         targetRoute: '/onboarding/licence',
@@ -171,7 +172,7 @@ class KycChecklistItem {
       ),
       KycChecklistItem(
         id: 'vehicle',
-        title: 'Vehicle Registration & RC',
+        title: sgStrings().kycVehicle,
         icon: Icons.directions_car,
         status: vehicleStatus,
         targetRoute: '/onboarding/vehicle',
@@ -179,7 +180,7 @@ class KycChecklistItem {
       ),
       KycChecklistItem(
         id: 'bank',
-        title: 'Bank Account & Payout Details',
+        title: sgStrings().kycBank,
         icon: Icons.account_balance,
         status: bankStatus,
         targetRoute: '/onboarding/photo-bank',

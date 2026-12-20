@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -103,7 +104,7 @@ class PromoIncentiveCard extends StatelessWidget {
                 ),
               ),
               Text(
-                'Reward ${incentive.rewardText}',
+                sgStrings().ixRewardText(incentive.rewardText),
                 key: Key('promo_incentive_reward_${incentive.id}'),
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.primaryText,
@@ -137,7 +138,7 @@ class PromoIncentiveCard extends StatelessWidget {
           if (state == PromoIncentiveState.budgetUsedUp) ...[
             const SizedBox(height: 6),
             Text(
-              'This offer has used up its budget, so no more rewards are being added.',
+              sgStrings().txThisOfferHasUsed,
               style: AppTypography.labelCaps.copyWith(
                 color: AppColors.onSurfaceVariant,
                 fontSize: SgText.sizeSmall,

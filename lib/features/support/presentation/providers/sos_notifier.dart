@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/utils/app_logger.dart';
 import '../../../../domain/models/sos_alert_model.dart';
@@ -70,13 +71,13 @@ class SosNotifier extends Notifier<SosState> {
       await _mirrorEmergencyContactIntoAuth(trimmed);
       state = state.copyWith(
         isSavingContact: false,
-        contactSavedMessage: 'Emergency contact saved.',
+        contactSavedMessage: sgStrings().txEmergencyContactSaved,
       );
     } catch (e) {
       AppLogger.w('Emergency contact save failed', e);
       state = state.copyWith(
         isSavingContact: false,
-        errorMessage: 'Could not save the emergency contact. Try again.',
+        errorMessage: sgStrings().txCouldNotSaveThe,
       );
     }
   }
@@ -112,7 +113,7 @@ class SosNotifier extends Notifier<SosState> {
         isReportingMistake: false,
         lastAlertMarkedMistake: true,
         confirmationMessage:
-            'Marked as a mistake. Our safety team has been told.',
+            sgStrings().txMarkedAsAMistake,
       );
     } catch (e) {
       AppLogger.w('SOS mistake report failed', e);

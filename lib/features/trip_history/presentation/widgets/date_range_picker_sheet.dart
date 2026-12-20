@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -109,14 +110,14 @@ class DateRangePickerSheet extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
-              'Filter by Date',
+              sgStrings().txFilterByDate,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.onBackground,
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Select a date preset or define a custom time window',
+              sgStrings().txSelectADatePreset,
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.onSurfaceVariant,
               ),
@@ -134,7 +135,7 @@ class DateRangePickerSheet extends StatelessWidget {
                 color: AppColors.primaryText,
               ),
               title: Text(
-                'Custom Date Range...',
+                sgStrings().txCustomDateRange,
                 style: AppTypography.bodyMd.copyWith(
                   color: activePreset == DateFilterPreset.custom
                       ? AppColors.primaryText

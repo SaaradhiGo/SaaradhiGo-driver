@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,7 +42,7 @@ class DriverReferralScreen extends ConsumerWidget {
       await Clipboard.setData(ClipboardData(text: text));
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Copied. Paste it into any chat.')),
+        SnackBar(content: Text(sgStrings().refCopied)),
       );
     }
   }
@@ -58,7 +59,7 @@ class DriverReferralScreen extends ConsumerWidget {
           onPressed: () => context.pop(),
         ),
         title: Text(
-          'Refer & Earn',
+          sgStrings().txReferEarn,
           style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
         ),
         centerTitle: true,
@@ -91,7 +92,7 @@ class DriverReferralScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             PrimaryButton(
-              text: 'Try again',
+              text: sgStrings().earnRetry,
               onPressed: () => ref.invalidate(referralMineProvider),
             ),
           ],
@@ -116,7 +117,7 @@ class DriverReferralScreen extends ConsumerWidget {
     if (theirs != null) {
       return 'When a driver you refer $tripsPart, they get $theirs.';
     }
-    return 'Refer other drivers to SaaradhiGo with your code.';
+    return sgStrings().txReferOtherDriversTo;
   }
 
   Widget _content(BuildContext context, ReferralMine mine) {
@@ -140,7 +141,7 @@ class DriverReferralScreen extends ConsumerWidget {
           child: Column(
             children: [
               Text(
-                'Your referral code',
+                sgStrings().txYourReferralCode,
                 style: AppTypography.labelCaps.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -160,12 +161,12 @@ class DriverReferralScreen extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: SecondaryButton(
-                      text: 'Copy',
+                      text: sgStrings().cmCopy,
                       onPressed: () async {
                         await Clipboard.setData(ClipboardData(text: mine.code));
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Referral code copied')),
+                          SnackBar(content: Text(sgStrings().refCodeCopied)),
                         );
                       },
                     ),
@@ -173,7 +174,7 @@ class DriverReferralScreen extends ConsumerWidget {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: PrimaryButton(
-                      text: 'Share',
+                      text: sgStrings().cmShare,
                       onPressed: () => _share(context, mine),
                     ),
                   ),
@@ -202,7 +203,7 @@ class DriverReferralScreen extends ConsumerWidget {
           ],
         ] else
           Text(
-            'There is no referral offer running right now. Your code stays the same and will work when one starts.',
+            sgStrings().txThereIsNoReferral,
             key: const Key('referral_no_offer'),
             style: AppTypography.bodyMd.copyWith(
               color: AppColors.onSurfaceVariant,
@@ -220,7 +221,7 @@ class DriverReferralScreen extends ConsumerWidget {
         ],
         const SizedBox(height: AppSpacing.lg),
         Text(
-          'Your referrals',
+          sgStrings().txYourReferrals,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
             fontWeight: FontWeight.w600,
@@ -231,10 +232,10 @@ class DriverReferralScreen extends ConsumerWidget {
           children: [
             _stat('Referred', '${mine.invites}'),
             const SizedBox(width: AppSpacing.sm),
-            _stat('Completed trips', '${mine.qualifiedCount}'),
+            _stat(sgStrings().txCompletedTrips, '${mine.qualifiedCount}'),
             const SizedBox(width: AppSpacing.sm),
             _stat(
-              'Pending review',
+              sgStrings().txPendingReview,
               '${mine.pendingReviewCount}',
               key: const Key('referral_pending_count'),
             ),
@@ -244,7 +245,7 @@ class DriverReferralScreen extends ConsumerWidget {
         Text(
           earned.isNotEmpty
               ? 'Rewards earned: $earned'
-              : 'No rewards earned yet',
+              : sgStrings().txNoRewardsEarnedYet,
           key: const Key('referral_earned'),
           style: AppTypography.bodyMd.copyWith(
             color: earned.isNotEmpty
@@ -266,7 +267,7 @@ class DriverReferralScreen extends ConsumerWidget {
         const SizedBox(height: AppSpacing.md),
         if (mine.referrals.isEmpty)
           Text(
-            'Nobody has used your code yet. Share it to get started.',
+            sgStrings().txNobodyHasUsedYour,
             key: const Key('referral_empty'),
             style: AppTypography.bodyMd.copyWith(
               color: AppColors.onSurfaceVariant,
@@ -280,12 +281,12 @@ class DriverReferralScreen extends ConsumerWidget {
 
   String _attachedLine(ReferralAttachedTo a) {
     if (a.status == 'under review') {
-      return 'You joined with a referral code. Your reward is pending review.';
+      return sgStrings().txYouJoinedWithA;
     }
     if (a.requiredTrips > 0) {
       return 'You joined with a referral code: ${a.tripsCompleted} of ${a.requiredTrips} ${a.requiredTrips == 1 ? 'trip' : 'trips'} done.';
     }
-    return 'You joined with a referral code.';
+    return sgStrings().txYouJoinedWithA2;
   }
 
   Widget _stat(String label, String value, {Key? key}) {
@@ -321,13 +322,13 @@ class DriverReferralScreen extends ConsumerWidget {
   Widget _row(ReferralRow r) {
     final String label;
     if (r.pendingReview) {
-      label = 'Pending review';
+      label = sgStrings().txPendingReview;
     } else if (r.status == 'rewarded') {
       label = r.rewardMinor > 0
           ? 'Reward earned: ${formatMinor(r.rewardMinor, r.currency)}'
-          : 'Completed';
+          : sgStrings().cmCompleted;
     } else if (r.status == 'qualified') {
-      label = 'Reward on its way';
+      label = sgStrings().txRewardOnItsWay;
     } else {
       label = r.requiredTrips > 0
           ? '${r.tripsCompleted} of ${r.requiredTrips} ${r.requiredTrips == 1 ? 'trip' : 'trips'}'

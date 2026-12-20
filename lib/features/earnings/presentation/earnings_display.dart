@@ -6,6 +6,7 @@
 library;
 
 import '../../../core/market/market_config_store.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 /// "15%" for a rate the API sent, or null when it did not.
 ///
@@ -56,10 +57,10 @@ String rewardNote({String? commission, String? tax}) {
   final parts = <String>[
     if (commission != null && commission.trim().isNotEmpty)
       commission.trim().toLowerCase() == 'none'
-          ? 'No platform fee'
+          ? sgStrings().offerNoCommission
           : 'Commission: ${commission.trim()}',
     if (tax != null && tax.trim().isNotEmpty) 'Tax: ${tax.trim()}',
-    'Paid in your weekly payout',
+    sgStrings().txPaidInYourWeekly,
   ];
   return parts.join(' \u00b7 ');
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -279,7 +280,7 @@ class MisconfiguredApp extends StatelessWidget {
                   const Icon(Icons.error_outline, size: 56),
                   const SizedBox(height: 16),
                   Text(
-                    'This build cannot be used',
+                    sgStrings().txThisBuildCannotBe,
                     style: Theme.of(context).textTheme.headlineSmall,
                     textAlign: TextAlign.center,
                   ),

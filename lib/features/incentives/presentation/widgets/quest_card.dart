@@ -1,5 +1,6 @@
 import '../../../../core/market/market_format.dart';
 import 'package:flutter/material.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -224,7 +225,7 @@ class QuestCard extends StatelessWidget {
                             Flexible(
                               child: Text(
                                 quest.remainingTrips == 0
-                                    ? 'Goal achieved'
+                                    ? sgStrings().txGoalAchieved
                                     : '${quest.remainingTrips} more to unlock',
                                 style: AppTypography.labelCaps.copyWith(
                                   color: accent,

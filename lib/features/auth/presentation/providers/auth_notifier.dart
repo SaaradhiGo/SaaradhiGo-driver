@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
@@ -110,7 +111,7 @@ class AuthNotifier extends Notifier<AuthState> {
     final canProceed = await _checkRateLimit();
     if (!canProceed) {
       _setState(
-        const AuthError(message: 'Too many attempts. Please try again later.'),
+        AuthError(message: sgStrings().authTooMany),
       );
       // Revert to previous valid state after a short delay so UI can recover
       Future.delayed(const Duration(seconds: 3), () {
@@ -142,7 +143,7 @@ class AuthNotifier extends Notifier<AuthState> {
     final canProceed = await _checkRateLimit();
     if (!canProceed) {
       _setState(
-        const AuthError(message: 'Too many attempts. Please try again later.'),
+        AuthError(message: sgStrings().authTooMany),
       );
       Future.delayed(const Duration(seconds: 3), () {
         _setState(previousState);

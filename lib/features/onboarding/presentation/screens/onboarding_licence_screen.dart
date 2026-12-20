@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -82,7 +83,7 @@ class _OnboardingLicenceScreenState
       if (_frontDocument == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Please upload the front of your Driving Licence'),
+            content: Text(sgStrings().obUploadLicenceFront),
             backgroundColor: AppColors.error,
           ),
         );
@@ -140,7 +141,7 @@ class _OnboardingLicenceScreenState
           onPressed: () => context.pop(),
         ),
         title: Text(
-          'Upload Documents',
+          sgStrings().txUploadDocuments,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),
@@ -172,7 +173,7 @@ class _OnboardingLicenceScreenState
                             ),
                           ),
                           Text(
-                            'Vehicle Details',
+                            sgStrings().txVehicleDetails,
                             style: AppTypography.labelCaps.copyWith(
                               color: AppColors.onSurfaceVariant,
                             ),
@@ -200,14 +201,14 @@ class _OnboardingLicenceScreenState
                       const SizedBox(height: AppSpacing.xl),
 
                       Text(
-                        'Driving Licence',
+                        sgStrings().kycLicence,
                         style: AppTypography.displayLg.copyWith(
                           color: AppColors.onBackground,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Please upload clear photos of your valid commercial driving licence.',
+                        sgStrings().txPleaseUploadClearPhotos,
                         style: AppTypography.bodyMd.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -215,7 +216,7 @@ class _OnboardingLicenceScreenState
                       const SizedBox(height: AppSpacing.xl),
 
                       FloatingTextField(
-                        label: 'Licence Number',
+                        label: sgStrings().obLicenceNumber,
                         controller: _numberController,
                         validator: (value) =>
                             value == null || value.isEmpty ? 'Required' : null,
@@ -224,7 +225,7 @@ class _OnboardingLicenceScreenState
 
                       // NOTE: Expiry date was added because the backend requires it, but the UI template did not have it.
                       FloatingTextField(
-                        label: 'Expiry Date (YYYY-MM-DD)',
+                        label: sgStrings().obExpiry,
                         controller: _expiryController,
                         validator: (value) =>
                             value == null || value.isEmpty ? 'Required' : null,
@@ -232,14 +233,14 @@ class _OnboardingLicenceScreenState
                       const SizedBox(height: AppSpacing.xl),
 
                       _buildUploadCard(
-                        'Front of Licence',
+                        sgStrings().txFrontOfLicence,
                         _frontDocument,
                         true,
                         busy: isLoading,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       _buildUploadCard(
-                        'Back of Licence',
+                        sgStrings().txBackOfLicence,
                         _backDocument,
                         false,
                         busy: isLoading,
@@ -283,7 +284,7 @@ class _OnboardingLicenceScreenState
             ),
           ),
           child: PrimaryButton(
-            text: 'Continue',
+            text: sgStrings().otpContinue,
             isLoading: isLoading,
             onPressed: _submit,
           ),
@@ -356,7 +357,7 @@ class _OnboardingLicenceScreenState
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Tap to upload',
+                          sgStrings().txTapToUpload,
                           style: AppTypography.bodyMd.copyWith(
                             color: AppColors.onSurfaceVariant,
                           ),

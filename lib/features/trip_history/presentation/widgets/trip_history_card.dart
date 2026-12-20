@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import '../../../../core/market/market_format.dart';
 import 'package:flutter/material.dart';
 
@@ -18,7 +19,7 @@ class TripHistoryCard extends StatelessWidget {
   /// "1 Dec 2026, 10:29 AM IST" (India) or "Nov 14, 2026, 5:55 PM MST" (US),
   /// in the trip's own time zone (the website's format).
   String _formatDate(String? dateStr) {
-    if (dateStr == null || dateStr.isEmpty) return 'Recent Trip';
+    if (dateStr == null || dateStr.isEmpty) return sgStrings().txRecentTrip;
     return sgStamp(
           dateStr,
           currency: trip.currency,
@@ -124,8 +125,8 @@ class TripHistoryCard extends StatelessWidget {
                       ),
                       child: Text(
                         isCompleted
-                            ? 'Completed'
-                            : (isCancelled ? 'Cancelled' : 'In Progress'),
+                            ? sgStrings().cmCompleted
+                            : (isCancelled ? sgStrings().cmCancelled : sgStrings().txInProgress2),
                         style: AppTypography.labelCaps.copyWith(
                           color: isCompleted ? SgStatus.okInk : AppColors.onSurfaceVariant,
                           fontSize: SgText.sizeSmall,
@@ -211,7 +212,7 @@ class TripHistoryCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        trip.pickupAddress ?? 'Pickup Location',
+                        trip.pickupAddress ?? sgStrings().txPickupLocation,
                         style: AppTypography.bodyMd.copyWith(
                           color: AppColors.onBackground,
                           fontSize: SgText.sizeSmall,
@@ -221,7 +222,7 @@ class TripHistoryCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 18),
                       Text(
-                        trip.destinationAddress ?? 'Destination Location',
+                        trip.destinationAddress ?? sgStrings().txDestinationLocation,
                         style: AppTypography.bodyMd.copyWith(
                           color: AppColors.onSurfaceVariant,
                           fontSize: SgText.sizeSmall,

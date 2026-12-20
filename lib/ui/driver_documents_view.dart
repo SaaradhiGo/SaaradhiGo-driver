@@ -116,7 +116,7 @@ class DriverDocumentsView extends StatelessWidget {
           _NoticeCard(
             key: const Key('docs_rejection_reason'),
             title: l.docsRejected,
-            body: looseReason,
+            body: '${l.docReviewerNote} $looseReason',
             danger: true,
           ),
           const SizedBox(height: SgSpace.s3),
@@ -227,10 +227,13 @@ class _DocRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(docDisplayName(sgL10n(context), item), style: SgText.body),
+                    Text(
+                      docDisplayName(sgL10n(context), item),
+                      style: SgText.body,
+                    ),
                     if ((expires ?? '').isNotEmpty)
                       Text(
-                        'Expires $expires',
+                        sgL10n(context).ixExpires(expires ?? ''),
                         key: Key('docs_expires_${item.key}'),
                         style: SgText.caption,
                       ),
@@ -283,7 +286,12 @@ class _RejectedCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(docDisplayName(sgL10n(context), item), style: SgText.title)),
+              Expanded(
+                child: Text(
+                  docDisplayName(sgL10n(context), item),
+                  style: SgText.title,
+                ),
+              ),
               Text(
                 l.docsRejected,
                 style: SgText.caption.copyWith(
@@ -295,6 +303,7 @@ class _RejectedCard extends StatelessWidget {
           ),
           if (reason != null) ...[
             const SizedBox(height: SgSpace.s2),
+            Text(sgL10n(context).docReviewerNote, style: SgText.label),
             Text(reason!, style: SgText.body),
           ],
           const SizedBox(height: SgSpace.s4),
@@ -424,20 +433,19 @@ class _NoticeCard extends StatelessWidget {
 
 /// The document's name in the app's language, by its key; a key this app
 /// does not know keeps the server's label.
-String docDisplayName(AppLocalizations l, DocItem item) =>
-    switch (item.key) {
-      'license_front' || 'license_doc' => l.docNameLicenseFront,
-      'license_back' || 'license_doc_back' => l.docNameLicenseBack,
-      'rc' || 'rc_doc' => l.docNameRc,
-      'insurance' || 'insurance_doc' => l.docNameInsurance,
-      'permit' || 'permit_doc' => l.docNamePermit,
-      'fitness' || 'fitness_doc' => l.docNameFitness,
-      'pollution' || 'puc' || 'puc_doc' => l.docNamePollution,
-      'aadhaar' => l.docNameAadhaar,
-      'pan' => l.docNamePan,
-      'profile_photo' => l.docNameProfilePhoto,
-      'police_verification' => l.docNamePolice,
-      'vehicle_photos' => l.docNameVehiclePhotos,
-      'background_check' => l.docNameBackgroundCheck,
-      _ => item.label,
-    };
+String docDisplayName(AppLocalizations l, DocItem item) => switch (item.key) {
+  'license_front' || 'license_doc' => l.docNameLicenseFront,
+  'license_back' || 'license_doc_back' => l.docNameLicenseBack,
+  'rc' || 'rc_doc' => l.docNameRc,
+  'insurance' || 'insurance_doc' => l.docNameInsurance,
+  'permit' || 'permit_doc' => l.docNamePermit,
+  'fitness' || 'fitness_doc' => l.docNameFitness,
+  'pollution' || 'puc' || 'puc_doc' => l.docNamePollution,
+  'aadhaar' => l.docNameAadhaar,
+  'pan' => l.docNamePan,
+  'profile_photo' => l.docNameProfilePhoto,
+  'police_verification' => l.docNamePolice,
+  'vehicle_photos' => l.docNameVehiclePhotos,
+  'background_check' => l.docNameBackgroundCheck,
+  _ => item.label,
+};

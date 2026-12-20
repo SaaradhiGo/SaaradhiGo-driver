@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/network/load_timeout.dart';
 import '../../../../core/utils/date_range_utils.dart';
@@ -63,7 +64,7 @@ class TripHistoryNotifier extends Notifier<TripHistoryState> {
       state = state.copyWith(
         status: TripHistoryStatus.error,
         errorMessage:
-            'Failed to load trip history. Please check your network connection.',
+            sgStrings().txFailedToLoadTrip2,
       );
     }
   }

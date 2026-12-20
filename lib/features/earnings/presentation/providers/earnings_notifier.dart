@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/network/load_timeout.dart';
 import '../../../../core/utils/app_logger.dart';
@@ -149,7 +150,7 @@ class EarningsNotifier extends Notifier<EarningsState> {
     } else if (!hadSummary) {
       // Nothing to fall back to: the dashboard needs a summary to render.
       fatalError =
-          'Unable to load earnings summary. Pull down to retry, or check your connection.';
+          sgStrings().txUnableToLoadEarnings;
     }
 
     if (sections.earningsList case _SectionOk(:final value)) {
@@ -197,7 +198,7 @@ class EarningsNotifier extends Notifier<EarningsState> {
         state = state.copyWith(
           isLoading: false,
           selectedPeriodIndex: previousIndex,
-          errorMessage: 'Failed to filter earnings. Try again.',
+          errorMessage: sgStrings().txFailedToFilterEarnings,
         );
     }
   }
@@ -240,7 +241,7 @@ class EarningsNotifier extends Notifier<EarningsState> {
       withdrawalBalance: nextBalance,
       withdrawalHistory: nextHistory,
       errorMessage: (!hadSummary && nothingLoaded && nextSummary == null)
-          ? 'Unable to refresh earnings data. Check your connection.'
+          ? sgStrings().txUnableToRefreshEarnings
           : null,
       summaryFailed: nextSummary == null,
       balanceFailed: nextBalance == null,
@@ -257,14 +258,14 @@ class EarningsNotifier extends Notifier<EarningsState> {
     final balance = state.withdrawalBalance;
     if (balance == null) {
       state = state.copyWith(
-        errorMessage: 'Withdrawal balance not loaded. Try again.',
+        errorMessage: sgStrings().txWithdrawalBalanceNotLoaded,
       );
       return false;
     }
 
     if (balance.blocked) {
       state = state.copyWith(
-        errorMessage: 'Withdrawals are currently locked for your account.',
+        errorMessage: sgStrings().txWithdrawalsAreCurrentlyLocked,
       );
       return false;
     }
@@ -279,7 +280,7 @@ class EarningsNotifier extends Notifier<EarningsState> {
 
     if (amount > balance.availableBalance) {
       state = state.copyWith(
-        errorMessage: 'Entered amount exceeds available balance.',
+        errorMessage: sgStrings().txEnteredAmountExceedsAvailable,
       );
       return false;
     }

@@ -11,7 +11,7 @@ import '../earnings_display.dart';
 import '../../../../ui/sg_format.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
-const String kPromoPaidLabel = 'Promo paid by SaaradhiGo';
+String get kPromoPaidLabel => sgStrings().summaryPromoPaid;
 
 /// One settled trip in the earnings list.
 ///
@@ -84,7 +84,7 @@ class EarningTripTile extends StatelessWidget {
           value: m(earning.promoPaidByPlatform),
           color: AppColors.onBackground,
           note: earning.promoCreditedToWallet == true
-              ? 'Credited to your wallet'
+              ? sgStrings().txCreditedToYourWallet
               : null,
         ),
       );
@@ -96,12 +96,12 @@ class EarningTripTile extends StatelessWidget {
           key: const Key('earning_tolls_paid_back'),
           label: (earning.tollsPaidBackLabel?.trim().isNotEmpty ?? false)
               ? earning.tollsPaidBackLabel!.trim()
-              : 'Tolls and fees paid back',
+              : sgStrings().txTollsAndFeesPaid,
           value: m(earning.tollsPaidBack),
           color: AppColors.onBackground,
           note: earning.cashInHand == true
-              ? 'In the cash you collected'
-              : 'Paid to your balance with this trip',
+              ? sgStrings().txInTheCashYou
+              : sgStrings().txPaidToYourBalance,
         ),
       );
     }
@@ -178,7 +178,7 @@ class EarningTripTile extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          timestamp ?? 'Completed',
+                          timestamp ?? sgStrings().cmCompleted,
                           style: AppTypography.labelCaps.copyWith(
                             color: AppColors.onSurfaceVariant,
                             fontSize: SgText.sizeSmall,

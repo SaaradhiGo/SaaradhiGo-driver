@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -86,13 +87,13 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
           ),
         ),
         title: Text(
-          'Discard Changes?',
+          sgStrings().txDiscardChanges,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),
         ),
         content: Text(
-          'You have unsaved vehicle information. Are you sure you want to leave?',
+          sgStrings().txYouHaveUnsavedVehicle,
           style: AppTypography.bodyMd.copyWith(
             color: AppColors.onSurfaceVariant,
           ),
@@ -101,7 +102,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
-              'Keep Editing',
+              sgStrings().txKeepEditing,
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.primaryText,
                 fontWeight: FontWeight.w600,
@@ -161,7 +162,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to pick RC document: $e'),
+            content: Text(sgStrings().vehPickRcFailed('$e')),
             backgroundColor: AppColors.error,
           ),
         );
@@ -192,7 +193,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to pick vehicle photo: $e'),
+            content: Text(sgStrings().vehPickPhotoFailed('$e')),
             backgroundColor: AppColors.error,
           ),
         );
@@ -207,7 +208,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
     if (_rcDocument == null) {
       setState(() {
-        _errorMessage = 'Registration Certificate (RC) document is required.';
+        _errorMessage = sgStrings().txRegistrationCertificateRcDocument;
       });
       return;
     }
@@ -215,7 +216,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
     setState(() {
       _isSubmitting = true;
       _uploadProgress = 0.05;
-      _uploadStageMessage = 'Preparing vehicle documents...';
+      _uploadStageMessage = sgStrings().txPreparingVehicleDocuments;
       _errorMessage = null;
     });
 
@@ -253,7 +254,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
       setState(() {
         _uploadProgress = 0.9;
-        _uploadStageMessage = 'Synchronizing driver profile & fleet...';
+        _uploadStageMessage = sgStrings().txSynchronizingDriverProfileFleet;
       });
 
       // Synchronize profile and fleet state across app
@@ -278,7 +279,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  'Vehicle successfully registered and set as active.',
+                  sgStrings().txVehicleSuccessfullyRegisteredAnd,
                   style: TextStyle(color: AppColors.onBackground),
                 ),
               ),
@@ -326,7 +327,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
             onPressed: _handlePop,
           ),
           title: Text(
-            'Add New Vehicle',
+            sgStrings().cmAddNewVehicle,
             style: AppTypography.headlineSm.copyWith(
               color: AppColors.onBackground,
             ),
@@ -343,7 +344,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                 children: [
                   // Headline & Description
                   Text(
-                    'Vehicle Details',
+                    sgStrings().txVehicleDetails,
                     style: AppTypography.headlineSm.copyWith(
                       color: AppColors.primaryText,
                       fontWeight: FontWeight.w600,
@@ -351,7 +352,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Add a new vehicle to your SaaradhiGo fleet. It will be set as your active vehicle upon approval.',
+                    sgStrings().txAddANewVehicle,
                     style: AppTypography.bodyMd.copyWith(
                       color: AppColors.onSurfaceVariant,
                     ),
@@ -394,7 +395,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
                   // Vehicle Type Selector
                   Text(
-                    'CATEGORY / TYPE',
+                    sgStrings().txCategoryType,
                     style: AppTypography.labelCaps.copyWith(
                       color: AppColors.onSurfaceVariant,
                     ),
@@ -446,27 +447,27 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
                   // Inputs Section
                   _buildInputField(
-                    label: 'Brand / Make',
+                    label: sgStrings().vehBrand,
                     hint: 'e.g. Maruti Suzuki, Hyundai',
                     controller: _makeController,
                     validator: (v) => (v == null || v.trim().isEmpty)
-                        ? 'Brand is required'
+                        ? sgStrings().txBrandIsRequired
                         : null,
                   ),
                   const SizedBox(height: AppSpacing.md),
 
                   _buildInputField(
-                    label: 'Model Name',
+                    label: sgStrings().vehModelName,
                     hint: 'e.g. Dzire, WagonR, Creta',
                     controller: _modelController,
                     validator: (v) => (v == null || v.trim().isEmpty)
-                        ? 'Model is required'
+                        ? sgStrings().txModelIsRequired
                         : null,
                   ),
                   const SizedBox(height: AppSpacing.md),
 
                   _buildInputField(
-                    label: 'License Plate / Registration Number',
+                    label: sgStrings().vehPlateReg,
                     hint: 'e.g. TS09AB1234',
                     controller: _plateController,
                     isMono: true,
@@ -476,10 +477,10 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                     ],
                     validator: (v) {
                       if (v == null || v.trim().isEmpty) {
-                        return 'License plate number is required';
+                        return sgStrings().txLicensePlateNumberIs;
                       }
                       if (v.trim().length < 6) {
-                        return 'Enter a valid license plate number';
+                        return sgStrings().txEnterAValidLicense;
                       }
                       return null;
                     },
@@ -490,7 +491,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                     children: [
                       Expanded(
                         child: _buildInputField(
-                          label: 'Year',
+                          label: sgStrings().vehYear,
                           hint: '2023',
                           controller: _yearController,
                           keyboardType: TextInputType.number,
@@ -506,7 +507,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                             if (year == null ||
                                 year < 2000 ||
                                 year > DateTime.now().year + 1) {
-                              return 'Invalid year';
+                              return sgStrings().txInvalidYear;
                             }
                             return null;
                           },
@@ -515,8 +516,8 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: _buildInputField(
-                          label: 'Exterior Color',
-                          hint: 'White, Silver, Black',
+                          label: sgStrings().vehColor,
+                          hint: sgStrings().vehColorHint,
                           controller: _colorController,
                           validator: (v) => (v == null || v.trim().isEmpty)
                               ? 'Required'
@@ -529,7 +530,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
                   // Documents Section
                   Text(
-                    'VEHICLE DOCUMENTS',
+                    sgStrings().txVehicleDocuments,
                     style: AppTypography.labelCaps.copyWith(
                       color: AppColors.onSurfaceVariant,
                     ),
@@ -538,7 +539,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
                   // RC Document Uploader
                   _buildDocumentCard(
-                    title: 'Registration Certificate (RC)',
+                    title: sgStrings().vehRcTitle,
                     subtitle: 'PDF or clear image of original RC booklet/card',
                     isRequired: true,
                     document: _rcDocument,
@@ -549,8 +550,8 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
                   // Vehicle Photo Uploader
                   _buildDocumentCard(
-                    title: 'Vehicle Front/Side Photo',
-                    subtitle: 'Clear daylight photo of the vehicle (Optional)',
+                    title: sgStrings().vehPhotoTitle,
+                    subtitle: sgStrings().vehPhotoSub,
                     isRequired: false,
                     document: _vehiclePicDocument,
                     onPick: _pickVehiclePic,
@@ -569,13 +570,13 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
                   // Action Buttons
                   PrimaryButton(
-                    text: 'Register & Set Active Vehicle',
+                    text: sgStrings().vehRegister,
                     isLoading: _isSubmitting,
                     onPressed: _isSubmitting ? null : _submit,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   SecondaryButton(
-                    text: 'Cancel',
+                    text: sgStrings().cmCancel,
                     onPressed: _isSubmitting ? null : _handlePop,
                   ),
                   const SizedBox(height: AppSpacing.xl),
@@ -769,7 +770,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                         size: 18,
                       ),
                       onPressed: onClear,
-                      tooltip: 'Remove file',
+                      tooltip: sgStrings().vehRemoveFile,
                     ),
                 ],
               ),
@@ -777,7 +778,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
           ] else ...[
             OutlinedButton.icon(
               icon: const Icon(Icons.upload_file_rounded, size: 18),
-              label: Text(isRequired ? 'Upload Document' : 'Upload Photo'),
+              label: Text(isRequired ? sgStrings().txUploadDocument : sgStrings().txUploadPhoto),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primaryText,
                 side: BorderSide(

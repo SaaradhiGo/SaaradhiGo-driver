@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -98,15 +99,15 @@ class _OnboardingPersonalScreenState
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedCity == null) {
-      _showError('Please select a city');
+      _showError(sgStrings().txPleaseSelectACity);
       return;
     }
     if (_selectedGender == null) {
-      _showError('Please select your gender');
+      _showError(sgStrings().txPleaseSelectYourGender);
       return;
     }
     if (_avatarDocument == null) {
-      _showError('Please upload a profile photo');
+      _showError(sgStrings().txPleaseUploadAProfile);
       return;
     }
     // `gender` accepts exactly 'male' | 'female' | 'other' (lowercase),
@@ -174,7 +175,7 @@ class _OnboardingPersonalScreenState
                       const OnboardingProgressIndicator(currentStep: 1),
                       const SizedBox(height: AppSpacing.xl),
                       Text(
-                        'Personal Details',
+                        sgStrings().txPersonalDetails,
                         style: AppTypography.displayLg.copyWith(
                           color: AppColors.onBackground,
                         ),
@@ -190,13 +191,13 @@ class _OnboardingPersonalScreenState
                       _buildAvatarPicker(),
                       const SizedBox(height: AppSpacing.xl),
                       FloatingTextField(
-                        label: 'Full Name',
+                        label: sgStrings().obFullName,
                         controller: _nameController,
                         validator: validateFullName,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       FloatingTextField(
-                        label: 'Email Address',
+                        label: sgStrings().obEmail,
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                         validator: (value) =>
@@ -243,7 +244,7 @@ class _OnboardingPersonalScreenState
             ),
           ),
           child: PrimaryButton(
-            text: 'Next',
+            text: sgStrings().earnNext,
             isLoading: isLoading,
             onPressed: _submit,
           ),

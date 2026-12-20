@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import '../../../../core/market/market_format.dart';
 import '../../../earnings/presentation/earnings_display.dart';
 import 'package:flutter/material.dart';
@@ -45,7 +46,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
           onPressed: () => context.pop(),
         ),
         title: Text(
-          'Trip Details',
+          sgStrings().txTripDetails,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.primaryText,
           ),
@@ -75,7 +76,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                       ),
                       const SizedBox(height: AppSpacing.md),
                       Text(
-                        state.errorMessage ?? 'Failed to load trip details',
+                        state.errorMessage ?? sgStrings().txFailedToLoadTrip3,
                         style: AppTypography.bodyLg.copyWith(
                           color: AppColors.onBackground,
                         ),
@@ -92,7 +93,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                               .read(tripDetailsNotifierProvider.notifier)
                               .loadTrip(widget.tripId);
                         },
-                        child: const Text('Retry'),
+                        child: Text(sgStrings().cmRetry),
                       ),
                     ],
                   ),
@@ -170,7 +171,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                         ),
                         icon: const Icon(Icons.help_outline, size: 20),
                         label: Text(
-                          'Need Help with this Trip?',
+                          sgStrings().txNeedHelpWithThis,
                           style: AppTypography.bodyMd.copyWith(
                             color: AppColors.primaryText,
                             fontWeight: FontWeight.w600,
@@ -310,7 +311,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'PICKUP',
+                  sgStrings().txPickup,
                   style: AppTypography.labelCaps.copyWith(
                     color: AppColors.onSurfaceVariant,
                     fontSize: SgText.sizeSmall,
@@ -318,7 +319,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  trip.pickupAddress ?? 'Pickup Address',
+                  trip.pickupAddress ?? sgStrings().txPickupAddress,
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onBackground,
                     fontWeight: FontWeight.w600,
@@ -326,7 +327,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 Text(
-                  'DESTINATION',
+                  sgStrings().txDestination,
                   style: AppTypography.labelCaps.copyWith(
                     color: AppColors.onSurfaceVariant,
                     fontSize: SgText.sizeSmall,
@@ -334,7 +335,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  trip.destinationAddress ?? 'Destination Address',
+                  trip.destinationAddress ?? sgStrings().txDestinationAddress,
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onBackground,
                     fontWeight: FontWeight.w600,
@@ -383,7 +384,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                 ? Icons.account_balance_wallet_outlined
                 : Icons.contactless_outlined,
             value: isCash ? 'Cash' : 'Digital',
-            label: 'PAYMENT',
+            label: sgStrings().txPayment,
             isPrimaryIcon: true,
           ),
         ),
@@ -456,7 +457,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
               Icon(Icons.cancel_outlined, color: AppColors.error, size: 20),
               const SizedBox(width: 8),
               Text(
-                'Trip Cancelled',
+                sgStrings().txTripCancelled,
                 style: AppTypography.bodyLg.copyWith(
                   color: AppColors.error,
                   fontWeight: FontWeight.w600,
@@ -467,7 +468,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
           const SizedBox(height: AppSpacing.sm),
           Text(
             trip.cancellationReason ??
-                'This trip was cancelled before completion.',
+                sgStrings().txThisTripWasCancelled,
             style: AppTypography.bodyMd.copyWith(
               color: AppColors.onBackground,
               fontSize: SgText.sizeSmall,
@@ -502,7 +503,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Earnings Breakdown',
+            sgStrings().txEarningsBreakdown,
             style: AppTypography.headlineSm.copyWith(
               color: AppColors.onBackground,
               fontSize: SgText.sizeTitle,
@@ -513,10 +514,10 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
           const SizedBox(height: AppSpacing.md),
 
           if (isCancelled) ...[
-            _buildBreakdownRow('Trip Fare', '${marketSymbol()}0'),
+            _buildBreakdownRow(sgStrings().txTripFare, '${marketSymbol()}0'),
             const SizedBox(height: AppSpacing.sm),
             _buildBreakdownRow(
-              'Cancellation Adjustment',
+              sgStrings().txCancellationAdjustment,
               '\u2212${marketSymbol()}0',
               isDeduction: true,
             ),
@@ -542,20 +543,20 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
             // No breakdown from the server: show the fare only. A "Platform
             // Service Fee -0" line used to be drawn here, a fee nobody read
             // from anywhere.
-            _buildBreakdownRow('Trip Fare', sgMoney(fare, currency: trip.currency) ?? fare),
+            _buildBreakdownRow(sgStrings().txTripFare, sgMoney(fare, currency: trip.currency) ?? fare),
           ],
 
           // A rider promo SaaradhiGo paid on this trip. Its own lines; the
           // fare above and the earnings below are not touched.
           if (!isCancelled && isPositiveAmount(trip.promoDiscount)) ...[
             _buildBreakdownRow(
-              'Promo paid by SaaradhiGo',
+              sgStrings().summaryPromoPaid,
               '${marketSymbol()}${trip.promoDiscount}',
             ),
             if (trip.riderPayable != null) ...[
               const SizedBox(height: AppSpacing.sm),
               _buildBreakdownRow(
-                'Rider paid',
+                sgStrings().txRiderPaid,
                 '${marketSymbol()}${trip.riderPayable}',
               ),
             ],
@@ -567,7 +568,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Driver Earnings',
+                sgStrings().txDriverEarnings,
                 style: AppTypography.headlineSm.copyWith(
                   color: AppColors.onBackground,
                   fontSize: SgText.sizeBody,
@@ -643,7 +644,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
       child: Column(
         children: [
           Text(
-            'YOUR RATING FOR PASSENGER',
+            sgStrings().txYourRatingForPassenger,
             style: AppTypography.labelCaps.copyWith(
               color: AppColors.onSurfaceVariant,
               fontSize: SgText.sizeSmall,

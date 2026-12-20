@@ -25,9 +25,9 @@ Future<void> triggerSos(
   final position = ref.read(driverPositionProvider);
   if (position == null) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Text(
-          'Your location is unavailable. Please enable GPS and try again.',
+          sgStrings().txYourLocationIsUnavailable,
         ),
       ),
     );

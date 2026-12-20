@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -69,7 +70,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                 size: 18,
               ),
               label: Text(
-                'Mark All Read',
+                sgStrings().txMarkAllRead,
                 style: AppTypography.labelCaps.copyWith(
                   color: AppColors.primaryText,
                   fontWeight: FontWeight.w600,
@@ -173,7 +174,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'Failed to load notifications',
+                sgStrings().txFailedToLoadNotifications,
                 style: AppTypography.headlineSm.copyWith(
                   color: AppColors.onBackground,
                 ),
@@ -181,7 +182,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               const SizedBox(height: AppSpacing.sm),
               Text(
                 state.errorMessage ??
-                    'Please check your connection and try again.',
+                    sgStrings().txPleaseCheckYourConnection,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
@@ -189,7 +190,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
               const SizedBox(height: AppSpacing.lg),
               PrimaryButton(
-                text: 'Retry',
+                text: sgStrings().cmRetry,
                 onPressed: () => ref
                     .read(notificationsNotifierProvider.notifier)
                     .fetchNotifications(),
@@ -222,7 +223,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'All Caught Up!',
+                sgStrings().txAllCaughtUp,
                 style: AppTypography.headlineSm.copyWith(
                   color: AppColors.onBackground,
                   fontWeight: FontWeight.w600,
@@ -230,7 +231,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
               const SizedBox(height: AppSpacing.unit),
               Text(
-                'No new notifications right now.',
+                sgStrings().txNoNewNotificationsRight,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
@@ -238,7 +239,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
               const SizedBox(height: AppSpacing.lg),
               SecondaryButton(
-                text: 'Refresh',
+                text: sgStrings().cmRefresh,
                 onPressed: () => ref
                     .read(notificationsNotifierProvider.notifier)
                     .fetchNotifications(refresh: true),
@@ -277,7 +278,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       padding: const EdgeInsets.all(AppSpacing.margin),
       children: [
         if (today.isNotEmpty) ...[
-          _buildSectionHeader('NEW TODAY'),
+          _buildSectionHeader(sgStrings().txNewToday),
           for (final item in today) ...[
             _buildNotificationCard(context, item),
             const SizedBox(height: AppSpacing.sm),
@@ -285,7 +286,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           const SizedBox(height: AppSpacing.md),
         ],
         if (yesterday.isNotEmpty) ...[
-          _buildSectionHeader('YESTERDAY'),
+          _buildSectionHeader(sgStrings().txYesterday),
           for (final item in yesterday) ...[
             _buildNotificationCard(context, item),
             const SizedBox(height: AppSpacing.sm),
@@ -293,7 +294,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           const SizedBox(height: AppSpacing.md),
         ],
         if (earlier.isNotEmpty) ...[
-          _buildSectionHeader('EARLIER'),
+          _buildSectionHeader(sgStrings().txEarlier),
           for (final item in earlier) ...[
             _buildNotificationCard(context, item),
             const SizedBox(height: AppSpacing.sm),

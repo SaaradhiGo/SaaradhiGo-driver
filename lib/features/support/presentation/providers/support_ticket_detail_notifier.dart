@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/utils/app_logger.dart';
 import '../../../../domain/models/support_message_model.dart';
@@ -36,7 +37,7 @@ class SupportTicketDetailNotifier extends Notifier<SupportTicketDetailState> {
       AppLogger.w('Support ticket detail load failed', e);
       if (_ticketId != ticketId) return;
       state = SupportTicketDetailState(
-        errorMessage: 'Could not load this ticket. Try again.',
+        errorMessage: sgStrings().txCouldNotLoadThis2,
       );
     }
   }
@@ -76,7 +77,7 @@ class SupportTicketDetailNotifier extends Notifier<SupportTicketDetailState> {
     } catch (e) {
       AppLogger.w('Support reply send failed', e);
       state = state.copyWith(
-        errorMessage: 'Your reply could not be sent. Try again.',
+        errorMessage: sgStrings().txYourReplyCouldNot,
       );
     }
   }
@@ -95,7 +96,7 @@ class SupportTicketDetailNotifier extends Notifier<SupportTicketDetailState> {
       AppLogger.w('Support ticket close failed', e);
       state = state.copyWith(
         isClosing: false,
-        errorMessage: 'Could not close this ticket. Try again.',
+        errorMessage: sgStrings().txCouldNotCloseThis,
       );
     }
   }

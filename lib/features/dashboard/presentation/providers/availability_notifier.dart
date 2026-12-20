@@ -110,8 +110,8 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
               .setForegroundNotification(enabled: false),
         );
         await _detachConsumer();
-        state = const AvailabilityState.error(
-          'Unable to connect to dispatch. Please try again.',
+        state = AvailabilityState.error(
+          sgStrings().txUnableToConnectTo,
         );
       }
     } finally {
@@ -201,8 +201,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
       return AvailabilityState.blocked(
         reason: AvailabilityBlockReason.notApproved,
         message:
-            'Your documents are pending verification. '
-            'You can go online once approved.',
+            sgStrings().txDocsPendingVerification,
       );
     }
 
@@ -389,13 +388,13 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
       case LocationStateServiceDisabled():
         _confirmLocationLoss(
           AvailabilityBlockReason.locationServiceDisabled,
-          'Location services were turned off. You are now offline.',
+          sgStrings().txLocationServicesWereTurned,
         );
 
       case LocationStatePermissionDenied():
         _confirmLocationLoss(
           AvailabilityBlockReason.locationPermissionDenied,
-          'Location permission was revoked. You are now offline.',
+          sgStrings().txLocationPermissionWasRevoked,
         );
 
       case LocationStateTracking(:final position):

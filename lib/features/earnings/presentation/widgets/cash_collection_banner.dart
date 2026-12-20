@@ -1,5 +1,6 @@
 import '../../../../core/market/market_format.dart';
 import 'package:flutter/material.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -46,7 +47,7 @@ class CashCollectionBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'CASH COLLECTION REQUIRED',
+                  sgStrings().txCashCollectionRequired,
                   style: AppTypography.labelCaps.copyWith(
                     color: AppColors.primaryText,
                     fontWeight: FontWeight.w600,
@@ -54,7 +55,7 @@ class CashCollectionBanner extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Collect ${marketAmount(amount)} cash from rider',
+                  sgStrings().ixCollectCash(marketAmount(amount)),
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onBackground,
                     fontWeight: FontWeight.w600,

@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,12 +18,12 @@ import '../../auth/presentation/providers/auth_notifier.dart';
 
 typedef Json = Map<String, dynamic>;
 
-const List<String> kFallbackDeleted = [
-  'Your profile, photo and contact details.',
-  'Your documents and bank or UPI details.',
-  'Your sign-in on this and every other device.',
+List<String> get kFallbackDeleted => [
+  sgStrings().txYourProfilePhotoAnd,
+  sgStrings().txYourDocumentsAndBank,
+  sgStrings().txYourSignInOn,
 ];
-const List<String> kFallbackKept = [
+List<String> get kFallbackKept => [
   'Trips, payouts and tax records, kept for their legal periods.',
 ];
 
@@ -50,7 +51,7 @@ class DeleteInfo {
   });
 
   factory DeleteInfo.fallback() =>
-      const DeleteInfo(deleted: kFallbackDeleted, kept: kFallbackKept);
+      DeleteInfo(deleted: kFallbackDeleted, kept: kFallbackKept);
 
   factory DeleteInfo.fromJson(Json j) {
     List<String> strings(Object? v, List<String> fallback) {
@@ -123,7 +124,7 @@ class DeleteAccountApi {
   Future<DeleteResult> delete(String reason) async {
     final r = await dio.post(
       '/auth/me/delete/',
-      data: {'confirm': 'DELETE', 'reason': reason},
+      data: {'confirm': sgStrings().txDelete, 'reason': reason},
       options: Options(validateStatus: (s) => s != null && s < 300),
     );
     final d = _data(r);
@@ -168,7 +169,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     super.dispose();
   }
 
-  bool get _typed => _confirm.text.trim().toUpperCase() == 'DELETE';
+  bool get _typed => _confirm.text.trim().toUpperCase() == sgStrings().txDelete;
 
   Future<void> _submit() async {
     setState(() {
@@ -188,7 +189,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       setState(() {
         _busy = false;
         _closingMessage = res.message.isEmpty
-            ? 'Your account closes after your earnings are paid.'
+            ? sgStrings().txYourAccountClosesAfter
             : res.message;
       });
       ref.invalidate(deleteInfoProvider);
@@ -196,7 +197,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _error = 'Could not delete your account. Try again.';
+        _error = sgStrings().txCouldNotDeleteYour;
       });
     }
   }
@@ -206,7 +207,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     final info = ref.watch(deleteInfoProvider);
     return Scaffold(
       backgroundColor: SgColors.bg000,
-      appBar: AppBar(title: const Text('Delete account')),
+      appBar: AppBar(title: Text(sgStrings().delTitle)),
       body: SafeArea(
         child: info.when(
           loading: () =>
@@ -215,13 +216,13 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
             padding: const EdgeInsets.all(SgSpace.s5),
             children: [
               Text(
-                'Could not load this page',
+                sgStrings().txCouldNotLoadThis,
                 textAlign: TextAlign.center,
                 style: SgText.title,
               ),
               const SizedBox(height: SgSpace.s4),
               SgPrimaryButton(
-                label: 'Try again',
+                label: sgStrings().earnRetry,
                 onPressed: () => ref.invalidate(deleteInfoProvider),
               ),
             ],
@@ -258,11 +259,14 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     final p = info.pending;
     final closing = info.closing || _closingMessage != null;
     final webUrl = '${siteHost()}/delete-account';
+    final owedAmount = p == null
+        ? ''
+        : (sgMoney2(p.balance, currency: p.currency) ?? p.balance).toString();
     final owedText = p == null || !p.owed
         ? null
-        : 'We still owe you ${sgMoney2(p.balance, currency: p.currency) ?? p.balance}'
-              '${p.inFlight > 0 ? ' (${p.inFlight} payout${p.inFlight == 1 ? '' : 's'} on the way)' : ''}. '
-              'Your account closes after your earnings are paid.';
+        : p.inFlight > 0
+        ? sgStrings().delOwedInFlight(owedAmount, p.inFlight)
+        : sgStrings().delOwed(owedAmount);
     return ListView(
       key: const Key('delete_list'),
       padding: const EdgeInsets.all(SgSpace.s4),
@@ -282,8 +286,8 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
               style: SgText.body.copyWith(fontWeight: FontWeight.w600),
             ),
           ),
-        _section('What is deleted', info.deleted),
-        _section('What we must keep', info.kept),
+        _section(sgStrings().txWhatIsDeleted, info.deleted),
+        _section(sgStrings().txWhatWeMustKeep, info.kept),
         if (owedText != null)
           Container(
             key: const Key('delete_owed'),
@@ -318,8 +322,8 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
             key: const Key('delete_reason'),
             controller: _reason,
             maxLines: 2,
-            decoration: const InputDecoration(
-              labelText: 'Why are you leaving? (optional)',
+            decoration: InputDecoration(
+              labelText: sgStrings().delWhy,
             ),
           ),
           const SizedBox(height: SgSpace.s3),
@@ -329,8 +333,8 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
             autocorrect: false,
             textCapitalization: TextCapitalization.characters,
             onChanged: (_) => setState(() {}),
-            decoration: const InputDecoration(
-              labelText: 'Type DELETE to confirm',
+            decoration: InputDecoration(
+              labelText: sgStrings().delTypeConfirm,
             ),
           ),
           if (_error != null) ...[
@@ -340,7 +344,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
           const SizedBox(height: SgSpace.s4),
           SgPrimaryButton(
             key: const Key('delete_submit'),
-            label: _busy ? 'Please wait' : 'Delete my account',
+            label: _busy ? sgStrings().commonPleaseWait : sgStrings().txDeleteMyAccount,
             onPressed: _typed && !_busy ? _submit : null,
           ),
         ],

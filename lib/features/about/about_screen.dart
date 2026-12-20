@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -28,17 +29,17 @@ class PolicyLink {
 }
 
 /// What a driver can open from About, in order. Driver terms, not rider terms.
-const List<PolicyLink> kDriverPolicyLinks = <PolicyLink>[
-  PolicyLink('About SaaradhiGo', '/about'),
-  PolicyLink('Contact us', '/contact'),
-  PolicyLink('Fares', '/fares'),
-  PolicyLink('Driver terms', '/driver-terms'),
-  PolicyLink('Privacy policy', '/privacy'),
-  PolicyLink('Refunds and cancellations', '/refunds'),
-  PolicyLink('Text messages', '/text-messages'),
-  PolicyLink('Grievance redressal', '/grievance', indiaOnly: true),
-  PolicyLink('Cookies', '/cookies'),
-  PolicyLink('Safety', '/safety'),
+List<PolicyLink> get kDriverPolicyLinks => <PolicyLink>[
+  PolicyLink(sgStrings().txAboutSaaradhigo, '/about'),
+  PolicyLink(sgStrings().txContactUs, '/contact'),
+  PolicyLink(sgStrings().txFares, '/fares'),
+  PolicyLink(sgStrings().txDriverTerms, '/driver-terms'),
+  PolicyLink(sgStrings().txPrivacyPolicy, '/privacy'),
+  PolicyLink(sgStrings().txRefundsAndCancellations, '/refunds'),
+  PolicyLink(sgStrings().txTextMessages, '/text-messages'),
+  PolicyLink(sgStrings().txGrievanceRedressal, '/grievance', indiaOnly: true),
+  PolicyLink(sgStrings().txCookies, '/cookies'),
+  PolicyLink(sgStrings().txSafety, '/safety'),
 ];
 
 List<PolicyLink> policyLinksFor(String? countryCode) => [
@@ -77,7 +78,7 @@ class AboutScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: SgColors.bg000,
       appBar: AppBar(
-        title: const Text('About'),
+        title: Text(sgStrings().aboutTitle),
         leading: IconButton(
           key: const Key('about_back'),
           icon: const Icon(Icons.arrow_back),
@@ -93,7 +94,7 @@ class AboutScreen extends ConsumerWidget {
             future: (versionLoader ?? _version)(),
             builder: (c, snap) => (snap.data ?? '').isEmpty
                 ? const SizedBox.shrink()
-                : Text('Version ${snap.data}', style: SgText.small),
+                : Text(sgStrings().aboutVersion('${snap.data}'), style: SgText.small),
           ),
           const SizedBox(height: SgSpace.s4),
           Text(
@@ -115,7 +116,7 @@ class AboutScreen extends ConsumerWidget {
                 child: Text(line, style: SgText.small),
               ),
           const SizedBox(height: SgSpace.s6),
-          Text('POLICIES AND INFORMATION', style: SgText.eyebrow),
+          Text(sgStrings().aboutPolicies, style: SgText.eyebrow),
           const SizedBox(height: SgSpace.s2),
           for (final link in policyLinksFor(country))
             InkWell(

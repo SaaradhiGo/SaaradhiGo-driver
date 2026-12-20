@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -59,7 +60,7 @@ class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          'Help & Support',
+          sgStrings().safeHelp,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),
@@ -79,7 +80,7 @@ class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
               const _SupportBanner(),
               const SizedBox(height: AppSpacing.lg),
               Text(
-                'My Support Tickets',
+                sgStrings().txMySupportTickets,
                 style: AppTypography.headlineSm.copyWith(
                   color: AppColors.primaryText,
                 ),
@@ -97,7 +98,7 @@ class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
               _buildTicketSection(state),
               const SizedBox(height: AppSpacing.lg),
               SecondaryButton(
-                text: 'REPORT AN INCIDENT',
+                text: sgStrings().txReportAnIncident,
                 onPressed: () => context.push('/report-incident'),
               ),
               const SizedBox(height: AppSpacing.xl),
@@ -131,7 +132,7 @@ class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
             ),
             const SizedBox(height: AppSpacing.md),
             PrimaryButton(
-              text: 'RETRY',
+              text: sgStrings().txRetry,
               onPressed: state.isLoading
                   ? null
                   : () => ref
@@ -163,7 +164,7 @@ class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'No support tickets yet',
+              sgStrings().txNoSupportTicketsYet,
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.onBackground,
                 fontWeight: FontWeight.w600,
@@ -224,7 +225,7 @@ class _SupportBanner extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Raise a ticket and our team replies here.',
+                  sgStrings().txRaiseATicketAnd,
                   style: AppTypography.bodyMd.copyWith(
                     color: AppColors.onSurfaceVariant,
                     fontSize: SgText.sizeSmall,
@@ -255,7 +256,7 @@ class _TicketCard extends ConsumerWidget {
     final subject = ticket.subject?.trim();
     final category = ticket.category?.trim();
     final label = (subject == null || subject.isEmpty)
-        ? (category == null || category.isEmpty ? 'Support Request' : category)
+        ? (category == null || category.isEmpty ? sgStrings().txSupportRequest : category)
         : subject;
 
     return Padding(
@@ -382,8 +383,8 @@ class _StatusBadge extends StatelessWidget {
         return StatusBadge(text: normalized, status: BadgeStatus.success);
       case 'IN_PROGRESS':
       case 'OPEN':
-        return const StatusBadge(
-          text: 'IN PROGRESS',
+        return StatusBadge(
+          text: sgStrings().txInProgress,
           status: BadgeStatus.pending,
         );
       default:

@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -37,6 +38,19 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
   ];
 
   String? _category = _categories.first;
+
+  /// The English value is what the server stores; the driver sees their language.
+  static String _categoryLabel(String c) {
+    final l = sgStrings();
+    return switch (c) {
+      'Vehicle Collision' => l.txVehicleCollision,
+      'Rider Misbehavior' => l.txRiderMisbehavior,
+      'Payment Dispute' => l.txPaymentDispute,
+      'Safety Concern' => l.txSafetyConcern,
+      'Navigation / App Issue' => l.txNavigationAppIssue,
+      _ => l.cancelReasonOther,
+    };
+  }
   final TextEditingController _description = TextEditingController();
   String _errorText = '';
 
@@ -57,7 +71,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
     final category = _category;
     final description = _description.text.trim();
     if (category == null || description.isEmpty) {
-      setState(() => _errorText = 'Please describe what happened.');
+      setState(() => _errorText = sgStrings().txPleaseDescribeWhatHappened);
       return;
     }
     FocusScope.of(context).unfocus();
@@ -90,7 +104,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          'Report an Incident',
+          sgStrings().safeReport,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),
@@ -127,7 +141,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
             ],
 
             Text(
-              'Incident Category',
+              sgStrings().txIncidentCategory,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.primaryText,
               ),
@@ -151,7 +165,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
                     return DropdownMenuItem(
                       value: c,
                       child: Text(
-                        c,
+                        _categoryLabel(c),
                         style: AppTypography.bodyLg.copyWith(
                           color: AppColors.onBackground,
                         ),
@@ -165,7 +179,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
             const SizedBox(height: AppSpacing.lg),
 
             Text(
-              'Incident Details',
+              sgStrings().txIncidentDetails,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.primaryText,
               ),
@@ -180,7 +194,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
                   color: AppColors.onBackground,
                 ),
                 decoration: InputDecoration(
-                  hintText: 'Describe what happened in detail…',
+                  hintText: sgStrings().incDescribe,
                   hintStyle: AppTypography.bodyLg.copyWith(
                     color: AppColors.onSurfaceVariant.withValues(alpha: 0.5),
                   ),
@@ -197,7 +211,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
             const SizedBox(height: AppSpacing.sm),
             Text(
               _tripId == null
-                  ? 'Submitted as a general report (no active trip).'
+                  ? sgStrings().txSubmittedAsAGeneral
                   : 'This report will be linked to your active trip #$_tripId.',
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.onSurfaceVariant,
@@ -207,7 +221,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
             const SizedBox(height: AppSpacing.lg),
 
             PrimaryButton(
-              text: 'SUBMIT INCIDENT REPORT',
+              text: sgStrings().txSubmitIncidentReport,
               isLoading: state.isSubmitting,
               onPressed: state.isSubmitting ? null : _submit,
             ),

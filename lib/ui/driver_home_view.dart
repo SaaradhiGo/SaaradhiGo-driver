@@ -48,11 +48,11 @@ String _indianGroups(String d) {
 }
 
 /// "1h 12m", "12m", "Just started".
-String onlineTimeLabel(Duration d, {String justStarted = 'Just started'}) {
+String onlineTimeLabel(Duration d, {String? justStarted}) {
   final h = d.inHours, m = d.inMinutes % 60;
   if (h > 0) return '${h}h ${m}m';
   if (m > 0) return '${m}m';
-  return justStarted;
+  return justStarted ?? sgStrings().homeJustStarted;
 }
 
 /// Why the driver cannot go online yet, with the one action that fixes it.

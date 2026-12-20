@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -77,7 +78,7 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
     if (state.datePreset != DateFilterPreset.allTime) {
       return state.datePreset.label;
     }
-    return 'Date Range';
+    return sgStrings().txDateRange;
   }
 
   @override
@@ -93,7 +94,7 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
       appBar: AppBar(
         elevation: 0,
         title: Text(
-          'Trips',
+          sgStrings().navTrips,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),
@@ -153,14 +154,14 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
                   const SizedBox(width: AppSpacing.sm),
                   // All Chip
                   _buildChip(
-                    label: 'All',
+                    label: sgStrings().cmAll,
                     isActive: state.filter == TripHistoryFilter.all,
                     onTap: () => notifier.setFilter(TripHistoryFilter.all),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   // Completed Chip
                   _buildChip(
-                    label: 'Completed',
+                    label: sgStrings().cmCompleted,
                     isActive: state.filter == TripHistoryFilter.completed,
                     onTap: () =>
                         notifier.setFilter(TripHistoryFilter.completed),
@@ -168,7 +169,7 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
                   const SizedBox(width: AppSpacing.sm),
                   // Cancelled Chip
                   _buildChip(
-                    label: 'Cancelled',
+                    label: sgStrings().cmCancelled,
                     isActive: state.filter == TripHistoryFilter.cancelled,
                     onTap: () =>
                         notifier.setFilter(TripHistoryFilter.cancelled),
@@ -379,14 +380,14 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
-              'Unable to Load Trips',
+              sgStrings().txUnableToLoadTrips,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.onBackground,
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              message ?? 'Please check your connection and try again.',
+              message ?? sgStrings().txPleaseCheckYourConnection,
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.onSurfaceVariant,
               ),
@@ -403,7 +404,7 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
                 ),
               ),
               onPressed: () => notifier.fetchTrips(),
-              child: const Text('Retry'),
+              child: Text(sgStrings().cmRetry),
             ),
           ],
         ),
@@ -429,8 +430,8 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
             const SizedBox(height: AppSpacing.md),
             Text(
               isFiltered
-                  ? 'No trips found for selected filters'
-                  : 'No Recent Trips',
+                  ? sgStrings().txNoTripsFoundFor
+                  : sgStrings().txNoRecentTrips,
               style: AppTypography.headlineSm.copyWith(
                 color: AppColors.onBackground,
               ),
@@ -439,8 +440,8 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
             const SizedBox(height: AppSpacing.sm),
             Text(
               isFiltered
-                  ? 'Try selecting a broader date range or clearing the active filters.'
-                  : 'Your completed ride history will appear here once you start taking rides.',
+                  ? sgStrings().txTrySelectingABroader
+                  : sgStrings().txYourCompletedRideHistory,
               textAlign: TextAlign.center,
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.onSurfaceVariant,
@@ -458,7 +459,7 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
                   ),
                 ),
                 icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
-                label: const Text('Clear Filters'),
+                label: Text(sgStrings().cmClearFilters),
                 onPressed: onClear,
               ),
             ],
