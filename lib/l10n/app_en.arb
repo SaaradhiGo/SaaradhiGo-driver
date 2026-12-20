@@ -2409,5 +2409,19 @@
   "loginEnterEmailFirst": "Enter your email address first, then tap Forgot password.",
   "@loginEnterEmailFirst": {"description": "Sign-in screen (adaptive layout)"},
   "loginServerUnreachable": "Could not reach the server. Check your connection and retry.",
-  "@loginServerUnreachable": {"description": "Sign-in screen (adaptive layout)"}
+  "@loginServerUnreachable": {"description": "Sign-in screen (adaptive layout)"},
+  "otpHeadline": "Enter the code",
+  "@otpHeadline": {"description": "Enter-the-code screen"},
+  "otpSentTo": "We sent a 6-digit code to {phone}.",
+  "@otpSentTo": {"description": "Enter-the-code screen", "placeholders": {"phone": {"type": "String"}}},
+  "otpEnterCode": "Enter the code we sent",
+  "@otpEnterCode": {"description": "Enter-the-code screen"},
+  "otpSixDigits": "The code is 6 digits",
+  "@otpSixDigits": {"description": "Enter-the-code screen"},
+  "otpContinue": "Continue",
+  "@otpContinue": {"description": "Enter-the-code screen"},
+  "otpResend": "Send a new code",
+  "@otpResend": {"description": "Enter-the-code screen"},
+  "otpResendIn": "New code in {seconds}s",
+  "@otpResendIn": {"description": "Enter-the-code screen", "placeholders": {"seconds": {"type": "int"}}}
 }

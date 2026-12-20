@@ -212,29 +212,35 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
         EnvironmentConfig.hideEnvironmentBanner) {
       return child;
     }
-    // A small pill in the bottom-left corner: the diagonal Banner at the
-    // top-right sat on the status-bar icons.
+    // A small pill at top-centre, just below the status bar: the diagonal
+    // Banner at the top-right sat on the status-bar icons, and a bottom
+    // corner can cover the tab bar.
     return Stack(
       textDirection: TextDirection.ltr,
       children: [
         Positioned.fill(child: child),
-        Positioned(
-          left: 4,
-          bottom: 4,
+        Positioned.fill(
           child: SafeArea(
-            child: IgnorePointer(
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                decoration: BoxDecoration(
-                  color: SgColors.danger,
-                  borderRadius: BorderRadius.circular(SgRadius.sm),
-                ),
-                child: Text(
-                  'QA',
-                  textDirection: TextDirection.ltr,
-                  style: SgText.label.copyWith(
-                    color: SgColors.onDanger,
-                    decoration: TextDecoration.none,
+            bottom: false,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: IgnorePointer(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 1,
+                  ),
+                  decoration: BoxDecoration(
+                    color: SgColors.danger,
+                    borderRadius: BorderRadius.circular(SgRadius.sm),
+                  ),
+                  child: Text(
+                    'QA',
+                    textDirection: TextDirection.ltr,
+                    style: SgText.label.copyWith(
+                      color: SgColors.onDanger,
+                      decoration: TextDecoration.none,
+                    ),
                   ),
                 ),
               ),

@@ -48,8 +48,10 @@ class EarningsPeriodTabs extends StatelessWidget {
                     key: Key('earn_period_$i'),
                     borderRadius: BorderRadius.circular(SgRadius.md),
                     onTap: () => onSelect(i),
-                    child: SizedBox(
-                      height: 56,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: SgLayout.current.touch,
+                      ),
                       child: Center(
                         child: Text(
                           labels[i],

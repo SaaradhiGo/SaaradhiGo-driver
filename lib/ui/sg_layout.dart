@@ -19,34 +19,25 @@ const double kSgMaxContentWidth = 560;
 
 @immutable
 class SgLayout {
-  const SgLayout({
-    required this.sizeClass,
-    required this.short,
-    required this.width,
-    required this.usableHeight,
-  });
+  const SgLayout({required this.sizeClass, required this.short});
 
   /// Width and height from the window, insets removed from the height.
   factory SgLayout.from(Size size, EdgeInsets insets) => SgLayout(
     sizeClass: SgSizeClass.of(size.shortestSide),
     short: size.height - insets.vertical < kSgShortHeight,
-    width: size.width,
-    usableHeight: size.height - insets.vertical,
   );
 
   final SgSizeClass sizeClass;
   final bool short;
-  final double width;
-  final double usableHeight;
 
   static SgLayout current = const SgLayout(
     sizeClass: SgSizeClass.regular,
     short: false,
-    width: 393,
-    usableHeight: 780,
   );
 
-  /// Sets the current layout. True when it changed.
+  /// Sets the current layout. True when it changed. Only the size class
+  /// (including the large and tablet steps) and the short flag change what
+  /// screens draw, so a resize inside one class changes nothing.
   static bool apply(Size size, EdgeInsets insets) {
     final next = SgLayout.from(size, insets);
     SgText.useShortestSide(size.shortestSide);
@@ -115,14 +106,10 @@ class SgLayout {
 
   @override
   bool operator ==(Object other) =>
-      other is SgLayout &&
-      other.sizeClass == sizeClass &&
-      other.short == short &&
-      other.width == width &&
-      other.usableHeight == usableHeight;
+      other is SgLayout && other.sizeClass == sizeClass && other.short == short;
 
   @override
-  int get hashCode => Object.hash(sizeClass, short, width, usableHeight);
+  int get hashCode => Object.hash(sizeClass, short);
 }
 
 /// Recomputes SgLayout whenever the window changes and rebuilds the tree
@@ -135,22 +122,25 @@ class SgLayoutScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context);
-    if (SgLayout.apply(mq.size, mq.viewPadding)) {
+    // sizeOf and viewPaddingOf: keyboard frames (viewInsets) do not rebuild this.
+    final size = MediaQuery.sizeOf(context);
+    if (SgLayout.apply(size, MediaQuery.viewPaddingOf(context))) {
       _rebuildAll(context);
     }
     final layout = SgLayout.current;
-    if (!layout.tablet || mq.size.width <= layout.maxContentWidth) return child;
+    if (!layout.tablet || size.width <= layout.maxContentWidth) return child;
     return ColoredBox(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: Center(
         child: SizedBox(
           width: layout.maxContentWidth,
-          child: MediaQuery(
-            data: mq.copyWith(
-              size: Size(layout.maxContentWidth, mq.size.height),
+          child: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(size: Size(layout.maxContentWidth, size.height)),
+              child: child,
             ),
-            child: child,
           ),
         ),
       ),

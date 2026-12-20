@@ -8,6 +8,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../shared/widgets/buttons.dart';
 import 'providers/auth_notifier.dart';
 import 'providers/auth_state.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
 class OtpVerificationScreen extends ConsumerStatefulWidget {
@@ -74,6 +75,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = sgL10n(context);
     final authState = ref.watch(authNotifierProvider);
     final isLoading =
         authState is AuthVerifyingOtp || authState is AuthRequestingOtp;
@@ -100,12 +102,12 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Enter the code',
+                  l.otpHeadline,
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  'We sent a 6-digit code to ${maskedPhone(widget.phoneNumber)}.',
+                  l.otpSentTo(maskedPhone(widget.phoneNumber)),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -123,18 +125,18 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
                   decoration: const InputDecoration(counterText: ''),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Enter the code we sent';
+                      return l.otpEnterCode;
                     }
                     if (value.length != 6 ||
                         !RegExp(r'^\d+$').hasMatch(value)) {
-                      return 'The code is 6 digits';
+                      return l.otpSixDigits;
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 PrimaryButton(
-                  text: 'Continue',
+                  text: l.otpContinue,
                   isLoading: isLoading,
                   onPressed: isLoading ? () {} : _submit,
                 ),
@@ -143,8 +145,8 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
                   onPressed: _canResend && !isLoading ? _resend : null,
                   child: Text(
                     _canResend
-                        ? 'Send a new code'
-                        : 'New code in ${_countdown}s',
+                        ? l.otpResend
+                        : l.otpResendIn(_countdown),
                     style: AppTypography.bodyMd.copyWith(
                       fontWeight: FontWeight.w600,
                       color: _canResend

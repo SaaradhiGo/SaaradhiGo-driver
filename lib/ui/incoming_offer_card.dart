@@ -16,6 +16,7 @@ import '../domain/models/trip_model.dart';
 import 'driver_home_view.dart';
 import 'sg_format.dart';
 import 'sg_l10n.dart';
+import 'sg_layout.dart';
 import 'sg_text.dart';
 import 'sg_tokens.dart';
 
@@ -331,8 +332,10 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
       ),
       padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + (tablet ? 0 : bottom)),
       child: _expired
-          ? SizedBox(
-              height: 200,
+          ? ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: SgLayout.current.card * 2.25,
+              ),
               child: Center(
                 child: Text(
                   l.offerExpired,
@@ -659,8 +662,10 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
                     key: const Key('offer_accept'),
                     onTap: widget.onAccept,
                     borderRadius: BorderRadius.circular(12),
-                    child: SizedBox(
-                      height: 64,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: SgLayout.current.primaryAction,
+                      ),
                       child: Center(
                         child: Text(
                           l.offerAccept,

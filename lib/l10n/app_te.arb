@@ -2339,5 +2339,12 @@
   "loginSignIn": "సైన్ ఇన్",
   "loginForgotPassword": "పాస్‌వర్డ్ మర్చిపోయారా?",
   "loginEnterEmailFirst": "ముందు మీ ఇమెయిల్ చిరునామా ఇవ్వండి, తర్వాత పాస్‌వర్డ్ మర్చిపోయారా? నొక్కండి.",
-  "loginServerUnreachable": "సర్వర్‌ను చేరుకోలేకపోయాము. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి."
+  "loginServerUnreachable": "సర్వర్‌ను చేరుకోలేకపోయాము. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.",
+  "otpHeadline": "కోడ్ ఇవ్వండి",
+  "otpSentTo": "మేము {phone} కు 6 అంకెల కోడ్ పంపాము.",
+  "otpEnterCode": "మేము పంపిన కోడ్ ఇవ్వండి",
+  "otpSixDigits": "కోడ్ 6 అంకెలు",
+  "otpContinue": "కొనసాగించండి",
+  "otpResend": "కొత్త కోడ్ పంపండి",
+  "otpResendIn": "{seconds} సెకన్లలో కొత్త కోడ్"
 }

@@ -2339,5 +2339,12 @@
   "loginSignIn": "साइन इन",
   "loginForgotPassword": "पासवर्ड भूल गए?",
   "loginEnterEmailFirst": "पहले अपना ईमेल पता दर्ज करें, फिर पासवर्ड भूल गए? दबाएँ।",
-  "loginServerUnreachable": "सर्वर तक नहीं पहुँच सके। कनेक्शन जाँचें और फिर कोशिश करें।"
+  "loginServerUnreachable": "सर्वर तक नहीं पहुँच सके। कनेक्शन जाँचें और फिर कोशिश करें।",
+  "otpHeadline": "कोड दर्ज करें",
+  "otpSentTo": "हमने {phone} पर 6 अंकों का कोड भेजा है।",
+  "otpEnterCode": "हमारा भेजा हुआ कोड दर्ज करें",
+  "otpSixDigits": "कोड 6 अंकों का है",
+  "otpContinue": "जारी रखें",
+  "otpResend": "नया कोड भेजें",
+  "otpResendIn": "{seconds} सेकंड में नया कोड"
 }

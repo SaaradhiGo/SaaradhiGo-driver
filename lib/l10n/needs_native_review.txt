@@ -1466,3 +1466,33 @@ loginServerUnreachable
   en: Could not reach the server. Check your connection and retry.
   te: సర్వర్‌ను చేరుకోలేకపోయాము. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.
   hi: सर्वर तक नहीं पहुँच सके। कनेक्शन जाँचें और फिर कोशिश करें।
+
+# Enter-the-code screen (adaptive layout PR): te/hi drafts.
+otpHeadline
+  en: Enter the code
+  te: కోడ్ ఇవ్వండి
+  hi: कोड दर्ज करें
+otpSentTo
+  en: We sent a 6-digit code to {phone}.
+  te: మేము {phone} కు 6 అంకెల కోడ్ పంపాము.
+  hi: हमने {phone} पर 6 अंकों का कोड भेजा है।
+otpEnterCode
+  en: Enter the code we sent
+  te: మేము పంపిన కోడ్ ఇవ్వండి
+  hi: हमारा भेजा हुआ कोड दर्ज करें
+otpSixDigits
+  en: The code is 6 digits
+  te: కోడ్ 6 అంకెలు
+  hi: कोड 6 अंकों का है
+otpContinue
+  en: Continue
+  te: కొనసాగించండి
+  hi: जारी रखें
+otpResend
+  en: Send a new code
+  te: కొత్త కోడ్ పంపండి
+  hi: नया कोड भेजें
+otpResendIn
+  en: New code in {seconds}s
+  te: {seconds} సెకన్లలో కొత్త కోడ్
+  hi: {seconds} सेकंड में नया कोड

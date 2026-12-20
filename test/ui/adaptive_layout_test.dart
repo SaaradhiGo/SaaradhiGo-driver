@@ -138,6 +138,33 @@ void main() {
     );
   });
 
+  testWidgets('a resize inside one class does not rebuild the tree', (t) async {
+    _surface(t, const Size(393, 852));
+    var builds = 0;
+    await t.pumpWidget(
+      MaterialApp(
+        builder: (context, child) => SgLayoutScope(child: child!),
+        home: Builder(
+          builder: (_) {
+            builds++;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    await t.pump();
+    final before = builds;
+    t.view.physicalSize = const Size(400, 860) * 3.0; // same class, still tall
+    await t.pump();
+    t.view.physicalSize = const Size(405, 800) * 3.0;
+    await t.pump();
+    expect(builds, before);
+    t.view.physicalSize = const Size(405, 600) * 3.0; // now short
+    await t.pump();
+    await t.pump(); // the post-frame rebuild
+    expect(builds, greaterThan(before));
+  });
+
   group('SMS consent line', () {
     final consent = find.byKey(const Key('login_sms_consent'));
 
