@@ -1,3 +1,4 @@
+import '../../../../ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -45,7 +46,7 @@ class EarningTripTile extends StatelessWidget {
       extras.add(
         _line(
           key: const Key('earning_fare'),
-          label: 'Fare',
+          label: sgStrings().earnFare,
           value: m(earning.amountCollected),
           color: AppColors.onSurfaceVariant,
         ),
@@ -55,7 +56,7 @@ class EarningTripTile extends StatelessWidget {
       extras.add(
         _line(
           key: const Key('earning_platform_fee'),
-          label: 'Platform fee',
+          label: sgStrings().earnPlatformFee,
           value: sgMinus(m(earning.platformFee)),
           color: AppColors.onSurfaceVariant,
         ),
@@ -66,7 +67,7 @@ class EarningTripTile extends StatelessWidget {
       extras.add(
         _line(
           key: const Key('earning_collect'),
-          label: 'Collect',
+          label: sgStrings().earnCollect,
           value: m(earning.cashToCollect),
           color: AppColors.onBackground,
           bold: true,
@@ -122,7 +123,7 @@ class EarningTripTile extends StatelessWidget {
         extras.add(
           _line(
             key: const Key('earning_tax_collected'),
-            label: 'Sales tax collected (remitted by SaaradhiGo)',
+            label: sgStrings().earnSalesTaxRemitted,
             value: m(earning.taxCollected),
             color: AppColors.onSurfaceVariant,
           ),
@@ -132,7 +133,7 @@ class EarningTripTile extends StatelessWidget {
         extras.add(
           _line(
             key: const Key('earning_fee_collected'),
-            label: 'Regulatory fee collected (remitted by SaaradhiGo)',
+            label: sgStrings().earnRegFeeRemitted,
             value: m(earning.regulatoryFeeCollected),
             color: AppColors.onSurfaceVariant,
           ),
@@ -215,7 +216,7 @@ class EarningTripTile extends StatelessWidget {
                     '/earnings/toll-claim?trip=${earning.tripId}'
                     '${earning.tripRef == null ? '' : '&ref=${Uri.encodeComponent(earning.tripRef!)}'}',
                   ),
-                  child: const Text('Paid a toll not in the fare? Claim it'),
+                  child: Text(sgStrings().earnClaimToll),
                 ),
               ),
           ],

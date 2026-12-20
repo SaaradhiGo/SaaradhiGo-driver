@@ -95,14 +95,14 @@ class EarningsBreakdownCard extends StatelessWidget {
           if (tips != null)
             _buildRow(
               icon: Icons.volunteer_activism,
-              label: 'Tips',
+              label: sgStrings().earnTips,
               amount: tips!,
               color: AppColors.onBackground,
             ),
           if (bonuses != null)
             _buildRow(
               icon: Icons.card_giftcard,
-              label: 'Bonuses & Incentives',
+              label: sgStrings().earnBonuses,
               amount: bonuses!,
               color: AppColors.onBackground,
             ),
@@ -161,7 +161,7 @@ class EarningsBreakdownCard extends StatelessWidget {
               _buildRow(
                 key: const Key('breakdown_incentive_rewards'),
                 icon: Icons.emoji_events,
-                label: 'Incentive rewards',
+                label: sgStrings().earnIncentiveRewards,
                 amount: '${marketSymbol()}$incentiveRewards',
                 color: AppColors.onBackground,
               ),
@@ -169,7 +169,7 @@ class EarningsBreakdownCard extends StatelessWidget {
               _buildRow(
                 key: const Key('breakdown_referral_rewards'),
                 icon: Icons.group_add,
-                label: 'Referral rewards',
+                label: sgStrings().earnReferralRewards,
                 amount: '${marketSymbol()}$referralRewards',
                 color: AppColors.onBackground,
               ),
@@ -218,10 +218,10 @@ class EarningsBreakdownCard extends StatelessWidget {
               _buildRow(
                 key: const Key('breakdown_reward_recovery_remaining'),
                 icon: Icons.hourglass_bottom_rounded,
-                label: 'Still to be recovered',
+                label: sgStrings().earnToRecover,
                 amount: '${marketSymbol()}$rewardRecoveryRemaining',
                 color: AppColors.onSurfaceVariant,
-                note: 'Taken from future payouts',
+                note: sgStrings().earnToRecoverNote,
               ),
           ],
           // US pass-through: collected from riders and remitted by SaaradhiGo.
@@ -246,7 +246,7 @@ class EarningsBreakdownCard extends StatelessWidget {
               _buildRow(
                 key: const Key('breakdown_fees_collected'),
                 icon: Icons.receipt_long,
-                label: 'Regulatory fees collected (remitted by SaaradhiGo)',
+                label: sgStrings().earnRegFeesRemitted,
                 amount: '${marketSymbol()}$regulatoryFees',
                 color: AppColors.onSurfaceVariant,
               ),

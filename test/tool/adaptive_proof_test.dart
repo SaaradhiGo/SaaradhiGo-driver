@@ -25,6 +25,8 @@ import 'package:saaradhigo_driver/ui/driver_documents_view.dart';
 import 'package:saaradhigo_driver/ui/driver_earnings_view.dart';
 import 'package:saaradhigo_driver/ui/driver_f_logic.dart';
 import 'package:saaradhigo_driver/ui/incoming_offer_card.dart';
+import 'package:saaradhigo_driver/features/earnings/presentation/widgets/earnings_breakdown_card.dart';
+import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:saaradhigo_driver/ui/sg_layout.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 import 'package:saaradhigo_driver/ui/sg_tokens.dart';
@@ -57,7 +59,11 @@ Widget _host(Widget screen, String lang) => ProviderScope(
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       builder: (context, child) => SgLayoutScope(child: child!),
-      home: Scaffold(backgroundColor: SgColors.bg000, body: screen),
+      // The sign-in screen has its own Scaffold: an outer one would swallow
+      // the keyboard inset.
+      home: screen is LoginMobileScreen
+          ? screen
+          : Scaffold(backgroundColor: SgColors.bg000, body: screen),
     ),
   ),
 );
@@ -140,7 +146,10 @@ void main() {
     'signin-mobile': (const SizedBox(), signIn: true, email: false, kb: 0),
     'signin-email': (const SizedBox(), signIn: true, email: true, kb: 0),
     'home-online': (
-      homeFrame(online: true),
+      Builder(
+        builder: (c) =>
+            homeFrame(online: true, statusLabel: sgL10n(c).statusOnline),
+      ),
       signIn: false,
       email: false,
       kb: 0,
@@ -167,8 +176,10 @@ void main() {
             vertical: 16,
           ),
           children: [
-            const EarningsNoirPanel(
-              periodLabel: 'Today',
+            EarningsPeriodTabs(selected: 0, onSelect: (_) {}),
+            const SizedBox(height: 16),
+            EarningsNoirPanel(
+              periodLabel: sgL10n(context).earnPeriodToday,
               trips: 3,
               amount: '₹364',
               isNet: true,
@@ -179,6 +190,14 @@ void main() {
             EarningsWeekChart(
               days: parseDailyEarnings(sampleDailyBody)!,
               money: (v) => '₹${v.round()}',
+            ),
+            const SizedBox(height: 16),
+            const EarningsBreakdownCard(
+              grossFares: '428.00',
+              commission: '64.00',
+              commissionRate: '15%',
+              netEarnings: '364.00',
+              tips: '₹20',
             ),
             const SizedBox(height: 16),
             WithdrawPanel(
@@ -232,20 +251,25 @@ void main() {
   }
 
   for (final lang in ['en', 'te']) {
-    testWidgets('393x852 signin keyboard open $lang', (t) async {
-      addTearDown(t.view.reset);
-      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-      await _shoot(
-        t,
-        device: '393x852',
-        size: const Size(393, 852),
-        scale: 1.0,
-        name: 'signin-keyboard',
-        lang: lang,
-        screen: const SizedBox(),
-        signIn: true,
-        keyboard: 310,
+    for (final kbSize in const [Size(393, 852), Size(360, 640)]) {
+      testWidgets(
+        '${kbSize.width.toInt()}x${kbSize.height.toInt()} signin keyboard open $lang',
+        (t) async {
+          addTearDown(t.view.reset);
+          addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+          await _shoot(
+            t,
+            device: '${kbSize.width.toInt()}x${kbSize.height.toInt()}',
+            size: kbSize,
+            scale: 1.0,
+            name: 'signin-keyboard',
+            lang: lang,
+            screen: const SizedBox(),
+            signIn: true,
+            keyboard: 310,
+          );
+        },
       );
-    });
+    }
   }
 }

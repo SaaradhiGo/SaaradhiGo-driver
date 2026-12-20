@@ -994,7 +994,10 @@ class OpenInMapsBanner extends StatelessWidget {
           borderRadius: BorderRadius.circular(SgRadius.lg),
           child: Container(
             constraints: BoxConstraints(minHeight: SgLayout.current.primaryAction),
-            padding: const EdgeInsets.symmetric(horizontal: SgSpace.s4),
+            padding: const EdgeInsets.symmetric(
+              horizontal: SgSpace.s4,
+              vertical: SgSpace.s2,
+            ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(SgRadius.lg),
               border: Border.all(color: p.lineStrong),
@@ -1019,8 +1022,6 @@ class OpenInMapsBanner extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l.tripOpenInMaps,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: SgText.sectionTitle.copyWith(color: p.ink),
                   ),
                 ),

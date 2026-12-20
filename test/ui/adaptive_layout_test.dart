@@ -17,6 +17,7 @@ import 'package:saaradhigo_driver/core/maps/sg_map.dart';
 import 'package:saaradhigo_driver/ui/driver_documents_view.dart';
 import 'package:saaradhigo_driver/ui/driver_f_logic.dart';
 import 'package:saaradhigo_driver/ui/incoming_offer_card.dart';
+import 'package:saaradhigo_driver/shared/widgets/buttons.dart';
 import 'package:saaradhigo_driver/ui/sg_layout.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 import 'package:saaradhigo_driver/ui/sg_tokens.dart';
@@ -235,6 +236,30 @@ void main() {
       });
     },
   );
+
+  for (final size in const [Size(360, 640), Size(393, 852)]) {
+    testWidgets(
+      'keyboard open at ${size.width.toInt()}x${size.height.toInt()}: the '
+      'phone field (counter included) and Send code are both visible',
+      (t) async {
+        SgColors.use(SgPalette.light);
+        _surface(t, size);
+        t.view.viewInsets = const FakeViewPadding(bottom: 300 * 3.0);
+        await t.pumpWidget(_app(const LoginMobileScreen()));
+        await t.pump(const Duration(milliseconds: 400));
+        await t.pump(const Duration(milliseconds: 400));
+        final visibleBottom = size.height - 300;
+        final field = t.getRect(find.byType(TextFormField));
+        final counter = t.getRect(find.text('0/10'));
+        final button = t.getRect(find.byType(PrimaryButton));
+        expect(field.top, greaterThanOrEqualTo(0));
+        expect(counter.bottom, lessThanOrEqualTo(visibleBottom));
+        expect(button.bottom, lessThanOrEqualTo(visibleBottom));
+        expect(button.top, greaterThan(counter.bottom - 1));
+        expect(t.takeException(), isNull);
+      },
+    );
+  }
 
   group('SMS consent line', () {
     final consent = find.byKey(const Key('login_sms_consent'));

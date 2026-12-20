@@ -1496,3 +1496,153 @@ otpResendIn
   en: New code in {seconds}s
   te: {seconds} సెకన్లలో కొత్త కోడ్
   hi: {seconds} सेकंड में नया कोड
+
+# Hardcoded English moved to l10n (adaptive layout PR): te/hi drafts.
+availOffline
+  en: No internet connection. Reconnect to go online.
+  te: ఇంటర్నెట్ లేదు. ఆన్‌లైన్‌కు వెళ్లడానికి మళ్లీ కనెక్ట్ అవ్వండి.
+  hi: इंटरनेट नहीं है। ऑनलाइन जाने के लिए फिर से कनेक्ट करें।
+availLoadingProfile
+  en: Loading your profile. Please wait…
+  te: మీ ప్రొఫైల్ లోడ్ అవుతోంది. దయచేసి వేచి ఉండండి…
+  hi: आपकी प्रोफ़ाइल लोड हो रही है। कृपया प्रतीक्षा करें…
+availProfileFailed
+  en: Could not load your profile: {message}
+  te: మీ ప్రొఫైల్‌ను లోడ్ చేయలేకపోయాము: {message}
+  hi: आपकी प्रोफ़ाइल लोड नहीं हो सकी: {message}
+availAddVehicle
+  en: Add an active vehicle before going online.
+  te: ఆన్‌లైన్‌కు వెళ్లే ముందు ఒక యాక్టివ్ వాహనాన్ని జోడించండి.
+  hi: ऑनलाइन जाने से पहले एक सक्रिय वाहन जोड़ें।
+availLocationServices
+  en: Turn on device location services to go online.
+  te: ఆన్‌లైన్‌కు వెళ్లడానికి పరికర లొకేషన్ సేవలను ఆన్ చేయండి.
+  hi: ऑनलाइन जाने के लिए डिवाइस की लोकेशन सेवाएँ चालू करें।
+availLocationPermission
+  en: Location permission is required to receive ride requests.
+  te: రైడ్ అభ్యర్థనలు పొందడానికి లొకేషన్ అనుమతి అవసరం.
+  hi: राइड अनुरोध पाने के लिए लोकेशन की अनुमति ज़रूरी है।
+availGettingLocation
+  en: Getting your location. Please wait…
+  te: మీ లొకేషన్ తెలుసుకుంటున్నాము. దయచేసి వేచి ఉండండి…
+  hi: आपकी लोकेशन मिल रही है। कृपया प्रतीक्षा करें…
+availNotifSubtitle
+  en: Active & ready for ride dispatches
+  te: యాక్టివ్‌గా ఉన్నారు, రైడ్‌లకు సిద్ధం
+  hi: सक्रिय और राइड के लिए तैयार
+availNotifReconnecting
+  en: Reconnecting to dispatch...
+  te: డిస్పాచ్‌కు మళ్లీ కనెక్ట్ అవుతోంది...
+  hi: डिस्पैच से फिर जुड़ रहा है...
+earnBonuses
+  en: Bonuses & Incentives
+  te: బోనస్‌లు మరియు ఇన్సెంటివ్‌లు
+  hi: बोनस और इंसेंटिव
+earnIncentiveRewards
+  en: Incentive rewards
+  te: ఇన్సెంటివ్ రివార్డ్‌లు
+  hi: इंसेंटिव रिवॉर्ड
+earnReferralRewards
+  en: Referral rewards
+  te: రిఫరల్ రివార్డ్‌లు
+  hi: रेफ़रल रिवॉर्ड
+earnToRecover
+  en: Still to be recovered
+  te: ఇంకా వసూలు చేయాల్సినది
+  hi: अभी वसूलना बाकी
+earnToRecoverNote
+  en: Taken from future payouts
+  te: భవిష్యత్ చెల్లింపుల నుండి తీసుకుంటారు
+  hi: आगे के भुगतानों से लिया जाएगा
+earnRegFeesRemitted
+  en: Regulatory fees collected (remitted by SaaradhiGo)
+  te: వసూలు చేసిన నియంత్రణ రుసుములు (SaaradhiGo జమ చేస్తుంది)
+  hi: एकत्र नियामक शुल्क (SaaradhiGo जमा करेगा)
+earnRegFeeRemitted
+  en: Regulatory fee collected (remitted by SaaradhiGo)
+  te: వసూలు చేసిన నియంత్రణ రుసుము (SaaradhiGo జమ చేస్తుంది)
+  hi: एकत्र नियामक शुल्क (SaaradhiGo जमा करेगा)
+earnSalesTaxRemitted
+  en: Sales tax collected (remitted by SaaradhiGo)
+  te: వసూలు చేసిన సేల్స్ ట్యాక్స్ (SaaradhiGo జమ చేస్తుంది)
+  hi: एकत्र बिक्री कर (SaaradhiGo जमा करेगा)
+earnFare
+  en: Fare
+  te: ఛార్జీ
+  hi: किराया
+earnPlatformFee
+  en: Platform fee
+  te: ప్లాట్‌ఫాం రుసుము
+  hi: प्लेटफ़ॉर्म शुल्क
+earnCollect
+  en: Collect
+  te: వసూలు చేయండి
+  hi: वसूलें
+earnClaimToll
+  en: Paid a toll not in the fare? Claim it
+  te: ఛార్జీలో లేని టోల్ చెల్లించారా? క్లెయిమ్ చేయండి
+  hi: ऐसा टोल दिया जो किराए में नहीं था? क्लेम करें
+marketUpdate
+  en: Update
+  te: అప్‌డేట్
+  hi: अपडेट
+mapYou
+  en: You
+  te: మీరు
+  hi: आप
+sosMistake
+  en: Tap if this was a mistake
+  te: పొరపాటు అయితే నొక్కండి
+  hi: गलती से हुआ हो तो दबाएँ
+docNameLicenseFront
+  en: Driving licence (front)
+  te: డ్రైవింగ్ లైసెన్స్ (ముందు)
+  hi: ड्राइविंग लाइसेंस (आगे)
+docNameLicenseBack
+  en: Driving licence (back)
+  te: డ్రైవింగ్ లైసెన్స్ (వెనుక)
+  hi: ड्राइविंग लाइसेंस (पीछे)
+docNameRc
+  en: Registration (RC)
+  te: రిజిస్ట్రేషన్ (RC)
+  hi: पंजीकरण (RC)
+docNameInsurance
+  en: Insurance
+  te: బీమా
+  hi: बीमा
+docNamePermit
+  en: Permit
+  te: పర్మిట్
+  hi: परमिट
+docNameFitness
+  en: Fitness certificate
+  te: ఫిట్‌నెస్ సర్టిఫికెట్
+  hi: फ़िटनेस प्रमाणपत्र
+docNamePollution
+  en: Pollution certificate
+  te: కాలుష్య సర్టిఫికెట్
+  hi: प्रदूषण प्रमाणपत्र
+docNameAadhaar
+  en: Aadhaar
+  te: ఆధార్
+  hi: आधार
+docNamePan
+  en: PAN card
+  te: పాన్ కార్డ్
+  hi: पैन कार्ड
+docNameProfilePhoto
+  en: Profile photo
+  te: ప్రొఫైల్ ఫోటో
+  hi: प्रोफ़ाइल फ़ोटो
+docNamePolice
+  en: Police verification
+  te: పోలీస్ వెరిఫికేషన్
+  hi: पुलिस सत्यापन
+docNameVehiclePhotos
+  en: Vehicle photos
+  te: వాహనం ఫోటోలు
+  hi: वाहन की फ़ोटो
+docNameBackgroundCheck
+  en: Background check
+  te: బ్యాక్‌గ్రౌండ్ చెక్
+  hi: बैकग्राउंड जाँच

@@ -1,3 +1,4 @@
+import '../../../../ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -72,7 +73,7 @@ class SosFeedbackListener extends ConsumerWidget {
             duration: Duration(seconds: canUndo ? 30 : 4),
             action: canUndo
                 ? SnackBarAction(
-                    label: 'Tap if this was a mistake',
+                    label: sgStrings().sosMistake,
                     textColor: AppColors.onBackground,
                     onPressed: () =>
                         ref.read(sosNotifierProvider.notifier).reportMistake(),

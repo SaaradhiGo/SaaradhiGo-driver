@@ -38,6 +38,34 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
   final _emailFormKey = GlobalKey<FormState>();
 
   late final TabController _tabController;
+  final _phoneSendKey = GlobalKey();
+  final _emailSendKey = GlobalKey();
+
+  /// True once the open keyboard has been dealt with, so the form is brought
+  /// into view once per keyboard, not on every frame (the user can still scroll).
+  bool _keyboardHandled = false;
+
+  /// With the keyboard open, scroll the active form so its button (and so the
+  /// field above it, counter included) sits just above the keyboard.
+  void _keepButtonVisible() {
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    if (!keyboardOpen) {
+      _keyboardHandled = false;
+      return;
+    }
+    if (_keyboardHandled) return;
+    _keyboardHandled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = (_tabController.index == 0 ? _phoneSendKey : _emailSendKey)
+          .currentContext;
+      if (!mounted || target == null) return;
+      Scrollable.ensureVisible(
+        target,
+        alignment: 1.0,
+        duration: const Duration(milliseconds: 150),
+      );
+    });
+  }
   bool _obscurePassword = true;
 
   @override
@@ -149,6 +177,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
 
     final layout = SgLayout.current;
     final l = sgL10n(context);
+    _keepButtonVisible();
     // With the keyboard open the mark shrinks so the fields keep the room.
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     final hero = keyboardOpen ? layout.hero * 0.5 : layout.hero;
@@ -274,10 +303,13 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               },
             ),
             SizedBox(height: layout.section),
-            PrimaryButton(
-              text: l.loginSendCode,
-              isLoading: isLoading,
-              onPressed: isLoading ? () {} : _submitPhone,
+            KeyedSubtree(
+              key: _phoneSendKey,
+              child: PrimaryButton(
+                text: l.loginSendCode,
+                isLoading: isLoading,
+                onPressed: isLoading ? () {} : _submitPhone,
+              ),
             ),
             const SizedBox(height: SgSpace.s2),
             // The SMS consent line is a US (+1) requirement; India does not show it.
@@ -370,10 +402,13 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen>
               },
             ),
             SizedBox(height: layout.section),
-            PrimaryButton(
-              text: l.loginSignIn,
-              isLoading: isLoading,
-              onPressed: isLoading ? () {} : _submitEmail,
+            KeyedSubtree(
+              key: _emailSendKey,
+              child: PrimaryButton(
+                text: l.loginSignIn,
+                isLoading: isLoading,
+                onPressed: isLoading ? () {} : _submitEmail,
+              ),
             ),
             const SizedBox(height: SgSpace.s2),
             TextButton(

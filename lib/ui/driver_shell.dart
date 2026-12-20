@@ -73,7 +73,7 @@ class DriverTopBar extends StatelessWidget {
               Semantics(
                 label: 'SaaradhiGo',
                 image: true,
-                child: SgBrandMark(size: SgLayout.current.badge),
+                child: SgBrandMark(size: SgLayout.current.badge, caption: false),
               ),
               const SizedBox(width: 10),
               Container(
