@@ -6,10 +6,12 @@
 // Output: <dir>/<device>/<screen>-<lang>.png (no real accounts or numbers:
 // every value here is fixture data).
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -108,7 +110,26 @@ void main() {
     test('adaptive proof (set ADAPTIVE_PROOF_DIR to run)', () {}, skip: true);
     return;
   }
-  setUpAll(loadSgFonts);
+  setUpAll(() async {
+    await loadSgFonts();
+    // flutter test draws icons as boxes unless the icon font is loaded.
+    final icons = File(
+      '${Platform.environment['FLUTTER_ROOT'] ?? 'C:/src/flutter'}'
+      '/bin/cache/artifacts/material_fonts/materialicons-regular.otf',
+    );
+    if (icons.existsSync()) {
+      final l = FontLoader('MaterialIcons')
+        ..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
+      await l.load();
+    }
+    // Flags: Segoe UI Emoji when the machine has it (Windows).
+    final emoji = File('C:/Windows/Fonts/seguiemj.ttf');
+    if (emoji.existsSync()) {
+      final l = FontLoader('Inter')
+        ..addFont(Future.value(ByteData.sublistView(emoji.readAsBytesSync())));
+      await l.load();
+    }
+  });
   setUp(() {
     FlutterSecureStorage.setMockInitialValues({});
     SharedPreferences.setMockInitialValues({});

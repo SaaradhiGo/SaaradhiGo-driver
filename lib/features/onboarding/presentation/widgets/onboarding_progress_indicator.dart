@@ -30,13 +30,13 @@ class OnboardingProgressIndicator extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 32,
-          height: 32,
+          constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+          padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             color: isActive
                 ? AppColors.primary
                 : AppColors.surfaceContainerHigh,
-            shape: BoxShape.circle,
+            borderRadius: BorderRadius.circular(9999),
             border: isActive
                 ? null
                 : Border.all(color: AppColors.outlineVariant),
@@ -49,11 +49,16 @@ class OnboardingProgressIndicator extends StatelessWidget {
                   ]
                 : null,
           ),
-          alignment: Alignment.center,
-          child: Text(
-            stepNumber.toString(),
-            style: AppTypography.labelCaps.copyWith(
-              color: isActive ? AppColors.darkText : AppColors.onSurfaceVariant,
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Text(
+              stepNumber.toString(),
+              style: AppTypography.labelCaps.copyWith(
+                color: isActive
+                    ? AppColors.darkText
+                    : AppColors.onSurfaceVariant,
+              ),
             ),
           ),
         ),

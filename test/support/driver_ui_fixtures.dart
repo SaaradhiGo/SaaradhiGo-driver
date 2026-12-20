@@ -122,12 +122,17 @@ final _tripMap = SgMap(
 );
 
 /// Stand-in for the SOS hold button, which needs the app's providers.
-Widget sosStandIn() => SizedBox(
-      width: 48,
-      height: 48,
-      child: DecoratedBox(
-        decoration: BoxDecoration(color: SgColors.danger, shape: BoxShape.circle),
-        child: Center(child: Text('SOS')),
+Widget sosStandIn() => Container(
+      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: SgColors.danger,
+        borderRadius: BorderRadius.circular(SgRadius.pill),
+      ),
+      child: Center(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: Text('SOS', style: SgText.label.copyWith(color: SgColors.onDanger)),
       ),
     );
 

@@ -129,15 +129,14 @@ class SetupStepMarker extends StatelessWidget {
     };
     return Container(
       key: Key('setup_marker_${step.key}_${step.status}'),
-      width: 32,
-      height: 32,
-      alignment: Alignment.center,
+      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: bg,
-        shape: BoxShape.circle,
+        borderRadius: BorderRadius.circular(SgRadius.pill),
         border: Border.all(color: ink.withValues(alpha: 0.4)),
       ),
-      child: child,
+      child: Center(widthFactor: 1, heightFactor: 1, child: child),
     );
   }
 }
