@@ -11,11 +11,15 @@ class PrimaryButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool isLoading;
 
+  /// Minimum height; the layout's primary-action height when null.
+  final double? height;
+
   const PrimaryButton({
     super.key,
     required this.text,
     required this.onPressed,
     this.isLoading = false,
+    this.height,
   });
 
   @override
@@ -32,7 +36,7 @@ class PrimaryButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         ),
-        minimumSize: Size.fromHeight(SgLayout.current.primaryAction),
+        minimumSize: Size.fromHeight(height ?? SgLayout.current.primaryAction),
         textStyle: AppTypography.bodyMd.copyWith(
           fontSize: SgText.sizeBody,
           fontWeight: FontWeight.w600,

@@ -1,8 +1,12 @@
 import '../../about/about_screen.dart'
     show PolicyLink, kDriverPolicyLinks, openPolicy;
 
+import 'dart:ui' show FontFeature;
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart'
+    show FilteringTextInputFormatter, LengthLimitingTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../ui/sg_text.dart';
@@ -235,102 +239,108 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
     final layout = SgLayout.current;
     final l = sgL10n(context);
     _keepButtonVisible();
-    // With the keyboard up there is room for the field and the button only:
-    // drop the mark so nothing is left half-cut at the top.
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     final market = ref.watch(marketConfigProvider);
-    final gutter = SgLayout.sideInset(context, layout.gutter);
+    // Same values as the rider's sign-in (24 sides, 16 top, 32 under the top
+    // row); only the dark tile and the DRIVER pill differ.
+    final side = SgLayout.sideInset(context, SgSpace.s5);
     return Scaffold(
       body: SafeArea(
         child: SgContentColumn(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // The top row stays with the keyboard open: logo, DRIVER, globe.
-              Padding(
-                padding: EdgeInsets.only(
-                  left: gutter,
-                  right: gutter > 8 ? gutter - 8 : 0,
-                  top: 4,
-                ),
-                child: Row(
-                  children: [
-                    const Flexible(child: SgBrandLockup(badgeSize: 36)),
-                    const SizedBox(width: 8),
-                    Container(
-                      key: const Key('login_driver_pill'),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: SgNoir.amber,
-                        borderRadius: BorderRadius.circular(SgRadius.pill),
-                      ),
-                      child: Text(
-                        l.shellDriverBadge,
-                        style: SgText.small.copyWith(
-                          color: SgNoir.onAmber,
-                          fontWeight: FontWeight.w600,
-                          height: 1.2,
-                        ),
-                      ),
-                    ),
-                    const Spacer(),
-                    IconButton(
-                      key: const Key('login_language_button'),
-                      tooltip: l.languageTitle,
-                      constraints: BoxConstraints(
-                        minWidth: layout.touch,
-                        minHeight: layout.touch,
-                      ),
-                      onPressed: _openLanguageSheet,
-                      icon: const Icon(Icons.language, size: 22),
-                    ),
-                  ],
-                ),
-              ),
               Expanded(
-                child: CustomScrollView(
-                  slivers: [
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          gutter,
-                          keyboardOpen ? 4 : layout.section,
-                          gutter,
-                          0,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              _emailMode
-                                  ? l.loginEmailHeadline
-                                  : l.loginEnterMobileHeading,
-                              key: const Key('login_heading'),
-                              textAlign: TextAlign.start,
-                              style: Theme.of(context).textTheme.headlineSmall,
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(
+                    side,
+                    SgSpace.s4,
+                    side,
+                    SgSpace.s4,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // The top row stays with the keyboard open.
+                      Row(
+                        children: [
+                          Expanded(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SgBrandLockup(badgeSize: _badgeSize(layout)),
+                                  const SizedBox(width: SgSpace.s2),
+                                  Container(
+                                    key: const Key('login_driver_pill'),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: SgNoir.amber,
+                                      borderRadius: BorderRadius.circular(
+                                        SgRadius.pill,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      l.shellDriverBadge,
+                                      style: SgText.small.copyWith(
+                                        color: SgNoir.onAmber,
+                                        fontWeight: FontWeight.w600,
+                                        height: 1.2,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                            SizedBox(
-                              height: keyboardOpen ? 12 : layout.section,
+                          ),
+                          IconButton(
+                            key: const Key('login_language_button'),
+                            tooltip: l.languageTitle,
+                            constraints: const BoxConstraints(
+                              minWidth: 44,
+                              minHeight: 44,
                             ),
-                            if (_emailMode)
-                              _emailForm(isLoading, keyboardOpen)
-                            else
-                              _mobileForm(isLoading, keyboardOpen, market),
-                            const Spacer(),
-                            SizedBox(height: layout.block),
-                            const _TermsLine(),
-                            SizedBox(height: layout.block),
-                          ],
-                        ),
+                            onPressed: _openLanguageSheet,
+                            icon: Icon(
+                              Icons.language,
+                              color: SgColors.inkMuted,
+                              size: 24,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: SgSpace.s6),
+                      Text(
+                        _emailMode
+                            ? l.loginEmailHeadline
+                            : l.loginEnterMobileHeading,
+                        key: const Key('login_heading'),
+                        style: SgText.title,
+                      ),
+                      const SizedBox(height: SgSpace.s3),
+                      if (_emailMode)
+                        _emailForm(isLoading, keyboardOpen)
+                      else
+                        _mobileForm(isLoading, keyboardOpen, market),
+                    ],
+                  ),
                 ),
               ),
+              if (!keyboardOpen)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    SgSpace.s5,
+                    SgSpace.s2,
+                    SgSpace.s5,
+                    SgSpace.s4,
+                  ),
+                  child: const _TermsLine(),
+                ),
             ],
           ),
         ),
@@ -338,84 +348,158 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
     );
   }
 
+  /// The rider's brand tile size: 40, 32 on a short window, 48 on a tablet.
+  double _badgeSize(SgLayout layout) =>
+      layout.short ? 32 : (layout.tablet ? 48 : 40);
+
+  /// The rider's primary button height: 56, 52 compact, 48 short, 60 tablet.
+  double _buttonHeight(SgLayout layout) => layout.tablet
+      ? 60
+      : layout.short
+      ? 48
+      : layout.compact
+      ? 52
+      : 56;
+
   Widget _mobileForm(bool isLoading, bool keyboardOpen, MarketConfig market) {
     final l = sgL10n(context);
     final layout = SgLayout.current;
     final country = SignInCountry.fromIso(market.countryCode);
+    final numberStyle = SgText.title.copyWith(
+      fontSize: SgText.sizeTitle,
+      height: 26 / 20,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
     return Form(
       key: _phoneFormKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextFormField(
-            key: const Key('login_phone_field'),
-            controller: _phoneController,
-            keyboardType: TextInputType.phone,
-            maxLength: 10,
-            decoration: InputDecoration(
-              hintText: l.loginMobileLabel,
-              counterText: '',
-              border: const OutlineInputBorder(),
-              prefixIcon: InkWell(
-                key: const Key('login_country_prefix'),
-                borderRadius: BorderRadius.circular(SgRadius.md),
-                onTap: _openCountrySheet,
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 12, right: 8),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(country.flag, style: SgText.body),
-                      const SizedBox(width: 6),
-                      Text(
-                        country.dialPrefix,
-                        style: SgText.body.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+          Container(
+            constraints: BoxConstraints(minHeight: layout.short ? 56 : 64),
+            decoration: BoxDecoration(
+              color: SgColors.bg200,
+              border: Border.all(color: SgColors.lineStrong),
+              borderRadius: BorderRadius.circular(SgRadius.md),
+            ),
+            child: Row(
+              children: [
+                InkWell(
+                  key: const Key('login_country_prefix'),
+                  onTap: _openCountrySheet,
+                  borderRadius: const BorderRadius.horizontal(
+                    left: Radius.circular(SgRadius.md),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      SgSpace.s3,
+                      SgSpace.s2,
+                      SgSpace.s2,
+                      SgSpace.s2,
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(country.flag, style: SgText.title),
+                          const SizedBox(width: SgSpace.s2),
+                          Text(country.dialPrefix, style: numberStyle),
+                          Icon(
+                            Icons.arrow_drop_down,
+                            color: SgColors.inkMuted,
+                            size: 24,
+                          ),
+                        ],
                       ),
-                      const Icon(Icons.arrow_drop_down, size: 22),
-                    ],
+                    ),
                   ),
                 ),
-              ),
+                Container(
+                  width: 1,
+                  height: layout.short ? 28 : 32,
+                  color: SgColors.line,
+                ),
+                Expanded(
+                  child: TextFormField(
+                    key: const Key('login_phone_field'),
+                    controller: _phoneController,
+                    keyboardType: TextInputType.phone,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(10),
+                    ],
+                    autofillHints: const [
+                      AutofillHints.telephoneNumberNational,
+                    ],
+                    style: numberStyle,
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      focusedErrorBorder: InputBorder.none,
+                      filled: false,
+                      hintText: l.loginMobileLabel,
+                      hintStyle: SgText.body.copyWith(
+                        color: SgColors.inkSubtle,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: SgSpace.s3,
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return l.loginPhoneRequired;
+                      }
+                      if (value.length != 10 ||
+                          !RegExp(r'^\d+$').hasMatch(value)) {
+                        return l.loginPhoneInvalid;
+                      }
+                      return null;
+                    },
+                  ),
+                ),
+              ],
             ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return l.loginPhoneRequired;
-              }
-              if (value.length != 10 || !RegExp(r'^\d+$').hasMatch(value)) {
-                return l.loginPhoneInvalid;
-              }
-              return null;
-            },
           ),
-          SizedBox(height: keyboardOpen ? 8 : layout.section),
+          const SizedBox(height: SgSpace.s3),
           KeyedSubtree(
             key: _sendKey,
             child: PrimaryButton(
               text: l.loginContinue,
+              height: _buttonHeight(layout),
               isLoading: isLoading,
               onPressed: isLoading ? () {} : _submitPhone,
             ),
           ),
+          const SizedBox(height: SgSpace.s3),
           // The SMS consent line is a US (+1) requirement; India does not show it.
           if (market.dialPrefix == '+1') ...[
-            const SizedBox(height: SgSpace.s2),
             Text(
               l.loginDataRates,
               key: const Key('login_sms_consent'),
               textAlign: TextAlign.center,
-              style: SgText.small.copyWith(height: 1.4),
+              style: SgText.small.copyWith(
+                fontSize: SgText.sizeSmall,
+                height: 1.4,
+              ),
             ),
+            const SizedBox(height: SgSpace.s1),
           ],
-          const SizedBox(height: SgSpace.s2),
-          Center(
+          const SizedBox(height: SgSpace.s1),
+          Align(
+            alignment: Alignment.centerLeft,
             child: TextButton(
               key: const Key('login_use_email'),
+              style: TextButton.styleFrom(
+                minimumSize: const Size(0, kSgTouch),
+                padding: EdgeInsets.zero,
+              ),
               onPressed: () => setState(() => _emailMode = true),
               child: Text(
                 l.loginUseEmail,
-                style: SgText.small.copyWith(
+                style: SgText.body.copyWith(
                   color: SgColors.goldText,
                   fontWeight: FontWeight.w600,
                 ),
@@ -501,13 +585,18 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
             onPressed: isLoading ? null : _forgotPassword,
             child: Text(l.loginForgotPassword),
           ),
-          Center(
+          Align(
+            alignment: Alignment.centerLeft,
             child: TextButton(
               key: const Key('login_use_mobile'),
+              style: TextButton.styleFrom(
+                minimumSize: const Size(0, kSgTouch),
+                padding: EdgeInsets.zero,
+              ),
               onPressed: () => setState(() => _emailMode = false),
               child: Text(
                 l.loginUseMobile,
-                style: SgText.small.copyWith(
+                style: SgText.body.copyWith(
                   color: SgColors.goldText,
                   fontWeight: FontWeight.w600,
                 ),
