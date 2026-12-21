@@ -65,10 +65,12 @@ MarketConfigStore _store(
   _Adapter? adapter,
 }) {
   final a = adapter ?? _Adapter(handler);
-  final dio = Dio(BaseOptions(
-    baseUrl: 'https://qa.example/api/v1',
-    validateStatus: (_) => true,
-  ))..httpClientAdapter = a;
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: 'https://qa.example/api/v1',
+      validateStatus: (_) => true,
+    ),
+  )..httpClientAdapter = a;
   dio.interceptors.add(AppHeadersInterceptor());
   return MarketConfigStore(dio: dio, timeout: timeout);
 }
@@ -77,6 +79,9 @@ MarketConfig _cfg(Map<String, dynamic> body) =>
     MarketConfig.fromData((body['data'] as Map).cast<String, dynamic>());
 
 class _NoAuthRepo implements AuthRepository {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
   @override
   Future<void> requestOtp(String phoneNumber) async {}
   @override
@@ -135,16 +140,18 @@ void main() {
       expect(c.notices, isEmpty);
     });
 
-    test('the QA document (India, no notices) parses to the same money and phone',
-        () {
-      final c = _cfg(indiaBody());
-      expect(c.dialPrefix, '+91');
-      expect(c.currencySymbol, '₹');
-      expect(c.distanceUnit, 'km');
-      expect(c.emergency.number, '112');
-      expect(c.notices, isEmpty);
-      expect(c.liveCityNames, ['Hyderabad']);
-    });
+    test(
+      'the QA document (India, no notices) parses to the same money and phone',
+      () {
+        final c = _cfg(indiaBody());
+        expect(c.dialPrefix, '+91');
+        expect(c.currencySymbol, '₹');
+        expect(c.distanceUnit, 'km');
+        expect(c.emergency.number, '112');
+        expect(c.notices, isEmpty);
+        expect(c.liveCityNames, ['Hyderabad']);
+      },
+    );
 
     test('symbol helpers: withSymbol / stripSymbol', () {
       const c = MarketConfig.builtIn;
@@ -166,43 +173,47 @@ void main() {
       expect(s.current.dialPrefix, '+91');
     });
 
-    test('a good response is adopted and cached; a later failure uses the cache',
-        () async {
-      final good = _store((_) async => _body(usBody()));
-      await good.refresh(country: 'US');
-      expect(good.source, 'fresh');
-      expect(good.current.dialPrefix, '+1');
+    test(
+      'a good response is adopted and cached; a later failure uses the cache',
+      () async {
+        final good = _store((_) async => _body(usBody()));
+        await good.refresh(country: 'US');
+        expect(good.source, 'fresh');
+        expect(good.current.dialPrefix, '+1');
 
-      final next = _store((_) async => throw Exception('offline'));
-      await next.restoreCached();
-      expect(next.source, 'cached');
-      expect(next.current.currencySymbol, r'$');
-      await next.refresh();
-      expect(next.source, 'cached', reason: 'a failed fetch keeps the cache');
-    });
+        final next = _store((_) async => throw Exception('offline'));
+        await next.restoreCached();
+        expect(next.source, 'cached');
+        expect(next.current.currencySymbol, r'$');
+        await next.refresh();
+        expect(next.source, 'cached', reason: 'a failed fetch keeps the cache');
+      },
+    );
 
-    test('an unknown country (404) keeps the cached/built-in config, no crash',
-        () async {
-      final notFound = {
-        'status': 'error',
-        'error': {
-          'code': 'UNKNOWN_COUNTRY',
-          'message': "Unknown country 'ZZ'.",
-          'details': {'field': 'country', 'issue': 'x'},
-        },
-      };
-      final s = _store((_) async => _body(notFound, 404));
-      await s.refresh(country: 'ZZ');
-      expect(s.source, 'built-in');
-      expect(s.current.countryCode, 'IN');
+    test(
+      'an unknown country (404) keeps the cached/built-in config, no crash',
+      () async {
+        final notFound = {
+          'status': 'error',
+          'error': {
+            'code': 'UNKNOWN_COUNTRY',
+            'message': "Unknown country 'ZZ'.",
+            'details': {'field': 'country', 'issue': 'x'},
+          },
+        };
+        final s = _store((_) async => _body(notFound, 404));
+        await s.refresh(country: 'ZZ');
+        expect(s.source, 'built-in');
+        expect(s.current.countryCode, 'IN');
 
-      final cached = _store((_) async => _body(usBody()));
-      await cached.refresh(country: 'US');
-      final again = _store((_) async => _body(notFound, 404));
-      await again.restoreCached();
-      await again.refresh(country: 'ZZ');
-      expect(again.current.countryCode, 'US');
-    });
+        final cached = _store((_) async => _body(usBody()));
+        await cached.refresh(country: 'US');
+        final again = _store((_) async => _body(notFound, 404));
+        await again.restoreCached();
+        await again.refresh(country: 'ZZ');
+        expect(again.current.countryCode, 'US');
+      },
+    );
 
     test('a timeout never blocks and keeps what it had', () async {
       final s = _store(
@@ -242,21 +253,23 @@ void main() {
   });
 
   group('headers on every request', () {
-    test('DioClient puts X-App-* on every API request, method by method',
-        () async {
-      final adapter = _Adapter((_) async => _body({'status': 'success'}));
-      final client = DioClient();
-      client.dio.httpClientAdapter = adapter;
-      await client.dio.get<dynamic>('/driver/earnings/');
-      await client.dio.post<dynamic>('/auth/otp/', data: {'phone': '+911'});
-      await client.dio.patch<dynamic>('/auth/update/', data: {});
-      expect(adapter.seen, hasLength(3));
-      for (final r in adapter.seen) {
-        expect(r.headers['X-App-Version'], '1.4.2');
-        expect(r.headers['X-App-Platform'], 'android');
-        expect(r.headers['X-App-Name'], 'driver');
-      }
-    });
+    test(
+      'DioClient puts X-App-* on every API request, method by method',
+      () async {
+        final adapter = _Adapter((_) async => _body({'status': 'success'}));
+        final client = DioClient();
+        client.dio.httpClientAdapter = adapter;
+        await client.dio.get<dynamic>('/driver/earnings/');
+        await client.dio.post<dynamic>('/auth/otp/', data: {'phone': '+911'});
+        await client.dio.patch<dynamic>('/auth/update/', data: {});
+        expect(adapter.seen, hasLength(3));
+        for (final r in adapter.seen) {
+          expect(r.headers['X-App-Version'], '1.4.2');
+          expect(r.headers['X-App-Platform'], 'android');
+          expect(r.headers['X-App-Name'], 'driver');
+        }
+      },
+    );
 
     test('the app-config fetch itself carries them too', () async {
       final adapter = _Adapter((_) async => _body(indiaBody()));
@@ -267,26 +280,30 @@ void main() {
   });
 
   group('426 APP_UPDATE_REQUIRED', () {
-    test('is published with the store link; the error still reaches the caller',
-        () async {
-      final adapter = _Adapter((_) async => _body(
-        jsonDecode(updateRequiredBody()) as Map<String, dynamic>,
-        426,
-      ));
-      final client = DioClient();
-      client.dio.httpClientAdapter = adapter;
-      Object? thrown;
-      try {
-        await client.dio.get<dynamic>('/driver/earnings/');
-      } catch (e) {
-        thrown = e;
-      }
-      expect(thrown, isA<DioException>());
-      expect((thrown as DioException).response?.statusCode, 426);
-      final info = UpdateRequiredState.instance.info!;
-      expect(info.storeUrl, contains('play.google.com'));
-      expect(info.message, 'Please update the app to continue.');
-    });
+    test(
+      'is published with the store link; the error still reaches the caller',
+      () async {
+        final adapter = _Adapter(
+          (_) async => _body(
+            jsonDecode(updateRequiredBody()) as Map<String, dynamic>,
+            426,
+          ),
+        );
+        final client = DioClient();
+        client.dio.httpClientAdapter = adapter;
+        Object? thrown;
+        try {
+          await client.dio.get<dynamic>('/driver/earnings/');
+        } catch (e) {
+          thrown = e;
+        }
+        expect(thrown, isA<DioException>());
+        expect((thrown as DioException).response?.statusCode, 426);
+        final info = UpdateRequiredState.instance.info!;
+        expect(info.storeUrl, contains('play.google.com'));
+        expect(info.message, 'Please update the app to continue.');
+      },
+    );
 
     test('other errors, and a 426 that is not ours, show nothing', () async {
       final adapter = _Adapter((_) async => _body('proxy says no', 426));
@@ -298,8 +315,9 @@ void main() {
       expect(UpdateRequiredState.instance.info, isNull);
     });
 
-    testWidgets('the update screen is blocking and has the store button',
-        (tester) async {
+    testWidgets('the update screen is blocking and has the store button', (
+      tester,
+    ) async {
       String? opened;
       await tester.pumpWidget(
         MaterialApp(
@@ -337,8 +355,9 @@ void main() {
   });
 
   group('notices', () {
-    testWidgets('a notice shows as a dismissible banner; none shows nothing',
-        (tester) async {
+    testWidgets('a notice shows as a dismissible banner; none shows nothing', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: MarketOverlays(child: Scaffold(body: Text('THE APP'))),
@@ -383,19 +402,30 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('India config: the phone field shows +91 exactly as today',
-        (tester) async {
+    testWidgets('India config: the phone field shows +91 exactly as today', (
+      tester,
+    ) async {
       MarketConfigStore.instance.debugSet(_cfg(indiaBody()));
       await pumpLogin(tester);
-      final field = tester.widget<TextField>(find.byType(TextField).first);
-      expect(field.decoration?.prefixText, '+91 ');
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('login_country_prefix')),
+          matching: find.text('+91'),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('US config: the phone field shows +1', (tester) async {
       MarketConfigStore.instance.debugSet(_cfg(usBody()));
       await pumpLogin(tester);
-      final field = tester.widget<TextField>(find.byType(TextField).first);
-      expect(field.decoration?.prefixText, '+1 ');
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('login_country_prefix')),
+          matching: find.text('+1'),
+        ),
+        findsOneWidget,
+      );
     });
 
     Future<void> pumpBreakdown(WidgetTester tester) async {
@@ -414,8 +444,9 @@ void main() {
       );
     }
 
-    testWidgets('India config: earnings render rupees exactly as today',
-        (tester) async {
+    testWidgets('India config: earnings render rupees exactly as today', (
+      tester,
+    ) async {
       MarketConfigStore.instance.debugSet(_cfg(indiaBody()));
       await pumpBreakdown(tester);
       expect(find.text('₹1450.50'), findsOneWidget);
@@ -436,7 +467,8 @@ void main() {
 
     Future<void> pumpOnboarding(WidgetTester tester) async {
       _ignoreKnownNoise();
-      final view = TestWidgetsFlutterBinding.instance.platformDispatcher.views.first;
+      final view =
+          TestWidgetsFlutterBinding.instance.platformDispatcher.views.first;
       view.physicalSize = const Size(1200, 3000);
       view.devicePixelRatio = 1.0;
       addTearDown(() {
@@ -467,18 +499,23 @@ void main() {
       return texts;
     }
 
-    testWidgets('onboarding cities: the built-in list when the server names none',
-        (tester) async {
-      await pumpOnboarding(tester);
-      final items = await cityItems(tester);
-      expect(
-        items.toSet(),
-        {'Mumbai', 'New Delhi', 'Bangalore', 'Hyderabad'},
-      );
-    });
+    testWidgets(
+      'onboarding cities: the built-in list when the server names none',
+      (tester) async {
+        await pumpOnboarding(tester);
+        final items = await cityItems(tester);
+        expect(items.toSet(), {
+          'Mumbai',
+          'New Delhi',
+          'Bangalore',
+          'Hyderabad',
+        });
+      },
+    );
 
-    testWidgets('onboarding cities: the live cities from app-config',
-        (tester) async {
+    testWidgets('onboarding cities: the live cities from app-config', (
+      tester,
+    ) async {
       MarketConfigStore.instance.debugSet(_cfg(usBody()));
       await pumpOnboarding(tester);
       final items = await cityItems(tester);
@@ -493,20 +530,23 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('safety centre: built-in text is exactly what shipped',
-        (tester) async {
+    testWidgets('safety centre: built-in text is exactly what shipped', (
+      tester,
+    ) async {
       await pumpSafety(tester);
       expect(find.text('Police (India)'), findsOneWidget);
       expect(find.text('Dial 112 / 100'), findsOneWidget);
     });
 
-    testWidgets('safety centre: a configured market uses its own label and number',
-        (tester) async {
-      MarketConfigStore.instance.debugSet(_cfg(usBody()));
-      await pumpSafety(tester);
-      expect(find.text('Police (India)'), findsNothing);
-      expect(find.text('Emergency services'), findsOneWidget);
-      expect(find.text('Dial 911'), findsOneWidget);
-    });
+    testWidgets(
+      'safety centre: a configured market uses its own label and number',
+      (tester) async {
+        MarketConfigStore.instance.debugSet(_cfg(usBody()));
+        await pumpSafety(tester);
+        expect(find.text('Police (India)'), findsNothing);
+        expect(find.text('Emergency services'), findsOneWidget);
+        expect(find.text('Dial 911'), findsOneWidget);
+      },
+    );
   });
 }

@@ -7,6 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/appearance_controller.dart';
+import '../../../../core/market/market_providers.dart';
 import '../../../../core/theme/locale_controller.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
@@ -59,6 +60,7 @@ class DisplaySettingsRows extends ConsumerWidget {
       switch (code) {
         'te' => l10n.languageTelugu,
         'hi' => l10n.languageHindi,
+        'es' => l10n.languageSpanish,
         _ => l10n.languageEnglish,
       };
 
@@ -123,14 +125,17 @@ class DisplaySettingsRows extends ConsumerWidget {
       context,
       title: l10n.languageTitle,
       current: current,
-      // Only the market's languages (10 Nov), from the driver's requirements; the app has en/te/hi.
+      // The market's languages: India te/hi/en, the United States en/es; the
+      // driver's requirements may narrow the Indian list.
       options: [
-        for (final o in [
-          ('en', l10n.languageEnglish, null),
-          ('te', l10n.languageTelugu, null),
-          ('hi', l10n.languageHindi, null),
-        ])
-          if (offered == null || offered.contains(o.$1)) o,
+        for (final code in languagesForCountry(
+          ref.read(marketConfigProvider).countryCode,
+        ))
+          if (code == 'en' ||
+              code == 'es' ||
+              offered == null ||
+              offered.contains(code))
+            (code, _languageLabel(l10n, code), null),
       ],
     );
     if (picked != null) {

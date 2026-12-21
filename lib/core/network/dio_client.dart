@@ -92,6 +92,47 @@ class DioClient {
     return null;
   }
 
+  String? _errorCode(dynamic body) {
+    if (body is! Map) return null;
+    final error = body['error'];
+    final code = error is Map ? error['code'] : body['code'];
+    return code is String ? code : null;
+  }
+
+  /// `phone_proof` from a 404 AUTH_ACCOUNT_NOT_FOUND body, wherever the
+  /// envelope carries it (`data`, `error.data` or the top level).
+  String? _accountNotFoundProof(dynamic body) {
+    if (body is! Map) return null;
+    final error = body['error'];
+    final code = error is Map ? error['code'] : body['code'];
+    if (code != 'AUTH_ACCOUNT_NOT_FOUND') return null;
+    for (final holder in [
+      body['data'],
+      if (error is Map) error['data'],
+      body,
+    ]) {
+      if (holder is Map && holder['phone_proof'] is String) {
+        return holder['phone_proof'] as String;
+      }
+    }
+    return null;
+  }
+
+  int? _accountNotFoundExpiresIn(dynamic body) {
+    if (body is! Map) return null;
+    final error = body['error'];
+    for (final holder in [
+      body['data'],
+      if (error is Map) error['data'],
+      body,
+    ]) {
+      if (holder is Map && holder['expires_in'] is num) {
+        return (holder['expires_in'] as num).toInt();
+      }
+    }
+    return null;
+  }
+
   void _handleDioError(DioException e) {
     if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.sendTimeout ||
@@ -105,6 +146,28 @@ class DioClient {
       final data = e.response?.data;
 
       final errorMessage = _messageFrom(data);
+
+      final code = _errorCode(data);
+      if (code != null && code.startsWith('AUTH_PHONE_PROOF')) {
+        throw PhoneProofFailure(errorMessage ?? 'Verification expired');
+      }
+
+      final proof = _accountNotFoundProof(data);
+      if (statusCode == 404 && proof != null) {
+        throw AccountNotFoundFailure(
+          errorMessage ?? 'No account for this number',
+          phoneProof: proof,
+          expiresIn: _accountNotFoundExpiresIn(data),
+        );
+      }
+
+      if (statusCode == 409 && _errorCode(data) == 'AUTH_ROLE_MISMATCH') {
+        throw RoleMismatchFailure(errorMessage ?? 'Wrong account type');
+      }
+
+      if (statusCode == 409 && _errorCode(data) == 'AUTH_EMAIL_IN_USE') {
+        throw EmailInUseFailure(errorMessage ?? 'Email already in use');
+      }
 
       if (statusCode == 401 || statusCode == 403) {
         throw AuthFailure(errorMessage ?? 'Authentication failed');

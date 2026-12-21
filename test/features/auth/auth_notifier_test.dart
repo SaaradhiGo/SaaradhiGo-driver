@@ -12,6 +12,9 @@ import 'package:saaradhigo_driver/domain/models/user_model.dart';
 
 class _FakeAuthRepository implements AuthRepository {
   @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
+  @override
   Future<void> requestOtp(String phoneNumber) async {}
 
   @override

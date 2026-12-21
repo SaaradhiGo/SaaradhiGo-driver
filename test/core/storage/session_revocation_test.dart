@@ -107,6 +107,9 @@ class _HostileSecureStorage extends FlutterSecureStoragePlatform {
 
 class _ThrowingAuthRepository implements AuthRepository {
   @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
+  @override
   Future<void> requestOtp(String phoneNumber) async {}
 
   @override

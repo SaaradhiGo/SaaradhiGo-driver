@@ -68,7 +68,7 @@ class AuthNotifier extends Notifier<AuthState> {
       final token = await SecureStorageService.getAccessToken();
       if (token != null && token.isNotEmpty) {
         final user = await SecureStorageService.getUser();
-        _setState(AuthAuthenticated(user: user));
+        _setState(AuthAuthenticated(user: user, created: _takeCreated()));
       } else {
         _setState(const AuthUnauthenticated());
       }
@@ -104,15 +104,13 @@ class AuthNotifier extends Notifier<AuthState> {
     return true;
   }
 
-  Future<void> requestOtp(String phoneNumber) async {
+  Future<void> requestOtp(String phoneNumber, {bool signUp = false}) async {
     final previousState = state;
     _setState(const AuthRequestingOtp());
 
     final canProceed = await _checkRateLimit();
     if (!canProceed) {
-      _setState(
-        AuthError(message: sgStrings().authTooMany),
-      );
+      _setState(AuthError(message: sgStrings().authTooMany));
       // Revert to previous valid state after a short delay so UI can recover
       Future.delayed(const Duration(seconds: 3), () {
         _setState(previousState);
@@ -122,7 +120,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
     try {
       await _repository.requestOtp(phoneNumber);
-      _setState(AuthOtpSent(phoneNumber: phoneNumber));
+      _setState(AuthOtpSent(phoneNumber: phoneNumber, signUp: signUp));
     } on Failure catch (e) {
       _setState(AuthError(message: e.message));
       Future.delayed(const Duration(seconds: 3), () {
@@ -136,15 +134,17 @@ class AuthNotifier extends Notifier<AuthState> {
     }
   }
 
-  Future<void> verifyOtp(String phoneNumber, String otp) async {
+  Future<void> verifyOtp(
+    String phoneNumber,
+    String otp, {
+    bool signUp = false,
+  }) async {
     final previousState = state;
-    _setState(AuthVerifyingOtp(phoneNumber: phoneNumber));
+    _setState(AuthVerifyingOtp(phoneNumber: phoneNumber, signUp: signUp));
 
     final canProceed = await _checkRateLimit();
     if (!canProceed) {
-      _setState(
-        AuthError(message: sgStrings().authTooMany),
-      );
+      _setState(AuthError(message: sgStrings().authTooMany));
       Future.delayed(const Duration(seconds: 3), () {
         _setState(previousState);
       });
@@ -152,8 +152,26 @@ class AuthNotifier extends Notifier<AuthState> {
     }
 
     try {
-      final user = await _repository.verifyOtp(phoneNumber, otp);
-      _setState(AuthAuthenticated(user: user));
+      final user = signUp
+          ? await _repository.signUpWithCode(phoneNumber, otp)
+          : await _repository.verifyOtp(phoneNumber, otp);
+      _setState(AuthAuthenticated(user: user, created: _takeCreated()));
+    } on RoleMismatchFailure {
+      _roleMismatch();
+    } on AccountNotFoundFailure catch (e) {
+      // Nothing was created. The screen asks whether to sign up.
+      final seconds = e.expiresIn;
+      _setState(
+        AuthAccountNotFound(
+          phoneNumber: phoneNumber,
+          phoneProof: e.phoneProof,
+          expiresAt: seconds == null
+              ? null
+              : DateTime.now().add(Duration(seconds: seconds)),
+        ),
+      );
+    } on CodeSpentFailure {
+      _backToNumber(sgStrings().loginSignUpUnfinished);
     } on Failure catch (e) {
       _setState(AuthError(message: e.message));
       Future.delayed(const Duration(seconds: 3), () {
@@ -165,6 +183,70 @@ class AuthNotifier extends Notifier<AuthState> {
         _setState(previousState);
       });
     }
+  }
+
+  static bool _takeCreated() {
+    final created = LoginOutcome.created;
+    LoginOutcome.created = false;
+    return created;
+  }
+
+  /// Say why, then go back to the number step for a fresh code.
+  void _backToNumber(String message) {
+    _setState(AuthError(message: message));
+    Future.delayed(const Duration(seconds: 3), () {
+      _setState(const AuthUnauthenticated());
+    });
+  }
+
+  /// A rider's number was used to drive: say so and go back to sign-in. No
+  /// session was stored.
+  void _roleMismatch() {
+    _setState(AuthError(message: sgStrings().loginRoleMismatch));
+    Future.delayed(const Duration(seconds: 3), () {
+      _setState(const AuthUnauthenticated());
+    });
+  }
+
+  /// The driver confirmed "Sign up to drive" after an unknown number: finish
+  /// with the phone_proof (no second code).
+  Future<void> confirmSignUp() async {
+    final pending = state;
+    if (pending is! AuthAccountNotFound) return;
+    final expiresAt = pending.expiresAt;
+    if (expiresAt != null && !DateTime.now().isBefore(expiresAt)) {
+      // The held proof is dead: a fresh code, not the same question again.
+      _backToNumber(sgStrings().loginVerificationExpired);
+      return;
+    }
+    _setState(AuthVerifyingOtp(phoneNumber: pending.phoneNumber, signUp: true));
+    try {
+      final user = await _repository.finishSignUp(
+        pending.phoneNumber,
+        pending.phoneProof,
+      );
+      _setState(AuthAuthenticated(user: user, created: _takeCreated()));
+    } on RoleMismatchFailure {
+      _roleMismatch();
+    } on PhoneProofFailure {
+      _backToNumber(sgStrings().loginVerificationExpired);
+    } on Failure catch (e) {
+      // The proof is still held: back to the question, not to a new code.
+      _setState(AuthError(message: e.message));
+      Future.delayed(const Duration(seconds: 3), () {
+        _setState(pending);
+      });
+    } catch (e) {
+      _setState(AuthError(message: e.toString().replaceAll('Exception: ', '')));
+      Future.delayed(const Duration(seconds: 3), () {
+        _setState(pending);
+      });
+    }
+  }
+
+  /// The driver declined to sign up; back to the sign-in screen.
+  void declineSignUp() {
+    if (state is AuthAccountNotFound) _setState(const AuthUnauthenticated());
   }
 
   /// Email + password sign-in.
@@ -186,7 +268,7 @@ class AuthNotifier extends Notifier<AuthState> {
         email: email.trim(),
         password: password,
       );
-      _setState(AuthAuthenticated(user: user));
+      _setState(AuthAuthenticated(user: user, created: _takeCreated()));
     } on Failure catch (e) {
       // The server's own words -- "Invalid email or password." for both a
       // wrong password and an unknown address, so nothing here reveals which.
@@ -212,7 +294,30 @@ class AuthNotifier extends Notifier<AuthState> {
   /// the change survives a restart without a fresh profile fetch.
   Future<void> updateUser(UserModel user) async {
     await SecureStorageService.saveUser(user);
-    _setState(AuthAuthenticated(user: user));
+    _setState(AuthAuthenticated(user: user, created: _takeCreated()));
+  }
+
+  /// Saves the sign-up details (name, then email + verification link) and
+  /// puts them on the signed-in user. Failures are thrown for the screen to
+  /// show on the right field.
+  Future<void> saveSignupDetails({
+    required String firstName,
+    required String lastName,
+    required String email,
+  }) async {
+    final fullName = '${firstName.trim()} ${lastName.trim()}';
+    final cleanEmail = email.trim();
+    await ref
+        .read(authRepositoryProvider)
+        .saveSignupDetails(fullName: fullName, email: cleanEmail);
+    final current = state;
+    final user = current is AuthAuthenticated ? current.user : null;
+    await updateUser(
+      (user ?? const UserModel(id: 0)).copyWith(
+        fullName: fullName,
+        email: cleanEmail,
+      ),
+    );
   }
 
   /// Ends the session locally no matter what the stores do.

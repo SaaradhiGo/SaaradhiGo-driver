@@ -73,16 +73,30 @@ class PushRegistrar {
     return _availability;
   }
 
-  /// The token to send as `device_token` at login, or null.
+  /// The token to send as `device_token` at login, or null. Never prompts:
+  /// the notification permission is asked after the sign-in has succeeded
+  /// ([askAfterSignIn]), so the login request never waits on a dialog.
   ///
-  /// Null is a correct, documented outcome -- no Play Services, permission
-  /// declined, Firebase not configured, no network at launch -- and the
-  /// caller must omit the field entirely rather than sending a placeholder.
+  /// Null is a correct, documented outcome -- no Play Services, no token
+  /// yet, Firebase not configured -- and the caller must omit the field
+  /// entirely rather than sending a placeholder.
   Future<String?> deviceTokenForLogin() async {
     if (!_availability.isAvailable) return null;
-    final token = await _transport.requestPermissionAndToken();
+    final token = await _transport.currentToken();
     if (token == null || token.isEmpty) return null;
     return token;
+  }
+
+  /// Ask for the notification permission and register the token. Called once
+  /// the session is authenticated. Best effort, never throws.
+  Future<void> askAfterSignIn() async {
+    if (!_availability.isAvailable) return;
+    try {
+      final token = await _transport.requestPermissionAndToken();
+      if (token != null && token.isNotEmpty) await registerToken(token);
+    } catch (e) {
+      AppLogger.w('Could not ask for notifications after sign-in: $e');
+    }
   }
 
   /// Tell the server about a token obtained outside a login.

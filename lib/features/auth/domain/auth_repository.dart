@@ -18,6 +18,13 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
   );
 });
 
+/// Whether the last successful /auth/login/ created the account
+/// (`data.created`). Read once by the notifier right after a login.
+class LoginOutcome {
+  LoginOutcome._();
+  static bool created = false;
+}
+
 class AuthRepository {
   final DioClient _dioClient;
 
@@ -65,6 +72,44 @@ class AuthRepository {
     return body;
   }
 
+  /// Sign-up details: saves the name (`PATCH /auth/update/`), then links the
+  /// email and sends the verification link
+  /// (`POST /auth/email/verify/request/`). Throws [EmailInUseFailure] or a
+  /// [ValidationFailure] whose message belongs on the email field.
+  Future<void> saveSignupDetails({
+    required String fullName,
+    required String email,
+  }) async {
+    await _dioClient.request(
+      () => _dioClient.dio.patch(
+        ApiEndpoints.updateProfile,
+        data: {'full_name': fullName},
+      ),
+    );
+    await _dioClient.request(() async {
+      try {
+        return await _dioClient.dio.post(
+          ApiEndpoints.emailVerifyRequest,
+          data: {'email': email},
+        );
+      } on DioException catch (e) {
+        // 503 EMAIL_NOT_SENT: the address IS linked, only the mail failed.
+        // Sign-up goes on; the driver can resend the link later.
+        if (isEmailNotSent(e.response?.statusCode, e.response?.data)) {
+          return e.response!;
+        }
+        rethrow;
+      }
+    });
+  }
+
+  /// The verification mail could not be sent, though the email was saved.
+  static bool isEmailNotSent(int? status, dynamic body) {
+    if (status != 503 || body is! Map) return false;
+    final error = body['error'];
+    return error is Map && error['code'] == 'EMAIL_NOT_SENT';
+  }
+
   Future<void> requestOtp(String phoneNumber) async {
     try {
       final responseData = await _dioClient.request(
@@ -85,15 +130,71 @@ class AuthRepository {
     }
   }
 
-  Future<UserModel?> verifyOtp(String phoneNumber, String otp) async {
+  /// Sign in with a code. Sends intent=sign_in, so an unknown number creates
+  /// nothing: the server answers 404 AUTH_ACCOUNT_NOT_FOUND with a
+  /// phone_proof, surfaced here as [AccountNotFoundFailure].
+  Future<UserModel?> verifyOtp(String phoneNumber, String otp) => _login({
+    'phone_number': phoneNumber,
+    'otp': otp,
+    'role': 'driver',
+    'intent': 'sign_in',
+  });
+
+  /// Sign up: the code is verified first (the server hands back a
+  /// phone_proof), then the account is created, or signed in if it exists.
+  Future<UserModel?> signUpWithCode(String phoneNumber, String otp) async {
+    try {
+      final verified = await _dioClient.request(
+        () => _dioClient.dio.post(
+          ApiEndpoints.verifyOtp,
+          data: {'phone_number': phoneNumber, 'otp': otp},
+        ),
+      );
+      final data = verified is Map ? verified['data'] : null;
+      final proof = data is Map ? data['phone_proof'] : null;
+      if (proof is! String || proof.isEmpty) {
+        throw Exception(_messageFrom(verified) ?? 'Failed to verify the code');
+      }
+      try {
+        return await finishSignUp(phoneNumber, proof);
+      } on RoleMismatchFailure {
+        rethrow;
+      } on PhoneProofFailure catch (e) {
+        throw CodeSpentFailure(e.message);
+      } on Failure {
+        // One retry with the same proof (a dropped connection, say).
+        try {
+          return await finishSignUp(phoneNumber, proof);
+        } on RoleMismatchFailure {
+          rethrow;
+        } on Failure catch (e) {
+          // The code is spent: never leave the driver on the code screen.
+          throw CodeSpentFailure(e.message);
+        }
+      }
+    } on Failure {
+      rethrow;
+    } catch (e) {
+      if (e is Exception) rethrow;
+      throw Exception(e.toString());
+    }
+  }
+
+  /// Creates the driver account (or signs in) with a phone_proof, no code.
+  Future<UserModel?> finishSignUp(String phoneNumber, String phoneProof) =>
+      _login({
+        'phone_number': phoneNumber,
+        'phone_proof': phoneProof,
+        'role': 'driver',
+        'intent': 'sign_up',
+      });
+
+  Future<UserModel?> _login(Map<String, dynamic> body) async {
     try {
       final responseData = await _dioClient.request(
         () async => _dioClient.dio.post(
           ApiEndpoints.login,
-          data: await _withDeviceToken({
-            'phone_number': phoneNumber,
-            'otp': otp,
-          }),
+          data: await _withDeviceToken(body),
         ),
       );
 
@@ -222,6 +323,8 @@ class AuthRepository {
       // Never leave a half-session behind: no token means not signed in.
       throw Exception('The server returned an incomplete session');
     }
+
+    LoginOutcome.created = data['created'] == true;
 
     final userRaw = data['user'];
     UserModel? user;

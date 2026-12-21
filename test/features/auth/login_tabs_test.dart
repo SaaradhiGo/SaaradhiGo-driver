@@ -21,6 +21,9 @@ import 'package:saaradhigo_driver/features/auth/presentation/login_mobile_screen
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _RecordingAuthRepository implements AuthRepository {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
   final List<String> otpRequests = [];
   final List<List<String>> emailLogins = [];
   final List<String> resetRequests = [];
@@ -84,25 +87,40 @@ void main() {
   }
 
   Future<void> openEmailTab(WidgetTester tester) async {
-    await tester.tap(find.text('Email'));
+    await tester.tap(find.byKey(const Key('login_use_email')));
     await tester.pumpAndSettle();
   }
 
-  testWidgets('both ways in are offered', (tester) async {
+  testWidgets('both ways in are offered, with no tabs', (tester) async {
     await pumpLogin(tester);
 
-    expect(find.text('Mobile'), findsOneWidget);
-    expect(find.text('Email'), findsOneWidget);
+    expect(find.byType(Tab), findsNothing);
+    expect(find.text('Use email instead'), findsOneWidget);
+  });
+
+  testWidgets('the email link toggles to email and back', (tester) async {
+    await pumpLogin(tester);
+    expect(find.text('Enter your mobile number'), findsOneWidget);
+
+    await openEmailTab(tester);
+    expect(find.widgetWithText(TextFormField, 'Password'), findsOneWidget);
+    expect(find.text('Use mobile number instead'), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('login_use_mobile')));
+    await tester.tap(find.byKey(const Key('login_use_mobile')));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter your mobile number'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
   });
 
   testWidgets('the mobile tab is the original screen', (tester) async {
     await pumpLogin(tester);
 
-    expect(find.text('Mobile number'), findsOneWidget);
-    expect(find.text('Send code'), findsOneWidget);
+    expect(find.text('Mobile number'), findsOneWidget); // the field's hint
+    expect(find.text('Continue'), findsOneWidget);
 
     await tester.enterText(find.byType(TextFormField).first, '9876543210');
-    await tester.tap(find.text('Send code'));
+    await tester.tap(find.text('Continue'));
     await tester.pump();
 
     expect(repository.otpRequests, [
@@ -114,7 +132,7 @@ void main() {
     await pumpLogin(tester);
 
     await tester.enterText(find.byType(TextFormField).first, '98765');
-    await tester.tap(find.text('Send code'));
+    await tester.tap(find.text('Continue'));
     await tester.pump();
 
     expect(find.text('Please enter a valid 10-digit number'), findsOneWidget);

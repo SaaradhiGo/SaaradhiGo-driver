@@ -40,8 +40,11 @@ class MainActivity : FlutterActivity() {
             }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "saaradhigo/device")
             .setMethodCallHandler { call, result ->
-                if (call.method == "simCountryIso") result.success(simCountryIso())
-                else result.notImplemented()
+                when (call.method) {
+                    "simCountryIso" -> result.success(simCountryIso())
+                    "networkCountryIso" -> result.success(networkCountryIso())
+                    else -> result.notImplemented()
+                }
             }
     }
 
@@ -49,6 +52,12 @@ class MainActivity : FlutterActivity() {
     private fun simCountryIso(): String? {
         val tm = getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
         return tm?.simCountryIso?.takeIf { it.isNotBlank() }
+    }
+
+    // The serving network's country, for a phone with no SIM country.
+    private fun networkCountryIso(): String? {
+        val tm = getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
+        return tm?.networkCountryIso?.takeIf { it.isNotBlank() }
     }
 
     private fun offerAlert() {

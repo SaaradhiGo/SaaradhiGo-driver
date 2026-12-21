@@ -9,6 +9,7 @@ class ApiEndpoints {
   // Authentication
   static const String requestOtp = '/auth/otp/';
   static const String login = '/auth/login/';
+  static const String verifyOtp = '/auth/otp/verify/';
   static const String refreshToken = '/auth/refresh/';
   static const String updateProfile = '/auth/update/';
   static const String updateBankDetails = '/auth/bank-details/';
@@ -18,6 +19,7 @@ class ApiEndpoints {
   // Email + password, alongside phone + OTP. Paths taken from the
   // generated contract (test/contracts/auth_contracts.json), not guessed.
   static const String emailLogin = '/auth/email/login/';
+  static const String emailVerifyRequest = '/auth/email/verify/request/';
   static const String passwordForgot = '/auth/password/forgot/';
 
   // Driver Profile & Vehicles

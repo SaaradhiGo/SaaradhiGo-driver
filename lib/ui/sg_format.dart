@@ -14,6 +14,8 @@ import 'sg_text.dart';
 String sgNumberLocale(String currency, [String? languageCode]) {
   final lang = languageCode ?? SgText.languageCode;
   if (lang == 'en' && currency == 'INR') return 'en_IN';
+  // Spanish in the US: dollars read "$5", not "US$5".
+  if (lang == 'es') return 'es_US';
   return lang;
 }
 
@@ -99,9 +101,8 @@ String sgDistance(double km, {String? currency}) => sgIsUsTrip(currency)
     : '${km.toStringAsFixed(1)} ${sgStrings().unitKm}';
 
 /// The unit alone ("mi" / "km"), for a placeholder or a stat label.
-String sgDistanceUnit({String? currency}) => sgIsUsTrip(currency)
-    ? sgStrings().unitMi
-    : sgStrings().unitKm;
+String sgDistanceUnit({String? currency}) =>
+    sgIsUsTrip(currency) ? sgStrings().unitMi : sgStrings().unitKm;
 
 bool _tzReady = false;
 
@@ -249,7 +250,10 @@ String sgDocDateText(String? iso, {String? languageCode}) {
       ? DateTime.tryParse(day)
       : DateTime.tryParse(raw);
   if (d == null) return raw;
-  return DateFormat('d MMM yyyy', languageCode ?? SgText.languageCode).format(d);
+  return DateFormat(
+    'd MMM yyyy',
+    languageCode ?? SgText.languageCode,
+  ).format(d);
 }
 
 /// A vehicle colour as people read it: stored lower-case ("silver"), shown

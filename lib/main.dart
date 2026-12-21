@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'core/network/environment_config.dart';
 import 'core/market/market_config_store.dart';
 import 'core/market/market_hosts.dart';
 import 'core/notifications/push_providers.dart';
+import 'core/notifications/push_registrar.dart';
 import 'core/utils/app_logger.dart';
 import 'core/maps/map_style.dart';
 import 'core/theme/app_theme.dart';
@@ -86,6 +88,25 @@ void main() async {
   );
 }
 
+/// Ask for the notification permission (and register the token) on the
+/// transition into a signed-in session, and at no other moment.
+@visibleForTesting
+Future<void> askPushAfterSignIn(
+  AuthState? previous,
+  AuthState next,
+  PushRegistrar registrar,
+) async {
+  // A real sign-in comes from a sign-in state. Unknown to authenticated is
+  // the start-up check finding a stored session: no prompt then.
+  final fromSignIn =
+      previous != null &&
+      previous is! AuthUnknown &&
+      previous is! AuthAuthenticated;
+  if (next is AuthAuthenticated && fromSignIn) {
+    await registrar.askAfterSignIn();
+  }
+}
+
 /// Bring up FCM, if this build has it. Never throws.
 ///
 /// Push is the fallback channel for a ride offer -- the dispatch WebSocket
@@ -137,6 +158,11 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
       if (next is AuthAuthenticated && previous is! AuthAuthenticated) {
         unawaited(
           MarketConfigStore.instance.refreshForPhone(next.user?.phoneNumber),
+        );
+        // The notification permission is asked here, once the sign-in has
+        // succeeded, and only then is the push token registered.
+        unawaited(
+          askPushAfterSignIn(previous, next, ref.read(pushRegistrarProvider)),
         );
       }
     });
@@ -213,35 +239,44 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
         EnvironmentConfig.hideEnvironmentBanner) {
       return child;
     }
-    // A small pill at top-centre, just below the status bar: the diagonal
-    // Banner at the top-right sat on the status-bar icons, and a bottom
-    // corner can cover the tab bar.
+    return withQaBadge(child);
+  }
+
+  /// [child] with the QA tag drawn over it: a small red tab at the top-right,
+  /// just below the status bar (the rider app's placement). It is 16dp tall,
+  /// so it ends before the sign-in globe (which starts 16dp under the status
+  /// bar) and sits above every title and control; it never takes a touch.
+  @visibleForTesting
+  static Widget withQaBadge(Widget child) {
     return Stack(
       textDirection: TextDirection.ltr,
       children: [
         Positioned.fill(child: child),
-        Positioned.fill(
-          child: SafeArea(
-            bottom: false,
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: IgnorePointer(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 1,
+        Builder(
+          builder: (context) => Positioned(
+            top: MediaQuery.paddingOf(context).top,
+            right: 0,
+            child: IgnorePointer(
+              child: Container(
+                key: const Key('qa_badge'),
+                height: 16,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: SgColors.danger,
+                  borderRadius: const BorderRadius.only(
+                    bottomLeft: Radius.circular(SgRadius.sm),
                   ),
-                  decoration: BoxDecoration(
-                    color: SgColors.danger,
-                    borderRadius: BorderRadius.circular(SgRadius.sm),
-                  ),
-                  child: Text(
-                    'QA',
-                    textDirection: TextDirection.ltr,
-                    style: SgText.label.copyWith(
-                      color: SgColors.onDanger,
-                      decoration: TextDecoration.none,
-                    ),
+                ),
+                child: Text(
+                  'QA',
+                  textDirection: TextDirection.ltr,
+                  maxLines: 1,
+                  textScaler: TextScaler.noScaling,
+                  style: SgText.label.copyWith(
+                    color: SgColors.onDanger,
+                    decoration: TextDecoration.none,
+                    height: 1.0,
                   ),
                 ),
               ),

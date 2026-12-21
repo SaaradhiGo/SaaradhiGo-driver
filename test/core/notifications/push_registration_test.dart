@@ -19,6 +19,8 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:saaradhigo_driver/features/auth/presentation/providers/auth_state.dart';
+import 'package:saaradhigo_driver/main.dart' show askPushAfterSignIn;
 import 'package:saaradhigo_driver/core/network/api_endpoints.dart';
 import 'package:saaradhigo_driver/core/network/dio_client.dart';
 import 'package:saaradhigo_driver/core/notifications/push_registrar.dart';
@@ -77,27 +79,110 @@ void main() {
   PushRegistrar registrar({PushTransport? override}) =>
       PushRegistrar(transport: override ?? transport, dioClient: client);
 
+  group('notification permission timing', () {
+    test('starting the push stack at launch does not ask', () async {
+      await registrar().initialize();
+      expect(transport.permissionRequests, 0);
+    });
+
+    test('the login token read never asks', () async {
+      final push = registrar();
+      await push.initialize();
+      expect(await push.deviceTokenForLogin(), 'fake-fcm-token');
+      expect(transport.permissionRequests, 0);
+    });
+
+    test('no prompt before the session is authenticated', () async {
+      final push = registrar();
+      await push.initialize();
+      for (final s in <AuthState>[
+        const AuthUnknown(),
+        const AuthUnauthenticated(),
+        const AuthRequestingOtp(),
+        const AuthVerifyingOtp(phoneNumber: '+910000000000'),
+        const AuthSigningIn(),
+        const AuthError(message: 'x'),
+      ]) {
+        await askPushAfterSignIn(null, s, push);
+      }
+      expect(transport.permissionRequests, 0);
+    });
+
+    test('not asked when the start-up check finds a stored session', () async {
+      final push = registrar();
+      await push.initialize();
+      await askPushAfterSignIn(
+        const AuthUnknown(),
+        const AuthAuthenticated(),
+        push,
+      );
+      await askPushAfterSignIn(null, const AuthAuthenticated(), push);
+      expect(transport.permissionRequests, 0);
+    });
+
+    test('asked after each kind of real sign-in', () async {
+      final push = registrar();
+      await push.initialize();
+      var asked = 0;
+      for (final from in <AuthState>[
+        const AuthUnauthenticated(),
+        const AuthVerifyingOtp(phoneNumber: '+910000000000'),
+        const AuthVerifyingOtp(phoneNumber: '+910000000000', signUp: true),
+        const AuthSigningIn(),
+        const AuthAccountNotFound(phoneNumber: '+910', phoneProof: 'p'),
+      ]) {
+        await askPushAfterSignIn(from, const AuthAuthenticated(), push);
+        asked++;
+        expect(transport.permissionRequests, greaterThanOrEqualTo(1));
+      }
+      expect(asked, 5);
+    });
+
+    test(
+      'asked once on the move to authenticated, not on later states',
+      () async {
+        final push = registrar();
+        await push.initialize();
+        await askPushAfterSignIn(
+          const AuthVerifyingOtp(phoneNumber: '+910000000000'),
+          const AuthAuthenticated(),
+          push,
+        );
+        expect(transport.permissionRequests, 1);
+        await askPushAfterSignIn(
+          const AuthAuthenticated(),
+          const AuthAuthenticated(),
+          push,
+        );
+        expect(transport.permissionRequests, 1);
+      },
+    );
+  });
+
   group('obtaining a token', () {
-    test('a configured device yields one, after asking permission', () async {
+    test('a configured device yields one without prompting', () async {
       final push = registrar();
       await push.initialize();
 
-      final token = await push.deviceTokenForLogin();
-
-      expect(token, 'fake-fcm-token');
-      expect(
-        transport.permissionRequests,
-        1,
-        reason: 'Android 13+ needs POST_NOTIFICATIONS to be requested',
-      );
+      expect(await push.deviceTokenForLogin(), 'fake-fcm-token');
     });
 
-    test('a declined permission yields null, not a placeholder', () async {
+    test('a declined permission registers nothing after sign-in', () async {
       transport.permissionGranted = false;
       final push = registrar();
       await push.initialize();
 
-      expect(await push.deviceTokenForLogin(), isNull);
+      await push.askAfterSignIn();
+      expect(transport.permissionRequests, 1);
+      expect(adapter.requests, isEmpty);
+    });
+
+    test('an accepted permission registers the token after sign-in', () async {
+      final push = registrar();
+      await push.initialize();
+
+      await push.askAfterSignIn();
+      expect(adapter.requests.single.path, ApiEndpoints.updateProfile);
     });
 
     test('an unconfigured build yields null without even asking', () async {
@@ -201,7 +286,7 @@ void main() {
       // Not sent as null, not sent as a placeholder: absent. The login view
       // only writes fcm_token when the key is present, so an absent key
       // preserves whatever good token the server already had.
-      transport.permissionGranted = false;
+      transport.token = null;
       final push = registrar();
       await push.initialize();
       final repository = AuthRepository(

@@ -1,10 +1,40 @@
-/// The app language: English, Telugu or Hindi. Persisted on the device;
-/// English until the driver picks another in Profile.
+/// The app language, by market: India offers Telugu, Hindi and English; the
+/// United States English and Spanish. Persisted on the device. The default is
+/// the phone's language when the market offers it, else English; a saved
+/// choice wins only if the market offers it.
 library;
+
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../market/market_providers.dart';
+
+/// The languages each market offers: India reads Telugu, Hindi or English;
+/// the United States reads English or Spanish.
+const kIndiaLanguages = ['te', 'hi', 'en'];
+const kUsLanguages = ['en', 'es'];
+
+/// The languages offered in [country] (an ISO code; anything but US is India).
+List<String> languagesForCountry(String? country) =>
+    (country ?? '').trim().toUpperCase() == 'US'
+    ? kUsLanguages
+    : kIndiaLanguages;
+
+/// The language to use: a saved choice if this market offers it, else the
+/// phone's language if this market offers it, else English.
+String resolveLanguage({
+  required String? country,
+  String? system,
+  String? saved,
+}) {
+  final allowed = languagesForCountry(country);
+  if (saved != null && allowed.contains(saved)) return saved;
+  if (system != null && allowed.contains(system)) return system;
+  return 'en';
+}
 
 final localeControllerProvider = NotifierProvider<LocaleController, Locale>(
   LocaleController.new,
@@ -12,35 +42,55 @@ final localeControllerProvider = NotifierProvider<LocaleController, Locale>(
 
 class LocaleController extends Notifier<Locale> {
   static const prefsKey = 'driver_locale_v1';
-  static const supported = [Locale('en'), Locale('te'), Locale('hi')];
+  static const supported = [
+    Locale('en'),
+    Locale('te'),
+    Locale('hi'),
+    Locale('es'),
+  ];
 
-  static Locale _restored = const Locale('en');
+  static String _system = 'en';
+  static String? _saved;
+  static String _country = 'IN';
 
   /// Load the persisted language before the first frame. Never throws.
-  static Future<void> restore() async {
+  ///
+  /// [systemLanguage] stands in for the phone's language in tests.
+  static Future<void> restore({String? systemLanguage}) async {
+    _system = systemLanguage ?? PlatformDispatcher.instance.locale.languageCode;
+    _country = 'IN';
     try {
       final prefs = await SharedPreferences.getInstance();
-      _restored = _parse(prefs.getString(prefsKey));
+      _saved = prefs.getString(prefsKey);
     } catch (_) {
-      _restored = const Locale('en');
+      _saved = null;
     }
   }
 
-  static Locale _parse(String? code) => supported.firstWhere(
-    (l) => l.languageCode == code,
-    orElse: () => const Locale('en'),
+  /// The language the app currently starts in (after [restore]).
+  @visibleForTesting
+  static Locale get restored => Locale(
+    resolveLanguage(country: _country, system: _system, saved: _saved),
   );
 
   @override
-  Locale build() => _restored;
+  Locale build() {
+    // Watching the market re-applies the rule when the country changes: in
+    // Telugu, switch to the US and the app goes to English.
+    _country = ref.watch(marketConfigProvider).countryCode;
+    return restored;
+  }
 
+  /// Choose a language. A language the market does not offer is ignored.
   Future<void> setLocale(Locale locale) async {
-    final next = _parse(locale.languageCode);
-    _restored = next;
-    state = next;
+    var code = locale.languageCode;
+    if (!supported.any((l) => l.languageCode == code)) code = 'en';
+    if (!languagesForCountry(_country).contains(code)) return;
+    _saved = code;
+    state = Locale(code);
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(prefsKey, next.languageCode);
+      await prefs.setString(prefsKey, code);
     } catch (_) {
       // Holds for this session.
     }

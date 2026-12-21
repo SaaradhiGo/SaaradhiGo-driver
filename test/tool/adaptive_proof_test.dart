@@ -17,9 +17,13 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saaradhigo_driver/core/market/device_country.dart';
+import 'package:saaradhigo_driver/core/market/market_config.dart';
+import 'package:saaradhigo_driver/core/market/market_config_store.dart';
+import 'package:saaradhigo_driver/core/market/market_providers.dart';
 import 'package:saaradhigo_driver/core/storage/secure_storage_service.dart';
 import 'package:saaradhigo_driver/core/theme/app_theme.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/login_mobile_screen.dart';
+import 'package:saaradhigo_driver/main.dart' show SaaradhiGoDriverApp;
 import 'package:saaradhigo_driver/features/auth/presentation/otp_verification_screen.dart';
 import 'package:saaradhigo_driver/ui/driver_documents_view.dart';
 import 'package:saaradhigo_driver/ui/driver_earnings_view.dart';
@@ -37,6 +41,9 @@ import '../support/driver_ui_fixtures.dart';
 
 final _dir = Platform.environment['ADAPTIVE_PROOF_DIR'];
 
+/// ADAPTIVE_PROOF_ONLY=signin-v2 renders just the sign-in matrix.
+final _onlySignIn = Platform.environment['ADAPTIVE_PROOF_ONLY'] == 'signin-v2';
+
 const _devices = <(String, Size, double)>[
   ('360x640', Size(360, 640), 1.0),
   ('393x852', Size(393, 852), 1.0),
@@ -51,9 +58,17 @@ Widget _host(
   Widget screen,
   String lang, {
   double keyboard = 0,
+  bool us = false,
+  bool badge = false,
 }) => ProviderScope(
   overrides: <Override>[
-    deviceCountryProvider.overrideWith((ref) => SignInCountry.india),
+    deviceCountryProvider.overrideWith(
+      (ref) => us ? SignInCountry.usa : SignInCountry.india,
+    ),
+    if (us)
+      marketConfigStoreProvider.overrideWithValue(
+        MarketConfigStore()..debugSet(MarketConfig.usFallback),
+      ),
   ],
   child: RepaintBoundary(
     key: _key,
@@ -65,7 +80,11 @@ Widget _host(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       builder: (context, child) => Stack(
         children: [
-          Positioned.fill(child: SgLayoutScope(child: child!)),
+          Positioned.fill(
+            child: badge
+                ? SaaradhiGoDriverApp.withQaBadge(SgLayoutScope(child: child!))
+                : SgLayoutScope(child: child!),
+          ),
           // Grey block where the keyboard sits, so the proof shows the edge.
           if (keyboard > 0)
             Positioned(
@@ -97,6 +116,9 @@ Future<void> _shoot(
   double keyboard = 0,
   bool signIn = false,
   bool emailTab = false,
+  bool us = false,
+  String? outDir,
+  Future<void> Function(WidgetTester t)? after,
 }) async {
   t.view.devicePixelRatio = 2.0;
   t.view.physicalSize = size * 2.0;
@@ -112,6 +134,8 @@ Future<void> _shoot(
       signIn ? const LoginMobileScreen() : screen,
       lang,
       keyboard: keyboard,
+      us: us,
+      badge: outDir != null,
     ),
   );
   await t.runAsync(
@@ -119,8 +143,12 @@ Future<void> _shoot(
   );
   await t.pump(const Duration(milliseconds: 400));
   if (emailTab) {
-    await t.tap(find.byType(Tab).last);
+    await t.tap(find.byKey(const Key('login_use_email')));
     await t.pump(const Duration(milliseconds: 400));
+  }
+  if (after != null) {
+    await after(t);
+    await t.pump(const Duration(milliseconds: 500));
   }
   await t.pump(const Duration(milliseconds: 900));
   await t.pump(const Duration(milliseconds: 300));
@@ -130,7 +158,9 @@ Future<void> _shoot(
         _key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final image = await boundary.toImage(pixelRatio: 1.5);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    final file = File('$_dir/$device/$name-$lang.png');
+    final file = File(
+      outDir == null ? '$_dir/$device/$name-$lang.png' : '$outDir/$name.png',
+    );
     file.parent.createSync(recursive: true);
     file.writeAsBytesSync(bytes!.buffer.asUint8List());
   });
@@ -265,7 +295,7 @@ void main() {
     ),
   };
 
-  for (final d in _devices) {
+  for (final d in _onlySignIn ? <(String, Size, double)>[] : _devices) {
     for (final lang in ['en', 'te']) {
       for (final e in screens.entries) {
         testWidgets('${d.$1} ${e.key} $lang', (t) async {
@@ -287,7 +317,7 @@ void main() {
     }
   }
 
-  for (final lang in ['en', 'te']) {
+  for (final lang in _onlySignIn ? <String>[] : ['en', 'te']) {
     for (final kbSize in const [Size(393, 852), Size(360, 640)]) {
       testWidgets(
         '${kbSize.width.toInt()}x${kbSize.height.toInt()} signin keyboard open $lang',
@@ -325,6 +355,62 @@ void main() {
           );
         },
       );
+    }
+  }
+
+  // Sign-in v2: 360x640 and 393x852, keyboard closed and open, +91 and +1.
+  // India shows en and te, the United States en and es. Plus the language
+  // sheet per market and the sign-up mode. Flat files in <dir>/signin-v2/.
+  const combos = <(String, bool)>[
+    ('en', false),
+    ('te', false),
+    ('en', true),
+    ('es', true),
+  ];
+  for (final size in const [Size(360, 640), Size(393, 852)]) {
+    for (final (lang, us) in combos) {
+      for (final kb in [false, true]) {
+        for (final variant in ['', '-signup', '-language-sheet']) {
+          if (kb && variant == '-language-sheet') continue;
+          final name =
+              '${size.width.toInt()}x${size.height.toInt()}-$lang-'
+              'keyboard-${kb ? 'open' : 'closed'}-${us ? 'plus1' : 'plus91'}'
+              '$variant';
+          testWidgets('signin-v2 $name', (t) async {
+            addTearDown(t.view.reset);
+            addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+            await _shoot(
+              t,
+              device: 'signin-v2',
+              size: size,
+              scale: 1.0,
+              name: name,
+              lang: lang,
+              screen: const SizedBox(),
+              signIn: true,
+              keyboard: kb ? 310 : 0,
+              us: us,
+              outDir: '$_dir/signin-v2',
+              after: variant.isEmpty
+                  ? null
+                  : (t) async {
+                      if (variant == '-signup') {
+                        final link = find.byKey(
+                          const Key('login_sign_up_link'),
+                        );
+                        await t.ensureVisible(link);
+                        await t.tap(link);
+                      } else {
+                        await t.tap(
+                          find.byKey(const Key('login_language_button')),
+                        );
+                      }
+                      await t.pump(const Duration(milliseconds: 600));
+                    },
+            );
+          });
+        }
+      }
     }
   }
 }
