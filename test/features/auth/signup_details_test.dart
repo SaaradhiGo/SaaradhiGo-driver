@@ -52,6 +52,18 @@ class _Adapter implements HttpClientAdapter {
 }
 
 const _ok = (200, {'status': 'success', 'data': {}});
+const _notSent = (
+  503,
+  {
+    'status': 'error',
+    'error': {
+      'code': 'EMAIL_NOT_SENT',
+      'message': 'We could not send the email right now. Try again later.',
+      'details': {'field': 'email', 'issue': 'Mail could not be sent'},
+    },
+  },
+);
+
 const _inUse = (
   409,
   {
@@ -243,6 +255,21 @@ void main() {
       ]);
       expect(a.bodies[0], {'full_name': 'Asha Rao'});
       expect(a.bodies[1], {'email': 'asha@example.com'});
+    });
+
+    test('503 EMAIL_NOT_SENT still completes: the email is linked, only '
+        'the mail failed (seen on QA, 20 Dec)', () async {
+      final a = _Adapter({
+        '/auth/update/': [_ok],
+        '/auth/email/verify/request/': [_notSent],
+      });
+      await repoWith(
+        a,
+      ).saveSignupDetails(fullName: 'Asha Rao', email: 'asha@example.com');
+      expect(a.calls, [
+        'PATCH /auth/update/',
+        'POST /auth/email/verify/request/',
+      ]);
     });
 
     test('409 AUTH_EMAIL_IN_USE becomes EmailInUseFailure', () async {

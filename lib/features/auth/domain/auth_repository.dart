@@ -86,12 +86,28 @@ class AuthRepository {
         data: {'full_name': fullName},
       ),
     );
-    await _dioClient.request(
-      () => _dioClient.dio.post(
-        ApiEndpoints.emailVerifyRequest,
-        data: {'email': email},
-      ),
-    );
+    await _dioClient.request(() async {
+      try {
+        return await _dioClient.dio.post(
+          ApiEndpoints.emailVerifyRequest,
+          data: {'email': email},
+        );
+      } on DioException catch (e) {
+        // 503 EMAIL_NOT_SENT: the address IS linked, only the mail failed.
+        // Sign-up goes on; the driver can resend the link later.
+        if (isEmailNotSent(e.response?.statusCode, e.response?.data)) {
+          return e.response!;
+        }
+        rethrow;
+      }
+    });
+  }
+
+  /// The verification mail could not be sent, though the email was saved.
+  static bool isEmailNotSent(int? status, dynamic body) {
+    if (status != 503 || body is! Map) return false;
+    final error = body['error'];
+    return error is Map && error['code'] == 'EMAIL_NOT_SENT';
   }
 
   Future<void> requestOtp(String phoneNumber) async {
