@@ -4901,5 +4901,9 @@
   "loginNoDriverAccount": "Aún no hay una cuenta de conductor para este número. Regístrate para conducir",
   "@loginNoDriverAccount": {
     "description": "needs native review"
+  },
+  "loginRoleMismatch": "Este número está registrado en una cuenta de pasajero. Usa otro número para conducir.",
+  "@loginRoleMismatch": {
+    "description": "needs native review"
   }
 }

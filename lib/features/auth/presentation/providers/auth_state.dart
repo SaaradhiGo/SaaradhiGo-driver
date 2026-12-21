@@ -51,7 +51,10 @@ class AuthSigningIn extends AuthState {
 
 class AuthAuthenticated extends AuthState {
   final UserModel? user;
-  const AuthAuthenticated({this.user});
+
+  /// The login just created this account: it starts at onboarding step 1.
+  final bool created;
+  const AuthAuthenticated({this.user, this.created = false});
 }
 
 class AuthError extends AuthState {

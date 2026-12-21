@@ -2852,5 +2852,7 @@
   "languageSpanish": "Español",
   "@languageSpanish": {"description": "needs native review"},
   "loginNoDriverAccount": "इस नंबर का अभी कोई ड्राइवर खाता नहीं है। ड्राइव करने के लिए साइन अप करें",
-  "@loginNoDriverAccount": {"description": "needs native review"}
+  "@loginNoDriverAccount": {"description": "needs native review"},
+  "loginRoleMismatch": "यह नंबर राइडर खाते के लिए पंजीकृत है। ड्राइव करने के लिए दूसरा नंबर इस्तेमाल करें।",
+  "@loginRoleMismatch": {"description": "needs native review"}
 }

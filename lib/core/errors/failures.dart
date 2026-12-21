@@ -38,3 +38,9 @@ class AccountNotFoundFailure extends Failure {
   const AccountNotFoundFailure(super.message, {required this.phoneProof});
   final String phoneProof;
 }
+
+/// The number belongs to an account of another role (HTTP 409
+/// AUTH_ROLE_MISMATCH): a rider number cannot sign in or sign up to drive.
+class RoleMismatchFailure extends Failure {
+  const RoleMismatchFailure(super.message);
+}

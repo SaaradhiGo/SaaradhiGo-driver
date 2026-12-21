@@ -3081,5 +3081,7 @@
   "languageSpanish": "Español",
   "@languageSpanish": {"description": "Sign-in screen"},
   "loginNoDriverAccount": "No driver account for this number yet. Sign up to drive",
-  "@loginNoDriverAccount": {"description": "Sign-in screen"}
+  "@loginNoDriverAccount": {"description": "Sign-in screen"},
+  "loginRoleMismatch": "This number is registered for a rider account. Use another number to drive.",
+  "@loginRoleMismatch": {"description": "Sign-in screen"}
 }

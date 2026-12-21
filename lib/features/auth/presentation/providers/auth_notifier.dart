@@ -68,7 +68,7 @@ class AuthNotifier extends Notifier<AuthState> {
       final token = await SecureStorageService.getAccessToken();
       if (token != null && token.isNotEmpty) {
         final user = await SecureStorageService.getUser();
-        _setState(AuthAuthenticated(user: user));
+        _setState(AuthAuthenticated(user: user, created: _takeCreated()));
       } else {
         _setState(const AuthUnauthenticated());
       }
@@ -155,7 +155,9 @@ class AuthNotifier extends Notifier<AuthState> {
       final user = signUp
           ? await _repository.signUpWithCode(phoneNumber, otp)
           : await _repository.verifyOtp(phoneNumber, otp);
-      _setState(AuthAuthenticated(user: user));
+      _setState(AuthAuthenticated(user: user, created: _takeCreated()));
+    } on RoleMismatchFailure {
+      _roleMismatch();
     } on AccountNotFoundFailure catch (e) {
       // Nothing was created. The screen asks whether to sign up.
       _setState(
@@ -174,6 +176,21 @@ class AuthNotifier extends Notifier<AuthState> {
     }
   }
 
+  static bool _takeCreated() {
+    final created = LoginOutcome.created;
+    LoginOutcome.created = false;
+    return created;
+  }
+
+  /// A rider's number was used to drive: say so and go back to sign-in. No
+  /// session was stored.
+  void _roleMismatch() {
+    _setState(AuthError(message: sgStrings().loginRoleMismatch));
+    Future.delayed(const Duration(seconds: 3), () {
+      _setState(const AuthUnauthenticated());
+    });
+  }
+
   /// The driver confirmed "Sign up to drive" after an unknown number: finish
   /// with the phone_proof (no second code).
   Future<void> confirmSignUp() async {
@@ -185,16 +202,19 @@ class AuthNotifier extends Notifier<AuthState> {
         pending.phoneNumber,
         pending.phoneProof,
       );
-      _setState(AuthAuthenticated(user: user));
+      _setState(AuthAuthenticated(user: user, created: _takeCreated()));
+    } on RoleMismatchFailure {
+      _roleMismatch();
     } on Failure catch (e) {
+      // The proof is still held: back to the question, not to a new code.
       _setState(AuthError(message: e.message));
       Future.delayed(const Duration(seconds: 3), () {
-        _setState(const AuthUnauthenticated());
+        _setState(pending);
       });
     } catch (e) {
       _setState(AuthError(message: e.toString().replaceAll('Exception: ', '')));
       Future.delayed(const Duration(seconds: 3), () {
-        _setState(const AuthUnauthenticated());
+        _setState(pending);
       });
     }
   }
@@ -223,7 +243,7 @@ class AuthNotifier extends Notifier<AuthState> {
         email: email.trim(),
         password: password,
       );
-      _setState(AuthAuthenticated(user: user));
+      _setState(AuthAuthenticated(user: user, created: _takeCreated()));
     } on Failure catch (e) {
       // The server's own words -- "Invalid email or password." for both a
       // wrong password and an unknown address, so nothing here reveals which.
@@ -249,7 +269,7 @@ class AuthNotifier extends Notifier<AuthState> {
   /// the change survives a restart without a fresh profile fetch.
   Future<void> updateUser(UserModel user) async {
     await SecureStorageService.saveUser(user);
-    _setState(AuthAuthenticated(user: user));
+    _setState(AuthAuthenticated(user: user, created: _takeCreated()));
   }
 
   /// Ends the session locally no matter what the stores do.

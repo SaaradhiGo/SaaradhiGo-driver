@@ -2987,3 +2987,9 @@ loginNoDriverAccount
   es: Aún no hay una cuenta de conductor para este número. Regístrate para conducir
 
 # app_es.arb as a whole is a draft; where the website had the same English string its Spanish wording was reused.
+
+loginRoleMismatch
+  en: This number is registered for a rider account. Use another number to drive.
+  te: ఈ నంబర్ రైడర్ ఖాతాకు నమోదు చేయబడింది. డ్రైవ్ చేయడానికి మరో నంబర్ ఉపయోగించండి.
+  hi: यह नंबर राइडर खाते के लिए पंजीकृत है। ड्राइव करने के लिए दूसरा नंबर इस्तेमाल करें।
+  es: Este número está registrado en una cuenta de pasajero. Usa otro número para conducir.

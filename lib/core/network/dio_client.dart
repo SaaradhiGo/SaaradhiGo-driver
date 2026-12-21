@@ -92,6 +92,13 @@ class DioClient {
     return null;
   }
 
+  String? _errorCode(dynamic body) {
+    if (body is! Map) return null;
+    final error = body['error'];
+    final code = error is Map ? error['code'] : body['code'];
+    return code is String ? code : null;
+  }
+
   /// `phone_proof` from a 404 AUTH_ACCOUNT_NOT_FOUND body, wherever the
   /// envelope carries it (`data`, `error.data` or the top level).
   String? _accountNotFoundProof(dynamic body) {
@@ -131,6 +138,10 @@ class DioClient {
           errorMessage ?? 'No account for this number',
           phoneProof: proof,
         );
+      }
+
+      if (statusCode == 409 && _errorCode(data) == 'AUTH_ROLE_MISMATCH') {
+        throw RoleMismatchFailure(errorMessage ?? 'Wrong account type');
       }
 
       if (statusCode == 401 || statusCode == 403) {

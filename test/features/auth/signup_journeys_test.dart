@@ -118,6 +118,7 @@ class _FakeRepo implements AuthRepository {
   final requested = <String>[];
   final calls = <String>[];
   bool unknownNumber = false;
+  bool finishFails = false;
 
   @override
   Future<UserModel?> signUpWithCode(String phoneNumber, String otp) async {
@@ -128,6 +129,7 @@ class _FakeRepo implements AuthRepository {
   @override
   Future<UserModel?> finishSignUp(String phoneNumber, String proof) async {
     calls.add('finishSignUp $phoneNumber $proof');
+    if (finishFails) throw const ValidationFailure('try again');
     return null;
   }
 
@@ -163,10 +165,17 @@ class _SignedIn extends AuthNotifier {
 }
 
 class _Profile extends ProfileNotifier {
-  _Profile(this.model);
+  _Profile(this.model, {this.failed = false});
   final DriverProfileModel model;
+  final bool failed;
   @override
-  ProfileState build() => ProfileState.loaded(model);
+  ProfileState build() =>
+      failed ? const ProfileState.error('offline') : ProfileState.loaded(model);
+}
+
+class _SignedInCreated extends AuthNotifier {
+  @override
+  AuthState build() => const AuthAuthenticated(created: true);
 }
 
 void main() {
@@ -218,13 +227,19 @@ void main() {
 
   Future<GoRouter> pumpRouter(
     WidgetTester tester,
-    DriverProfileModel profile,
-  ) async {
+    DriverProfileModel profile, {
+    bool created = false,
+    bool profileFails = false,
+  }) async {
     final container = ProviderContainer(
       overrides: [
         marketConfigStoreProvider.overrideWithValue(store),
-        authNotifierProvider.overrideWith(_SignedIn.new),
-        driverProfileNotifierProvider.overrideWith(() => _Profile(profile)),
+        authNotifierProvider.overrideWith(
+          created ? _SignedInCreated.new : _SignedIn.new,
+        ),
+        driverProfileNotifierProvider.overrideWith(
+          () => _Profile(profile, failed: profileFails),
+        ),
         requirementsProvider.overrideWith(
           (ref) => Completer<Requirements>().future,
         ),
@@ -444,6 +459,121 @@ void main() {
       final repo = _FakeRepo();
       await pumpOtp(tester, repo, signUp: true);
       expect(repo.calls, ['signUpWithCode +919876543210 123456']);
+    });
+  });
+
+  group('backend #431: created, role mismatch, held proof', () {
+    AuthRepository repoWith(_Scripted a) {
+      final client = DioClient();
+      client.dio.httpClientAdapter = a;
+      return AuthRepository(client);
+    }
+
+    const rider409 = {
+      'status': 'error',
+      'error': {'code': 'AUTH_ROLE_MISMATCH', 'message': 'rider number'},
+    };
+
+    test('data.created reaches the signed-in state', () async {
+      final a = _Scripted({
+        '/auth/login/': (
+          200,
+          {
+            'status': 'success',
+            'data': {
+              'token': 'access',
+              'refresh_token': 'refresh',
+              'user': {'id': 9},
+              'created': true,
+            },
+          },
+        ),
+      });
+      final c = ProviderContainer(
+        overrides: [authRepositoryProvider.overrideWithValue(repoWith(a))],
+      );
+      addTearDown(c.dispose);
+      c.listen(authNotifierProvider, (_, _) {});
+      await c
+          .read(authNotifierProvider.notifier)
+          .verifyOtp('+919876543210', '1');
+      final st = c.read(authNotifierProvider);
+      expect(st, isA<AuthAuthenticated>());
+      expect((st as AuthAuthenticated).created, isTrue);
+    });
+
+    test('a rider number: 409 AUTH_ROLE_MISMATCH shows the message, '
+        'stores no session', () async {
+      final a = _Scripted({'/auth/login/': (409, rider409)});
+      await expectLater(
+        repoWith(a).verifyOtp('+919876543210', '123456'),
+        throwsA(isA<RoleMismatchFailure>()),
+      );
+      final c = ProviderContainer(
+        overrides: [authRepositoryProvider.overrideWithValue(repoWith(a))],
+      );
+      addTearDown(c.dispose);
+      c.listen(authNotifierProvider, (_, _) {});
+      await c
+          .read(authNotifierProvider.notifier)
+          .verifyOtp('+919876543210', '1');
+      final st = c.read(authNotifierProvider);
+      expect(st, isA<AuthError>());
+      expect(
+        (st as AuthError).message,
+        'This number is registered for a rider account. Use another number '
+        'to drive.',
+      );
+      expect(await SecureStorageService.getAccessToken(), isNull);
+      // And back to sign-in after the message.
+      await Future<void>.delayed(const Duration(milliseconds: 3200));
+      expect(c.read(authNotifierProvider), isA<AuthUnauthenticated>());
+    });
+
+    test('the message exists in every language', () {
+      for (final code in ['en', 'te', 'hi', 'es']) {
+        expect(
+          lookupAppLocalizations(Locale(code)).loginRoleMismatch,
+          isNotEmpty,
+        );
+      }
+      expect(
+        lookupAppLocalizations(const Locale('es')).loginRoleMismatch,
+        contains('pasajero'),
+      );
+    });
+
+    test('a failed sign-up confirm keeps the proof for another try', () async {
+      final repo = _FakeRepo()..unknownNumber = true;
+      repo.finishFails = true;
+      final c = ProviderContainer(
+        overrides: [authRepositoryProvider.overrideWithValue(repo)],
+      );
+      addTearDown(c.dispose);
+      c.listen(authNotifierProvider, (_, _) {});
+      final n = c.read(authNotifierProvider.notifier);
+      await n.verifyOtp('+919876543210', '1');
+      expect(c.read(authNotifierProvider), isA<AuthAccountNotFound>());
+      await n.confirmSignUp();
+      expect(c.read(authNotifierProvider), isA<AuthError>());
+      await Future<void>.delayed(const Duration(milliseconds: 3200));
+      final back = c.read(authNotifierProvider);
+      expect(back, isA<AuthAccountNotFound>());
+      expect((back as AuthAccountNotFound).phoneProof, 'proof-1');
+    });
+
+    testWidgets('a driver the login just created starts at onboarding even '
+        'if the profile has not loaded', (tester) async {
+      final router = await pumpRouter(
+        tester,
+        const DriverProfileModel(id: 7),
+        created: true,
+        profileFails: true,
+      );
+      expect(
+        router.routerDelegate.currentConfiguration.uri.path,
+        '/onboarding/ready',
+      );
     });
   });
 

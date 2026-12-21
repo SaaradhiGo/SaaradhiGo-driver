@@ -136,7 +136,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           loading: (_) => null,
           error: (err) {
             debugPrint('Router Profile Error: ${err.message}');
-            return null;
+            // A driver the login just created starts at onboarding step 1.
+            return authState.created && !isOnboarding
+                ? '/onboarding/ready'
+                : null;
           },
           loaded: (s) {
             final profile = s.profile;

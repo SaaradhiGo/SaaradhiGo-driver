@@ -2852,5 +2852,7 @@
   "languageSpanish": "Español",
   "@languageSpanish": {"description": "needs native review"},
   "loginNoDriverAccount": "ఈ నంబర్‌కు ఇంకా డ్రైవర్ ఖాతా లేదు. డ్రైవ్ చేయడానికి సైన్ అప్ చేయండి",
-  "@loginNoDriverAccount": {"description": "needs native review"}
+  "@loginNoDriverAccount": {"description": "needs native review"},
+  "loginRoleMismatch": "ఈ నంబర్ రైడర్ ఖాతాకు నమోదు చేయబడింది. డ్రైవ్ చేయడానికి మరో నంబర్ ఉపయోగించండి.",
+  "@loginRoleMismatch": {"description": "needs native review"}
 }

@@ -18,6 +18,13 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
   );
 });
 
+/// Whether the last successful /auth/login/ created the account
+/// (`data.created`). Read once by the notifier right after a login.
+class LoginOutcome {
+  LoginOutcome._();
+  static bool created = false;
+}
+
 class AuthRepository {
   final DioClient _dioClient;
 
@@ -262,6 +269,8 @@ class AuthRepository {
       // Never leave a half-session behind: no token means not signed in.
       throw Exception('The server returned an incomplete session');
     }
+
+    LoginOutcome.created = data['created'] == true;
 
     final userRaw = data['user'];
     UserModel? user;
