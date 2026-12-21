@@ -40,7 +40,7 @@ Future<void> loadSgFonts() async {
     'NotoSansDevanagari-Regular.ttf',
     'NotoSansDevanagari-SemiBold.ttf',
   ]);
-  await load('Cinzel', ['Cinzel-SemiBold.ttf']);
+  await load('InterDisplay', ['InterDisplay-Black.ttf']);
 }
 
 Widget homeFrame({

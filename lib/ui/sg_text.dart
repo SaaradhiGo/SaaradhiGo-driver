@@ -1,5 +1,5 @@
 /// Type styles: Inter 400 and 600 for the interface (Noto Sans Telugu and
-/// Devanagari as fallbacks) and Cinzel 600 for the "Saaradhi Go" lettering
+/// Devanagari as fallbacks) and Inter Display Black for the "SaaradhiGo" wordmark
 /// beside the badge only.
 ///
 /// Five sizes only (display 40/48, heading 28/36, title 20/28, body 16/24,
@@ -46,8 +46,8 @@ class SgText {
   static const telugu = 'NotoSansTelugu';
   static const devanagari = 'NotoSansDevanagari';
 
-  /// Brand lettering only. Never headings or body.
-  static const brand = 'Cinzel';
+  /// Brand wordmark only (Inter Display Black). Never headings or body.
+  static const brand = 'InterDisplay';
 
   static String _languageCode = 'en';
 
@@ -188,13 +188,13 @@ class SgText {
   static TextStyle get fareXl => display;
   static TextStyle get fare => figure;
 
-  /// "Saaradhi Go" beside the badge in headers: Cinzel 600, gold-text.
-  static TextStyle brandLettering({double size = 18}) => TextStyle(
+  /// The "SaaradhiGo" wordmark: Inter Display Black (900), colour set by the
+  /// caller.
+  static TextStyle brandWordmark({double size = 24}) => TextStyle(
     fontFamily: brand,
     fontSize: size,
     height: 1.1,
-    fontWeight: FontWeight.w600,
-    color: SgColors.logo,
+    fontWeight: FontWeight.w900,
   );
 
   /// Every Material text slot on one of the five sizes: display slots take

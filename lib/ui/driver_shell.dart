@@ -3,6 +3,7 @@
 library;
 
 import 'sg_layout.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -70,29 +71,44 @@ class DriverTopBar extends StatelessWidget {
                 ),
               )
             else ...[
-              Semantics(
-                label: 'SaaradhiGo',
-                image: true,
-                child: SgBrandMark(size: SgLayout.current.badge, caption: false),
-              ),
-              const SizedBox(width: 10),
-              Container(
-                key: const Key('driver_badge'),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                decoration: BoxDecoration(
-                  color: SgNoir.amber,
-                  borderRadius: BorderRadius.circular(SgRadius.pill),
-                ),
-                child: Text(
-                  l.shellDriverBadge,
-                  style: SgText.small.copyWith(
-                    color: SgNoir.onAmber,
-                    fontWeight: FontWeight.w600,
-                    height: 1.2,
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SgBrandLockup(
+                          badgeSize: SgLayout.current.badge,
+                          onDark: true,
+                        ),
+                        const SizedBox(width: 10),
+                        Container(
+                          key: const Key('driver_badge'),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: SgNoir.amber,
+                            borderRadius: BorderRadius.circular(SgRadius.pill),
+                          ),
+                          child: Text(
+                            l.shellDriverBadge,
+                            style: SgText.small.copyWith(
+                              color: SgNoir.onAmber,
+                              fontWeight: FontWeight.w600,
+                              height: 1.2,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-              const Spacer(),
             ],
             if (onMenu != null)
               Semantics(
@@ -128,12 +144,7 @@ class DriverTopBar extends StatelessWidget {
 
 /// A warn card under the top bar: bold line, muted line, chevron.
 class DriverWarnCard extends StatelessWidget {
-  const DriverWarnCard({
-    super.key,
-    required this.title,
-    this.body,
-    this.onTap,
-  });
+  const DriverWarnCard({super.key, required this.title, this.body, this.onTap});
 
   final String title;
   final String? body;

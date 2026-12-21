@@ -126,11 +126,10 @@ flutter:
   generate: true
 
   assets:
-    - assets/brand/
     - assets/maps/sg_map_light.json
 
   # Noto Sans (UI, variable wght 400-700, wdth pinned to 100) per script, and
-  # Cinzel 600 for the brand lettering only. Bundled; never fetched at runtime.
+  # Inter Display Black for the brand wordmark only. Bundled; never fetched at runtime.
   # OFL licences alongside in assets/fonts/.
   fonts:
     # Inter 400 and 600 (OFL, assets/fonts/OFL-Inter.txt) for all text; Noto Sans
@@ -153,10 +152,10 @@ flutter:
           weight: 400
         - asset: assets/fonts/NotoSansDevanagari-SemiBold.ttf
           weight: 600
-    - family: Cinzel
+    - family: InterDisplay
       fonts:
-        - asset: assets/fonts/Cinzel-SemiBold.ttf
-          weight: 600
+        - asset: assets/fonts/InterDisplay-Black.ttf
+          weight: 900
 
   # There is deliberately NO `assets:` section.
   #
