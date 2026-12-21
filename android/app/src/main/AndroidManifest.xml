@@ -12,7 +12,8 @@
     <application
         android:label="SaaradhiGo Driver"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round">
         <!-- Google Maps SDK key (owner decision D1, 2026-11-02). Supplied at
              build time (-Pmaps.apiKey, from the MAPS_API_KEY_ANDROID CI
              secret) and restricted to this package and the QA signing SHA-1.

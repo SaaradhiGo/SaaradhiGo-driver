@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Native launch splash (brand v1): near-black with the gold S. mark centred. -->
+<!-- Native launch splash (brand v2): near-black with the SaaradhiGo wordmark centred. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/launch_bg" />
     <item>
         <bitmap
             android:gravity="center"
-            android:src="@drawable/launch_mark" />
+            android:src="@drawable/launch_wordmark" />
     </item>
 </layer-list>

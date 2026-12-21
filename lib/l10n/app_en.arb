@@ -36,7 +36,7 @@
   "@languageHindi": {
     "description": "Language name, in its own script"
   },
-  "brandLogoLabel": "Saaradhi Go",
+  "brandLogoLabel": "SaaradhiGo",
   "@brandLogoLabel": {
     "description": "Screen-reader label for the logo; brand name, not translated"
   },

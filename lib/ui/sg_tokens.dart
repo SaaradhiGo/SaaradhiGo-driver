@@ -221,6 +221,10 @@ class SgColors {
   static const black = Color(0xFF000000);
   static const white = Color(0xFFFFFFFF);
 
+  /// Brand v2 wordmark: "Saaradhi" in ink on light surfaces, "Go" always amber.
+  static const brandInk = Color(0xFF111111);
+  static const brandGo = Color(0xFFF5A623);
+
   // Basemap tokens (dark basemap in both themes for now; see map_style.dart).
   static const mapGround = Color(0xFF0A0A0A);
   static const mapStreet = Color(0xFF18181B);

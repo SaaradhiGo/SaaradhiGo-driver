@@ -53,3 +53,4 @@ lib/l10n/app_localizations*.dart
 
 # Gradle build output
 /android/build/
+test/ui/failures/
