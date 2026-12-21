@@ -276,7 +276,6 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
                   style: SgText.label.copyWith(
                     color: SgColors.onDanger,
                     decoration: TextDecoration.none,
-                    fontSize: 11,
                     height: 1.0,
                   ),
                 ),
