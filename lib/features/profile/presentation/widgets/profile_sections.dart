@@ -108,6 +108,7 @@ class ProfileSections extends ConsumerWidget {
     final language = switch (l.localeName) {
       'te' => l.languageTelugu,
       'hi' => l.languageHindi,
+      'es' => l.languageSpanish,
       _ => l.languageEnglish,
     };
 

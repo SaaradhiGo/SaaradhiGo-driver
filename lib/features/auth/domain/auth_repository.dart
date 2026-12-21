@@ -85,15 +85,55 @@ class AuthRepository {
     }
   }
 
-  Future<UserModel?> verifyOtp(String phoneNumber, String otp) async {
+  /// Sign in with a code. Sends intent=sign_in, so an unknown number creates
+  /// nothing: the server answers 404 AUTH_ACCOUNT_NOT_FOUND with a
+  /// phone_proof, surfaced here as [AccountNotFoundFailure].
+  Future<UserModel?> verifyOtp(String phoneNumber, String otp) => _login({
+    'phone_number': phoneNumber,
+    'otp': otp,
+    'role': 'driver',
+    'intent': 'sign_in',
+  });
+
+  /// Sign up: the code is verified first (the server hands back a
+  /// phone_proof), then the account is created, or signed in if it exists.
+  Future<UserModel?> signUpWithCode(String phoneNumber, String otp) async {
+    try {
+      final verified = await _dioClient.request(
+        () => _dioClient.dio.post(
+          ApiEndpoints.verifyOtp,
+          data: {'phone_number': phoneNumber, 'otp': otp},
+        ),
+      );
+      final data = verified is Map ? verified['data'] : null;
+      final proof = data is Map ? data['phone_proof'] : null;
+      if (proof is! String || proof.isEmpty) {
+        throw Exception(_messageFrom(verified) ?? 'Failed to verify the code');
+      }
+      return await finishSignUp(phoneNumber, proof);
+    } on Failure {
+      rethrow;
+    } catch (e) {
+      if (e is Exception) rethrow;
+      throw Exception(e.toString());
+    }
+  }
+
+  /// Creates the driver account (or signs in) with a phone_proof, no code.
+  Future<UserModel?> finishSignUp(String phoneNumber, String phoneProof) =>
+      _login({
+        'phone_number': phoneNumber,
+        'phone_proof': phoneProof,
+        'role': 'driver',
+        'intent': 'sign_up',
+      });
+
+  Future<UserModel?> _login(Map<String, dynamic> body) async {
     try {
       final responseData = await _dioClient.request(
         () async => _dioClient.dio.post(
           ApiEndpoints.login,
-          data: await _withDeviceToken({
-            'phone_number': phoneNumber,
-            'otp': otp,
-          }),
+          data: await _withDeviceToken(body),
         ),
       );
 

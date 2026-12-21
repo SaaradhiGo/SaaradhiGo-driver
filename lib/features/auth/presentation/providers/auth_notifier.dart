@@ -104,15 +104,13 @@ class AuthNotifier extends Notifier<AuthState> {
     return true;
   }
 
-  Future<void> requestOtp(String phoneNumber) async {
+  Future<void> requestOtp(String phoneNumber, {bool signUp = false}) async {
     final previousState = state;
     _setState(const AuthRequestingOtp());
 
     final canProceed = await _checkRateLimit();
     if (!canProceed) {
-      _setState(
-        AuthError(message: sgStrings().authTooMany),
-      );
+      _setState(AuthError(message: sgStrings().authTooMany));
       // Revert to previous valid state after a short delay so UI can recover
       Future.delayed(const Duration(seconds: 3), () {
         _setState(previousState);
@@ -122,7 +120,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
     try {
       await _repository.requestOtp(phoneNumber);
-      _setState(AuthOtpSent(phoneNumber: phoneNumber));
+      _setState(AuthOtpSent(phoneNumber: phoneNumber, signUp: signUp));
     } on Failure catch (e) {
       _setState(AuthError(message: e.message));
       Future.delayed(const Duration(seconds: 3), () {
@@ -136,15 +134,17 @@ class AuthNotifier extends Notifier<AuthState> {
     }
   }
 
-  Future<void> verifyOtp(String phoneNumber, String otp) async {
+  Future<void> verifyOtp(
+    String phoneNumber,
+    String otp, {
+    bool signUp = false,
+  }) async {
     final previousState = state;
-    _setState(AuthVerifyingOtp(phoneNumber: phoneNumber));
+    _setState(AuthVerifyingOtp(phoneNumber: phoneNumber, signUp: signUp));
 
     final canProceed = await _checkRateLimit();
     if (!canProceed) {
-      _setState(
-        AuthError(message: sgStrings().authTooMany),
-      );
+      _setState(AuthError(message: sgStrings().authTooMany));
       Future.delayed(const Duration(seconds: 3), () {
         _setState(previousState);
       });
@@ -152,8 +152,15 @@ class AuthNotifier extends Notifier<AuthState> {
     }
 
     try {
-      final user = await _repository.verifyOtp(phoneNumber, otp);
+      final user = signUp
+          ? await _repository.signUpWithCode(phoneNumber, otp)
+          : await _repository.verifyOtp(phoneNumber, otp);
       _setState(AuthAuthenticated(user: user));
+    } on AccountNotFoundFailure catch (e) {
+      // Nothing was created. The screen asks whether to sign up.
+      _setState(
+        AuthAccountNotFound(phoneNumber: phoneNumber, phoneProof: e.phoneProof),
+      );
     } on Failure catch (e) {
       _setState(AuthError(message: e.message));
       Future.delayed(const Duration(seconds: 3), () {
@@ -165,6 +172,36 @@ class AuthNotifier extends Notifier<AuthState> {
         _setState(previousState);
       });
     }
+  }
+
+  /// The driver confirmed "Sign up to drive" after an unknown number: finish
+  /// with the phone_proof (no second code).
+  Future<void> confirmSignUp() async {
+    final pending = state;
+    if (pending is! AuthAccountNotFound) return;
+    _setState(AuthVerifyingOtp(phoneNumber: pending.phoneNumber, signUp: true));
+    try {
+      final user = await _repository.finishSignUp(
+        pending.phoneNumber,
+        pending.phoneProof,
+      );
+      _setState(AuthAuthenticated(user: user));
+    } on Failure catch (e) {
+      _setState(AuthError(message: e.message));
+      Future.delayed(const Duration(seconds: 3), () {
+        _setState(const AuthUnauthenticated());
+      });
+    } catch (e) {
+      _setState(AuthError(message: e.toString().replaceAll('Exception: ', '')));
+      Future.delayed(const Duration(seconds: 3), () {
+        _setState(const AuthUnauthenticated());
+      });
+    }
+  }
+
+  /// The driver declined to sign up; back to the sign-in screen.
+  void declineSignUp() {
+    if (state is AuthAccountNotFound) _setState(const AuthUnauthenticated());
   }
 
   /// Email + password sign-in.

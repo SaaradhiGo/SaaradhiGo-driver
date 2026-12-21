@@ -31,3 +31,10 @@ class UnknownFailure extends Failure {
   const UnknownFailure([String message = 'An unknown error occurred.'])
     : super(message);
 }
+
+/// Sign in with a number that has no driver account yet. The server created
+/// nothing; [phoneProof] lets the app finish sign-up without a second code.
+class AccountNotFoundFailure extends Failure {
+  const AccountNotFoundFailure(super.message, {required this.phoneProof});
+  final String phoneProof;
+}

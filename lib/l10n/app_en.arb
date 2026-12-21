@@ -3071,5 +3071,15 @@
   "loginCountryUnitedStates": "United States",
   "@loginCountryUnitedStates": {"description": "Sign-in screen"},
   "loginTermsLine": "By continuing you agree to the {terms} and {privacy}.",
-  "@loginTermsLine": {"description": "Sign-in screen", "placeholders": {"terms": {"type": "String"}, "privacy": {"type": "String"}}}
+  "@loginTermsLine": {"description": "Sign-in screen", "placeholders": {"terms": {"type": "String"}, "privacy": {"type": "String"}}},
+  "loginSignUpLink": "Want to drive? Sign up",
+  "@loginSignUpLink": {"description": "Sign-in screen"},
+  "loginSignUpHeading": "Sign up to drive",
+  "@loginSignUpHeading": {"description": "Sign-in screen"},
+  "loginHaveAccount": "Already a driver? Sign in",
+  "@loginHaveAccount": {"description": "Sign-in screen"},
+  "languageSpanish": "Español",
+  "@languageSpanish": {"description": "Sign-in screen"},
+  "loginNoDriverAccount": "No driver account for this number yet. Sign up to drive",
+  "@loginNoDriverAccount": {"description": "Sign-in screen"}
 }

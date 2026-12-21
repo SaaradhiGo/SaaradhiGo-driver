@@ -21,6 +21,9 @@ import 'package:saaradhigo_driver/features/auth/presentation/login_mobile_screen
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _RecordingAuthRepository implements AuthRepository {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
   final List<String> otpRequests = [];
   final List<List<String>> emailLogins = [];
   final List<String> resetRequests = [];

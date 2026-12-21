@@ -20,12 +20,27 @@ class AuthRequestingOtp extends AuthState {
 
 class AuthOtpSent extends AuthState {
   final String phoneNumber;
-  const AuthOtpSent({required this.phoneNumber});
+
+  /// Whether this code is for "Want to drive? Sign up".
+  final bool signUp;
+  const AuthOtpSent({required this.phoneNumber, this.signUp = false});
 }
 
 class AuthVerifyingOtp extends AuthState {
   final String phoneNumber;
-  const AuthVerifyingOtp({required this.phoneNumber});
+  final bool signUp;
+  const AuthVerifyingOtp({required this.phoneNumber, this.signUp = false});
+}
+
+/// Signed in with a number that has no driver account. Nothing was created;
+/// [phoneProof] finishes sign-up if the driver confirms.
+class AuthAccountNotFound extends AuthState {
+  final String phoneNumber;
+  final String phoneProof;
+  const AuthAccountNotFound({
+    required this.phoneNumber,
+    required this.phoneProof,
+  });
 }
 
 /// Email + password is in flight. A separate state from the OTP ones because

@@ -14,7 +14,15 @@ import 'package:saaradhigo_driver/ui/sg_text.dart';
 class OtpVerificationScreen extends ConsumerStatefulWidget {
   final String phoneNumber;
 
-  const OtpVerificationScreen({super.key, required this.phoneNumber});
+  /// Reached from "Want to drive? Sign up": the code is verified first and the
+  /// account is created (or signed in) with the proof.
+  final bool signUp;
+
+  const OtpVerificationScreen({
+    super.key,
+    required this.phoneNumber,
+    this.signUp = false,
+  });
 
   @override
   ConsumerState<OtpVerificationScreen> createState() =>
@@ -88,13 +96,51 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
     if (_formKey.currentState?.validate() ?? false) {
       ref
           .read(authNotifierProvider.notifier)
-          .verifyOtp(widget.phoneNumber, _otpController.text.trim());
+          .verifyOtp(
+            widget.phoneNumber,
+            _otpController.text.trim(),
+            signUp: widget.signUp,
+          );
+    }
+  }
+
+  /// Signed in with a number that has no driver account: nothing was created.
+  /// Ask, and finish sign-up with the server's proof (no second code).
+  Future<void> _askToSignUp() async {
+    final l = sgL10n(context);
+    final notifier = ref.read(authNotifierProvider.notifier);
+    final yes = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialog) => AlertDialog(
+        key: const Key('no_driver_account_dialog'),
+        content: Text(l.loginNoDriverAccount),
+        actions: [
+          TextButton(
+            key: const Key('no_driver_account_cancel'),
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(l.cmCancel),
+          ),
+          TextButton(
+            key: const Key('no_driver_account_sign_up'),
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(l.loginSignUpHeading),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) {
+      await notifier.confirmSignUp();
+    } else {
+      notifier.declineSignUp();
     }
   }
 
   void _resend() {
     if (_canResend) {
-      ref.read(authNotifierProvider.notifier).requestOtp(widget.phoneNumber);
+      ref
+          .read(authNotifierProvider.notifier)
+          .requestOtp(widget.phoneNumber, signUp: widget.signUp);
       _startTimer();
     }
   }
@@ -107,6 +153,9 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
         authState is AuthVerifyingOtp || authState is AuthRequestingOtp;
 
     ref.listen<AuthState>(authNotifierProvider, (previous, next) {
+      if (next is AuthAccountNotFound) {
+        _askToSignUp();
+      }
       if (next is AuthError) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

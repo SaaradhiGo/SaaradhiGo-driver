@@ -92,6 +92,25 @@ class DioClient {
     return null;
   }
 
+  /// `phone_proof` from a 404 AUTH_ACCOUNT_NOT_FOUND body, wherever the
+  /// envelope carries it (`data`, `error.data` or the top level).
+  String? _accountNotFoundProof(dynamic body) {
+    if (body is! Map) return null;
+    final error = body['error'];
+    final code = error is Map ? error['code'] : body['code'];
+    if (code != 'AUTH_ACCOUNT_NOT_FOUND') return null;
+    for (final holder in [
+      body['data'],
+      if (error is Map) error['data'],
+      body,
+    ]) {
+      if (holder is Map && holder['phone_proof'] is String) {
+        return holder['phone_proof'] as String;
+      }
+    }
+    return null;
+  }
+
   void _handleDioError(DioException e) {
     if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.sendTimeout ||
@@ -105,6 +124,14 @@ class DioClient {
       final data = e.response?.data;
 
       final errorMessage = _messageFrom(data);
+
+      final proof = _accountNotFoundProof(data);
+      if (statusCode == 404 && proof != null) {
+        throw AccountNotFoundFailure(
+          errorMessage ?? 'No account for this number',
+          phoneProof: proof,
+        );
+      }
 
       if (statusCode == 401 || statusCode == 403) {
         throw AuthFailure(errorMessage ?? 'Authentication failed');

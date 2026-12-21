@@ -1,0 +1,4905 @@
+{
+  "@@locale": "es",
+  "appearanceTitle": "Apariencia",
+  "@appearanceTitle": {
+    "description": "needs native review"
+  },
+  "appearanceAutomatic": "Automático",
+  "@appearanceAutomatic": {
+    "description": "needs native review"
+  },
+  "appearanceAutomaticHint": "Claro de día, oscuro después del atardecer",
+  "@appearanceAutomaticHint": {
+    "description": "needs native review"
+  },
+  "appearanceDark": "Oscuro",
+  "@appearanceDark": {
+    "description": "needs native review"
+  },
+  "appearanceLight": "Claro",
+  "@appearanceLight": {
+    "description": "needs native review"
+  },
+  "languageTitle": "Idioma",
+  "@languageTitle": {
+    "description": "needs native review"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "needs native review"
+  },
+  "languageTelugu": "తెలుగు",
+  "@languageTelugu": {
+    "description": "needs native review"
+  },
+  "languageHindi": "हिन्दी",
+  "@languageHindi": {
+    "description": "needs native review"
+  },
+  "brandLogoLabel": "Saaradhi Go",
+  "@brandLogoLabel": {
+    "description": "needs native review"
+  },
+  "commonPleaseWait": "Espera un momento",
+  "@commonPleaseWait": {
+    "description": "needs native review"
+  },
+  "commonMenu": "Menú",
+  "@commonMenu": {
+    "description": "needs native review"
+  },
+  "commonSafety": "Seguridad",
+  "@commonSafety": {
+    "description": "needs native review"
+  },
+  "commonMinutes": "{n} min",
+  "@commonMinutes": {
+    "description": "needs native review",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "riderFallback": "el pasajero",
+  "@riderFallback": {
+    "description": "needs native review"
+  },
+  "payCash": "Efectivo",
+  "@payCash": {
+    "description": "needs native review"
+  },
+  "payOnline": "En línea",
+  "@payOnline": {
+    "description": "needs native review"
+  },
+  "homeTodayTrips": "{count, plural, =1{Hoy · 1 viaje} other{Hoy · {count} viajes}}",
+  "@homeTodayTrips": {
+    "description": "needs native review",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeToday": "Hoy",
+  "@homeToday": {
+    "description": "needs native review"
+  },
+  "homeYouKeep": "Te quedas con",
+  "@homeYouKeep": {
+    "description": "needs native review"
+  },
+  "homeTodaysEarnings": "Ganancias de hoy",
+  "@homeTodaysEarnings": {
+    "description": "needs native review"
+  },
+  "homeCommission": "Comisión",
+  "@homeCommission": {
+    "description": "needs native review"
+  },
+  "homeOpenEarnings": "Abrir ganancias",
+  "@homeOpenEarnings": {
+    "description": "needs native review"
+  },
+  "statusOnline": "En línea",
+  "@statusOnline": {
+    "description": "needs native review"
+  },
+  "statusOffline": "Desconectado",
+  "@statusOffline": {
+    "description": "needs native review"
+  },
+  "statusGoingOnline": "Conectándote",
+  "@statusGoingOnline": {
+    "description": "needs native review"
+  },
+  "statusGoingOffline": "Desconectándote",
+  "@statusGoingOffline": {
+    "description": "needs native review"
+  },
+  "statusReconnecting": "Reconectando",
+  "@statusReconnecting": {
+    "description": "needs native review"
+  },
+  "homeLooking": "Buscando viajes cerca de ti",
+  "@homeLooking": {
+    "description": "needs native review"
+  },
+  "homeGoOnline": "Conectarme",
+  "@homeGoOnline": {
+    "description": "needs native review"
+  },
+  "homeGoOffline": "Desconectarme",
+  "@homeGoOffline": {
+    "description": "needs native review"
+  },
+  "homeCentreOnMe": "Centrar en mí",
+  "@homeCentreOnMe": {
+    "description": "needs native review"
+  },
+  "homeMessages": "Mensajes",
+  "@homeMessages": {
+    "description": "needs native review"
+  },
+  "offerSecondsLeft": "{seconds} s restantes",
+  "@offerSecondsLeft": {
+    "description": "needs native review",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "offerYouEarn": "Tú ganas",
+  "@offerYouEarn": {
+    "description": "needs native review"
+  },
+  "offerFare": "Tarifa",
+  "@offerFare": {
+    "description": "needs native review"
+  },
+  "offerFareLine": "Tarifa {fare} − {percent}% de comisión {commission}",
+  "@offerFareLine": {
+    "description": "needs native review",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "commission": {
+        "type": "String"
+      }
+    }
+  },
+  "offerToPickup": "Al punto de recogida",
+  "@offerToPickup": {
+    "description": "needs native review"
+  },
+  "offerTrip": "Viaje",
+  "@offerTrip": {
+    "description": "needs native review"
+  },
+  "offerRiderPays": "El pasajero paga",
+  "@offerRiderPays": {
+    "description": "needs native review"
+  },
+  "offerPickup": "Recogida",
+  "@offerPickup": {
+    "description": "needs native review"
+  },
+  "offerDrop": "Destino",
+  "@offerDrop": {
+    "description": "needs native review"
+  },
+  "offerAccept": "Aceptar",
+  "@offerAccept": {
+    "description": "needs native review"
+  },
+  "offerDecline": "Rechazar",
+  "@offerDecline": {
+    "description": "needs native review"
+  },
+  "offerExpired": "Oferta vencida",
+  "@offerExpired": {
+    "description": "needs native review"
+  },
+  "offerRiderRating": "Pasajero {rating}",
+  "@offerRiderRating": {
+    "description": "needs native review",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "pinAtPickup": "En la recogida",
+  "@pinAtPickup": {
+    "description": "needs native review"
+  },
+  "pinAsk": "Pídele a {name} el PIN del viaje",
+  "@pinAsk": {
+    "description": "needs native review",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pinStartTrip": "Iniciar viaje",
+  "@pinStartTrip": {
+    "description": "needs native review"
+  },
+  "tripCancelRide": "Cancelar viaje",
+  "@tripCancelRide": {
+    "description": "needs native review"
+  },
+  "pinMessage": "Enviar mensaje a {name}",
+  "@pinMessage": {
+    "description": "needs native review",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pinDeleteDigit": "Borrar dígito",
+  "@pinDeleteDigit": {
+    "description": "needs native review"
+  },
+  "pinDigits": "PIN del viaje, {typed} de {length} dígitos",
+  "@pinDigits": {
+    "description": "needs native review",
+    "placeholders": {
+      "typed": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "pinMismatch": "Ese PIN no coincide. Pídeselo otra vez a {name}.",
+  "@pinMismatch": {
+    "description": "needs native review",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pinTooMany": "Demasiados intentos. Pídele a {name} que lea el PIN otra vez.",
+  "@pinTooMany": {
+    "description": "needs native review",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeJustStarted": "Recién iniciado",
+  "@homeJustStarted": {
+    "description": "needs native review"
+  },
+  "earnTitle": "Ganancias",
+  "@earnTitle": {
+    "description": "needs native review"
+  },
+  "earnPeriodToday": "Hoy",
+  "@earnPeriodToday": {
+    "description": "needs native review"
+  },
+  "earnPeriodWeek": "Esta semana",
+  "@earnPeriodWeek": {
+    "description": "needs native review"
+  },
+  "earnPeriodMonth": "Este mes",
+  "@earnPeriodMonth": {
+    "description": "needs native review"
+  },
+  "earnTrips": "{count, plural, =1{1 viaje} other{{count} viajes}}",
+  "@earnTrips": {
+    "description": "needs native review",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "earnEarned": "Ganado",
+  "@earnEarned": {
+    "description": "needs native review"
+  },
+  "earnLast7": "Últimos 7 días",
+  "@earnLast7": {
+    "description": "needs native review"
+  },
+  "earnBreakdown": "Desglose",
+  "@earnBreakdown": {
+    "description": "needs native review"
+  },
+  "earnTripFares": "Tarifas de viajes",
+  "@earnTripFares": {
+    "description": "needs native review"
+  },
+  "earnNet": "Ganancia neta",
+  "@earnNet": {
+    "description": "needs native review"
+  },
+  "earnCashInHand": "Efectivo en mano",
+  "@earnCashInHand": {
+    "description": "needs native review"
+  },
+  "earnWithdrawable": "Disponible para retirar",
+  "@earnWithdrawable": {
+    "description": "needs native review"
+  },
+  "earnWithdraw": "Retirar {amount}",
+  "@earnWithdraw": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earnPayoutMissing": "Agrega tus datos bancarios o de UPI para retirar.",
+  "@earnPayoutMissing": {
+    "description": "needs native review"
+  },
+  "earnPayoutMissingUs": "Agrega tu cuenta bancaria para retirar.",
+  "@earnPayoutMissingUs": {
+    "description": "needs native review"
+  },
+  "earnAddPayout": "Agregar datos de pago",
+  "@earnAddPayout": {
+    "description": "needs native review"
+  },
+  "earnRetry": "Intentar de nuevo",
+  "@earnRetry": {
+    "description": "needs native review"
+  },
+  "earnLoadFailed": "No se pudieron cargar tus ganancias",
+  "@earnLoadFailed": {
+    "description": "needs native review"
+  },
+  "docsTitle": "Documentos",
+  "@docsTitle": {
+    "description": "needs native review"
+  },
+  "docsProgress": "{done} de {total} listos",
+  "@docsProgress": {
+    "description": "needs native review",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "docsApproved": "Aprobado",
+  "@docsApproved": {
+    "description": "needs native review"
+  },
+  "docsInReview": "En revisión",
+  "@docsInReview": {
+    "description": "needs native review"
+  },
+  "docsUploaded": "Subido",
+  "@docsUploaded": {
+    "description": "needs native review"
+  },
+  "docsRejected": "Rechazado",
+  "@docsRejected": {
+    "description": "needs native review"
+  },
+  "docsMissing": "Falta",
+  "@docsMissing": {
+    "description": "needs native review"
+  },
+  "docsOptionalNotAdded": "Opcional · no agregado",
+  "@docsOptionalNotAdded": {
+    "description": "needs native review"
+  },
+  "docsNeedsAttention": "Necesita una foto nueva",
+  "@docsNeedsAttention": {
+    "description": "needs native review"
+  },
+  "docsFrameGuide": "Encuadra todo el documento dentro del marco, plano y con buena luz.",
+  "@docsFrameGuide": {
+    "description": "needs native review"
+  },
+  "docsOpenCamera": "Abrir cámara",
+  "@docsOpenCamera": {
+    "description": "needs native review"
+  },
+  "docsUploadedOk": "Subido. Lo revisaremos.",
+  "@docsUploadedOk": {
+    "description": "needs native review"
+  },
+  "docsUploadFailed": "Error al subir. Inténtalo de nuevo.",
+  "@docsUploadFailed": {
+    "description": "needs native review"
+  },
+  "docsPayoutTitle": "Faltan los datos de pago",
+  "@docsPayoutTitle": {
+    "description": "needs native review"
+  },
+  "docsCallSupport": "Llamar a soporte para conductores",
+  "@docsCallSupport": {
+    "description": "needs native review"
+  },
+  "docsExpiring": "Por vencer",
+  "@docsExpiring": {
+    "description": "needs native review"
+  },
+  "docsExpired": "Vencido",
+  "@docsExpired": {
+    "description": "needs native review"
+  },
+  "docsLoadFailed": "No se pudieron cargar tus documentos",
+  "@docsLoadFailed": {
+    "description": "needs native review"
+  },
+  "tripOpenInMaps": "Abrir en Mapas",
+  "@tripOpenInMaps": {
+    "description": "needs native review"
+  },
+  "tripNightMode": "Modo noche desde el atardecer",
+  "@tripNightMode": {
+    "description": "needs native review"
+  },
+  "tripDropping": "Dejando a {name}",
+  "@tripDropping": {
+    "description": "needs native review",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripEndAtDrop": "Terminar viaje en el destino",
+  "@tripEndAtDrop": {
+    "description": "needs native review"
+  },
+  "breakdownTripFares": "Tarifas de viajes (bruto)",
+  "@breakdownTripFares": {
+    "description": "needs native review"
+  },
+  "breakdownCommission": "Comisión de la plataforma",
+  "@breakdownCommission": {
+    "description": "needs native review"
+  },
+  "breakdownNet": "Ganancias netas del conductor",
+  "@breakdownNet": {
+    "description": "needs native review"
+  },
+  "homeOfferGone": "Ese viaje ya no está disponible.",
+  "@homeOfferGone": {
+    "description": "needs native review"
+  },
+  "homeOfferDeclined": "Solicitud de viaje rechazada.",
+  "@homeOfferDeclined": {
+    "description": "needs native review"
+  },
+  "homeNoticeReconnecting": "Reconectando con despacho",
+  "@homeNoticeReconnecting": {
+    "description": "needs native review"
+  },
+  "homeNoticeWeakGps": "Señal GPS débil",
+  "@homeNoticeWeakGps": {
+    "description": "needs native review"
+  },
+  "homeNoticeFindingLocation": "Buscando tu ubicación",
+  "@homeNoticeFindingLocation": {
+    "description": "needs native review"
+  },
+  "homeNoticeLimitedBackground": "Mantén la app abierta para recibir viajes, o permite la ubicación en segundo plano.",
+  "@homeNoticeLimitedBackground": {
+    "description": "needs native review"
+  },
+  "homeNoticeUpgrade": "Actualizar",
+  "@homeNoticeUpgrade": {
+    "description": "needs native review"
+  },
+  "blockerVerifyTitle": "Verificación en curso",
+  "@blockerVerifyTitle": {
+    "description": "needs native review"
+  },
+  "blockerVerifyBody": "Podrás conectarte cuando tus documentos estén aprobados.",
+  "@blockerVerifyBody": {
+    "description": "needs native review"
+  },
+  "blockerVerifyAction": "Ver estado",
+  "@blockerVerifyAction": {
+    "description": "needs native review"
+  },
+  "blockerVehicleTitle": "Agrega tu vehículo",
+  "@blockerVehicleTitle": {
+    "description": "needs native review"
+  },
+  "blockerVehicleBody": "Agrega el vehículo que conducirás para conectarte.",
+  "@blockerVehicleBody": {
+    "description": "needs native review"
+  },
+  "blockerVehicleAction": "Agregar vehículo",
+  "@blockerVehicleAction": {
+    "description": "needs native review"
+  },
+  "blockerLocationOffTitle": "La ubicación está desactivada",
+  "@blockerLocationOffTitle": {
+    "description": "needs native review"
+  },
+  "blockerLocationOffBody": "Activa la ubicación para recibir solicitudes de viaje.",
+  "@blockerLocationOffBody": {
+    "description": "needs native review"
+  },
+  "blockerLocationOffAction": "Activar ubicación",
+  "@blockerLocationOffAction": {
+    "description": "needs native review"
+  },
+  "blockerLocationAccessTitle": "Se necesita acceso a la ubicación",
+  "@blockerLocationAccessTitle": {
+    "description": "needs native review"
+  },
+  "blockerLocationBlockedBody": "El permiso de ubicación está bloqueado. Permítelo en Configuración para conectarte.",
+  "@blockerLocationBlockedBody": {
+    "description": "needs native review"
+  },
+  "blockerLocationNeededBody": "SaaradhiGo necesita tu ubicación para recibir solicitudes de viaje.",
+  "@blockerLocationNeededBody": {
+    "description": "needs native review"
+  },
+  "blockerOpenSettings": "Abrir configuración",
+  "@blockerOpenSettings": {
+    "description": "needs native review"
+  },
+  "blockerAllowLocation": "Permitir ubicación",
+  "@blockerAllowLocation": {
+    "description": "needs native review"
+  },
+  "menuProfile": "Perfil",
+  "@menuProfile": {
+    "description": "needs native review"
+  },
+  "menuVehicle": "Vehículo",
+  "@menuVehicle": {
+    "description": "needs native review"
+  },
+  "menuDocuments": "Documentos",
+  "@menuDocuments": {
+    "description": "needs native review"
+  },
+  "menuRewards": "Recompensas",
+  "@menuRewards": {
+    "description": "needs native review"
+  },
+  "menuReferDriver": "Recomendar a un conductor",
+  "@menuReferDriver": {
+    "description": "needs native review"
+  },
+  "menuHelp": "Ayuda y soporte",
+  "@menuHelp": {
+    "description": "needs native review"
+  },
+  "menuDriverFallback": "Conductor",
+  "@menuDriverFallback": {
+    "description": "needs native review"
+  },
+  "navHome": "Inicio",
+  "@navHome": {
+    "description": "needs native review"
+  },
+  "navTrips": "Viajes",
+  "@navTrips": {
+    "description": "needs native review"
+  },
+  "navEarnings": "Ganancias",
+  "@navEarnings": {
+    "description": "needs native review"
+  },
+  "navProfile": "Perfil",
+  "@navProfile": {
+    "description": "needs native review"
+  },
+  "tripTakenTitle": "Viaje tomado",
+  "@tripTakenTitle": {
+    "description": "needs native review"
+  },
+  "tripTakenBody": "Otro conductor aceptó este viaje.",
+  "@tripTakenBody": {
+    "description": "needs native review"
+  },
+  "tripRefusedTitle": "No puedes tomar este viaje",
+  "@tripRefusedTitle": {
+    "description": "needs native review"
+  },
+  "tripGoneTitle": "El viaje ya no está disponible",
+  "@tripGoneTitle": {
+    "description": "needs native review"
+  },
+  "tripGoneBody": "Ese viaje ya no está disponible. Volviste a estar en línea.",
+  "@tripGoneBody": {
+    "description": "needs native review"
+  },
+  "tripNoneTitle": "No hay viaje activo",
+  "@tripNoneTitle": {
+    "description": "needs native review"
+  },
+  "tripNoneBody": "No tienes ningún viaje asignado en este momento.",
+  "@tripNoneBody": {
+    "description": "needs native review"
+  },
+  "tripSupportReleasedBody": "El soporte de SaaradhiGo canceló este viaje. Ya puedes tomar nuevos viajes.",
+  "@tripSupportReleasedBody": {
+    "description": "needs native review"
+  },
+  "tripCancelledTitle": "Viaje cancelado",
+  "@tripCancelledTitle": {
+    "description": "needs native review"
+  },
+  "tripCancelledBody": "El pasajero canceló este viaje.",
+  "@tripCancelledBody": {
+    "description": "needs native review"
+  },
+  "tripConnecting": "Conectando con el viaje…",
+  "@tripConnecting": {
+    "description": "needs native review"
+  },
+  "tripPreparing": "Preparando el viaje…",
+  "@tripPreparing": {
+    "description": "needs native review"
+  },
+  "tripBackHome": "Volver al inicio",
+  "@tripBackHome": {
+    "description": "needs native review"
+  },
+  "tripCancelledByPassenger": "Viaje cancelado por el pasajero",
+  "@tripCancelledByPassenger": {
+    "description": "needs native review"
+  },
+  "tripCancelledDefaultReason": "El pasajero canceló esta solicitud de viaje.",
+  "@tripCancelledDefaultReason": {
+    "description": "needs native review"
+  },
+  "tripReturningOnline": "Volverás a estar en línea en {seconds} s",
+  "@tripReturningOnline": {
+    "description": "needs native review",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "cancelSheetTitle": "¿Cancelar este viaje?",
+  "@cancelSheetTitle": {
+    "description": "needs native review"
+  },
+  "cancelSheetBody": "Elige un motivo. Cancelar con frecuencia puede afectar tu calificación.",
+  "@cancelSheetBody": {
+    "description": "needs native review"
+  },
+  "cancelReasonNoShow": "El pasajero no se presentó",
+  "@cancelReasonNoShow": {
+    "description": "needs native review"
+  },
+  "cancelReasonVehicle": "Problema con el vehículo",
+  "@cancelReasonVehicle": {
+    "description": "needs native review"
+  },
+  "cancelReasonSafety": "Problema de seguridad",
+  "@cancelReasonSafety": {
+    "description": "needs native review"
+  },
+  "cancelReasonPersonal": "Emergencia personal",
+  "@cancelReasonPersonal": {
+    "description": "needs native review"
+  },
+  "cancelReasonOther": "Otro",
+  "@cancelReasonOther": {
+    "description": "needs native review"
+  },
+  "tripNavigate": "Navegar",
+  "@tripNavigate": {
+    "description": "needs native review"
+  },
+  "tripRiderFallback": "Pasajero",
+  "@tripRiderFallback": {
+    "description": "needs native review"
+  },
+  "tripArrived": "Ya llegué",
+  "@tripArrived": {
+    "description": "needs native review"
+  },
+  "tripCashCollected": "Efectivo cobrado",
+  "@tripCashCollected": {
+    "description": "needs native review"
+  },
+  "tripDone": "Listo",
+  "@tripDone": {
+    "description": "needs native review"
+  },
+  "tripRateRider": "Califica al pasajero",
+  "@tripRateRider": {
+    "description": "needs native review"
+  },
+  "tripRateName": "Califica a {name}",
+  "@tripRateName": {
+    "description": "needs native review",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripCollectInCash": "Cobrar en efectivo",
+  "@tripCollectInCash": {
+    "description": "needs native review"
+  },
+  "tripCollectBody": "Cobra {amount} en efectivo a {name} y luego confirma abajo.",
+  "@tripCollectBody": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryRatingSaved": "Gracias — calificación guardada.",
+  "@summaryRatingSaved": {
+    "description": "needs native review"
+  },
+  "summaryTripComplete": "Viaje completado",
+  "@summaryTripComplete": {
+    "description": "needs native review"
+  },
+  "summaryFareDistance": "Tarifa por la distancia recorrida",
+  "@summaryFareDistance": {
+    "description": "needs native review"
+  },
+  "summaryFare": "Tarifa",
+  "@summaryFare": {
+    "description": "needs native review"
+  },
+  "summaryCashCollected": "Efectivo cobrado",
+  "@summaryCashCollected": {
+    "description": "needs native review"
+  },
+  "summaryRiderPaysOnline": "El pasajero paga en línea",
+  "@summaryRiderPaysOnline": {
+    "description": "needs native review"
+  },
+  "summaryPaidOnline": "Pagado en línea",
+  "@summaryPaidOnline": {
+    "description": "needs native review"
+  },
+  "summaryPaidBy": "Pagado con {method}",
+  "@summaryPaidBy": {
+    "description": "needs native review",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryDistance": "Distancia",
+  "@summaryDistance": {
+    "description": "needs native review"
+  },
+  "summaryTime": "Tiempo",
+  "@summaryTime": {
+    "description": "needs native review"
+  },
+  "summaryPayment": "Pago",
+  "@summaryPayment": {
+    "description": "needs native review"
+  },
+  "summaryPromoPaid": "Promoción pagada por SaaradhiGo",
+  "@summaryPromoPaid": {
+    "description": "needs native review"
+  },
+  "summarySupportEarned": "Ganaste {amount} por la distancia recorrida.",
+  "@summarySupportEarned": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryWorkingOut": "Calculando lo que ganaste...",
+  "@summaryWorkingOut": {
+    "description": "needs native review"
+  },
+  "summaryEarningsLater": "Tus ganancias de este viaje aparecerán en tu lista de ganancias.",
+  "@summaryEarningsLater": {
+    "description": "needs native review"
+  },
+  "payUpi": "UPI",
+  "@payUpi": {
+    "description": "needs native review"
+  },
+  "payCard": "Tarjeta",
+  "@payCard": {
+    "description": "needs native review"
+  },
+  "payWallet": "Billetera",
+  "@payWallet": {
+    "description": "needs native review"
+  },
+  "rateTapStar": "Toca una estrella para calificar al pasajero.",
+  "@rateTapStar": {
+    "description": "needs native review"
+  },
+  "rateSaveFailed": "No se pudo guardar tu calificación.",
+  "@rateSaveFailed": {
+    "description": "needs native review"
+  },
+  "rateHowWasTripWith": "¿Cómo fue tu viaje con {name}?",
+  "@rateHowWasTripWith": {
+    "description": "needs native review",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rateHowWasPassenger": "¿Cómo estuvo tu pasajero?",
+  "@rateHowWasPassenger": {
+    "description": "needs native review"
+  },
+  "rateHint": "¿Algo que el equipo deba saber? (opcional)",
+  "@rateHint": {
+    "description": "needs native review"
+  },
+  "rateSubmit": "ENVIAR CALIFICACIÓN",
+  "@rateSubmit": {
+    "description": "needs native review"
+  },
+  "rateNotNow": "Ahora no",
+  "@rateNotNow": {
+    "description": "needs native review"
+  },
+  "tripHeadingToPickup": "Rumbo a la recogida",
+  "@tripHeadingToPickup": {
+    "description": "needs native review"
+  },
+  "tripPickupOnMap": "Punto de recogida en el mapa",
+  "@tripPickupOnMap": {
+    "description": "needs native review"
+  },
+  "tripDropOnMap": "Punto de destino en el mapa",
+  "@tripDropOnMap": {
+    "description": "needs native review"
+  },
+  "tripNoMapApp": "Ninguna app de mapas pudo abrir la ruta.",
+  "@tripNoMapApp": {
+    "description": "needs native review"
+  },
+  "tripCancelledByYou": "Cancelado por ti",
+  "@tripCancelledByYou": {
+    "description": "needs native review"
+  },
+  "tripCancelledByRider": "Cancelado por el pasajero",
+  "@tripCancelledByRider": {
+    "description": "needs native review"
+  },
+  "tripCancelledNeutral": "Viaje cancelado",
+  "@tripCancelledNeutral": {
+    "description": "needs native review"
+  },
+  "tripCancelledNext": "Puedes tomar tu siguiente viaje.",
+  "@tripCancelledNext": {
+    "description": "needs native review"
+  },
+  "tripCancelReason": "Motivo: {reason}",
+  "@tripCancelReason": {
+    "description": "needs native review",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSupportEndedTitle": "Viaje terminado por SaaradhiGo",
+  "@tripSupportEndedTitle": {
+    "description": "needs native review"
+  },
+  "tripSupportEndedPlatformPaid": "Viaje terminado por SaaradhiGo: ganancias pagadas por SaaradhiGo",
+  "@tripSupportEndedPlatformPaid": {
+    "description": "needs native review"
+  },
+  "tripSupportReleasedTitle": "Viaje cancelado por SaaradhiGo",
+  "@tripSupportReleasedTitle": {
+    "description": "needs native review"
+  },
+  "tripNotConnected": "No estás conectado al viaje. Vuelve a intentarlo.",
+  "@tripNotConnected": {
+    "description": "needs native review"
+  },
+  "tripLostConnection": "Se perdió la conexión con el viaje. Ábrelo de nuevo para reconectar.",
+  "@tripLostConnection": {
+    "description": "needs native review"
+  },
+  "tripUnconfirmed": "No pudimos confirmar ese viaje. Volviste a estar en línea.",
+  "@tripUnconfirmed": {
+    "description": "needs native review"
+  },
+  "tripNoLongerAvailable": "Ese viaje ya no está disponible. Volviste a estar en línea.",
+  "@tripNoLongerAvailable": {
+    "description": "needs native review"
+  },
+  "tripMissingId": "A la solicitud de viaje le falta el identificador del viaje.",
+  "@tripMissingId": {
+    "description": "needs native review"
+  },
+  "appearanceDarkHint": "Negro y dorado",
+  "@appearanceDarkHint": {
+    "description": "needs native review"
+  },
+  "appearanceToggle": "Cambiar a {mode}",
+  "@appearanceToggle": {
+    "description": "needs native review",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelWhyTooLong": "Esperó demasiado",
+  "@cancelWhyTooLong": {
+    "description": "needs native review"
+  },
+  "cancelWhyWrongLocation": "Lugar de recogida equivocado",
+  "@cancelWhyWrongLocation": {
+    "description": "needs native review"
+  },
+  "cancelWhyDriverNoShow": "El conductor no llegó",
+  "@cancelWhyDriverNoShow": {
+    "description": "needs native review"
+  },
+  "cancelWhyNoDriver": "Ningún conductor aceptó a tiempo",
+  "@cancelWhyNoDriver": {
+    "description": "needs native review"
+  },
+  "navDocuments": "Documentos",
+  "@navDocuments": {
+    "description": "needs native review"
+  },
+  "shellDriverBadge": "CONDUCTOR",
+  "@shellDriverBadge": {
+    "description": "needs native review"
+  },
+  "homeOfflineTitle": "Estás desconectado",
+  "@homeOfflineTitle": {
+    "description": "needs native review"
+  },
+  "homeOnlineTitle": "Estás en línea",
+  "@homeOnlineTitle": {
+    "description": "needs native review"
+  },
+  "homeOfflineHint": "Las solicitudes aparecen aquí cuando te conectes.",
+  "@homeOfflineHint": {
+    "description": "needs native review"
+  },
+  "homeTodayEarned": "Hoy ganaste",
+  "@homeTodayEarned": {
+    "description": "needs native review"
+  },
+  "homeTripsToday": "Viajes de hoy",
+  "@homeTripsToday": {
+    "description": "needs native review"
+  },
+  "offerNewRequest": "Nueva solicitud de viaje",
+  "@offerNewRequest": {
+    "description": "needs native review"
+  },
+  "offerToPickupDistance": "{distance} hasta la recogida",
+  "@offerToPickupDistance": {
+    "description": "needs native review",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "offerTripDistance": "Viaje de {distance}",
+  "@offerTripDistance": {
+    "description": "needs native review",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "offerTripFare": "Tarifa del viaje",
+  "@offerTripFare": {
+    "description": "needs native review"
+  },
+  "codeAsk": "Pídele al pasajero su código de viaje",
+  "@codeAsk": {
+    "description": "needs native review"
+  },
+  "codeHint": "El viaje solo comienza cuando el código coincide.",
+  "@codeHint": {
+    "description": "needs native review"
+  },
+  "codeYouEarn": "Ganas en este viaje",
+  "@codeYouEarn": {
+    "description": "needs native review"
+  },
+  "codeChecking": "Verificando el código…",
+  "@codeChecking": {
+    "description": "needs native review"
+  },
+  "earnChipWeek": "Semana",
+  "@earnChipWeek": {
+    "description": "needs native review"
+  },
+  "earnChipMonth": "Mes",
+  "@earnChipMonth": {
+    "description": "needs native review"
+  },
+  "earnHeroToday": "Ganaste hoy",
+  "@earnHeroToday": {
+    "description": "needs native review"
+  },
+  "earnTripsCount": "{count, plural, =1{1 viaje} other{{count} viajes}}",
+  "@earnTripsCount": {
+    "description": "needs native review",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "earnAfterCommission": "después de la comisión",
+  "@earnAfterCommission": {
+    "description": "needs native review"
+  },
+  "earnTips": "Propinas",
+  "@earnTips": {
+    "description": "needs native review"
+  },
+  "earnYouEarned": "Ganaste",
+  "@earnYouEarned": {
+    "description": "needs native review"
+  },
+  "earnCashCollected": "Efectivo que cobraste",
+  "@earnCashCollected": {
+    "description": "needs native review"
+  },
+  "earnReadyToWithdraw": "Listo para retirar",
+  "@earnReadyToWithdraw": {
+    "description": "needs native review"
+  },
+  "earnAllHistory": "Todas las ganancias y pagos",
+  "@earnAllHistory": {
+    "description": "needs native review"
+  },
+  "loadErrEarnings": "No pudimos cargar tus ganancias.",
+  "@loadErrEarnings": {
+    "description": "needs native review"
+  },
+  "loadErrBalance": "No pudimos cargar tu saldo.",
+  "@loadErrBalance": {
+    "description": "needs native review"
+  },
+  "earnNoTrips": "Aún no hay viajes",
+  "@earnNoTrips": {
+    "description": "needs native review"
+  },
+  "earnNoTripsHint": "Conéctate para recibir tu primera solicitud de viaje.",
+  "@earnNoTripsHint": {
+    "description": "needs native review"
+  },
+  "earnNoPayouts": "Aún no hay pagos",
+  "@earnNoPayouts": {
+    "description": "needs native review"
+  },
+  "authSessionExpired": "Tu sesión ha vencido. Inicia sesión de nuevo.",
+  "@authSessionExpired": {
+    "description": "needs native review"
+  },
+  "loginCountryLabel": "País",
+  "@loginCountryLabel": {
+    "description": "needs native review"
+  },
+  "loginCountryIndia": "India",
+  "@loginCountryIndia": {
+    "description": "needs native review"
+  },
+  "loginCountryUsa": "EE. UU.",
+  "@loginCountryUsa": {
+    "description": "needs native review"
+  },
+  "offerToPickupDistanceMinutes": "{distance} · {minutes} min hasta la recogida",
+  "@offerToPickupDistanceMinutes": {
+    "description": "needs native review",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "callRider": "Llamar a {name}",
+  "@callRider": {
+    "description": "needs native review",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callAction": "Llamar",
+  "@callAction": {
+    "description": "needs native review"
+  },
+  "callUnavailable": "Las llamadas no están disponibles en este momento.",
+  "@callUnavailable": {
+    "description": "needs native review"
+  },
+  "earnNextPayout": "Próximo pago: {date} · estimado {amount}",
+  "@earnNextPayout": {
+    "description": "needs native review",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earnPayoutsOnRequest": "Los pagos aquí son a solicitud.",
+  "@earnPayoutsOnRequest": {
+    "description": "needs native review"
+  },
+  "instantTitle": "Retirar ahora",
+  "@instantTitle": {
+    "description": "needs native review"
+  },
+  "instantAmount": "Monto",
+  "@instantAmount": {
+    "description": "needs native review"
+  },
+  "instantSaaradhigoFee": "Comisión de SaaradhiGo",
+  "@instantSaaradhigoFee": {
+    "description": "needs native review"
+  },
+  "instantYouReceive": "Recibes",
+  "@instantYouReceive": {
+    "description": "needs native review"
+  },
+  "instantTo": "A",
+  "@instantTo": {
+    "description": "needs native review"
+  },
+  "instantArrives": "Llega",
+  "@instantArrives": {
+    "description": "needs native review"
+  },
+  "instantSeeFee": "Ver la comisión",
+  "@instantSeeFee": {
+    "description": "needs native review"
+  },
+  "instantConfirm": "Retirar {amount}",
+  "@instantConfirm": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "instantFailed": "No se pudo completar. No se cambió nada.",
+  "@instantFailed": {
+    "description": "needs native review"
+  },
+  "instantSent": "Tu retiro va en camino.",
+  "@instantSent": {
+    "description": "needs native review"
+  },
+  "offerPlatformFeeToday": "Comisión de plataforma de hoy hasta ahora: {amount} de {cap}",
+  "@offerPlatformFeeToday": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "offerPlatformFeeTodayNoCap": "Comisión de plataforma de hoy hasta ahora: {amount}",
+  "@offerPlatformFeeTodayNoCap": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earnPlatformFee": "Tarifa de la plataforma",
+  "@earnPlatformFee": {
+    "description": "needs native review"
+  },
+  "earnPlatformFeeToday": "Hoy hasta ahora: {amount}",
+  "@earnPlatformFeeToday": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earnHowFeeWorks": "Cómo funciona nuestra comisión",
+  "@earnHowFeeWorks": {
+    "description": "needs native review"
+  },
+  "feePerTrip": "{fee} por cada viaje.",
+  "@feePerTrip": {
+    "description": "needs native review",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "feeDailyPass": "{fee} por un día con al menos un viaje.",
+  "@feeDailyPass": {
+    "description": "needs native review",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "feeCap": "Nunca más de {cap} por día.",
+  "@feeCap": {
+    "description": "needs native review",
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "feeFloor": "Sin comisión en un día en que tus tarifas sean menores a {floor}.",
+  "@feeFloor": {
+    "description": "needs native review",
+    "placeholders": {
+      "floor": {
+        "type": "String"
+      }
+    }
+  },
+  "feeWaiver": "Sin comisión en tus primeros {days} días.",
+  "@feeWaiver": {
+    "description": "needs native review",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "feeKeep80": "Siempre te quedas con al menos el 80% de cada tarifa.",
+  "@feeKeep80": {
+    "description": "needs native review"
+  },
+  "feeOncePerDay": "La comisión se cobra una vez al día, después de que termina el día.",
+  "@feeOncePerDay": {
+    "description": "needs native review"
+  },
+  "withdrawInstantFeeLine": "Retirado {amount} · comisión del proveedor {fee} · recibido {received}",
+  "@withdrawInstantFeeLine": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "reqTitle": "Prepárate para conducir",
+  "@reqTitle": {
+    "description": "needs native review"
+  },
+  "reqProgress": "{done} de {total} listos",
+  "@reqProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "reqBlocking": "Podrás conectarte cuando esto esté completo y aprobado: {list}.",
+  "@reqBlocking": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "reqAllIn": "Todo está enviado. Nuestro equipo lo revisa, normalmente el mismo día.",
+  "@reqAllIn": {
+    "description": "needs native review"
+  },
+  "reqApproved": "Estás aprobado. Mantén tus documentos al día para seguir en línea.",
+  "@reqApproved": {
+    "description": "needs native review"
+  },
+  "reqLoadFailed": "No pudimos cargar tu lista.",
+  "@reqLoadFailed": {
+    "description": "needs native review"
+  },
+  "reqSectionPersonal": "Sobre ti",
+  "@reqSectionPersonal": {
+    "description": "needs native review"
+  },
+  "reqSectionIdentity": "Identidad y verificaciones",
+  "@reqSectionIdentity": {
+    "description": "needs native review"
+  },
+  "reqSectionVehicle": "Tu vehículo",
+  "@reqSectionVehicle": {
+    "description": "needs native review"
+  },
+  "reqSectionPayouts": "Pagos",
+  "@reqSectionPayouts": {
+    "description": "needs native review"
+  },
+  "reqStatusMissing": "Falta",
+  "@reqStatusMissing": {
+    "description": "needs native review"
+  },
+  "reqStatusInReview": "En revisión",
+  "@reqStatusInReview": {
+    "description": "needs native review"
+  },
+  "reqStatusApproved": "Aprobado",
+  "@reqStatusApproved": {
+    "description": "needs native review"
+  },
+  "reqStatusRejected": "Rechazado",
+  "@reqStatusRejected": {
+    "description": "needs native review"
+  },
+  "reqStatusExpiring": "Vence el {date}",
+  "@reqStatusExpiring": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "reqStatusDone": "Listo",
+  "@reqStatusDone": {
+    "description": "needs native review"
+  },
+  "reqOptional": "opcional",
+  "@reqOptional": {
+    "description": "needs native review"
+  },
+  "reqSave": "Guardar",
+  "@reqSave": {
+    "description": "needs native review"
+  },
+  "reqSaved": "Guardado.",
+  "@reqSaved": {
+    "description": "needs native review"
+  },
+  "reqSaveFailed": "No pudimos guardarlo. Inténtalo de nuevo.",
+  "@reqSaveFailed": {
+    "description": "needs native review"
+  },
+  "reqUploaded": "Subido. Nuestro equipo lo revisará.",
+  "@reqUploaded": {
+    "description": "needs native review"
+  },
+  "reqUpload": "Subir",
+  "@reqUpload": {
+    "description": "needs native review"
+  },
+  "reqReplace": "Reemplazar",
+  "@reqReplace": {
+    "description": "needs native review"
+  },
+  "reqTakePhoto": "Tomar foto",
+  "@reqTakePhoto": {
+    "description": "needs native review"
+  },
+  "reqChoose": "Elegir",
+  "@reqChoose": {
+    "description": "needs native review"
+  },
+  "reqOther": "Otro",
+  "@reqOther": {
+    "description": "needs native review"
+  },
+  "reqPersonalTitle": "Datos personales",
+  "@reqPersonalTitle": {
+    "description": "needs native review"
+  },
+  "reqFullName": "Nombre completo como en tu licencia",
+  "@reqFullName": {
+    "description": "needs native review"
+  },
+  "reqNameInReview": "Tu nuevo nombre está en revisión.",
+  "@reqNameInReview": {
+    "description": "needs native review"
+  },
+  "reqDob": "Fecha de nacimiento",
+  "@reqDob": {
+    "description": "needs native review"
+  },
+  "reqMinAge": "Debes tener al menos {n}.",
+  "@reqMinAge": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "reqAddress": "Dirección actual",
+  "@reqAddress": {
+    "description": "needs native review"
+  },
+  "reqLine1": "Dirección, línea 1",
+  "@reqLine1": {
+    "description": "needs native review"
+  },
+  "reqLine2": "Dirección, línea 2 (opcional)",
+  "@reqLine2": {
+    "description": "needs native review"
+  },
+  "reqCity": "Ciudad",
+  "@reqCity": {
+    "description": "needs native review"
+  },
+  "reqState": "Estado",
+  "@reqState": {
+    "description": "needs native review"
+  },
+  "reqPin": "Código PIN",
+  "@reqPin": {
+    "description": "needs native review"
+  },
+  "reqZip": "Código postal",
+  "@reqZip": {
+    "description": "needs native review"
+  },
+  "reqPermanentSame": "La dirección permanente es la misma",
+  "@reqPermanentSame": {
+    "description": "needs native review"
+  },
+  "reqPhoto": "Foto de perfil",
+  "@reqPhoto": {
+    "description": "needs native review"
+  },
+  "reqPhotoGuide": "Sostén el teléfono a la altura de los ojos. Encuadra tu rostro dentro del óvalo, con buena luz y sin nada que lo cubra. Los pasajeros verán esta foto una vez aprobada.",
+  "@reqPhotoGuide": {
+    "description": "needs native review"
+  },
+  "reqContactsTitle": "Contactos de emergencia",
+  "@reqContactsTitle": {
+    "description": "needs native review"
+  },
+  "reqContactsHint": "Soporte y nuestro equipo de seguridad los llaman solo si necesitas ayuda en un viaje. Los pasajeros nunca los ven.",
+  "@reqContactsHint": {
+    "description": "needs native review"
+  },
+  "reqContact": "Contacto {n}",
+  "@reqContact": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "reqName": "Nombre",
+  "@reqName": {
+    "description": "needs native review"
+  },
+  "reqRelationship": "Parentesco",
+  "@reqRelationship": {
+    "description": "needs native review"
+  },
+  "reqMobile": "Número de móvil",
+  "@reqMobile": {
+    "description": "needs native review"
+  },
+  "reqIdentityTitle": "Identidad y verificaciones",
+  "@reqIdentityTitle": {
+    "description": "needs native review"
+  },
+  "reqLicenceNumber": "Número de licencia de conducir",
+  "@reqLicenceNumber": {
+    "description": "needs native review"
+  },
+  "reqLicenceState": "Estado emisor",
+  "@reqLicenceState": {
+    "description": "needs native review"
+  },
+  "reqLicenceExpiry": "Fecha de vencimiento de la licencia",
+  "@reqLicenceExpiry": {
+    "description": "needs native review"
+  },
+  "reqLicenceFront": "Licencia (frente)",
+  "@reqLicenceFront": {
+    "description": "needs native review"
+  },
+  "reqLicenceBack": "Licencia (reverso)",
+  "@reqLicenceBack": {
+    "description": "needs native review"
+  },
+  "reqAadhaarLast4": "Últimos 4 dígitos de tu Aadhaar",
+  "@reqAadhaarLast4": {
+    "description": "needs native review"
+  },
+  "reqAadhaarNever": "Nunca guardamos tu número completo de Aadhaar.",
+  "@reqAadhaarNever": {
+    "description": "needs native review"
+  },
+  "reqAadhaarCopy": "Copia del Aadhaar",
+  "@reqAadhaarCopy": {
+    "description": "needs native review"
+  },
+  "reqPan": "PAN",
+  "@reqPan": {
+    "description": "needs native review"
+  },
+  "reqPanCard": "Tarjeta PAN",
+  "@reqPanCard": {
+    "description": "needs native review"
+  },
+  "reqPolice": "Certificado de verificación policial",
+  "@reqPolice": {
+    "description": "needs native review"
+  },
+  "reqAddressProof": "Comprobante de domicilio",
+  "@reqAddressProof": {
+    "description": "needs native review"
+  },
+  "reqBackground": "Verificación de antecedentes: {status}",
+  "@reqBackground": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "reqOnFile": "En archivo: {value}",
+  "@reqOnFile": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "reqVehicleTitle": "Vehículo",
+  "@reqVehicleTitle": {
+    "description": "needs native review"
+  },
+  "reqVehicleType": "Tipo de vehículo",
+  "@reqVehicleType": {
+    "description": "needs native review"
+  },
+  "reqMake": "Marca",
+  "@reqMake": {
+    "description": "needs native review"
+  },
+  "reqModel": "Modelo",
+  "@reqModel": {
+    "description": "needs native review"
+  },
+  "reqYear": "Año",
+  "@reqYear": {
+    "description": "needs native review"
+  },
+  "reqColour": "Color",
+  "@reqColour": {
+    "description": "needs native review"
+  },
+  "reqPlate": "Placa",
+  "@reqPlate": {
+    "description": "needs native review"
+  },
+  "reqVehicleReview": "Al guardar, tu vehículo se envía a revisión. Podrás conectarte de nuevo cuando sea aprobado.",
+  "@reqVehicleReview": {
+    "description": "needs native review"
+  },
+  "reqPhotosTitle": "Fotos del vehículo",
+  "@reqPhotosTitle": {
+    "description": "needs native review"
+  },
+  "reqSideFront": "Frente",
+  "@reqSideFront": {
+    "description": "needs native review"
+  },
+  "reqSideBack": "Atrás",
+  "@reqSideBack": {
+    "description": "needs native review"
+  },
+  "reqSideLeft": "Lado izquierdo",
+  "@reqSideLeft": {
+    "description": "needs native review"
+  },
+  "reqSideRight": "Lado derecho",
+  "@reqSideRight": {
+    "description": "needs native review"
+  },
+  "reqSideInside": "Interior",
+  "@reqSideInside": {
+    "description": "needs native review"
+  },
+  "reqSideGuide": "Aléjate para que todo el {side} quepa en el marco, con la placa legible donde se vea.",
+  "@reqSideGuide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "reqAddVehicleFirst": "Primero agrega tu vehículo.",
+  "@reqAddVehicleFirst": {
+    "description": "needs native review"
+  },
+  "reqPayoutsTitle": "Banco y pagos",
+  "@reqPayoutsTitle": {
+    "description": "needs native review"
+  },
+  "reqBank": "Cuenta bancaria",
+  "@reqBank": {
+    "description": "needs native review"
+  },
+  "reqUpi": "ID de UPI",
+  "@reqUpi": {
+    "description": "needs native review"
+  },
+  "reqHolder": "Nombre del titular de la cuenta",
+  "@reqHolder": {
+    "description": "needs native review"
+  },
+  "reqAccount": "Número de cuenta",
+  "@reqAccount": {
+    "description": "needs native review"
+  },
+  "reqAccountAgain": "Número de cuenta otra vez",
+  "@reqAccountAgain": {
+    "description": "needs native review"
+  },
+  "reqIfsc": "IFSC",
+  "@reqIfsc": {
+    "description": "needs native review"
+  },
+  "reqIfscUnknown": "No pudimos encontrar ese IFSC.",
+  "@reqIfscUnknown": {
+    "description": "needs native review"
+  },
+  "reqHoldNote": "Cambiar tus datos de pago pausa los pagos por 24 horas, y te enviamos un mensaje sobre el cambio.",
+  "@reqHoldNote": {
+    "description": "needs native review"
+  },
+  "reqStripeHint": "Los pagos en EE. UU. se hacen por Stripe. Stripe pide tus datos bancarios y fiscales; SaaradhiGo nunca los ve.",
+  "@reqStripeHint": {
+    "description": "needs native review"
+  },
+  "reqStripeSetup": "Configurar pagos",
+  "@reqStripeSetup": {
+    "description": "needs native review"
+  },
+  "reqFix": "Corregir",
+  "@reqFix": {
+    "description": "needs native review"
+  },
+  "reqAdd": "Agregar",
+  "@reqAdd": {
+    "description": "needs native review"
+  },
+  "setupSavedAuto": "Guardado automáticamente",
+  "@setupSavedAuto": {
+    "description": "needs native review"
+  },
+  "setupStepPersonal": "Datos personales",
+  "@setupStepPersonal": {
+    "description": "needs native review"
+  },
+  "setupStepPersonalDesc": "Foto, nombre, fecha de nacimiento, dirección",
+  "@setupStepPersonalDesc": {
+    "description": "needs native review"
+  },
+  "setupStepContact": "Contacto de emergencia",
+  "@setupStepContact": {
+    "description": "needs native review"
+  },
+  "setupStepContactDesc": "Alguien a quien podemos llamar en un SOS",
+  "@setupStepContactDesc": {
+    "description": "needs native review"
+  },
+  "setupStepIdentity": "Licencia e identidad",
+  "@setupStepIdentity": {
+    "description": "needs native review"
+  },
+  "setupItemLicence": "Licencia",
+  "@setupItemLicence": {
+    "description": "needs native review"
+  },
+  "setupItemAadhaar": "Aadhaar",
+  "@setupItemAadhaar": {
+    "description": "needs native review"
+  },
+  "setupItemPan": "PAN",
+  "@setupItemPan": {
+    "description": "needs native review"
+  },
+  "setupItemPolice": "verificación policial",
+  "@setupItemPolice": {
+    "description": "needs native review"
+  },
+  "setupItemBackground": "verificación de antecedentes",
+  "@setupItemBackground": {
+    "description": "needs native review"
+  },
+  "setupStepVehicle": "Tu vehículo",
+  "@setupStepVehicle": {
+    "description": "needs native review"
+  },
+  "setupStepVehicleDesc": "Tipo, marca, modelo, año, placa",
+  "@setupStepVehicleDesc": {
+    "description": "needs native review"
+  },
+  "setupStepVehicleDocs": "Fotos y papeles del vehículo",
+  "@setupStepVehicleDocs": {
+    "description": "needs native review"
+  },
+  "setupStepVehicleDocsDesc": "5 fotos, tarjeta de circulación, seguro, permiso…",
+  "@setupStepVehicleDocsDesc": {
+    "description": "needs native review"
+  },
+  "setupStepPayouts": "Banco y pagos",
+  "@setupStepPayouts": {
+    "description": "needs native review"
+  },
+  "setupStepPayoutsDesc": "Adónde enviamos tus ganancias",
+  "@setupStepPayoutsDesc": {
+    "description": "needs native review"
+  },
+  "setupStepHeader": "Paso {number} de {total} · faltan unos {minutes} minutos",
+  "@setupStepHeader": {
+    "description": "needs native review",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "setupStepHeaderNoTime": "Paso {number} de {total}",
+  "@setupStepHeaderNoTime": {
+    "description": "needs native review",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "setupStepsProgress": "{done} de {total} pasos",
+  "@setupStepsProgress": {
+    "description": "needs native review",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "setupUploadedOn": "Subido el {date}",
+  "@setupUploadedOn": {
+    "description": "needs native review",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setupBack": "Atrás",
+  "@setupBack": {
+    "description": "needs native review"
+  },
+  "setupSaveContinue": "Guardar y continuar",
+  "@setupSaveContinue": {
+    "description": "needs native review"
+  },
+  "setupContinue": "Continuar la configuración",
+  "@setupContinue": {
+    "description": "needs native review"
+  },
+  "setupApproved": "Estás aprobado para conducir",
+  "@setupApproved": {
+    "description": "needs native review"
+  },
+  "setupNeedsAction": "Requiere acción",
+  "@setupNeedsAction": {
+    "description": "needs native review"
+  },
+  "setupToDo": "Pendiente",
+  "@setupToDo": {
+    "description": "needs native review"
+  },
+  "profApproved": "Aprobado para conducir",
+  "@profApproved": {
+    "description": "needs native review"
+  },
+  "profSetupInProgress": "Configuración en curso",
+  "@profSetupInProgress": {
+    "description": "needs native review"
+  },
+  "profNew": "Nuevo",
+  "@profNew": {
+    "description": "needs native review"
+  },
+  "profRatingTrips": "{rating} ★ · {count, plural, =1{1 viaje} other{{count} viajes}}",
+  "@profRatingTrips": {
+    "description": "needs native review",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profSecPersonal": "Datos personales",
+  "@profSecPersonal": {
+    "description": "needs native review"
+  },
+  "profSecContacts": "Contactos de emergencia",
+  "@profSecContacts": {
+    "description": "needs native review"
+  },
+  "profSecIdentity": "Licencia e identidad",
+  "@profSecIdentity": {
+    "description": "needs native review"
+  },
+  "profSecVehicle": "Vehículo",
+  "@profSecVehicle": {
+    "description": "needs native review"
+  },
+  "profSecBank": "Banco y pagos",
+  "@profSecBank": {
+    "description": "needs native review"
+  },
+  "profSecLanguage": "Idioma y preferencias",
+  "@profSecLanguage": {
+    "description": "needs native review"
+  },
+  "profLicence": "Licencia {number}",
+  "@profLicence": {
+    "description": "needs native review",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "profAadhaar": "Aadhaar {masked}",
+  "@profAadhaar": {
+    "description": "needs native review",
+    "placeholders": {
+      "masked": {
+        "type": "String"
+      }
+    }
+  },
+  "profPan": "PAN {masked}",
+  "@profPan": {
+    "description": "needs native review",
+    "placeholders": {
+      "masked": {
+        "type": "String"
+      }
+    }
+  },
+  "profStripeReady": "Pagado por Stripe",
+  "@profStripeReady": {
+    "description": "needs native review"
+  },
+  "profNotAdded": "Aún no agregado",
+  "@profNotAdded": {
+    "description": "needs native review"
+  },
+  "profEdit": "Editar",
+  "@profEdit": {
+    "description": "needs native review"
+  },
+  "profOpen": "Abrir",
+  "@profOpen": {
+    "description": "needs native review"
+  },
+  "earnHistTitle": "Historial de ganancias",
+  "@earnHistTitle": {
+    "description": "needs native review"
+  },
+  "earnHistOpen": "Ganancias por día, semana, mes o año",
+  "@earnHistOpen": {
+    "description": "needs native review"
+  },
+  "earnPerDay": "Día",
+  "@earnPerDay": {
+    "description": "needs native review"
+  },
+  "earnPerWeek": "Semana",
+  "@earnPerWeek": {
+    "description": "needs native review"
+  },
+  "earnPerMonth": "Mes",
+  "@earnPerMonth": {
+    "description": "needs native review"
+  },
+  "earnPerYear": "Año",
+  "@earnPerYear": {
+    "description": "needs native review"
+  },
+  "earnPerCustom": "Rango personalizado",
+  "@earnPerCustom": {
+    "description": "needs native review"
+  },
+  "earnCalendarYear": "Año calendario",
+  "@earnCalendarYear": {
+    "description": "needs native review"
+  },
+  "earnTaxYear": "Año fiscal de India (abr–mar)",
+  "@earnTaxYear": {
+    "description": "needs native review"
+  },
+  "earnTaxYearLabel": "Año fiscal {from}–{to}",
+  "@earnTaxYearLabel": {
+    "description": "needs native review",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "earnPrev": "Anterior",
+  "@earnPrev": {
+    "description": "needs native review"
+  },
+  "earnNext": "Siguiente",
+  "@earnNext": {
+    "description": "needs native review"
+  },
+  "earnAvgPerTrip": "Promedio de {amount} por viaje",
+  "@earnAvgPerTrip": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earnTipsFrom": "{count, plural, =1{De 1 pasajero} other{De {count} pasajeros}}",
+  "@earnTipsFrom": {
+    "description": "needs native review",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "earnTipsOff": "Las propinas aún no están activadas",
+  "@earnTipsOff": {
+    "description": "needs native review"
+  },
+  "earnPaidToBank": "Pagado a tu banco",
+  "@earnPaidToBank": {
+    "description": "needs native review"
+  },
+  "earnPayoutsCount": "{count, plural, =1{1 pago} other{{count} pagos}}",
+  "@earnPayoutsCount": {
+    "description": "needs native review",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "earnRestInCash": "el resto en efectivo",
+  "@earnRestInCash": {
+    "description": "needs native review"
+  },
+  "earnAllMonths": "Todos los meses",
+  "@earnAllMonths": {
+    "description": "needs native review"
+  },
+  "earnSoFar": "(hasta ahora)",
+  "@earnSoFar": {
+    "description": "needs native review"
+  },
+  "earnColTrips": "Viajes",
+  "@earnColTrips": {
+    "description": "needs native review"
+  },
+  "earnStatement": "Estado de cuenta (PDF)",
+  "@earnStatement": {
+    "description": "needs native review"
+  },
+  "earnStatementFailed": "No se pudo descargar el estado de cuenta. Inténtalo de nuevo.",
+  "@earnStatementFailed": {
+    "description": "needs native review"
+  },
+  "earnTripsOnDay": "Viajes del {date}",
+  "@earnTripsOnDay": {
+    "description": "needs native review",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "earnNoTripsDay": "No hubo viajes este día.",
+  "@earnNoTripsDay": {
+    "description": "needs native review"
+  },
+  "profStripeStatus": "Stripe: {status}",
+  "@profStripeStatus": {
+    "description": "needs native review",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "stripeNotStarted": "No iniciado",
+  "@stripeNotStarted": {
+    "description": "needs native review"
+  },
+  "stripeInProgress": "En curso",
+  "@stripeInProgress": {
+    "description": "needs native review"
+  },
+  "stripeReady": "Listo",
+  "@stripeReady": {
+    "description": "needs native review"
+  },
+  "earnAfterPlatformFee": "después de la comisión de plataforma",
+  "@earnAfterPlatformFee": {
+    "description": "needs native review"
+  },
+  "pausedTitle": "Tu cuenta está en pausa",
+  "@pausedTitle": {
+    "description": "needs native review"
+  },
+  "pausedClosedTitle": "Tu cuenta está cerrada",
+  "@pausedClosedTitle": {
+    "description": "needs native review"
+  },
+  "pausedWhy": "Motivo",
+  "@pausedWhy": {
+    "description": "needs native review"
+  },
+  "pausedSince": "Desde el {date}",
+  "@pausedSince": {
+    "description": "needs native review",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pausedWhatToDo": "Qué puedes hacer",
+  "@pausedWhatToDo": {
+    "description": "needs native review"
+  },
+  "pausedWhatToDoBody": "No puedes conectarte mientras tu cuenta esté en pausa. Nos comunicaremos contigo cuando termine nuestra revisión. Si tienes preguntas o crees que es un error, contacta a soporte.",
+  "@pausedWhatToDoBody": {
+    "description": "needs native review"
+  },
+  "pausedClosedBody": "No puedes conectarte. Si crees que es un error, contacta a soporte.",
+  "@pausedClosedBody": {
+    "description": "needs native review"
+  },
+  "pausedContactSupport": "Contactar a soporte",
+  "@pausedContactSupport": {
+    "description": "needs native review"
+  },
+  "pausedCallSupport": "Llamar a soporte",
+  "@pausedCallSupport": {
+    "description": "needs native review"
+  },
+  "pausedBlockerBody": "No puedes conectarte hasta que esto se resuelva.",
+  "@pausedBlockerBody": {
+    "description": "needs native review"
+  },
+  "pausedSeeWhy": "Ver por qué",
+  "@pausedSeeWhy": {
+    "description": "needs native review"
+  },
+  "homePayoutSetupBanner": "Configura los pagos para cobrar",
+  "@homePayoutSetupBanner": {
+    "description": "needs native review"
+  },
+  "earnWaitingPayoutSetup": "Esperando la configuración de pagos",
+  "@earnWaitingPayoutSetup": {
+    "description": "needs native review"
+  },
+  "cancelConfirmTitle": "¿Cancelar este viaje?",
+  "@cancelConfirmTitle": {
+    "description": "needs native review"
+  },
+  "cancelConfirmBody": "Se avisa al pasajero de inmediato y este viaje termina.",
+  "@cancelConfirmBody": {
+    "description": "needs native review"
+  },
+  "cancelConfirmFee": "Una cancelación injustificada puede costarte el {percent}% de la tarifa, hasta {cap}.",
+  "@cancelConfirmFee": {
+    "description": "needs native review",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelConfirmYes": "Cancelar viaje",
+  "@cancelConfirmYes": {
+    "description": "needs native review"
+  },
+  "cancelConfirmKeep": "Mantener viaje",
+  "@cancelConfirmKeep": {
+    "description": "needs native review"
+  },
+  "offerNoCommission": "Sin comisión de plataforma",
+  "@offerNoCommission": {
+    "description": "needs native review"
+  },
+  "feeTodayLine": "Hoy: {words}",
+  "@feeTodayLine": {
+    "description": "needs native review",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "feeCommission": "{pct}% de cada tarifa",
+  "@feeCommission": {
+    "description": "needs native review",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "offerPaidBack": "+ {amount} de peajes reembolsados",
+  "@offerPaidBack": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earnTollsPaidBack": "Peajes reembolsados",
+  "@earnTollsPaidBack": {
+    "description": "needs native review"
+  },
+  "earnBalanceToday": "Saldo de hoy",
+  "@earnBalanceToday": {
+    "description": "needs native review"
+  },
+  "earnBalanceWeek": "Saldo de esta semana",
+  "@earnBalanceWeek": {
+    "description": "needs native review"
+  },
+  "earnBalanceMonth": "Saldo de este mes",
+  "@earnBalanceMonth": {
+    "description": "needs native review"
+  },
+  "earnBalanceBefore": "Saldo anterior",
+  "@earnBalanceBefore": {
+    "description": "needs native review"
+  },
+  "earnOtherChanges": "Pagos y comisiones",
+  "@earnOtherChanges": {
+    "description": "needs native review"
+  },
+  "payStepAdd": "Agrega una cuenta bancaria o un ID de UPI para cobrar.",
+  "@payStepAdd": {
+    "description": "needs native review"
+  },
+  "payStepFinish": "Termina tu configuración de Stripe para cobrar.",
+  "@payStepFinish": {
+    "description": "needs native review"
+  },
+  "payStepFix": "{method}: no pudimos verificarlo. Revisa los datos.",
+  "@payStepFix": {
+    "description": "needs native review",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "payStepVerifying": "{method} agregado · verificación pendiente",
+  "@payStepVerifying": {
+    "description": "needs native review",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "payStepActivation": "{method} agregado · los pagos comienzan cuando SaaradhiGo active tu cuenta de pagos",
+  "@payStepActivation": {
+    "description": "needs native review",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "payStepHeld": "{method} · pagos en pausa por 24 horas después de tu cambio",
+  "@payStepHeld": {
+    "description": "needs native review",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "payActionFinish": "Terminar la configuración de pagos",
+  "@payActionFinish": {
+    "description": "needs native review"
+  },
+  "payActionFix": "Corregir los datos de pago",
+  "@payActionFix": {
+    "description": "needs native review"
+  },
+  "payNotOnYet": "Los pagos aún no están activados",
+  "@payNotOnYet": {
+    "description": "needs native review"
+  },
+  "earnBeforeTodayFee": "antes de la comisión de plataforma de hoy ({fee}, cobrada con las comisiones del día)",
+  "@earnBeforeTodayFee": {
+    "description": "needs native review",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "earnBeforeDailyFees": "antes de las comisiones diarias de plataforma",
+  "@earnBeforeDailyFees": {
+    "description": "needs native review"
+  },
+  "earnNoFeeSoFarToday": "aún sin comisión de plataforma hoy",
+  "@earnNoFeeSoFarToday": {
+    "description": "needs native review"
+  },
+  "earnAfterPlatformFees": "Después de las comisiones de plataforma",
+  "@earnAfterPlatformFees": {
+    "description": "needs native review"
+  },
+  "earnWaitingPayoutsStart": "Esperando a que comiencen los pagos",
+  "@earnWaitingPayoutsStart": {
+    "description": "needs native review"
+  },
+  "earnFeeTakenDaily": "Comisión de plataforma: cobrada a diario",
+  "@earnFeeTakenDaily": {
+    "description": "needs native review"
+  },
+  "menuShift": "Turno",
+  "@menuShift": {
+    "description": "needs native review"
+  },
+  "shiftNoneTitle": "No hay turno planificado",
+  "@shiftNoneTitle": {
+    "description": "needs native review"
+  },
+  "shiftNoneBody": "Tu flota planifica tus turnos.",
+  "@shiftNoneBody": {
+    "description": "needs native review"
+  },
+  "shiftPlannedTitle": "Tu turno",
+  "@shiftPlannedTitle": {
+    "description": "needs native review"
+  },
+  "shiftTimes": "{start} – {end}",
+  "@shiftTimes": {
+    "description": "needs native review",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftWithFleet": "Con {fleet}",
+  "@shiftWithFleet": {
+    "description": "needs native review",
+    "placeholders": {
+      "fleet": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftYourFleet": "tu flota",
+  "@shiftYourFleet": {
+    "description": "needs native review"
+  },
+  "shiftStart": "Iniciar turno",
+  "@shiftStart": {
+    "description": "needs native review"
+  },
+  "shiftEnd": "Terminar turno",
+  "@shiftEnd": {
+    "description": "needs native review"
+  },
+  "shiftOnShift": "En turno · {plate}",
+  "@shiftOnShift": {
+    "description": "needs native review",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftGoOfflineFirst": "Desconéctate antes de terminar tu turno.",
+  "@shiftGoOfflineFirst": {
+    "description": "needs native review"
+  },
+  "shiftBlockerTitle": "Inicia tu turno",
+  "@shiftBlockerTitle": {
+    "description": "needs native review"
+  },
+  "shiftBlockerBody": "Inicia tu turno para conectarte.",
+  "@shiftBlockerBody": {
+    "description": "needs native review"
+  },
+  "shiftStartTitle": "Inicia tu turno",
+  "@shiftStartTitle": {
+    "description": "needs native review"
+  },
+  "shiftEndTitle": "Termina tu turno",
+  "@shiftEndTitle": {
+    "description": "needs native review"
+  },
+  "shiftStarted": "Turno iniciado. Ya puedes conectarte.",
+  "@shiftStarted": {
+    "description": "needs native review"
+  },
+  "shiftEnded": "Turno terminado. Quien recibe el efectivo confirmará el monto. Hasta entonces aparece como aún no recibido.",
+  "@shiftEnded": {
+    "description": "needs native review"
+  },
+  "shiftCheckTitle": "Revisa el auto",
+  "@shiftCheckTitle": {
+    "description": "needs native review"
+  },
+  "shiftCheck1": "Las llantas se ven bien",
+  "@shiftCheck1": {
+    "description": "needs native review"
+  },
+  "shiftCheck2": "Las luces funcionan",
+  "@shiftCheck2": {
+    "description": "needs native review"
+  },
+  "shiftCheck3": "Los documentos están en el auto",
+  "@shiftCheck3": {
+    "description": "needs native review"
+  },
+  "shiftCheck4": "El interior está limpio",
+  "@shiftCheck4": {
+    "description": "needs native review"
+  },
+  "shiftCheck5": "Sin luces de advertencia",
+  "@shiftCheck5": {
+    "description": "needs native review"
+  },
+  "shiftOdometer": "Odómetro (km)",
+  "@shiftOdometer": {
+    "description": "needs native review"
+  },
+  "shiftFuel": "Combustible (%)",
+  "@shiftFuel": {
+    "description": "needs native review"
+  },
+  "shiftBattery": "Batería (%)",
+  "@shiftBattery": {
+    "description": "needs native review"
+  },
+  "shiftRange": "Autonomía (km)",
+  "@shiftRange": {
+    "description": "needs native review"
+  },
+  "shiftPhotosTitle": "Fotos",
+  "@shiftPhotosTitle": {
+    "description": "needs native review"
+  },
+  "shiftPhotoFront": "Frente",
+  "@shiftPhotoFront": {
+    "description": "needs native review"
+  },
+  "shiftPhotoBack": "Atrás",
+  "@shiftPhotoBack": {
+    "description": "needs native review"
+  },
+  "shiftPhotoLeft": "Izquierda",
+  "@shiftPhotoLeft": {
+    "description": "needs native review"
+  },
+  "shiftPhotoRight": "Derecha",
+  "@shiftPhotoRight": {
+    "description": "needs native review"
+  },
+  "shiftPhotoInterior": "Interior",
+  "@shiftPhotoInterior": {
+    "description": "needs native review"
+  },
+  "shiftPhotoDashboard": "Tablero",
+  "@shiftPhotoDashboard": {
+    "description": "needs native review"
+  },
+  "shiftPhotoTake": "Tomar foto",
+  "@shiftPhotoTake": {
+    "description": "needs native review"
+  },
+  "shiftPhotoRetake": "Volver a tomar",
+  "@shiftPhotoRetake": {
+    "description": "needs native review"
+  },
+  "shiftDamageTitle": "Daño nuevo",
+  "@shiftDamageTitle": {
+    "description": "needs native review"
+  },
+  "shiftDamageAdd": "Agregar daño",
+  "@shiftDamageAdd": {
+    "description": "needs native review"
+  },
+  "shiftDamageNotes": "¿Qué está dañado?",
+  "@shiftDamageNotes": {
+    "description": "needs native review"
+  },
+  "shiftCashTitle": "Efectivo",
+  "@shiftCashTitle": {
+    "description": "needs native review"
+  },
+  "shiftCashToHand": "Efectivo por entregar: {amount}",
+  "@shiftCashToHand": {
+    "description": "needs native review",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftCashHanded": "Efectivo que entregas",
+  "@shiftCashHanded": {
+    "description": "needs native review"
+  },
+  "shiftFixOdometer": "Ingresa la lectura del odómetro.",
+  "@shiftFixOdometer": {
+    "description": "needs native review"
+  },
+  "shiftFixFuel": "Ingresa un porcentaje de 0 a 100.",
+  "@shiftFixFuel": {
+    "description": "needs native review"
+  },
+  "shiftFixRange": "Ingresa la autonomía en km.",
+  "@shiftFixRange": {
+    "description": "needs native review"
+  },
+  "shiftFixChecklist": "Responde cada revisión.",
+  "@shiftFixChecklist": {
+    "description": "needs native review"
+  },
+  "shiftFixPhotos": "Toma las seis fotos.",
+  "@shiftFixPhotos": {
+    "description": "needs native review"
+  },
+  "shiftFixCash": "Ingresa el efectivo que entregaste (0 si ninguno).",
+  "@shiftFixCash": {
+    "description": "needs native review"
+  },
+  "shiftErrNoPlanned": "No tienes un turno planificado. Pídele a tu flota que planifique uno.",
+  "@shiftErrNoPlanned": {
+    "description": "needs native review"
+  },
+  "shiftErrOpen": "Ya tienes un turno abierto. Termínalo primero.",
+  "@shiftErrOpen": {
+    "description": "needs native review"
+  },
+  "shiftErrVehicleOut": "Este auto sigue con otro conductor. Pregunta a tu flota.",
+  "@shiftErrVehicleOut": {
+    "description": "needs native review"
+  },
+  "shiftErrDocument": "Un documento de este auto vence antes de que termine el turno. Pídele a tu flota que lo renueve.",
+  "@shiftErrDocument": {
+    "description": "needs native review"
+  },
+  "shiftErrNotReady": "Este auto aún no está listo para usarse. Pregunta a tu flota.",
+  "@shiftErrNotReady": {
+    "description": "needs native review"
+  },
+  "shiftErrTrip": "Termina tu viaje antes de terminar tu turno.",
+  "@shiftErrTrip": {
+    "description": "needs native review"
+  },
+  "shiftErrNoOpen": "No tienes un turno abierto que terminar.",
+  "@shiftErrNoOpen": {
+    "description": "needs native review"
+  },
+  "shiftErrOdometer": "El odómetro marca menos que cuando empezaste. Revisa el número.",
+  "@shiftErrOdometer": {
+    "description": "needs native review"
+  },
+  "shiftErrPhoto": "No se pudo leer una foto. Tómala de nuevo.",
+  "@shiftErrPhoto": {
+    "description": "needs native review"
+  },
+  "shiftErrDisabled": "Los turnos de flota aún no están activados en tu país.",
+  "@shiftErrDisabled": {
+    "description": "needs native review"
+  },
+  "shiftErrRequired": "Falta algo. Revisa cada campo.",
+  "@shiftErrRequired": {
+    "description": "needs native review"
+  },
+  "shiftErrRange": "Un número está fuera de rango. Revisa el odómetro y los porcentajes.",
+  "@shiftErrRange": {
+    "description": "needs native review"
+  },
+  "shiftErrGeneral": "No pudimos guardarlo. Inténtalo de nuevo.",
+  "@shiftErrGeneral": {
+    "description": "needs native review"
+  },
+  "shiftOneEngagement": "Ahora conduces para {fleet}. Para usar tu propio auto, pídele a {fleet} que termine tu contrato primero.",
+  "@shiftOneEngagement": {
+    "description": "needs native review",
+    "placeholders": {
+      "fleet": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftCashNote": "Quien recibe el efectivo confirma el monto. Hasta entonces aparece como aún no recibido.",
+  "@shiftCashNote": {
+    "description": "needs native review"
+  },
+  "shiftFuelPetrol": "Gasolina",
+  "@shiftFuelPetrol": {
+    "description": "needs native review"
+  },
+  "shiftFuelDiesel": "Diésel",
+  "@shiftFuelDiesel": {
+    "description": "needs native review"
+  },
+  "shiftFuelCng": "GNC",
+  "@shiftFuelCng": {
+    "description": "needs native review"
+  },
+  "shiftFuelElectric": "Eléctrico",
+  "@shiftFuelElectric": {
+    "description": "needs native review"
+  },
+  "shiftCarFromFleet": "Tu auto viene de {fleet}. Para usar tu propio auto, pídele a {fleet} que termine tu contrato primero.",
+  "@shiftCarFromFleet": {
+    "description": "needs native review",
+    "placeholders": {
+      "fleet": {
+        "type": "String"
+      }
+    }
+  },
+  "boardNoticeTitle": "Aviso de la Junta de Bienestar",
+  "@boardNoticeTitle": {
+    "description": "needs native review"
+  },
+  "boardNoticeTranslationPending": "Pronto habrá una traducción en tu idioma. Mientras tanto, este aviso está en inglés.",
+  "@boardNoticeTranslationPending": {
+    "description": "needs native review"
+  },
+  "boardNoticeLoadFailed": "No pudimos cargar el aviso.",
+  "@boardNoticeLoadFailed": {
+    "description": "needs native review"
+  },
+  "boardNoticeRetry": "Intentar de nuevo",
+  "@boardNoticeRetry": {
+    "description": "needs native review"
+  },
+  "boardNoticeSaveFailed": "No pudimos guardarlo. Inténtalo de nuevo.",
+  "@boardNoticeSaveFailed": {
+    "description": "needs native review"
+  },
+  "boardNoticeUpdated": "Este aviso cambió. Lee la nueva versión.",
+  "@boardNoticeUpdated": {
+    "description": "needs native review"
+  },
+  "boardNoticeAccepted": "Aceptaste este aviso.",
+  "@boardNoticeAccepted": {
+    "description": "needs native review"
+  },
+  "boardNoticeTileHint": "Cómo se comparten tus datos con la Junta",
+  "@boardNoticeTileHint": {
+    "description": "needs native review"
+  },
+  "boardNoticePromptTitle": "Un aviso sobre tus datos",
+  "@boardNoticePromptTitle": {
+    "description": "needs native review"
+  },
+  "boardNoticePromptBody": "Lee cómo se comparten tus datos con la Junta de Bienestar de Trabajadores de Plataformas de Telangana. Mientras tanto puedes seguir conduciendo.",
+  "@boardNoticePromptBody": {
+    "description": "needs native review"
+  },
+  "boardNoticeRead": "Leer aviso",
+  "@boardNoticeRead": {
+    "description": "needs native review"
+  },
+  "boardNoticeLater": "Más tarde",
+  "@boardNoticeLater": {
+    "description": "needs native review"
+  },
+  "bgLocTitle": "Ubicación en segundo plano",
+  "@bgLocTitle": {
+    "description": "needs native review"
+  },
+  "bgLocWhat": "SaaradhiGo Driver recopila tu ubicación, incluso cuando la app está cerrada o no está en pantalla.",
+  "@bgLocWhat": {
+    "description": "needs native review"
+  },
+  "bgLocWhy": "Se usa para enviarte solicitudes de viaje cercanas y para compartir tu posición en vivo con el pasajero, por despacho y seguridad del viaje.",
+  "@bgLocWhy": {
+    "description": "needs native review"
+  },
+  "bgLocWhen": "Solo mientras estás en línea. Cuando te desconectas, la recopilación se detiene.",
+  "@bgLocWhen": {
+    "description": "needs native review"
+  },
+  "bgLocNoAds": "Tu ubicación nunca se usa para publicidad y nunca se vende.",
+  "@bgLocNoAds": {
+    "description": "needs native review"
+  },
+  "bgLocAccept": "Aceptar",
+  "@bgLocAccept": {
+    "description": "needs native review"
+  },
+  "bgLocNotNow": "Ahora no",
+  "@bgLocNotNow": {
+    "description": "needs native review"
+  },
+  "bgLocNext": "En la siguiente pantalla, elige “Permitir todo el tiempo”.",
+  "@bgLocNext": {
+    "description": "needs native review"
+  },
+  "loginTabMobile": "Móvil",
+  "@loginTabMobile": {
+    "description": "needs native review"
+  },
+  "loginTabEmail": "Correo",
+  "@loginTabEmail": {
+    "description": "needs native review"
+  },
+  "loginHeadline": "Conduce con SaaradhiGo",
+  "@loginHeadline": {
+    "description": "needs native review"
+  },
+  "loginMobileIntro": "Ingresa tu número de móvil. Te enviaremos un código por mensaje de texto.",
+  "@loginMobileIntro": {
+    "description": "needs native review"
+  },
+  "loginMobileLabel": "Número de móvil",
+  "@loginMobileLabel": {
+    "description": "needs native review"
+  },
+  "loginPhoneRequired": "Ingresa tu número de móvil",
+  "@loginPhoneRequired": {
+    "description": "needs native review"
+  },
+  "loginPhoneInvalid": "Ingresa un número válido de 10 dígitos",
+  "@loginPhoneInvalid": {
+    "description": "needs native review"
+  },
+  "loginSendCode": "Enviar código",
+  "@loginSendCode": {
+    "description": "needs native review"
+  },
+  "smsConsentLine": "Te enviaremos un código de un solo uso por mensaje de texto. Pueden aplicarse tarifas de mensajes y datos.",
+  "@smsConsentLine": {
+    "description": "needs native review"
+  },
+  "loginEmailHeadline": "Inicia sesión con correo",
+  "@loginEmailHeadline": {
+    "description": "needs native review"
+  },
+  "loginEmailIntro": "Usa el correo con el que se registró tu cuenta.",
+  "@loginEmailIntro": {
+    "description": "needs native review"
+  },
+  "loginEmailLabel": "Correo",
+  "@loginEmailLabel": {
+    "description": "needs native review"
+  },
+  "loginEmailRequired": "Ingresa tu correo electrónico",
+  "@loginEmailRequired": {
+    "description": "needs native review"
+  },
+  "loginEmailInvalid": "Ingresa un correo electrónico válido",
+  "@loginEmailInvalid": {
+    "description": "needs native review"
+  },
+  "loginPasswordLabel": "Contraseña",
+  "@loginPasswordLabel": {
+    "description": "needs native review"
+  },
+  "loginPasswordRequired": "Ingresa tu contraseña",
+  "@loginPasswordRequired": {
+    "description": "needs native review"
+  },
+  "loginShowPassword": "Mostrar contraseña",
+  "@loginShowPassword": {
+    "description": "needs native review"
+  },
+  "loginHidePassword": "Ocultar contraseña",
+  "@loginHidePassword": {
+    "description": "needs native review"
+  },
+  "loginSignIn": "Iniciar sesión",
+  "@loginSignIn": {
+    "description": "needs native review"
+  },
+  "loginForgotPassword": "¿Olvidaste tu contraseña?",
+  "@loginForgotPassword": {
+    "description": "needs native review"
+  },
+  "loginEnterEmailFirst": "Primero ingresa tu correo electrónico y luego toca Olvidé mi contraseña.",
+  "@loginEnterEmailFirst": {
+    "description": "needs native review"
+  },
+  "loginServerUnreachable": "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+  "@loginServerUnreachable": {
+    "description": "needs native review"
+  },
+  "otpHeadline": "Ingresa el código",
+  "@otpHeadline": {
+    "description": "needs native review"
+  },
+  "otpSentTo": "Enviamos un código de 6 dígitos a {phone}.",
+  "@otpSentTo": {
+    "description": "needs native review",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "otpEnterCode": "Ingresa el código que enviamos",
+  "@otpEnterCode": {
+    "description": "needs native review"
+  },
+  "otpSixDigits": "El código tiene 6 dígitos",
+  "@otpSixDigits": {
+    "description": "needs native review"
+  },
+  "otpContinue": "Continuar",
+  "@otpContinue": {
+    "description": "needs native review"
+  },
+  "otpResend": "Enviar un código nuevo",
+  "@otpResend": {
+    "description": "needs native review"
+  },
+  "otpResendIn": "Código nuevo en {seconds} s",
+  "@otpResendIn": {
+    "description": "needs native review",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "availOffline": "Sin conexión a internet. Reconéctate para conectarte.",
+  "@availOffline": {
+    "description": "needs native review"
+  },
+  "availLoadingProfile": "Cargando tu perfil. Espera…",
+  "@availLoadingProfile": {
+    "description": "needs native review"
+  },
+  "availProfileFailed": "No se pudo cargar tu perfil: {message}",
+  "@availProfileFailed": {
+    "description": "needs native review",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "availAddVehicle": "Agrega un vehículo activo antes de conectarte.",
+  "@availAddVehicle": {
+    "description": "needs native review"
+  },
+  "availLocationServices": "Activa los servicios de ubicación del dispositivo para conectarte.",
+  "@availLocationServices": {
+    "description": "needs native review"
+  },
+  "availLocationPermission": "Se requiere permiso de ubicación para recibir solicitudes de viaje.",
+  "@availLocationPermission": {
+    "description": "needs native review"
+  },
+  "availGettingLocation": "Obteniendo tu ubicación. Espera…",
+  "@availGettingLocation": {
+    "description": "needs native review"
+  },
+  "availNotifSubtitle": "Activo y listo para recibir viajes",
+  "@availNotifSubtitle": {
+    "description": "needs native review"
+  },
+  "availNotifReconnecting": "Reconectando con despacho...",
+  "@availNotifReconnecting": {
+    "description": "needs native review"
+  },
+  "earnBonuses": "Bonos e incentivos",
+  "@earnBonuses": {
+    "description": "needs native review"
+  },
+  "earnIncentiveRewards": "Recompensas por incentivos",
+  "@earnIncentiveRewards": {
+    "description": "needs native review"
+  },
+  "earnReferralRewards": "Recompensas por referidos",
+  "@earnReferralRewards": {
+    "description": "needs native review"
+  },
+  "earnToRecover": "Aún por recuperar",
+  "@earnToRecover": {
+    "description": "needs native review"
+  },
+  "earnToRecoverNote": "Se descuenta de pagos futuros",
+  "@earnToRecoverNote": {
+    "description": "needs native review"
+  },
+  "earnRegFeesRemitted": "Cargos regulatorios cobrados (remitidos por SaaradhiGo)",
+  "@earnRegFeesRemitted": {
+    "description": "needs native review"
+  },
+  "earnRegFeeRemitted": "Cargo regulatorio cobrado (remitido por SaaradhiGo)",
+  "@earnRegFeeRemitted": {
+    "description": "needs native review"
+  },
+  "earnSalesTaxRemitted": "Impuesto sobre ventas cobrado (remitido por SaaradhiGo)",
+  "@earnSalesTaxRemitted": {
+    "description": "needs native review"
+  },
+  "earnFare": "Tarifa",
+  "@earnFare": {
+    "description": "needs native review"
+  },
+  "earnCollect": "Cobrar",
+  "@earnCollect": {
+    "description": "needs native review"
+  },
+  "earnClaimToll": "¿Pagaste un peaje que no está en la tarifa? Reclámalo",
+  "@earnClaimToll": {
+    "description": "needs native review"
+  },
+  "marketUpdate": "Actualizar",
+  "@marketUpdate": {
+    "description": "needs native review"
+  },
+  "mapYou": "Tú",
+  "@mapYou": {
+    "description": "needs native review"
+  },
+  "sosMistake": "Toca si fue un error",
+  "@sosMistake": {
+    "description": "needs native review"
+  },
+  "docNameLicenseFront": "Licencia de conducir (frente)",
+  "@docNameLicenseFront": {
+    "description": "needs native review"
+  },
+  "docNameLicenseBack": "Licencia de conducir (reverso)",
+  "@docNameLicenseBack": {
+    "description": "needs native review"
+  },
+  "docNameRc": "Registro del vehículo (RC)",
+  "@docNameRc": {
+    "description": "needs native review"
+  },
+  "docNameInsurance": "Seguro",
+  "@docNameInsurance": {
+    "description": "needs native review"
+  },
+  "docNamePermit": "Permiso",
+  "@docNamePermit": {
+    "description": "needs native review"
+  },
+  "docNameFitness": "Certificado de aptitud",
+  "@docNameFitness": {
+    "description": "needs native review"
+  },
+  "docNamePollution": "Certificado de emisiones",
+  "@docNamePollution": {
+    "description": "needs native review"
+  },
+  "docNameAadhaar": "Aadhaar",
+  "@docNameAadhaar": {
+    "description": "needs native review"
+  },
+  "docNamePan": "Tarjeta PAN",
+  "@docNamePan": {
+    "description": "needs native review"
+  },
+  "docNameProfilePhoto": "Foto de perfil",
+  "@docNameProfilePhoto": {
+    "description": "needs native review"
+  },
+  "docNamePolice": "Verificación policial",
+  "@docNamePolice": {
+    "description": "needs native review"
+  },
+  "docNameVehiclePhotos": "Fotos del vehículo",
+  "@docNameVehiclePhotos": {
+    "description": "needs native review"
+  },
+  "docNameBackgroundCheck": "Verificación de antecedentes",
+  "@docNameBackgroundCheck": {
+    "description": "needs native review"
+  },
+  "cmRetry": "Reintentar",
+  "@cmRetry": {
+    "description": "needs native review"
+  },
+  "cmRefresh": "Actualizar",
+  "@cmRefresh": {
+    "description": "needs native review"
+  },
+  "cmCancel": "Cancelar",
+  "@cmCancel": {
+    "description": "needs native review"
+  },
+  "cmActivate": "Activar",
+  "@cmActivate": {
+    "description": "needs native review"
+  },
+  "cmAddNewVehicle": "Agregar vehículo nuevo",
+  "@cmAddNewVehicle": {
+    "description": "needs native review"
+  },
+  "cmCopy": "Copiar",
+  "@cmCopy": {
+    "description": "needs native review"
+  },
+  "cmShare": "Compartir",
+  "@cmShare": {
+    "description": "needs native review"
+  },
+  "cmAll": "Todos",
+  "@cmAll": {
+    "description": "needs native review"
+  },
+  "cmCompleted": "Completados",
+  "@cmCompleted": {
+    "description": "needs native review"
+  },
+  "cmCancelled": "Cancelados",
+  "@cmCancelled": {
+    "description": "needs native review"
+  },
+  "cmClearFilters": "Borrar filtros",
+  "@cmClearFilters": {
+    "description": "needs native review"
+  },
+  "cmLoading": "Cargando",
+  "@cmLoading": {
+    "description": "needs native review"
+  },
+  "aboutTitle": "Nosotros",
+  "@aboutTitle": {
+    "description": "needs native review"
+  },
+  "aboutPolicies": "POLÍTICAS E INFORMACIÓN",
+  "@aboutPolicies": {
+    "description": "needs native review"
+  },
+  "authTooMany": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+  "@authTooMany": {
+    "description": "needs native review"
+  },
+  "tollTitle": "Reclamar un peaje",
+  "@tollTitle": {
+    "description": "needs native review"
+  },
+  "tollWhere": "Caseta de peaje o carretera",
+  "@tollWhere": {
+    "description": "needs native review"
+  },
+  "tollAmount": "Monto del recibo",
+  "@tollAmount": {
+    "description": "needs native review"
+  },
+  "tollNote": "Nota (opcional)",
+  "@tollNote": {
+    "description": "needs native review"
+  },
+  "tollTakePhoto": "Tomar una foto",
+  "@tollTakePhoto": {
+    "description": "needs native review"
+  },
+  "tollChoosePhoto": "Elegir una foto",
+  "@tollChoosePhoto": {
+    "description": "needs native review"
+  },
+  "tollClaims": "Reclamos de este viaje",
+  "@tollClaims": {
+    "description": "needs native review"
+  },
+  "earnNotWithdrawable": "Aún no se incluye en lo que puedes retirar",
+  "@earnNotWithdrawable": {
+    "description": "needs native review"
+  },
+  "incViewQuests": "Ver misiones y bonos activos",
+  "@incViewQuests": {
+    "description": "needs native review"
+  },
+  "incRating": "Calificación",
+  "@incRating": {
+    "description": "needs native review"
+  },
+  "incAcceptance": "Aceptación",
+  "@incAcceptance": {
+    "description": "needs native review"
+  },
+  "incCancellation": "Cancelación",
+  "@incCancellation": {
+    "description": "needs native review"
+  },
+  "incDailyGoal": "Meta diaria",
+  "@incDailyGoal": {
+    "description": "needs native review"
+  },
+  "incWeeklyMilestone": "Meta semanal",
+  "@incWeeklyMilestone": {
+    "description": "needs native review"
+  },
+  "incViewEarnings": "Ver en Ganancias",
+  "@incViewEarnings": {
+    "description": "needs native review"
+  },
+  "notifAlwaysOn": "Siempre activas. Necesarias para tus viajes y tu seguridad.",
+  "@notifAlwaysOn": {
+    "description": "needs native review"
+  },
+  "notifOffDefault": "Desactivadas, a menos que las actives.",
+  "@notifOffDefault": {
+    "description": "needs native review"
+  },
+  "notifWaTrips": "Novedades de viajes por WhatsApp",
+  "@notifWaTrips": {
+    "description": "needs native review"
+  },
+  "notifWaOffers": "Ofertas por WhatsApp",
+  "@notifWaOffers": {
+    "description": "needs native review"
+  },
+  "kycIdentity": "Identidad y foto de perfil",
+  "@kycIdentity": {
+    "description": "needs native review"
+  },
+  "kycLicence": "Licencia de conducir",
+  "@kycLicence": {
+    "description": "needs native review"
+  },
+  "kycVehicle": "Registro del vehículo y RC",
+  "@kycVehicle": {
+    "description": "needs native review"
+  },
+  "kycBank": "Cuenta bancaria y datos de pago",
+  "@kycBank": {
+    "description": "needs native review"
+  },
+  "obUploadLicenceFront": "Sube el frente de tu licencia de conducir",
+  "@obUploadLicenceFront": {
+    "description": "needs native review"
+  },
+  "obLicenceNumber": "Número de licencia",
+  "@obLicenceNumber": {
+    "description": "needs native review"
+  },
+  "obExpiry": "Fecha de vencimiento (AAAA-MM-DD)",
+  "@obExpiry": {
+    "description": "needs native review"
+  },
+  "obFullName": "Nombre completo",
+  "@obFullName": {
+    "description": "needs native review"
+  },
+  "obEmail": "Correo electrónico",
+  "@obEmail": {
+    "description": "needs native review"
+  },
+  "obBankName": "Nombre del banco",
+  "@obBankName": {
+    "description": "needs native review"
+  },
+  "obAccountNumber": "Número de cuenta",
+  "@obAccountNumber": {
+    "description": "needs native review"
+  },
+  "obSubmit": "Enviar para verificación",
+  "@obSubmit": {
+    "description": "needs native review"
+  },
+  "obUploadRc": "Sube el documento RC",
+  "@obUploadRc": {
+    "description": "needs native review"
+  },
+  "obMake": "Marca del vehículo (p. ej., Maruti)",
+  "@obMake": {
+    "description": "needs native review"
+  },
+  "obModel": "Modelo del vehículo (p. ej., Swift)",
+  "@obModel": {
+    "description": "needs native review"
+  },
+  "obPlate": "Número de placa",
+  "@obPlate": {
+    "description": "needs native review"
+  },
+  "obYear": "Año de registro",
+  "@obYear": {
+    "description": "needs native review"
+  },
+  "obColor": "Color del vehículo",
+  "@obColor": {
+    "description": "needs native review"
+  },
+  "obVehicleType": "Tipo de vehículo",
+  "@obVehicleType": {
+    "description": "needs native review"
+  },
+  "obRefreshStatus": "Actualizar estado",
+  "@obRefreshStatus": {
+    "description": "needs native review"
+  },
+  "obContactSupport": "Contactar a soporte",
+  "@obContactSupport": {
+    "description": "needs native review"
+  },
+  "obEnterDashboard": "Entrar al panel",
+  "@obEnterDashboard": {
+    "description": "needs native review"
+  },
+  "delTitle": "Eliminar cuenta",
+  "@delTitle": {
+    "description": "needs native review"
+  },
+  "delWhy": "¿Por qué te vas? (opcional)",
+  "@delWhy": {
+    "description": "needs native review"
+  },
+  "delTypeConfirm": "Escribe DELETE para confirmar",
+  "@delTypeConfirm": {
+    "description": "needs native review"
+  },
+  "profLogout": "Cerrar sesión",
+  "@profLogout": {
+    "description": "needs native review"
+  },
+  "profSelectVehicle": "Elegir vehículo activo",
+  "@profSelectVehicle": {
+    "description": "needs native review"
+  },
+  "refCopied": "Copiado. Pégalo en cualquier chat.",
+  "@refCopied": {
+    "description": "needs native review"
+  },
+  "refCodeCopied": "Código de referido copiado",
+  "@refCodeCopied": {
+    "description": "needs native review"
+  },
+  "ecEnterPhone": "Ingresa un número de teléfono para guardar.",
+  "@ecEnterPhone": {
+    "description": "needs native review"
+  },
+  "ecEdit": "Editar contacto",
+  "@ecEdit": {
+    "description": "needs native review"
+  },
+  "incDescribe": "Describe en detalle lo que pasó…",
+  "@incDescribe": {
+    "description": "needs native review"
+  },
+  "safeSos": "SOS de emergencia",
+  "@safeSos": {
+    "description": "needs native review"
+  },
+  "safeSupport": "Soporte de SaaradhiGo",
+  "@safeSupport": {
+    "description": "needs native review"
+  },
+  "safeContacts": "Contactos de emergencia",
+  "@safeContacts": {
+    "description": "needs native review"
+  },
+  "safeContactsSub": "Administra el contacto de confianza al que se avisa en un SOS",
+  "@safeContactsSub": {
+    "description": "needs native review"
+  },
+  "safeReport": "Reportar un incidente",
+  "@safeReport": {
+    "description": "needs native review"
+  },
+  "safeReportSub": "Reporta problemas de seguridad, choques o disputas",
+  "@safeReportSub": {
+    "description": "needs native review"
+  },
+  "safeHelp": "Ayuda y soporte",
+  "@safeHelp": {
+    "description": "needs native review"
+  },
+  "safeHelpSub": "Ve tus tickets o crea uno nuevo",
+  "@safeHelpSub": {
+    "description": "needs native review"
+  },
+  "tkReply": "Escribe una respuesta…",
+  "@tkReply": {
+    "description": "needs native review"
+  },
+  "chatCall": "Llamar al pasajero",
+  "@chatCall": {
+    "description": "needs native review"
+  },
+  "chatNoCall": "Aún no se puede llamar en este viaje.",
+  "@chatNoCall": {
+    "description": "needs native review"
+  },
+  "rateChoose": "Elige entre 1 y 5 estrellas.",
+  "@rateChoose": {
+    "description": "needs native review"
+  },
+  "rateNoServer": "No se pudo conectar con el servidor. Tu calificación no se guardó.",
+  "@rateNoServer": {
+    "description": "needs native review"
+  },
+  "rateNotSaved": "No se pudo guardar tu calificación.",
+  "@rateNotSaved": {
+    "description": "needs native review"
+  },
+  "vehBrand": "Marca",
+  "@vehBrand": {
+    "description": "needs native review"
+  },
+  "vehModelName": "Nombre del modelo",
+  "@vehModelName": {
+    "description": "needs native review"
+  },
+  "vehPlateReg": "Placa / número de registro",
+  "@vehPlateReg": {
+    "description": "needs native review"
+  },
+  "vehYear": "Año",
+  "@vehYear": {
+    "description": "needs native review"
+  },
+  "vehColor": "Color exterior",
+  "@vehColor": {
+    "description": "needs native review"
+  },
+  "vehColorHint": "Blanco, plata, negro",
+  "@vehColorHint": {
+    "description": "needs native review"
+  },
+  "vehRcTitle": "Tarjeta de circulación (RC)",
+  "@vehRcTitle": {
+    "description": "needs native review"
+  },
+  "vehPhotoTitle": "Foto del frente o lateral del vehículo",
+  "@vehPhotoTitle": {
+    "description": "needs native review"
+  },
+  "vehPhotoSub": "Foto clara del vehículo a la luz del día (opcional)",
+  "@vehPhotoSub": {
+    "description": "needs native review"
+  },
+  "vehRegister": "Registrar y activar vehículo",
+  "@vehRegister": {
+    "description": "needs native review"
+  },
+  "vehRemoveFile": "Quitar archivo",
+  "@vehRemoveFile": {
+    "description": "needs native review"
+  },
+  "vehAdd": "Agregar vehículo",
+  "@vehAdd": {
+    "description": "needs native review"
+  },
+  "vehUpdateDocs": "Actualizar documentos del vehículo",
+  "@vehUpdateDocs": {
+    "description": "needs native review"
+  },
+  "vehInspection": "Ver informe de inspección",
+  "@vehInspection": {
+    "description": "needs native review"
+  },
+  "vehSwitch": "Cambiar vehículo activo de la flota",
+  "@vehSwitch": {
+    "description": "needs native review"
+  },
+  "vehPlate": "Placa de registro",
+  "@vehPlate": {
+    "description": "needs native review"
+  },
+  "vehModelYear": "Año del modelo",
+  "@vehModelYear": {
+    "description": "needs native review"
+  },
+  "vehSeats": "Número de asientos",
+  "@vehSeats": {
+    "description": "needs native review"
+  },
+  "vehFuel": "Tipo de combustible",
+  "@vehFuel": {
+    "description": "needs native review"
+  },
+  "vehCategory": "Categoría",
+  "@vehCategory": {
+    "description": "needs native review"
+  },
+  "vehNa": "N/D",
+  "@vehNa": {
+    "description": "needs native review"
+  },
+  "pnfTitle": "Página no encontrada",
+  "@pnfTitle": {
+    "description": "needs native review"
+  },
+  "pnfHome": "Ir al inicio",
+  "@pnfHome": {
+    "description": "needs native review"
+  },
+  "aboutVersion": "Versión {version}",
+  "@aboutVersion": {
+    "description": "needs native review",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "thDropped": "Destino {when}",
+  "@thDropped": {
+    "description": "needs native review",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "safeDial": "Marca {number} desde tu teléfono.",
+  "@safeDial": {
+    "description": "needs native review",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMessage": "Mensaje a {name}…",
+  "@chatMessage": {
+    "description": "needs native review",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vehPickRcFailed": "No se pudo elegir el documento RC: {error}",
+  "@vehPickRcFailed": {
+    "description": "needs native review",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "vehPickPhotoFailed": "No se pudo elegir la foto del vehículo: {error}",
+  "@vehPickPhotoFailed": {
+    "description": "needs native review",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "holdHint": "Mantén presionado {seconds} segundos para enviar",
+  "@holdHint": {
+    "description": "needs native review",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "docReviewerNote": "Nota del revisor:",
+  "@docReviewerNote": {
+    "description": "needs native review"
+  },
+  "txPending": "PENDIENTE",
+  "@txPending": {
+    "description": "needs native review"
+  },
+  "txPendingReview": "En revisión",
+  "@txPendingReview": {
+    "description": "needs native review"
+  },
+  "txPaidInYourWeekly": "Pagado en tu pago semanal",
+  "@txPaidInYourWeekly": {
+    "description": "needs native review"
+  },
+  "txAboutSaaradhigo": "Sobre SaaradhiGo",
+  "@txAboutSaaradhigo": {
+    "description": "needs native review"
+  },
+  "txContactUs": "Contáctanos",
+  "@txContactUs": {
+    "description": "needs native review"
+  },
+  "txDriverTerms": "Términos para conductores",
+  "@txDriverTerms": {
+    "description": "needs native review"
+  },
+  "txPrivacyPolicy": "Política de privacidad",
+  "@txPrivacyPolicy": {
+    "description": "needs native review"
+  },
+  "txRefundsAndCancellations": "Reembolsos y cancelaciones",
+  "@txRefundsAndCancellations": {
+    "description": "needs native review"
+  },
+  "txTextMessages": "Mensajes de texto",
+  "@txTextMessages": {
+    "description": "needs native review"
+  },
+  "txGrievanceRedressal": "Atención de quejas",
+  "@txGrievanceRedressal": {
+    "description": "needs native review"
+  },
+  "txUnableToConnectTo": "No se pudo conectar con despacho. Inténtalo de nuevo.",
+  "@txUnableToConnectTo": {
+    "description": "needs native review"
+  },
+  "txLocationServicesWereTurned": "Se desactivaron los servicios de ubicación. Ahora estás desconectado.",
+  "@txLocationServicesWereTurned": {
+    "description": "needs native review"
+  },
+  "txLocationPermissionWasRevoked": "Se revocó el permiso de ubicación. Ahora estás desconectado.",
+  "@txLocationPermissionWasRevoked": {
+    "description": "needs native review"
+  },
+  "txUnableToLoadEarnings": "No se pudo cargar el resumen de ganancias. Desliza hacia abajo para reintentar o revisa tu conexión.",
+  "@txUnableToLoadEarnings": {
+    "description": "needs native review"
+  },
+  "txFailedToFilterEarnings": "No se pudieron filtrar las ganancias. Inténtalo de nuevo.",
+  "@txFailedToFilterEarnings": {
+    "description": "needs native review"
+  },
+  "txUnableToRefreshEarnings": "No se pudieron actualizar los datos de ganancias. Revisa tu conexión.",
+  "@txUnableToRefreshEarnings": {
+    "description": "needs native review"
+  },
+  "txWithdrawalBalanceNotLoaded": "No se cargó el saldo de retiro. Inténtalo de nuevo.",
+  "@txWithdrawalBalanceNotLoaded": {
+    "description": "needs native review"
+  },
+  "txWithdrawalsAreCurrentlyLocked": "Los retiros están bloqueados actualmente para tu cuenta.",
+  "@txWithdrawalsAreCurrentlyLocked": {
+    "description": "needs native review"
+  },
+  "txEnteredAmountExceedsAvailable": "El monto ingresado supera el saldo disponible.",
+  "@txEnteredAmountExceedsAvailable": {
+    "description": "needs native review"
+  },
+  "txProviderFee": "Comisión del proveedor",
+  "@txProviderFee": {
+    "description": "needs native review"
+  },
+  "txUnableToLoadFinancial": "No se pudieron cargar los datos financieros",
+  "@txUnableToLoadFinancial": {
+    "description": "needs native review"
+  },
+  "txRetry": "REINTENTAR",
+  "@txRetry": {
+    "description": "needs native review"
+  },
+  "txIncentivesQuests": "Incentivos y misiones",
+  "@txIncentivesQuests": {
+    "description": "needs native review"
+  },
+  "txBonus": "BONO",
+  "@txBonus": {
+    "description": "needs native review"
+  },
+  "txCompleteRideMilestonesUnlock": "Completa hitos de viajes y desbloquea bonos semanales en efectivo",
+  "@txCompleteRideMilestonesUnlock": {
+    "description": "needs native review"
+  },
+  "txRecentTransactions": "Transacciones recientes",
+  "@txRecentTransactions": {
+    "description": "needs native review"
+  },
+  "txNoTransactionHistoryFound": "No se encontró historial de transacciones.",
+  "@txNoTransactionHistoryFound": {
+    "description": "needs native review"
+  },
+  "txPayoutWithdrawal": "Retiro de pagos",
+  "@txPayoutWithdrawal": {
+    "description": "needs native review"
+  },
+  "txWeCouldNotSend": "No pudimos enviar este reclamo. Inténtalo de nuevo.",
+  "@txWeCouldNotSend": {
+    "description": "needs native review"
+  },
+  "txReceiptAdded": "Recibo agregado",
+  "@txReceiptAdded": {
+    "description": "needs native review"
+  },
+  "txSendClaim": "Enviar reclamo",
+  "@txSendClaim": {
+    "description": "needs native review"
+  },
+  "txCashCollectionRequired": "SE REQUIERE COBRO EN EFECTIVO",
+  "@txCashCollectionRequired": {
+    "description": "needs native review"
+  },
+  "txCreditedToYourWallet": "Acreditado a tu billetera",
+  "@txCreditedToYourWallet": {
+    "description": "needs native review"
+  },
+  "txTollsAndFeesPaid": "Peajes y cargos reembolsados",
+  "@txTollsAndFeesPaid": {
+    "description": "needs native review"
+  },
+  "txInTheCashYou": "En el efectivo que cobraste",
+  "@txInTheCashYou": {
+    "description": "needs native review"
+  },
+  "txPaidToYourBalance": "Pagado a tu saldo con este viaje",
+  "@txPaidToYourBalance": {
+    "description": "needs native review"
+  },
+  "txRecoveryOfRewardReviewed": "Recuperación de recompensa (revisada)",
+  "@txRecoveryOfRewardReviewed": {
+    "description": "needs native review"
+  },
+  "txEnterAValidWithdrawal": "Ingresa un monto de retiro válido.",
+  "@txEnterAValidWithdrawal": {
+    "description": "needs native review"
+  },
+  "txAvailableWithdrawableBalance": "SALDO DISPONIBLE PARA RETIRAR",
+  "@txAvailableWithdrawableBalance": {
+    "description": "needs native review"
+  },
+  "txWithdrawalsLocked": "Retiros bloqueados",
+  "@txWithdrawalsLocked": {
+    "description": "needs native review"
+  },
+  "txSelectQuickAmount": "Selecciona un monto rápido",
+  "@txSelectQuickAmount": {
+    "description": "needs native review"
+  },
+  "txWithdrawalAmount": "Monto del retiro",
+  "@txWithdrawalAmount": {
+    "description": "needs native review"
+  },
+  "txTransferFee": "Comisión de transferencia",
+  "@txTransferFee": {
+    "description": "needs native review"
+  },
+  "txWithdrawalsLocked2": "RETIROS BLOQUEADOS",
+  "@txWithdrawalsLocked2": {
+    "description": "needs native review"
+  },
+  "txConfirmWithdrawal": "CONFIRMAR RETIRO",
+  "@txConfirmWithdrawal": {
+    "description": "needs native review"
+  },
+  "txWithdrawalsAreCurrentlyLocked2": "Los retiros están bloqueados actualmente para tu cuenta. Contacta a soporte.",
+  "@txWithdrawalsAreCurrentlyLocked2": {
+    "description": "needs native review"
+  },
+  "txUnableToLoadElite": "No se pudo cargar el estado Elite. Inténtalo de nuevo.",
+  "@txUnableToLoadElite": {
+    "description": "needs native review"
+  },
+  "txUnableToLoadIncentives": "No se pudieron cargar los incentivos. Inténtalo de nuevo.",
+  "@txUnableToLoadIncentives": {
+    "description": "needs native review"
+  },
+  "txNoActiveIncentivesRight": "No hay incentivos activos por ahora",
+  "@txNoActiveIncentivesRight": {
+    "description": "needs native review"
+  },
+  "txUnableToLoadElite2": "No se pudo cargar el estado Elite",
+  "@txUnableToLoadElite2": {
+    "description": "needs native review"
+  },
+  "txPleaseCheckYourConnection": "Revisa tu conexión e inténtalo de nuevo.",
+  "@txPleaseCheckYourConnection": {
+    "description": "needs native review"
+  },
+  "txActiveStatus": "ESTADO ACTIVO",
+  "@txActiveStatus": {
+    "description": "needs native review"
+  },
+  "txTierMaintenanceMetrics": "Métricas para mantener tu nivel",
+  "@txTierMaintenanceMetrics": {
+    "description": "needs native review"
+  },
+  "txQualified": "CUMPLIDO",
+  "@txQualified": {
+    "description": "needs native review"
+  },
+  "txActionReq": "ACCIÓN REQ.",
+  "@txActionReq": {
+    "description": "needs native review"
+  },
+  "txSomethingWentWrong": "Algo salió mal",
+  "@txSomethingWentWrong": {
+    "description": "needs native review"
+  },
+  "txNoActiveQuests": "No hay misiones activas",
+  "@txNoActiveQuests": {
+    "description": "needs native review"
+  },
+  "txAvailableBonuses": "Bonos disponibles",
+  "@txAvailableBonuses": {
+    "description": "needs native review"
+  },
+  "txAllCurrentQuestsCompleted": "¡Todas las misiones actuales completadas! Buen trabajo al volante.",
+  "@txAllCurrentQuestsCompleted": {
+    "description": "needs native review"
+  },
+  "txCompletedQuests": "Misiones completadas",
+  "@txCompletedQuests": {
+    "description": "needs native review"
+  },
+  "txYourIncentives": "Tus incentivos",
+  "@txYourIncentives": {
+    "description": "needs native review"
+  },
+  "txActiveTargets": "Metas activas",
+  "@txActiveTargets": {
+    "description": "needs native review"
+  },
+  "txTotalEarnedThisWeek": "Total ganado esta semana",
+  "@txTotalEarnedThisWeek": {
+    "description": "needs native review"
+  },
+  "txIncentivesBonuses": "Incentivos y bonos",
+  "@txIncentivesBonuses": {
+    "description": "needs native review"
+  },
+  "txThisOfferHasUsed": "Esta oferta agotó su presupuesto, así que ya no se agregan más recompensas.",
+  "@txThisOfferHasUsed": {
+    "description": "needs native review"
+  },
+  "txGoalAchieved": "Meta lograda",
+  "@txGoalAchieved": {
+    "description": "needs native review"
+  },
+  "txQuestCompleted": "¡Misión completada!",
+  "@txQuestCompleted": {
+    "description": "needs native review"
+  },
+  "txBonusReward": "RECOMPENSA DE BONO",
+  "@txBonusReward": {
+    "description": "needs native review"
+  },
+  "txAutomaticallyCreditedToYour": "Se acredita automáticamente a tu billetera de conductor",
+  "@txAutomaticallyCreditedToYour": {
+    "description": "needs native review"
+  },
+  "txInTheApp": "En la app",
+  "@txInTheApp": {
+    "description": "needs native review"
+  },
+  "txPushNotifications": "Notificaciones push",
+  "@txPushNotifications": {
+    "description": "needs native review"
+  },
+  "txTripAndAccountUpdates": "Novedades de viajes y de la cuenta",
+  "@txTripAndAccountUpdates": {
+    "description": "needs native review"
+  },
+  "txOffersAndNews": "Ofertas y noticias",
+  "@txOffersAndNews": {
+    "description": "needs native review"
+  },
+  "txNotificationPreferences": "Preferencias de notificaciones",
+  "@txNotificationPreferences": {
+    "description": "needs native review"
+  },
+  "txMarkAllRead": "Marcar todo como leído",
+  "@txMarkAllRead": {
+    "description": "needs native review"
+  },
+  "txFailedToLoadNotifications": "No se pudieron cargar las notificaciones",
+  "@txFailedToLoadNotifications": {
+    "description": "needs native review"
+  },
+  "txAllCaughtUp": "¡Estás al día!",
+  "@txAllCaughtUp": {
+    "description": "needs native review"
+  },
+  "txNoNewNotificationsRight": "No hay notificaciones nuevas por ahora.",
+  "@txNoNewNotificationsRight": {
+    "description": "needs native review"
+  },
+  "txNewToday": "NUEVAS HOY",
+  "@txNewToday": {
+    "description": "needs native review"
+  },
+  "txYesterday": "AYER",
+  "@txYesterday": {
+    "description": "needs native review"
+  },
+  "txEarlier": "ANTERIORES",
+  "@txEarlier": {
+    "description": "needs native review"
+  },
+  "txActionNeeded": "Acción necesaria",
+  "@txActionNeeded": {
+    "description": "needs native review"
+  },
+  "txNotUploaded2": "No subido",
+  "@txNotUploaded2": {
+    "description": "needs native review"
+  },
+  "txLicenceHasExpiredPlease": "La licencia venció. Vuelve a subir un documento válido.",
+  "@txLicenceHasExpiredPlease": {
+    "description": "needs native review"
+  },
+  "txLicenceDocumentWasDeclined": "El documento de la licencia fue rechazado en la revisión de cumplimiento.",
+  "@txLicenceDocumentWasDeclined": {
+    "description": "needs native review"
+  },
+  "txVehicleRegistrationDetailsRequire": "Los datos de registro del vehículo requieren una nueva verificación.",
+  "@txVehicleRegistrationDetailsRequire": {
+    "description": "needs native review"
+  },
+  "txPleaseAddYourFull": "Agrega tu nombre completo.",
+  "@txPleaseAddYourFull": {
+    "description": "needs native review"
+  },
+  "txProfilePhotoUnclearOr": "La foto de perfil no es clara o los datos de identidad están incompletos.",
+  "@txProfilePhotoUnclearOr": {
+    "description": "needs native review"
+  },
+  "txUploadDocuments": "Subir documentos",
+  "@txUploadDocuments": {
+    "description": "needs native review"
+  },
+  "txVehicleDetails": "Datos del vehículo",
+  "@txVehicleDetails": {
+    "description": "needs native review"
+  },
+  "txPleaseUploadClearPhotos": "Sube fotos claras de tu licencia de conducir comercial vigente.",
+  "@txPleaseUploadClearPhotos": {
+    "description": "needs native review"
+  },
+  "txFrontOfLicence": "Frente de la licencia",
+  "@txFrontOfLicence": {
+    "description": "needs native review"
+  },
+  "txBackOfLicence": "Reverso de la licencia",
+  "@txBackOfLicence": {
+    "description": "needs native review"
+  },
+  "txTapToUpload": "Toca para subir",
+  "@txTapToUpload": {
+    "description": "needs native review"
+  },
+  "txPleaseSelectACity": "Selecciona una ciudad",
+  "@txPleaseSelectACity": {
+    "description": "needs native review"
+  },
+  "txPleaseSelectYourGender": "Selecciona tu género",
+  "@txPleaseSelectYourGender": {
+    "description": "needs native review"
+  },
+  "txPleaseUploadAProfile": "Sube una foto de perfil",
+  "@txPleaseUploadAProfile": {
+    "description": "needs native review"
+  },
+  "txPersonalDetails": "Datos personales",
+  "@txPersonalDetails": {
+    "description": "needs native review"
+  },
+  "txBankDetails": "Datos bancarios",
+  "@txBankDetails": {
+    "description": "needs native review"
+  },
+  "txFinalDetails": "Datos finales",
+  "@txFinalDetails": {
+    "description": "needs native review"
+  },
+  "txAddYourPayoutAccount": "Agrega tu cuenta de pagos para empezar a ganar.",
+  "@txAddYourPayoutAccount": {
+    "description": "needs native review"
+  },
+  "txBankInformation": "Información bancaria",
+  "@txBankInformation": {
+    "description": "needs native review"
+  },
+  "txVehicleSetup": "Configuración del vehículo",
+  "@txVehicleSetup": {
+    "description": "needs native review"
+  },
+  "txRequiredDocuments": "Documentos requeridos",
+  "@txRequiredDocuments": {
+    "description": "needs native review"
+  },
+  "txUploadRequired": "Subida requerida",
+  "@txUploadRequired": {
+    "description": "needs native review"
+  },
+  "txVehiclePhoto": "Foto del vehículo",
+  "@txVehiclePhoto": {
+    "description": "needs native review"
+  },
+  "txSetAsMyActive": "Establecer como mi vehículo activo",
+  "@txSetAsMyActive": {
+    "description": "needs native review"
+  },
+  "txRidesWillBeAssigned": "Los viajes se asignarán a este vehículo.",
+  "@txRidesWillBeAssigned": {
+    "description": "needs native review"
+  },
+  "txVerificationStatus": "Estado de verificación",
+  "@txVerificationStatus": {
+    "description": "needs native review"
+  },
+  "txSignOut": "Cerrar sesión",
+  "@txSignOut": {
+    "description": "needs native review"
+  },
+  "txActionNeededOnVerification": "Acción necesaria en la verificación",
+  "@txActionNeededOnVerification": {
+    "description": "needs native review"
+  },
+  "txVerificationInProgress": "Verificación en curso",
+  "@txVerificationInProgress": {
+    "description": "needs native review"
+  },
+  "txPleaseCorrectTheFlagged": "Corrige los documentos marcados abajo para que nuestro equipo de cumplimiento pueda reanudar la revisión.",
+  "@txPleaseCorrectTheFlagged": {
+    "description": "needs native review"
+  },
+  "txSubmissionSummary": "Resumen del envío",
+  "@txSubmissionSummary": {
+    "description": "needs native review"
+  },
+  "txWeWillNotifyYou": "Te avisaremos por SMS y correo cuando termine la verificación.",
+  "@txWeWillNotifyYou": {
+    "description": "needs native review"
+  },
+  "txVerificationApproved": "¡Verificación aprobada!",
+  "@txVerificationApproved": {
+    "description": "needs native review"
+  },
+  "txPleaseReviewTheHighlighted": "Revisa los elementos resaltados abajo y envía documentos actualizados para completar tu verificación.",
+  "@txPleaseReviewTheHighlighted": {
+    "description": "needs native review"
+  },
+  "txYourProfilePhotoAnd": "Tu perfil, foto y datos de contacto.",
+  "@txYourProfilePhotoAnd": {
+    "description": "needs native review"
+  },
+  "txYourDocumentsAndBank": "Tus documentos y tus datos bancarios o de UPI.",
+  "@txYourDocumentsAndBank": {
+    "description": "needs native review"
+  },
+  "txYourSignInOn": "Tu sesión en este y en todos los demás dispositivos.",
+  "@txYourSignInOn": {
+    "description": "needs native review"
+  },
+  "txDelete": "DELETE",
+  "@txDelete": {
+    "description": "needs native review"
+  },
+  "txYourAccountClosesAfter": "Tu cuenta se cierra después de que se paguen tus ganancias.",
+  "@txYourAccountClosesAfter": {
+    "description": "needs native review"
+  },
+  "txCouldNotDeleteYour": "No se pudo eliminar tu cuenta. Inténtalo de nuevo.",
+  "@txCouldNotDeleteYour": {
+    "description": "needs native review"
+  },
+  "txCouldNotLoadThis": "No se pudo cargar esta página",
+  "@txCouldNotLoadThis": {
+    "description": "needs native review"
+  },
+  "txWhatIsDeleted": "Qué se elimina",
+  "@txWhatIsDeleted": {
+    "description": "needs native review"
+  },
+  "txWhatWeMustKeep": "Qué debemos conservar",
+  "@txWhatWeMustKeep": {
+    "description": "needs native review"
+  },
+  "txDeleteMyAccount": "Eliminar mi cuenta",
+  "@txDeleteMyAccount": {
+    "description": "needs native review"
+  },
+  "txDriverPartner": "Socio conductor",
+  "@txDriverPartner": {
+    "description": "needs native review"
+  },
+  "txNoActiveVehicleSet": "Sin vehículo activo",
+  "@txNoActiveVehicleSet": {
+    "description": "needs native review"
+  },
+  "txRequired": "REQUERIDO",
+  "@txRequired": {
+    "description": "needs native review"
+  },
+  "txRegisterOrAssignYour": "Registra o asigna tu vehículo para empezar a aceptar viajes y conectarte.",
+  "@txRegisterOrAssignYour": {
+    "description": "needs native review"
+  },
+  "txActiveVehicleInformation": "Información del vehículo activo",
+  "@txActiveVehicleInformation": {
+    "description": "needs native review"
+  },
+  "txVehicleModel": "Modelo del vehículo",
+  "@txVehicleModel": {
+    "description": "needs native review"
+  },
+  "txLicensePlate": "Placa",
+  "@txLicensePlate": {
+    "description": "needs native review"
+  },
+  "txColorYear": "Color y año",
+  "@txColorYear": {
+    "description": "needs native review"
+  },
+  "txSelectAVehicleTo": "Selecciona un vehículo para activarlo en tu sesión de conducción.",
+  "@txSelectAVehicleTo": {
+    "description": "needs native review"
+  },
+  "txPersonalInformation": "Información personal",
+  "@txPersonalInformation": {
+    "description": "needs native review"
+  },
+  "txPhoneNumber": "Número de teléfono",
+  "@txPhoneNumber": {
+    "description": "needs native review"
+  },
+  "txLicenceDocument": "Documento de la licencia",
+  "@txLicenceDocument": {
+    "description": "needs native review"
+  },
+  "txLicenceExpiry": "Vencimiento de la licencia",
+  "@txLicenceExpiry": {
+    "description": "needs native review"
+  },
+  "txEliteTier": "Nivel Elite",
+  "@txEliteTier": {
+    "description": "needs native review"
+  },
+  "txQualityScoresQualificationStatus": "Puntajes de calidad y estado de calificación",
+  "@txQualityScoresQualificationStatus": {
+    "description": "needs native review"
+  },
+  "txComplianceDocumentVault": "Cumplimiento y bóveda de documentos",
+  "@txComplianceDocumentVault": {
+    "description": "needs native review"
+  },
+  "txNotificationsCenter": "Centro de notificaciones",
+  "@txNotificationsCenter": {
+    "description": "needs native review"
+  },
+  "txSafetyEmergencyCenter": "Centro de seguridad y emergencias",
+  "@txSafetyEmergencyCenter": {
+    "description": "needs native review"
+  },
+  "txReferEarn": "Recomienda y gana",
+  "@txReferEarn": {
+    "description": "needs native review"
+  },
+  "txReferDriversAndEarn": "Recomienda conductores y gana recompensas",
+  "@txReferDriversAndEarn": {
+    "description": "needs native review"
+  },
+  "txReferOtherDriversTo": "Recomienda a otros conductores a SaaradhiGo con tu código.",
+  "@txReferOtherDriversTo": {
+    "description": "needs native review"
+  },
+  "txYourReferralCode": "Tu código de referido",
+  "@txYourReferralCode": {
+    "description": "needs native review"
+  },
+  "txThereIsNoReferral": "Ahora no hay ninguna oferta de referidos. Tu código sigue igual y funcionará cuando comience una.",
+  "@txThereIsNoReferral": {
+    "description": "needs native review"
+  },
+  "txYourReferrals": "Tus referidos",
+  "@txYourReferrals": {
+    "description": "needs native review"
+  },
+  "txCompletedTrips": "Viajes completados",
+  "@txCompletedTrips": {
+    "description": "needs native review"
+  },
+  "txNoRewardsEarnedYet": "Aún no has ganado recompensas",
+  "@txNoRewardsEarnedYet": {
+    "description": "needs native review"
+  },
+  "txNobodyHasUsedYour": "Nadie ha usado tu código todavía. Compártelo para empezar.",
+  "@txNobodyHasUsedYour": {
+    "description": "needs native review"
+  },
+  "txYouJoinedWithA": "Te uniste con un código de referido. Tu recompensa está pendiente de revisión.",
+  "@txYouJoinedWithA": {
+    "description": "needs native review"
+  },
+  "txYouJoinedWithA2": "Te uniste con un código de referido.",
+  "@txYouJoinedWithA2": {
+    "description": "needs native review"
+  },
+  "txRewardOnItsWay": "Recompensa en camino",
+  "@txRewardOnItsWay": {
+    "description": "needs native review"
+  },
+  "txChatActionFailed": "Falló la acción del chat.",
+  "@txChatActionFailed": {
+    "description": "needs native review"
+  },
+  "txEmergencyContactSaved": "Contacto de emergencia guardado.",
+  "@txEmergencyContactSaved": {
+    "description": "needs native review"
+  },
+  "txCouldNotSaveThe": "No se pudo guardar el contacto de emergencia. Inténtalo de nuevo.",
+  "@txCouldNotSaveThe": {
+    "description": "needs native review"
+  },
+  "txMarkedAsAMistake": "Marcado como error. Se avisó a nuestro equipo de seguridad.",
+  "@txMarkedAsAMistake": {
+    "description": "needs native review"
+  },
+  "txCouldNotLoadThis2": "No se pudo cargar este ticket. Inténtalo de nuevo.",
+  "@txCouldNotLoadThis2": {
+    "description": "needs native review"
+  },
+  "txYourReplyCouldNot": "No se pudo enviar tu respuesta. Inténtalo de nuevo.",
+  "@txYourReplyCouldNot": {
+    "description": "needs native review"
+  },
+  "txCouldNotCloseThis": "No se pudo cerrar este ticket. Inténtalo de nuevo.",
+  "@txCouldNotCloseThis": {
+    "description": "needs native review"
+  },
+  "txCouldNotRefreshYour": "No se pudieron actualizar tus tickets. Inténtalo de nuevo.",
+  "@txCouldNotRefreshYour": {
+    "description": "needs native review"
+  },
+  "txCouldNotLoadEarlier": "No se pudieron cargar los mensajes anteriores.",
+  "@txCouldNotLoadEarlier": {
+    "description": "needs native review"
+  },
+  "txLostConnectionToChat": "Se perdió la conexión con el chat. Ábrelo de nuevo para reconectar.",
+  "@txLostConnectionToChat": {
+    "description": "needs native review"
+  },
+  "txChatIsNotConnected": "El chat aún no está conectado. Inténtalo de nuevo.",
+  "@txChatIsNotConnected": {
+    "description": "needs native review"
+  },
+  "txTrustedContact": "Contacto de confianza",
+  "@txTrustedContact": {
+    "description": "needs native review"
+  },
+  "txAddEmergencyContact": "AGREGAR CONTACTO DE EMERGENCIA",
+  "@txAddEmergencyContact": {
+    "description": "needs native review"
+  },
+  "txEditEmergencyContact": "EDITAR CONTACTO DE EMERGENCIA",
+  "@txEditEmergencyContact": {
+    "description": "needs native review"
+  },
+  "txNoEmergencyContactAdded": "Aún no hay contacto de emergencia",
+  "@txNoEmergencyContactAdded": {
+    "description": "needs native review"
+  },
+  "txEmergencyContact": "Contacto de emergencia",
+  "@txEmergencyContact": {
+    "description": "needs native review"
+  },
+  "txSaveContact": "GUARDAR CONTACTO",
+  "@txSaveContact": {
+    "description": "needs native review"
+  },
+  "txMySupportTickets": "Mis tickets de soporte",
+  "@txMySupportTickets": {
+    "description": "needs native review"
+  },
+  "txReportAnIncident": "REPORTAR UN INCIDENTE",
+  "@txReportAnIncident": {
+    "description": "needs native review"
+  },
+  "txNoSupportTicketsYet": "Aún no hay tickets de soporte",
+  "@txNoSupportTicketsYet": {
+    "description": "needs native review"
+  },
+  "txRaiseATicketAnd": "Crea un ticket y nuestro equipo responde aquí.",
+  "@txRaiseATicketAnd": {
+    "description": "needs native review"
+  },
+  "txSupportRequest": "Solicitud de soporte",
+  "@txSupportRequest": {
+    "description": "needs native review"
+  },
+  "txInProgress": "EN CURSO",
+  "@txInProgress": {
+    "description": "needs native review"
+  },
+  "txVehicleCollision": "Colisión del vehículo",
+  "@txVehicleCollision": {
+    "description": "needs native review"
+  },
+  "txRiderMisbehavior": "Mala conducta del pasajero",
+  "@txRiderMisbehavior": {
+    "description": "needs native review"
+  },
+  "txPaymentDispute": "Disputa de pago",
+  "@txPaymentDispute": {
+    "description": "needs native review"
+  },
+  "txSafetyConcern": "Problema de seguridad",
+  "@txSafetyConcern": {
+    "description": "needs native review"
+  },
+  "txNavigationAppIssue": "Problema de navegación o de la app",
+  "@txNavigationAppIssue": {
+    "description": "needs native review"
+  },
+  "txPleaseDescribeWhatHappened": "Describe lo que pasó.",
+  "@txPleaseDescribeWhatHappened": {
+    "description": "needs native review"
+  },
+  "txIncidentCategory": "Categoría del incidente",
+  "@txIncidentCategory": {
+    "description": "needs native review"
+  },
+  "txIncidentDetails": "Detalles del incidente",
+  "@txIncidentDetails": {
+    "description": "needs native review"
+  },
+  "txSubmittedAsAGeneral": "Enviado como reporte general (sin viaje activo).",
+  "@txSubmittedAsAGeneral": {
+    "description": "needs native review"
+  },
+  "txSubmitIncidentReport": "ENVIAR REPORTE DE INCIDENTE",
+  "@txSubmitIncidentReport": {
+    "description": "needs native review"
+  },
+  "txSafetyCenter": "Centro de seguridad",
+  "@txSafetyCenter": {
+    "description": "needs native review"
+  },
+  "txImmediateHelp": "Ayuda inmediata",
+  "@txImmediateHelp": {
+    "description": "needs native review"
+  },
+  "txSafetyTools": "Herramientas de seguridad",
+  "@txSafetyTools": {
+    "description": "needs native review"
+  },
+  "txCloseTicket": "Cerrar ticket",
+  "@txCloseTicket": {
+    "description": "needs native review"
+  },
+  "txCloseTicket2": "Cerrar ticket",
+  "@txCloseTicket2": {
+    "description": "needs native review"
+  },
+  "txSupportTicket": "Ticket de soporte",
+  "@txSupportTicket": {
+    "description": "needs native review"
+  },
+  "txYourReport": "TU REPORTE",
+  "@txYourReport": {
+    "description": "needs native review"
+  },
+  "txSupportAgent": "Agente de soporte",
+  "@txSupportAgent": {
+    "description": "needs native review"
+  },
+  "txPleaseWaitAMoment": "Espera un momento",
+  "@txPleaseWaitAMoment": {
+    "description": "needs native review"
+  },
+  "txReconnect": "RECONECTAR",
+  "@txReconnect": {
+    "description": "needs native review"
+  },
+  "txMessagesSentHereAre": "Los mensajes enviados aquí los ve tu pasajero en tiempo real.",
+  "@txMessagesSentHereAre": {
+    "description": "needs native review"
+  },
+  "txYourLocationIsUnavailable": "Tu ubicación no está disponible. Activa el GPS e inténtalo de nuevo.",
+  "@txYourLocationIsUnavailable": {
+    "description": "needs native review"
+  },
+  "txTripActionFailed": "Falló la acción del viaje.",
+  "@txTripActionFailed": {
+    "description": "needs native review"
+  },
+  "txTripTakenByAnother": "Viaje tomado por otro conductor",
+  "@txTripTakenByAnother": {
+    "description": "needs native review"
+  },
+  "txFailedToLoadTrip": "No se pudieron cargar los datos de la factura del viaje.",
+  "@txFailedToLoadTrip": {
+    "description": "needs native review"
+  },
+  "txFailedToLoadTrip2": "No se pudo cargar el historial de viajes. Revisa tu conexión de red.",
+  "@txFailedToLoadTrip2": {
+    "description": "needs native review"
+  },
+  "txTripDetails": "Detalles del viaje",
+  "@txTripDetails": {
+    "description": "needs native review"
+  },
+  "txFailedToLoadTrip3": "No se pudieron cargar los detalles del viaje",
+  "@txFailedToLoadTrip3": {
+    "description": "needs native review"
+  },
+  "txNeedHelpWithThis": "¿Necesitas ayuda con este viaje?",
+  "@txNeedHelpWithThis": {
+    "description": "needs native review"
+  },
+  "txPickup": "RECOGIDA",
+  "@txPickup": {
+    "description": "needs native review"
+  },
+  "txPickupAddress": "Dirección de recogida",
+  "@txPickupAddress": {
+    "description": "needs native review"
+  },
+  "txDestination": "DESTINO",
+  "@txDestination": {
+    "description": "needs native review"
+  },
+  "txDestinationAddress": "Dirección de destino",
+  "@txDestinationAddress": {
+    "description": "needs native review"
+  },
+  "txPayment": "PAGO",
+  "@txPayment": {
+    "description": "needs native review"
+  },
+  "txTripCancelled": "Viaje cancelado",
+  "@txTripCancelled": {
+    "description": "needs native review"
+  },
+  "txThisTripWasCancelled": "Este viaje se canceló antes de completarse.",
+  "@txThisTripWasCancelled": {
+    "description": "needs native review"
+  },
+  "txEarningsBreakdown": "Desglose de ganancias",
+  "@txEarningsBreakdown": {
+    "description": "needs native review"
+  },
+  "txTripFare": "Tarifa del viaje",
+  "@txTripFare": {
+    "description": "needs native review"
+  },
+  "txCancellationAdjustment": "Ajuste por cancelación",
+  "@txCancellationAdjustment": {
+    "description": "needs native review"
+  },
+  "txRiderPaid": "El pasajero pagó",
+  "@txRiderPaid": {
+    "description": "needs native review"
+  },
+  "txDriverEarnings": "Ganancias del conductor",
+  "@txDriverEarnings": {
+    "description": "needs native review"
+  },
+  "txYourRatingForPassenger": "TU CALIFICACIÓN AL PASAJERO",
+  "@txYourRatingForPassenger": {
+    "description": "needs native review"
+  },
+  "txDateRange": "Rango de fechas",
+  "@txDateRange": {
+    "description": "needs native review"
+  },
+  "txUnableToLoadTrips": "No se pudieron cargar los viajes",
+  "@txUnableToLoadTrips": {
+    "description": "needs native review"
+  },
+  "txNoTripsFoundFor": "No se encontraron viajes con los filtros seleccionados",
+  "@txNoTripsFoundFor": {
+    "description": "needs native review"
+  },
+  "txNoRecentTrips": "No hay viajes recientes",
+  "@txNoRecentTrips": {
+    "description": "needs native review"
+  },
+  "txTrySelectingABroader": "Prueba con un rango de fechas más amplio o quita los filtros activos.",
+  "@txTrySelectingABroader": {
+    "description": "needs native review"
+  },
+  "txYourCompletedRideHistory": "Tu historial de viajes completados aparecerá aquí cuando empieces a recibir viajes.",
+  "@txYourCompletedRideHistory": {
+    "description": "needs native review"
+  },
+  "txFilterByDate": "Filtrar por fecha",
+  "@txFilterByDate": {
+    "description": "needs native review"
+  },
+  "txSelectADatePreset": "Selecciona un rango predefinido o define un periodo personalizado",
+  "@txSelectADatePreset": {
+    "description": "needs native review"
+  },
+  "txCustomDateRange": "Rango de fechas personalizado...",
+  "@txCustomDateRange": {
+    "description": "needs native review"
+  },
+  "txPlatformFeeRefunded": "Comisión de plataforma reembolsada",
+  "@txPlatformFeeRefunded": {
+    "description": "needs native review"
+  },
+  "txAirportAndPermitFees": "Cargos de aeropuerto y permisos cobrados (pagados por SaaradhiGo)",
+  "@txAirportAndPermitFees": {
+    "description": "needs native review"
+  },
+  "txRecentTrip": "Viaje reciente",
+  "@txRecentTrip": {
+    "description": "needs native review"
+  },
+  "txInProgress2": "En curso",
+  "@txInProgress2": {
+    "description": "needs native review"
+  },
+  "txPickupLocation": "Lugar de recogida",
+  "@txPickupLocation": {
+    "description": "needs native review"
+  },
+  "txDestinationLocation": "Lugar de destino",
+  "@txDestinationLocation": {
+    "description": "needs native review"
+  },
+  "txRouteMap": "Mapa de la ruta",
+  "@txRouteMap": {
+    "description": "needs native review"
+  },
+  "txRouteCoordinatesUnavailableFor": "Las coordenadas de la ruta no están disponibles para este viaje archivado",
+  "@txRouteCoordinatesUnavailableFor": {
+    "description": "needs native review"
+  },
+  "txDiscardChanges": "¿Descartar cambios?",
+  "@txDiscardChanges": {
+    "description": "needs native review"
+  },
+  "txYouHaveUnsavedVehicle": "Tienes información del vehículo sin guardar. ¿Seguro que quieres salir?",
+  "@txYouHaveUnsavedVehicle": {
+    "description": "needs native review"
+  },
+  "txKeepEditing": "Seguir editando",
+  "@txKeepEditing": {
+    "description": "needs native review"
+  },
+  "txRegistrationCertificateRcDocument": "Se requiere el documento de la tarjeta de circulación (RC).",
+  "@txRegistrationCertificateRcDocument": {
+    "description": "needs native review"
+  },
+  "txPreparingVehicleDocuments": "Preparando los documentos del vehículo...",
+  "@txPreparingVehicleDocuments": {
+    "description": "needs native review"
+  },
+  "txSynchronizingDriverProfileFleet": "Sincronizando perfil del conductor y flota...",
+  "@txSynchronizingDriverProfileFleet": {
+    "description": "needs native review"
+  },
+  "txVehicleSuccessfullyRegisteredAnd": "Vehículo registrado y establecido como activo.",
+  "@txVehicleSuccessfullyRegisteredAnd": {
+    "description": "needs native review"
+  },
+  "txAddANewVehicle": "Agrega un vehículo nuevo a tu flota de SaaradhiGo. Se establecerá como tu vehículo activo al ser aprobado.",
+  "@txAddANewVehicle": {
+    "description": "needs native review"
+  },
+  "txCategoryType": "CATEGORÍA / TIPO",
+  "@txCategoryType": {
+    "description": "needs native review"
+  },
+  "txBrandIsRequired": "La marca es obligatoria",
+  "@txBrandIsRequired": {
+    "description": "needs native review"
+  },
+  "txModelIsRequired": "El modelo es obligatorio",
+  "@txModelIsRequired": {
+    "description": "needs native review"
+  },
+  "txLicensePlateNumberIs": "El número de placa es obligatorio",
+  "@txLicensePlateNumberIs": {
+    "description": "needs native review"
+  },
+  "txEnterAValidLicense": "Ingresa un número de placa válido",
+  "@txEnterAValidLicense": {
+    "description": "needs native review"
+  },
+  "txInvalidYear": "Año no válido",
+  "@txInvalidYear": {
+    "description": "needs native review"
+  },
+  "txVehicleDocuments": "DOCUMENTOS DEL VEHÍCULO",
+  "@txVehicleDocuments": {
+    "description": "needs native review"
+  },
+  "txUploadDocument": "Subir documento",
+  "@txUploadDocument": {
+    "description": "needs native review"
+  },
+  "txUploadPhoto": "Subir foto",
+  "@txUploadPhoto": {
+    "description": "needs native review"
+  },
+  "txVehicleAssets": "Vehículo y activos",
+  "@txVehicleAssets": {
+    "description": "needs native review"
+  },
+  "txFailedToLoadVehicle": "No se pudieron cargar los datos del vehículo",
+  "@txFailedToLoadVehicle": {
+    "description": "needs native review"
+  },
+  "txNoActiveVehicleRegistered": "No hay vehículo activo registrado",
+  "@txNoActiveVehicleRegistered": {
+    "description": "needs native review"
+  },
+  "txAddYourVehicleDuring": "Agrega tu vehículo durante el registro o contacta a soporte de SaaradhiGo.",
+  "@txAddYourVehicleDuring": {
+    "description": "needs native review"
+  },
+  "txActiveFleetVehicle": "Vehículo activo de la flota",
+  "@txActiveFleetVehicle": {
+    "description": "needs native review"
+  },
+  "txManageYourVehicleSpecifications": "Administra las especificaciones, el registro y el estado de inspección de tu vehículo.",
+  "@txManageYourVehicleSpecifications": {
+    "description": "needs native review"
+  },
+  "txRegisteredVehicle": "Vehículo registrado",
+  "@txRegisteredVehicle": {
+    "description": "needs native review"
+  },
+  "txActiveVehicle": "VEHÍCULO ACTIVO",
+  "@txActiveVehicle": {
+    "description": "needs native review"
+  },
+  "txActiveCoverage": "Cobertura activa",
+  "@txActiveCoverage": {
+    "description": "needs native review"
+  },
+  "txVerifiedCompliant": "Verificado y en regla",
+  "@txVerifiedCompliant": {
+    "description": "needs native review"
+  },
+  "txVehicleInspectionReport": "Informe de inspección del vehículo",
+  "@txVehicleInspectionReport": {
+    "description": "needs native review"
+  },
+  "txBrakingSafetySystem": "Frenos y sistema de seguridad",
+  "@txBrakingSafetySystem": {
+    "description": "needs native review"
+  },
+  "txPassed": "APROBADO",
+  "@txPassed": {
+    "description": "needs native review"
+  },
+  "txTyreTreadAlignment": "Dibujo y alineación de llantas",
+  "@txTyreTreadAlignment": {
+    "description": "needs native review"
+  },
+  "txLightsSignalIndicators": "Luces e indicadores",
+  "@txLightsSignalIndicators": {
+    "description": "needs native review"
+  },
+  "txPollutionUnderControlPuc": "Control de emisiones (PUC)",
+  "@txPollutionUnderControlPuc": {
+    "description": "needs native review"
+  },
+  "txValid": "VIGENTE",
+  "@txValid": {
+    "description": "needs native review"
+  },
+  "txCommercialPermitStatus": "Estado del permiso comercial",
+  "@txCommercialPermitStatus": {
+    "description": "needs native review"
+  },
+  "txApproved": "APROBADO",
+  "@txApproved": {
+    "description": "needs native review"
+  },
+  "txThisBuildCannotBe": "Esta versión no se puede usar",
+  "@txThisBuildCannotBe": {
+    "description": "needs native review"
+  },
+  "txThePageYouAre": "La página que buscas no existe.",
+  "@txThePageYouAre": {
+    "description": "needs native review"
+  },
+  "txUpdateRequired": "Actualización requerida",
+  "@txUpdateRequired": {
+    "description": "needs native review"
+  },
+  "txPleaseUpdateTheApp": "Actualiza la app para continuar.",
+  "@txPleaseUpdateTheApp": {
+    "description": "needs native review"
+  },
+  "txYourDocumentsAreCurrently": "Nuestro equipo ejecutivo está revisando tus documentos. Este proceso garantiza los más altos estándares para nuestra red.",
+  "@txYourDocumentsAreCurrently": {
+    "description": "needs native review"
+  },
+  "txWelcomeToSaaradhigoYour": "¡Bienvenido a SaaradhiGo! Cumplimiento verificó tu perfil y tus credenciales. Ya estás autorizado oficialmente para aceptar viajes y empezar a conducir.",
+  "@txWelcomeToSaaradhigoYour": {
+    "description": "needs native review"
+  },
+  "txDocsPendingVerification": "Tus documentos están pendientes de verificación. Podrás conectarte cuando se aprueben.",
+  "@txDocsPendingVerification": {
+    "description": "needs native review"
+  },
+  "txPromoChooseWhere": "Elige dónde quieres recibir información sobre ofertas. Puedes cambiarlo en cualquier momento.",
+  "@txPromoChooseWhere": {
+    "description": "needs native review"
+  },
+  "delOwed": "Aún te debemos {amount}. Tu cuenta se cierra después de que se paguen tus ganancias.",
+  "@delOwed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "delOwedInFlight": "Aún te debemos {amount} ({count} en camino). Tu cuenta se cierra después de que se paguen tus ganancias.",
+  "@delOwedInFlight": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "needs native review"
+  },
+  "txSosContactNote": "Un familiar o amigo a quien podemos avisar durante una alerta SOS. Recibirá la ubicación en vivo de tu viaje.",
+  "@txSosContactNote": {
+    "description": "needs native review"
+  },
+  "txFares": "Tarifas",
+  "@txFares": {
+    "description": "needs native review"
+  },
+  "txCookies": "Cookies",
+  "@txCookies": {
+    "description": "needs native review"
+  },
+  "txSafety": "Seguridad",
+  "@txSafety": {
+    "description": "needs native review"
+  },
+  "ixCollectCash": "Cobra {amount} en efectivo al pasajero",
+  "@ixCollectCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixSayHello": "Saluda a {name}",
+  "@ixSayHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixFleetCount": "Flota ({count})",
+  "@ixFleetCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixFleetVehiclesCount": "Vehículos de la flota ({count})",
+  "@ixFleetVehiclesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixValidTill": "Vigente hasta {date}",
+  "@ixValidTill": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixInspectionRecords": "Registros de verificación de inspección de {plate}",
+  "@ixInspectionRecords": {
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixRewardText": "Recompensa {reward}",
+  "@ixRewardText": {
+    "placeholders": {
+      "reward": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixExpires": "Vence el {date}",
+  "@ixExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixTripRef": "Viaje {ref}",
+  "@ixTripRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixWithdrawalAmountCur": "Monto del retiro ({currency})",
+  "@ixWithdrawalAmountCur": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixMinWithdrawalAmount": "El monto mínimo de retiro es {amount}",
+  "@ixMinWithdrawalAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixMinWithdrawalIs": "El retiro mínimo es {amount}.",
+  "@ixMinWithdrawalIs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixAmountExceeds": "El monto supera el saldo disponible de {amount}",
+  "@ixAmountExceeds": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixWithdrawalSubmitted": "¡Solicitud de retiro de {amount} enviada!",
+  "@ixWithdrawalSubmitted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixTodayAmount": "Hoy {amount}",
+  "@ixTodayAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "unitKm": "km",
+  "@unitKm": {
+    "description": "needs native review"
+  },
+  "unitMi": "mi",
+  "@unitMi": {
+    "description": "needs native review"
+  },
+  "ixCreated": "Creado el {date}",
+  "@ixCreated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "ixCreatedOn": "Creado el {date}",
+  "@ixCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "delKeptFallback": "Viajes, pagos y registros fiscales, conservados durante los plazos legales.",
+  "@delKeptFallback": {
+    "description": "needs native review"
+  },
+  "ixUploaded": "Subido",
+  "@ixUploaded": {
+    "description": "needs native review"
+  },
+  "ixSending": "Enviando…",
+  "@ixSending": {
+    "description": "needs native review"
+  },
+  "ixYou": "Tú",
+  "@ixYou": {
+    "description": "needs native review"
+  },
+  "ixReportLinkedTrip": "Este reporte se vinculará a tu viaje activo n.º {tripId}.",
+  "@ixReportLinkedTrip": {
+    "placeholders": {
+      "tripId": {
+        "type": "String"
+      }
+    },
+    "description": "needs native review"
+  },
+  "classAuto": "Auto",
+  "@classAuto": {
+    "description": "needs native review"
+  },
+  "classMini": "Mini",
+  "@classMini": {
+    "description": "needs native review"
+  },
+  "classSedan": "Sedán",
+  "@classSedan": {
+    "description": "needs native review"
+  },
+  "classSuv": "SUV",
+  "@classSuv": {
+    "description": "needs native review"
+  },
+  "classBike": "Moto",
+  "@classBike": {
+    "description": "needs native review"
+  },
+  "loginEnterMobileHeading": "Ingresa tu número de móvil",
+  "@loginEnterMobileHeading": {
+    "description": "needs native review"
+  },
+  "loginContinue": "Continuar",
+  "@loginContinue": {
+    "description": "needs native review"
+  },
+  "loginUseEmail": "Usar correo en su lugar",
+  "@loginUseEmail": {
+    "description": "needs native review"
+  },
+  "loginUseMobile": "Usar número de móvil en su lugar",
+  "@loginUseMobile": {
+    "description": "needs native review"
+  },
+  "loginDataRates": "Pueden aplicarse tarifas de mensajes y datos.",
+  "@loginDataRates": {
+    "description": "needs native review"
+  },
+  "loginCountryUnitedStates": "Estados Unidos",
+  "@loginCountryUnitedStates": {
+    "description": "needs native review"
+  },
+  "loginTermsLine": "Al continuar, aceptas los {terms} y la {privacy}.",
+  "@loginTermsLine": {
+    "description": "needs native review",
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "loginSignUpLink": "¿Quieres conducir? Regístrate",
+  "@loginSignUpLink": {
+    "description": "needs native review"
+  },
+  "loginSignUpHeading": "Regístrate para conducir",
+  "@loginSignUpHeading": {
+    "description": "needs native review"
+  },
+  "loginHaveAccount": "¿Ya eres conductor? Inicia sesión",
+  "@loginHaveAccount": {
+    "description": "needs native review"
+  },
+  "languageSpanish": "Español",
+  "@languageSpanish": {
+    "description": "needs native review"
+  },
+  "loginNoDriverAccount": "Aún no hay una cuenta de conductor para este número. Regístrate para conducir",
+  "@loginNoDriverAccount": {
+    "description": "needs native review"
+  }
+}

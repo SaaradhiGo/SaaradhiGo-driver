@@ -1,146 +1,181 @@
 # Signed-in redesign (2026-11-08): te/hi drafts that need native review.
-# Each key is also marked "needs native review" in app_te.arb and app_hi.arb.
+# Each key is also marked "needs native review" in app_te.arb, app_hi.arb and app_es.arb (Spanish, drafted 2026-12-20 for the US market; the whole file needs a native read).
 
 navDocuments
   en: Documents
   te: పత్రాలు
   hi: दस्तावेज़
+  es: Documentos
 shellDriverBadge
   en: DRIVER
   te: డ్రైవర్
   hi: ड्राइवर
+  es: CONDUCTOR
 homeOfflineTitle
   en: You're offline
   te: మీరు ఆఫ్‌లైన్‌లో ఉన్నారు
   hi: आप ऑफ़लाइन हैं
+  es: Estás desconectado
 homeOnlineTitle
   en: You're online
   te: మీరు ఆన్‌లైన్‌లో ఉన్నారు
   hi: आप ऑनलाइन हैं
+  es: Estás en línea
 homeOfflineHint
   en: Requests appear here when you go online.
   te: మీరు ఆన్‌లైన్‌కి వెళ్లినప్పుడు రైడ్ అభ్యర్థనలు ఇక్కడ కనిపిస్తాయి.
   hi: ऑनलाइन होने पर राइड अनुरोध यहाँ दिखेंगे।
+  es: Las solicitudes aparecen aquí cuando te conectes.
 homeTodayEarned
   en: Today you earned
   te: ఈ రోజు మీ సంపాదన
   hi: आज आपकी कमाई
+  es: Hoy ganaste
 homeTripsToday
   en: Trips today
   te: ఈ రోజు ట్రిప్‌లు
   hi: आज की ट्रिप
+  es: Viajes de hoy
 offerNewRequest
   en: New ride request
   te: కొత్త రైడ్ అభ్యర్థన
   hi: नया राइड अनुरोध
+  es: Nueva solicitud de viaje
 offerToPickupDistance
   en: {distance} to pickup
   te: పికప్‌కు {distance}
   hi: पिकअप तक {distance}
+  es: {distance} hasta la recogida
 offerTripDistance
   en: {distance} trip
   te: {distance} ట్రిప్
   hi: {distance} की ट्रिप
+  es: Viaje de {distance}
 offerTripFare
   en: Trip fare
   te: ట్రిప్ ఛార్జీ
   hi: ट्रिप किराया
+  es: Tarifa del viaje
 codeAsk
   en: Ask the rider for their ride code
   te: రైడర్‌ను వారి రైడ్ కోడ్ అడగండి
   hi: राइडर से उनका राइड कोड पूछें
+  es: Pídele al pasajero su código de viaje
 codeHint
   en: The trip starts only when the code matches.
   te: కోడ్ సరిపోలినప్పుడే ట్రిప్ ప్రారంభమవుతుంది.
   hi: कोड मिलने पर ही ट्रिप शुरू होगी।
+  es: El viaje solo comienza cuando el código coincide.
 codeYouEarn
   en: You earn on this trip
   te: ఈ ట్రిప్‌లో మీ సంపాదన
   hi: इस ट्रिप पर आपकी कमाई
+  es: Ganas en este viaje
 codeChecking
   en: Checking the code…
   te: కోడ్ తనిఖీ చేస్తోంది…
   hi: कोड जाँचा जा रहा है…
+  es: Verificando el código…
 earnChipWeek
   en: Week
   te: వారం
   hi: सप्ताह
+  es: Semana
 earnChipMonth
   en: Month
   te: నెల
   hi: महीना
+  es: Mes
 earnHeroToday
   en: You earned today
   te: ఈ రోజు మీరు సంపాదించింది
   hi: आज आपने कमाया
+  es: Ganaste hoy
 earnTripsCount
   en: {count, plural, =1{1 trip} other{{count} trips}}
   te: {count, plural, =1{1 ట్రిప్} other{{count} ట్రిప్‌లు}}
   hi: {count, plural, =1{1 ट्रिप} other{{count} ट्रिप}}
+  es: {count, plural, =1{1 viaje} other{{count} viajes}}
 earnAfterCommission
   en: after commission
   te: కమీషన్ తర్వాత
   hi: कमीशन के बाद
+  es: después de la comisión
 earnTips
   en: Tips
   te: టిప్స్
   hi: टिप
+  es: Propinas
 earnYouEarned
   en: You earned
   te: మీ సంపాదన
   hi: आपकी कमाई
+  es: Ganaste
 earnCashCollected
   en: Cash you collected
   te: మీరు వసూలు చేసిన నగదు
   hi: आपने लिया नकद
+  es: Efectivo que cobraste
 earnReadyToWithdraw
   en: Ready to withdraw
   te: విత్‌డ్రా చేయడానికి సిద్ధం
   hi: निकालने के लिए तैयार
+  es: Listo para retirar
 earnAllHistory
   en: All earnings and payouts
   te: అన్ని సంపాదనలు, చెల్లింపులు
   hi: सारी कमाई और भुगतान
+  es: Todas las ganancias y pagos
 loadErrEarnings
   en: We couldn't load your earnings.
   te: మీ సంపాదనను లోడ్ చేయలేకపోయాము.
   hi: हम आपकी कमाई लोड नहीं कर सके।
+  es: No pudimos cargar tus ganancias.
 loadErrBalance
   en: We couldn't load your balance.
   te: మీ బ్యాలెన్స్‌ను లోడ్ చేయలేకపోయాము.
   hi: हम आपका बैलेंस लोड नहीं कर सके।
+  es: No pudimos cargar tu saldo.
 earnNoTrips
   en: No trips yet
   te: ఇంకా ట్రిప్‌లు లేవు
   hi: अभी तक कोई ट्रिप नहीं
+  es: Aún no hay viajes
 earnNoTripsHint
   en: Go online to get your first ride request.
   te: మీ మొదటి రైడ్ అభ్యర్థన కోసం ఆన్‌లైన్‌కి వెళ్లండి.
   hi: अपनी पहली राइड रिक्वेस्ट पाने के लिए ऑनलाइन जाएँ।
+  es: Conéctate para recibir tu primera solicitud de viaje.
 earnNoPayouts
   en: No payouts yet
   te: ఇంకా చెల్లింపులు లేవు
   hi: अभी तक कोई भुगतान नहीं
+  es: Aún no hay pagos
 authSessionExpired
   en: Your session has expired. Please log in again.
   te: మీ సెషన్ ముగిసింది. దయచేసి మళ్లీ లాగిన్ అవ్వండి.
   hi: आपका सत्र समाप्त हो गया है। कृपया फिर से लॉग इन करें।
+  es: Tu sesión ha vencido. Inicia sesión de nuevo.
 offerToPickupDistanceMinutes
   en: {distance} · {minutes} min to pickup
   te: పికప్‌కు {distance} · {minutes} నిమి
   hi: पिकअप तक {distance} · {minutes} मिनट
+  es: {distance} · {minutes} min hasta la recogida
 callRider
   en: Call {name}
   te: {name}కు కాల్ చేయి
   hi: {name} को कॉल करें
+  es: Llamar a {name}
 callAction
   en: Call
   te: కాల్
   hi: कॉल
+  es: Llamar
 callUnavailable
   en: Calling is not available right now.
   te: ప్రస్తుతం కాల్ చేయడం అందుబాటులో లేదు.
   hi: अभी कॉल करना उपलब्ध नहीं है।
+  es: Las llamadas no están disponibles en este momento.
 
 # Payouts (2026-11-09): next payout and Withdraw now.
 earnNextPayout
@@ -202,677 +237,845 @@ reqTitle
   en: Get ready to drive
   te: డ్రైవ్ చేయడానికి సిద్ధం అవ్వండి
   hi: ड्राइव के लिए तैयार हों
+  es: Prepárate para conducir
 reqProgress
   en: {done} of {total} done
   te: {total}లో {done} పూర్తయ్యాయి
   hi: {total} में से {done} पूरे
+  es: {done} de {total} listos
 reqBlocking
   en: You can go online once these are done and approved: {list}.
   te: ఇవి పూర్తయి ఆమోదం పొందిన తర్వాత మీరు ఆన్‌లైన్‌కు వెళ్లవచ్చు: {list}.
   hi: ये पूरे होकर मंज़ूर होने के बाद आप ऑनलाइन जा सकते हैं: {list}.
+  es: Podrás conectarte cuando esto esté completo y aprobado: {list}.
 reqAllIn
   en: Everything is in. Our team reviews it, usually the same day.
   te: అన్నీ అందాయి. మా బృందం సాధారణంగా అదే రోజు సమీక్షిస్తుంది.
   hi: सब कुछ मिल गया है। हमारी टीम आमतौर पर उसी दिन समीक्षा करती है।
+  es: Todo está enviado. Nuestro equipo lo revisa, normalmente el mismo día.
 reqApproved
   en: You are approved. Keep your documents up to date to stay online.
   te: మీకు ఆమోదం లభించింది. ఆన్‌లైన్‌లో ఉండేందుకు పత్రాలను తాజాగా ఉంచండి.
   hi: आपको मंज़ूरी मिल गई है। ऑनलाइन रहने के लिए दस्तावेज़ अपडेट रखें।
+  es: Estás aprobado. Mantén tus documentos al día para seguir en línea.
 reqLoadFailed
   en: We couldn't load your checklist.
   te: మీ చెక్‌లిస్ట్ లోడ్ కాలేదు.
   hi: आपकी चेकलिस्ट लोड नहीं हो सकी।
+  es: No pudimos cargar tu lista.
 reqSectionPersonal
   en: About you
   te: మీ గురించి
   hi: आपके बारे में
+  es: Sobre ti
 reqSectionIdentity
   en: Identity and checks
   te: గుర్తింపు మరియు తనిఖీలు
   hi: पहचान और जांच
+  es: Identidad y verificaciones
 reqSectionVehicle
   en: Your vehicle
   te: మీ వాహనం
   hi: आपका वाहन
+  es: Tu vehículo
 reqSectionPayouts
   en: Payouts
   te: చెల్లింపులు
   hi: भुगतान
+  es: Pagos
 reqStatusMissing
   en: Missing
   te: లేదు
   hi: नहीं है
+  es: Falta
 reqStatusInReview
   en: In review
   te: సమీక్షలో ఉంది
   hi: समीक्षा में
+  es: En revisión
 reqStatusApproved
   en: Approved
   te: ఆమోదించబడింది
   hi: मंज़ूर
+  es: Aprobado
 reqStatusRejected
   en: Rejected
   te: తిరస్కరించబడింది
   hi: अस्वीकृत
+  es: Rechazado
 reqStatusExpiring
   en: Expiring {date}
   te: {date}న గడువు ముగుస్తుంది
   hi: {date} को समाप्त
+  es: Vence el {date}
 reqStatusDone
   en: Done
   te: పూర్తయింది
   hi: हो गया
+  es: Listo
 reqOptional
   en: optional
   te: ఐచ్ఛికం
   hi: वैकल्पिक
+  es: opcional
 reqSave
   en: Save
   te: సేవ్ చేయి
   hi: सेव करें
+  es: Guardar
 reqSaved
   en: Saved.
   te: సేవ్ అయింది.
   hi: सेव हो गया।
+  es: Guardado.
 reqSaveFailed
   en: We could not save that. Try again.
   te: సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.
   hi: सेव नहीं हो सका। फिर से कोशिश करें।
+  es: No pudimos guardarlo. Inténtalo de nuevo.
 reqUploaded
   en: Uploaded. Our team will review it.
   te: అప్‌లోడ్ అయింది. మా బృందం సమీక్షిస్తుంది.
   hi: अपलोड हो गया। हमारी टीम समीक्षा करेगी।
+  es: Subido. Nuestro equipo lo revisará.
 reqUpload
   en: Upload
   te: అప్‌లోడ్
   hi: अपलोड
+  es: Subir
 reqReplace
   en: Replace
   te: మార్చు
   hi: बदलें
+  es: Reemplazar
 reqTakePhoto
   en: Take photo
   te: ఫోటో తీయండి
   hi: फ़ोटो लें
+  es: Tomar foto
 reqChoose
   en: Choose
   te: ఎంచుకోండి
   hi: चुनें
+  es: Elegir
 reqOther
   en: Other
   te: ఇతర
   hi: अन्य
+  es: Otro
 reqPersonalTitle
   en: Personal details
   te: వ్యక్తిగత వివరాలు
   hi: व्यक्तिगत विवरण
+  es: Datos personales
 reqFullName
   en: Full name as on your licence
   te: లైసెన్స్‌లో ఉన్నట్టు పూర్తి పేరు
   hi: लाइसेंस के अनुसार पूरा नाम
+  es: Nombre completo como en tu licencia
 reqNameInReview
   en: Your new name is in review.
   te: మీ కొత్త పేరు సమీక్షలో ఉంది.
   hi: आपका नया नाम समीक्षा में है।
+  es: Tu nuevo nombre está en revisión.
 reqDob
   en: Date of birth
   te: పుట్టిన తేదీ
   hi: जन्म तिथि
+  es: Fecha de nacimiento
 reqMinAge
   en: You must be at least {n}.
   te: మీకు కనీసం {n} సంవత్సరాలు ఉండాలి.
   hi: आपकी उम्र कम से कम {n} होनी चाहिए।
+  es: Debes tener al menos {n}.
 reqAddress
   en: Current address
   te: ప్రస్తుత చిరునామా
   hi: वर्तमान पता
+  es: Dirección actual
 reqLine1
   en: Address line 1
   te: చిరునామా లైన్ 1
   hi: पता पंक्ति 1
+  es: Dirección, línea 1
 reqLine2
   en: Address line 2 (optional)
   te: చిరునామా లైన్ 2 (ఐచ్ఛికం)
   hi: पता पंक्ति 2 (वैकल्पिक)
+  es: Dirección, línea 2 (opcional)
 reqCity
   en: City
   te: నగరం
   hi: शहर
+  es: Ciudad
 reqState
   en: State
   te: రాష్ట్రం
   hi: राज्य
+  es: Estado
 reqPin
   en: PIN code
   te: పిన్ కోడ్
   hi: पिन कोड
+  es: Código PIN
 reqZip
   en: ZIP code
   te: ZIP కోడ్
   hi: ZIP कोड
+  es: Código postal
 reqPermanentSame
   en: Permanent address is the same
   te: శాశ్వత చిరునామా అదే
   hi: स्थायी पता यही है
+  es: La dirección permanente es la misma
 reqPhoto
   en: Profile photo
   te: ప్రొఫైల్ ఫోటో
   hi: प्रोफ़ाइल फ़ोटो
+  es: Foto de perfil
 reqPhotoGuide
   en: Hold the phone at eye level. Fit your face inside the oval, in good light, with nothing covering it. Riders see this photo once approved.
   te: ఫోన్‌ను కంటి ఎత్తులో పట్టుకోండి. మంచి వెలుతురులో, ఏదీ కప్పకుండా మీ ముఖాన్ని అండాకారంలో ఉంచండి. ఆమోదం తర్వాత రైడర్లు ఈ ఫోటో చూస్తారు.
   hi: फ़ोन आँखों की ऊँचाई पर रखें। अच्छी रोशनी में, बिना कुछ ढके, चेहरा अंडाकार में रखें। मंज़ूरी के बाद राइडर यह फ़ोटो देखते हैं।
+  es: Sostén el teléfono a la altura de los ojos. Encuadra tu rostro dentro del óvalo, con buena luz y sin nada que lo cubra. Los pasajeros verán esta foto una vez aprobada.
 reqContactsTitle
   en: Emergency contacts
   te: అత్యవసర సంప్రదింపులు
   hi: आपातकालीन संपर्क
+  es: Contactos de emergencia
 reqContactsHint
   en: Support and our safety team call them only if you need help on a trip. Riders never see them.
   te: ట్రిప్‌లో మీకు సహాయం అవసరమైతేనే సపోర్ట్ బృందం వారికి కాల్ చేస్తుంది. రైడర్లు వారిని చూడరు.
   hi: ट्रिप पर मदद चाहिए तभी सपोर्ट टीम उन्हें कॉल करती है। राइडर उन्हें नहीं देखते।
+  es: Soporte y nuestro equipo de seguridad los llaman solo si necesitas ayuda en un viaje. Los pasajeros nunca los ven.
 reqContact
   en: Contact {n}
   te: సంప్రదింపు {n}
   hi: संपर्क {n}
+  es: Contacto {n}
 reqName
   en: Name
   te: పేరు
   hi: नाम
+  es: Nombre
 reqRelationship
   en: Relationship
   te: సంబంధం
   hi: रिश्ता
+  es: Parentesco
 reqMobile
   en: Mobile number
   te: మొబైల్ నంబర్
   hi: मोबाइल नंबर
+  es: Número de celular
 reqIdentityTitle
   en: Identity and checks
   te: గుర్తింపు మరియు తనిఖీలు
   hi: पहचान और जांच
+  es: Identidad y verificaciones
 reqLicenceNumber
   en: Driving licence number
   te: డ్రైవింగ్ లైసెన్స్ నంబర్
   hi: ड्राइविंग लाइसेंस नंबर
+  es: Número de licencia de conducir
 reqLicenceState
   en: Issuing state
   te: జారీ చేసిన రాష్ట్రం
   hi: जारी करने वाला राज्य
+  es: Estado emisor
 reqLicenceExpiry
   en: Licence expiry date
   te: లైసెన్స్ గడువు తేదీ
   hi: लाइसेंस समाप्ति तिथि
+  es: Fecha de vencimiento de la licencia
 reqLicenceFront
   en: Licence (front)
   te: లైసెన్స్ (ముందు)
   hi: लाइसेंस (आगे)
+  es: Licencia (frente)
 reqLicenceBack
   en: Licence (back)
   te: లైసెన్స్ (వెనుక)
   hi: लाइसेंस (पीछे)
+  es: Licencia (reverso)
 reqAadhaarLast4
   en: Last 4 digits of your Aadhaar
   te: మీ ఆధార్ చివరి 4 అంకెలు
   hi: आपके आधार के आखिरी 4 अंक
+  es: Últimos 4 dígitos de tu Aadhaar
 reqAadhaarNever
   en: We never store your full Aadhaar number.
   te: మీ పూర్తి ఆధార్ నంబర్‌ను మేము ఎప్పుడూ నిల్వ చేయము.
   hi: हम आपका पूरा आधार नंबर कभी नहीं रखते।
+  es: Nunca guardamos tu número completo de Aadhaar.
 reqAadhaarCopy
   en: Aadhaar copy
   te: ఆధార్ కాపీ
   hi: आधार की कॉपी
+  es: Copia del Aadhaar
 reqPan
   en: PAN
   te: పాన్
   hi: पैन
+  es: PAN
 reqPanCard
   en: PAN card
   te: పాన్ కార్డ్
   hi: पैन कार्ड
+  es: Tarjeta PAN
 reqPolice
   en: Police verification certificate
   te: పోలీస్ ధృవీకరణ పత్రం
   hi: पुलिस सत्यापन प्रमाणपत्र
+  es: Certificado de verificación policial
 reqAddressProof
   en: Address proof
   te: చిరునామా రుజువు
   hi: पते का प्रमाण
+  es: Comprobante de domicilio
 reqBackground
   en: Background check: {status}
   te: నేపథ్య తనిఖీ: {status}
   hi: बैकग्राउंड जांच: {status}
+  es: Verificación de antecedentes: {status}
 reqOnFile
   en: On file: {value}
   te: నమోదైనది: {value}
   hi: दर्ज: {value}
+  es: En archivo: {value}
 reqVehicleTitle
   en: Vehicle
   te: వాహనం
   hi: वाहन
+  es: Vehículo
 reqVehicleType
   en: Vehicle type
   te: వాహన రకం
   hi: वाहन का प्रकार
+  es: Tipo de vehículo
 reqMake
   en: Make
   te: తయారీదారు
   hi: कंपनी
+  es: Marca
 reqModel
   en: Model
   te: మోడల్
   hi: मॉडल
+  es: Modelo
 reqYear
   en: Year
   te: సంవత్సరం
   hi: साल
+  es: Año
 reqColour
   en: Colour
   te: రంగు
   hi: रंग
+  es: Color
 reqPlate
   en: Number plate
   te: నంబర్ ప్లేట్
   hi: नंबर प्लेट
+  es: Placa
 reqVehicleReview
   en: Saving sends your vehicle for review. You can go online again once it is approved.
   te: సేవ్ చేస్తే మీ వాహనం సమీక్షకు వెళ్తుంది. ఆమోదం వచ్చాక మళ్లీ ఆన్‌లైన్‌కు వెళ్లవచ్చు.
   hi: सेव करने पर वाहन समीक्षा के लिए जाएगा। मंज़ूरी के बाद आप फिर ऑनलाइन जा सकते हैं।
+  es: Al guardar, tu vehículo se envía a revisión. Podrás conectarte de nuevo cuando sea aprobado.
 reqPhotosTitle
   en: Vehicle photos
   te: వాహన ఫోటోలు
   hi: वाहन की फ़ोटो
+  es: Fotos del vehículo
 reqSideFront
   en: Front
   te: ముందు
   hi: आगे
+  es: Frente
 reqSideBack
   en: Back
   te: వెనుక
   hi: पीछे
+  es: Atrás
 reqSideLeft
   en: Left side
   te: ఎడమ వైపు
   hi: बायाँ हिस्सा
+  es: Lado izquierdo
 reqSideRight
   en: Right side
   te: కుడి వైపు
   hi: दायाँ हिस्सा
+  es: Lado derecho
 reqSideInside
   en: Inside
   te: లోపల
   hi: अंदर
+  es: Interior
 reqSideGuide
   en: Stand back so the whole {side} fits in the frame, with the number plate readable where it shows.
   te: {side} మొత్తం ఫ్రేమ్‌లో కనిపించేలా వెనక్కి నిలబడండి, నంబర్ ప్లేట్ చదవగలిగేలా.
   hi: पूरा {side} फ़्रेम में आए इतना पीछे खड़े हों, नंबर प्लेट पढ़ी जा सके।
+  es: Aléjate para que todo el {side} quepa en el marco, con la placa legible donde se vea.
 reqAddVehicleFirst
   en: Add your vehicle first.
   te: ముందుగా మీ వాహనాన్ని జోడించండి.
   hi: पहले अपना वाहन जोड़ें।
+  es: Primero agrega tu vehículo.
 reqPayoutsTitle
   en: Bank and payouts
   te: బ్యాంక్ మరియు చెల్లింపులు
   hi: बैंक और भुगतान
+  es: Banco y pagos
 reqBank
   en: Bank account
   te: బ్యాంక్ ఖాతా
   hi: बैंक खाता
+  es: Cuenta bancaria
 reqUpi
   en: UPI ID
   te: UPI ఐడి
   hi: UPI आईडी
+  es: ID de UPI
 reqHolder
   en: Account holder name
   te: ఖాతాదారు పేరు
   hi: खाताधारक का नाम
+  es: Nombre del titular de la cuenta
 reqAccount
   en: Account number
   te: ఖాతా నంబర్
   hi: खाता संख्या
+  es: Número de cuenta
 reqAccountAgain
   en: Account number again
   te: ఖాతా నంబర్ మళ్లీ
   hi: खाता संख्या दोबारा
+  es: Número de cuenta otra vez
 reqIfsc
   en: IFSC
   te: IFSC కోడ్
   hi: IFSC कोड
+  es: IFSC
 reqIfscUnknown
   en: We could not find that IFSC.
   te: ఆ IFSC కనుగొనలేకపోయాం.
   hi: वह IFSC नहीं मिला।
+  es: No pudimos encontrar ese IFSC.
 reqHoldNote
   en: Changing your payout details pauses payouts for 24 hours, and we text you about the change.
   te: చెల్లింపు వివరాలు మారిస్తే 24 గంటలు చెల్లింపులు ఆగుతాయి, మేము SMS పంపుతాము.
   hi: भुगतान विवरण बदलने पर 24 घंटे भुगतान रुकते हैं, और हम SMS भेजते हैं।
+  es: Cambiar tus datos de pago pausa los pagos por 24 horas, y te enviamos un mensaje sobre el cambio.
 reqStripeHint
   en: Payouts in the USA go through Stripe. Stripe asks for your bank and tax details; SaaradhiGo never sees them.
   te: USAలో చెల్లింపులు Stripe ద్వారా. Stripe మీ బ్యాంక్, పన్ను వివరాలు అడుగుతుంది; SaaradhiGo చూడదు.
   hi: अमेरिका में भुगतान Stripe से होते हैं। Stripe बैंक और टैक्स विवरण मांगता है; SaaradhiGo नहीं देखता।
+  es: Los pagos en EE. UU. se hacen por Stripe. Stripe pide tus datos bancarios y fiscales; SaaradhiGo nunca los ve.
 reqStripeSetup
   en: Set up payouts
   te: చెల్లింపులు సెటప్ చేయండి
   hi: भुगतान सेट करें
+  es: Configurar pagos
 reqFix
   en: Fix
   te: సరిచేయి
   hi: ठीक करें
+  es: Corregir
 reqAdd
   en: Add
   te: జోడించు
   hi: जोड़ें
+  es: Agregar
 # Driver area v2 (2026-11-10): te/hi drafts that need native review.
 setupSavedAuto
   en: Saved automatically
   te: ఆటోమేటిక్‌గా సేవ్ అయింది
   hi: अपने-आप सेव हो गया
+  es: Guardado automáticamente
 setupStepPersonal
   en: Personal details
   te: వ్యక్తిగత వివరాలు
   hi: निजी जानकारी
+  es: Datos personales
 setupStepPersonalDesc
   en: Photo, name, date of birth, address
   te: ఫోటో, పేరు, పుట్టిన తేదీ, చిరునామా
   hi: फ़ोटो, नाम, जन्मतिथि, पता
+  es: Foto, nombre, fecha de nacimiento, dirección
 setupStepContact
   en: Emergency contact
   te: అత్యవసర సంప్రదింపు
   hi: आपातकालीन संपर्क
+  es: Contacto de emergencia
 setupStepContactDesc
   en: Someone we can call in an SOS
   te: SOS సమయంలో మేము కాల్ చేయగల వ్యక్తి
   hi: SOS में हम जिसे कॉल कर सकें
+  es: Alguien a quien podemos llamar en un SOS
 setupStepIdentity
   en: Licence and identity
   te: లైసెన్స్, గుర్తింపు
   hi: लाइसेंस और पहचान
+  es: Licencia e identidad
 setupItemLicence
   en: Licence
   te: లైసెన్స్
   hi: लाइसेंस
+  es: Licencia
 setupItemAadhaar
   en: Aadhaar
   te: ఆధార్
   hi: आधार
+  es: Aadhaar
 setupItemPan
   en: PAN
   te: PAN
   hi: PAN
+  es: PAN
 setupItemPolice
   en: police check
   te: పోలీస్ తనిఖీ
   hi: पुलिस जाँच
+  es: verificación policial
 setupItemBackground
   en: background check
   te: బ్యాక్‌గ్రౌండ్ తనిఖీ
   hi: बैकग्राउंड जाँच
+  es: verificación de antecedentes
 setupStepVehicle
   en: Your vehicle
   te: మీ వాహనం
   hi: आपका वाहन
+  es: Tu vehículo
 setupStepVehicleDesc
   en: Type, make, model, year, plate
   te: రకం, కంపెనీ, మోడల్, సంవత్సరం, నంబర్ ప్లేట్
   hi: प्रकार, कंपनी, मॉडल, साल, नंबर प्लेट
+  es: Tipo, marca, modelo, año, placa
 setupStepVehicleDocs
   en: Vehicle photos and papers
   te: వాహన ఫోటోలు, పత్రాలు
   hi: वाहन की फ़ोटो और काग़ज़
+  es: Fotos y papeles del vehículo
 setupStepVehicleDocsDesc
   en: 5 photos, RC, insurance, permit…
   te: 5 ఫోటోలు, RC, బీమా, పర్మిట్…
   hi: 5 फ़ोटो, RC, बीमा, परमिट…
+  es: 5 fotos, tarjeta de circulación, seguro, permiso…
 setupStepPayouts
   en: Bank and payouts
   te: బ్యాంక్, చెల్లింపులు
   hi: बैंक और भुगतान
+  es: Banco y pagos
 setupStepPayoutsDesc
   en: Where we send your earnings
   te: మీ సంపాదన ఎక్కడికి పంపాలి
   hi: आपकी कमाई कहाँ भेजें
+  es: Adónde enviamos tus ganancias
 setupStepHeader
   en: Step {number} of {total} · about {minutes} minutes left
   te: దశ {number}/{total} · సుమారు {minutes} నిమిషాలు మిగిలాయి
   hi: चरण {number}/{total} · लगभग {minutes} मिनट बाकी
+  es: Paso {number} de {total} · faltan unos {minutes} minutos
 setupStepHeaderNoTime
   en: Step {number} of {total}
   te: దశ {number}/{total}
   hi: चरण {number}/{total}
+  es: Paso {number} de {total}
 setupStepsProgress
   en: {done} of {total} steps
   te: {total}లో {done} దశలు
   hi: {total} में से {done} चरण
+  es: {done} de {total} pasos
 setupUploadedOn
   en: Uploaded {date}
   te: {date}న అప్‌లోడ్ అయింది
   hi: {date} को अपलोड हुआ
+  es: Subido el {date}
 setupBack
   en: Back
   te: వెనుకకు
   hi: वापस
+  es: Atrás
 setupSaveContinue
   en: Save and continue
   te: సేవ్ చేసి కొనసాగించండి
   hi: सेव करके आगे बढ़ें
+  es: Guardar y continuar
 setupContinue
   en: Continue setup
   te: సెటప్ కొనసాగించండి
   hi: सेटअप जारी रखें
+  es: Continuar la configuración
 setupApproved
   en: You're approved to drive
   te: మీకు డ్రైవ్ చేయడానికి ఆమోదం లభించింది
   hi: आपको ड्राइव करने की मंज़ूरी मिल गई है
+  es: Estás aprobado para conducir
 setupNeedsAction
   en: Needs action
   te: చర్య అవసరం
   hi: कार्रवाई ज़रूरी
+  es: Requiere acción
 setupToDo
   en: To do
   te: చేయాల్సింది
   hi: करना है
+  es: Pendiente
 profApproved
   en: Approved to drive
   te: డ్రైవ్ చేయడానికి ఆమోదం ఉంది
   hi: ड्राइव के लिए मंज़ूर
+  es: Aprobado para conducir
 profSetupInProgress
   en: Setup in progress
   te: సెటప్ జరుగుతోంది
   hi: सेटअप जारी है
+  es: Configuración en curso
 profNew
   en: New
   te: కొత్త
   hi: नया
+  es: Nuevo
 profRatingTrips
   en: {rating} ★ · {count, plural, =1{1 trip} other{{count} trips}}
   te: {rating} ★ · {count, plural, =1{1 ట్రిప్} other{{count} ట్రిప్‌లు}}
   hi: {rating} ★ · {count, plural, =1{1 ट्रिप} other{{count} ट्रिप}}
+  es: {rating} ★ · {count, plural, =1{1 viaje} other{{count} viajes}}
 profSecPersonal
   en: Personal details
   te: వ్యక్తిగత వివరాలు
   hi: निजी जानकारी
+  es: Datos personales
 profSecContacts
   en: Emergency contacts
   te: అత్యవసర సంప్రదింపులు
   hi: आपातकालीन संपर्क
+  es: Contactos de emergencia
 profSecIdentity
   en: Licence and identity
   te: లైసెన్స్, గుర్తింపు
   hi: लाइसेंस और पहचान
+  es: Licencia e identidad
 profSecVehicle
   en: Vehicle
   te: వాహనం
   hi: वाहन
+  es: Vehículo
 profSecBank
   en: Bank and payouts
   te: బ్యాంక్, చెల్లింపులు
   hi: बैंक और भुगतान
+  es: Banco y pagos
 profSecLanguage
   en: Language and preferences
   te: భాష, ప్రాధాన్యతలు
   hi: भाषा और पसंद
+  es: Idioma y preferencias
 profLicence
   en: Licence {number}
   te: లైసెన్స్ {number}
   hi: लाइसेंस {number}
+  es: Licencia {number}
 profAadhaar
   en: Aadhaar {masked}
   te: ఆధార్ {masked}
   hi: आधार {masked}
+  es: Aadhaar {masked}
 profPan
   en: PAN {masked}
   te: PAN {masked}
   hi: PAN {masked}
+  es: PAN {masked}
 profStripeReady
   en: Paid through Stripe
   te: Stripe ద్వారా చెల్లింపు
   hi: Stripe से भुगतान
+  es: Pagado por Stripe
 profNotAdded
   en: Not added yet
   te: ఇంకా జోడించలేదు
   hi: अभी जोड़ा नहीं
+  es: Aún no agregado
 profEdit
   en: Edit
   te: మార్చు
   hi: बदलें
+  es: Editar
 profOpen
   en: Open
   te: తెరువు
   hi: खोलें
+  es: Abrir
 earnHistTitle
   en: Earnings history
   te: సంపాదన చరిత్ర
   hi: कमाई का इतिहास
+  es: Historial de ganancias
 earnHistOpen
   en: Earnings by day, week, month or year
   te: రోజు, వారం, నెల లేదా సంవత్సరం వారీగా సంపాదన
   hi: दिन, हफ़्ते, महीने या साल के हिसाब से कमाई
+  es: Ganancias por día, semana, mes o año
 earnPerDay
   en: Day
   te: రోజు
   hi: दिन
+  es: Día
 earnPerWeek
   en: Week
   te: వారం
   hi: हफ़्ता
+  es: Semana
 earnPerMonth
   en: Month
   te: నెల
   hi: महीना
+  es: Mes
 earnPerYear
   en: Year
   te: సంవత్సరం
   hi: साल
+  es: Año
 earnPerCustom
   en: Custom range
   te: మీకు నచ్చిన తేదీలు
   hi: अपनी तारीखें
+  es: Rango personalizado
 earnCalendarYear
   en: Calendar year
   te: క్యాలెండర్ సంవత్సరం
   hi: कैलेंडर साल
+  es: Año calendario
 earnTaxYear
   en: Indian tax year (Apr–Mar)
   te: భారత పన్ను సంవత్సరం (ఏప్రి–మార్చి)
   hi: भारतीय टैक्स साल (अप्रैल–मार्च)
+  es: Año fiscal de India (abr–mar)
 earnTaxYearLabel
   en: Tax year {from}–{to}
   te: పన్ను సంవత్సరం {from}–{to}
   hi: टैक्स साल {from}–{to}
+  es: Año fiscal {from}–{to}
 earnPrev
   en: Previous
   te: మునుపటి
   hi: पिछला
+  es: Anterior
 earnNext
   en: Next
   te: తదుపరి
   hi: अगला
+  es: Siguiente
 earnAvgPerTrip
   en: Avg {amount} per trip
   te: ఒక్కో ట్రిప్‌కు సగటు {amount}
   hi: प्रति ट्रिप औसत {amount}
+  es: Promedio de {amount} por viaje
 earnTipsFrom
   en: {count, plural, =1{From 1 rider} other{From {count} riders}}
   te: {count, plural, =1{1 రైడర్ నుండి} other{{count} రైడర్ల నుండి}}
   hi: {count, plural, =1{1 राइडर से} other{{count} राइडर से}}
+  es: {count, plural, =1{De 1 pasajero} other{De {count} pasajeros}}
 earnTipsOff
   en: Tips are not on yet
   te: టిప్స్ ఇంకా ప్రారంభం కాలేదు
   hi: टिप अभी शुरू नहीं हुई
+  es: Las propinas aún no están activadas
 earnPaidToBank
   en: Paid to your bank
   te: మీ బ్యాంక్‌కు చెల్లించింది
   hi: आपके बैंक में भेजा गया
+  es: Pagado a tu banco
 earnPayoutsCount
   en: {count, plural, =1{1 payout} other{{count} payouts}}
   te: {count, plural, =1{1 చెల్లింపు} other{{count} చెల్లింపులు}}
   hi: {count, plural, =1{1 भुगतान} other{{count} भुगतान}}
+  es: {count, plural, =1{1 pago} other{{count} pagos}}
 earnRestInCash
   en: rest in cash
   te: మిగతాది నగదుగా
   hi: बाकी नकद में
+  es: el resto en efectivo
 earnAllMonths
   en: All months
   te: అన్ని నెలలు
   hi: सभी महीने
+  es: Todos los meses
 earnSoFar
   en: (so far)
   te: (ఇప్పటివరకు)
   hi: (अब तक)
+  es: (hasta ahora)
 earnColTrips
   en: Trips
   te: ట్రిప్‌లు
   hi: ट्रिप
+  es: Viajes
 earnStatement
   en: Statement (PDF)
   te: స్టేట్‌మెంట్ (PDF)
   hi: स्टेटमेंट (PDF)
+  es: Estado de cuenta (PDF)
 earnStatementFailed
   en: Could not download the statement. Try again.
   te: స్టేట్‌మెంట్ డౌన్‌లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి.
   hi: स्टेटमेंट डाउनलोड नहीं हुआ। फिर से कोशिश करें।
+  es: No se pudo descargar el estado de cuenta. Inténtalo de nuevo.
 earnTripsOnDay
   en: Trips on {date}
   te: {date} నాటి ట్రిప్‌లు
   hi: {date} की ट्रिप
+  es: Viajes del {date}
 earnNoTripsDay
   en: No trips this day.
   te: ఈ రోజు ట్రిప్‌లు లేవు.
   hi: इस दिन कोई ट्रिप नहीं।
+  es: No hubo viajes este día.
 
 # Launch round 2 (2026-11-16).
 homePayoutSetupBanner
   en: Set up payouts to get paid
   te: డబ్బు పొందడానికి చెల్లింపులు సెటప్ చేయండి
   hi: पैसे पाने के लिए भुगतान सेट करें
+  es: Configura los pagos para cobrar
 earnWaitingPayoutSetup
   en: Waiting for payout setup
   te: చెల్లింపుల సెటప్ కోసం వేచి ఉంది
   hi: भुगतान सेटअप का इंतज़ार
+  es: Esperando la configuración de pagos
 cancelConfirmTitle
   en: Cancel this trip?
   te: ఈ ట్రిప్‌ను రద్దు చేయాలా?
   hi: यह ट्रिप रद्द करें?
+  es: ¿Cancelar este viaje?
 cancelConfirmBody
   en: The rider is told at once and this trip ends.
   te: రైడర్‌కు వెంటనే తెలియజేస్తాం, ఈ ట్రిప్ ముగుస్తుంది.
   hi: राइडर को तुरंत बताया जाएगा और यह ट्रिप खत्म हो जाएगी।
+  es: Se avisa al pasajero de inmediato y este viaje termina.
 cancelConfirmFee
   en: An unjustified cancellation can cost you {percent}% of the fare, up to {cap}.
   te: కారణం లేని రద్దుకు ఛార్జీలో {percent}% వరకు, గరిష్ఠంగా {cap} కట్ కావచ్చు.
   hi: बिना उचित कारण रद्द करने पर किराए का {percent}%, अधिकतम {cap}, कट सकता है।
+  es: Una cancelación injustificada puede costarte el {percent}% de la tarifa, hasta {cap}.
 cancelConfirmYes
   en: Cancel trip
   te: ట్రిప్ రద్దు చేయండి
   hi: ट्रिप रद्द करें
+  es: Cancelar viaje
 cancelConfirmKeep
   en: Keep trip
   te: ట్రిప్ కొనసాగించండి
   hi: ट्रिप जारी रखें
+  es: Mantener viaje
 offerNoCommission
   en: No commission
   te: కమీషన్ లేదు
   hi: कोई कमीशन नहीं
+  es: Sin comisión de plataforma
 
 feeTodayLine
   en: Today: {words}
@@ -888,261 +1091,325 @@ earnTollsPaidBack
   en: Tolls paid back
   te: టోల్స్ తిరిగి చెల్లింపు
   hi: टोल वापसी
+  es: Peajes reembolsados
 earnBalanceToday
   en: Today's balance
   te: ఈరోజు బ్యాలెన్స్
   hi: आज का बैलेंस
+  es: Saldo de hoy
 earnBalanceWeek
   en: This week's balance
   te: ఈ వారం బ్యాలెన్స్
   hi: इस हफ़्ते का बैलेंस
+  es: Saldo de esta semana
 earnBalanceMonth
   en: This month's balance
   te: ఈ నెల బ్యాలెన్స్
   hi: इस महीने का बैलेंस
+  es: Saldo de este mes
 earnBalanceBefore
   en: Balance from before
   te: ముందు నుంచి ఉన్న బ్యాలెన్స్
   hi: पहले का बैलेंस
+  es: Saldo anterior
 earnOtherChanges
   en: Payouts and fees
   te: చెల్లింపులు, ఫీజులు
   hi: भुगतान और शुल्क
+  es: Pagos y comisiones
 payStepAdd
   en: Add a bank account or UPI ID to get paid.
   te: చెల్లింపులు పొందడానికి బ్యాంక్ ఖాతా లేదా UPI ID జోడించండి.
   hi: भुगतान पाने के लिए बैंक खाता या UPI ID जोड़ें।
+  es: Agrega una cuenta bancaria o un ID de UPI para cobrar.
 payStepFinish
   en: Finish your Stripe setup to get paid.
   te: చెల్లింపులు పొందడానికి మీ Stripe సెటప్ పూర్తి చేయండి.
   hi: भुगतान पाने के लिए अपना Stripe सेटअप पूरा करें।
+  es: Termina tu configuración de Stripe para cobrar.
 payStepFix
   en: {method}: we could not verify it. Check the details.
   te: {method}: మేము దీన్ని ధృవీకరించలేకపోయాము. వివరాలు చూడండి.
   hi: {method}: हम इसे सत्यापित नहीं कर सके। विवरण जाँचें।
+  es: {method}: no pudimos verificarlo. Revisa los datos.
 payStepVerifying
   en: {method} added · verification pending
   te: {method} జోడించబడింది · ధృవీకరణ పెండింగ్‌లో ఉంది
   hi: {method} जोड़ा गया · सत्यापन बाकी
+  es: {method} agregado · verificación pendiente
 payStepActivation
   en: {method} added · payouts start once SaaradhiGo activates your payout account
   te: {method} జోడించబడింది · SaaradhiGo మీ చెల్లింపు ఖాతాను సక్రియం చేసిన వెంటనే చెల్లింపులు మొదలవుతాయి
   hi: {method} जोड़ा गया · SaaradhiGo आपका भुगतान खाता चालू करते ही भुगतान शुरू होंगे
+  es: {method} agregado · los pagos comienzan cuando SaaradhiGo active tu cuenta de pagos
 payStepHeld
   en: {method} · payouts paused for 24 hours after your change
   te: {method} · మీ మార్పు తర్వాత 24 గంటలు చెల్లింపులు ఆగాయి
   hi: {method} · आपके बदलाव के बाद 24 घंटे के लिए भुगतान रुके हैं
+  es: {method} · pagos en pausa por 24 horas después de tu cambio
 payActionFinish
   en: Finish payout setup
   te: చెల్లింపు సెటప్ పూర్తి చేయండి
   hi: भुगतान सेटअप पूरा करें
+  es: Terminar la configuración de pagos
 payActionFix
   en: Fix payout details
   te: చెల్లింపు వివరాలు సరిచేయండి
   hi: भुगतान विवरण ठीक करें
+  es: Corregir los datos de pago
 payNotOnYet
   en: Payouts are not on yet
   te: చెల్లింపులు ఇంకా ఆన్ కాలేదు
   hi: भुगतान अभी चालू नहीं हैं
+  es: Los pagos aún no están activados
 earnBeforeTodayFee
   en: before today's platform fee ({fee}, taken with the day's fees)
   te: ఈరోజు ప్లాట్‌ఫామ్ రుసుము ముందు ({fee}, రోజు రుసుములతో తీసుకుంటాం)
   hi: आज के प्लेटफ़ॉर्म शुल्क से पहले ({fee}, दिन के शुल्कों के साथ लिया जाता है)
+  es: antes de la comisión de plataforma de hoy ({fee}, cobrada con las comisiones del día)
 earnBeforeDailyFees
   en: before daily platform fees
   te: రోజువారీ ప్లాట్‌ఫామ్ రుసుముల ముందు
   hi: दैनिक प्लेटफ़ॉर्म शुल्क से पहले
+  es: antes de las comisiones diarias de plataforma
 earnNoFeeSoFarToday
   en: no platform fee so far today
   te: ఈరోజు ఇప్పటివరకు ప్లాట్‌ఫామ్ రుసుము లేదు
   hi: आज अब तक कोई प्लेटफ़ॉर्म शुल्क नहीं
+  es: aún sin comisión de plataforma hoy
 earnAfterPlatformFees
   en: After platform fees
   te: ప్లాట్‌ఫామ్ రుసుముల తర్వాత
   hi: प्लेटफ़ॉर्म शुल्क के बाद
+  es: Después de las comisiones de plataforma
 
 loginCountryLabel
   en: Country
   te: దేశం
   hi: देश
+  es: País
 loginCountryIndia
   en: India
   te: భారతదేశం
   hi: भारत
+  es: India
 loginCountryUsa
   en: USA
   te: అమెరికా
   hi: अमेरिका
+  es: EE. UU.
 
 # Fleet shift screens (L3, 12 Dec).
 menuShift
   en: Shift
   te: షిఫ్ట్
   hi: शिफ्ट
+  es: Turno
 shiftNoneTitle
   en: No shift planned
   te: షిఫ్ట్ ఏదీ ప్లాన్ చేయలేదు
   hi: कोई शिफ्ट तय नहीं
+  es: No hay turno planificado
 shiftNoneBody
   en: Your fleet plans your shifts.
   te: మీ ఫ్లీట్ మీ షిఫ్ట్‌లను ప్లాన్ చేస్తుంది.
   hi: आपकी फ़्लीट आपकी शिफ्ट तय करती है।
+  es: Tu flota planifica tus turnos.
 shiftPlannedTitle
   en: Your shift
   te: మీ షిఫ్ట్
   hi: आपकी शिफ्ट
+  es: Tu turno
 shiftTimes
   en: {start} to {end}
   te: {start} నుండి {end} వరకు
   hi: {start} से {end} तक
+  es: {start} – {end}
 shiftWithFleet
   en: With {fleet}
   te: {fleet}తో
   hi: {fleet} के साथ
+  es: Con {fleet}
 shiftYourFleet
   en: your fleet
   te: మీ ఫ్లీట్
   hi: आपकी फ़्लीट
+  es: tu flota
 shiftStart
   en: Start shift
   te: షిఫ్ట్ ప్రారంభించండి
   hi: शिफ्ट शुरू करें
+  es: Iniciar turno
 shiftEnd
   en: End shift
   te: షిఫ్ట్ ముగించండి
   hi: शिफ्ट खत्म करें
+  es: Terminar turno
 shiftOnShift
   en: On shift · {plate}
   te: షిఫ్ట్‌లో · {plate}
   hi: शिफ्ट पर · {plate}
+  es: En turno · {plate}
 shiftGoOfflineFirst
   en: Go offline before you end your shift.
   te: షిఫ్ట్ ముగించే ముందు ఆఫ్‌లైన్‌కు వెళ్లండి.
   hi: शिफ्ट खत्म करने से पहले ऑफ़लाइन हों।
+  es: Desconéctate antes de terminar tu turno.
 shiftBlockerTitle
   en: Start your shift
   te: మీ షిఫ్ట్ ప్రారంభించండి
   hi: अपनी शिफ्ट शुरू करें
+  es: Inicia tu turno
 shiftBlockerBody
   en: Start your shift to go online.
   te: ఆన్‌లైన్‌కు వెళ్లడానికి షిఫ్ట్ ప్రారంభించండి.
   hi: ऑनलाइन होने के लिए शिफ्ट शुरू करें।
+  es: Inicia tu turno para conectarte.
 shiftStartTitle
   en: Start your shift
   te: మీ షిఫ్ట్ ప్రారంభించండి
   hi: अपनी शिफ्ट शुरू करें
+  es: Inicia tu turno
 shiftEndTitle
   en: End your shift
   te: మీ షిఫ్ట్ ముగించండి
   hi: अपनी शिफ्ट खत्म करें
+  es: Termina tu turno
 shiftStarted
   en: Shift started. You can go online now.
   te: షిఫ్ట్ మొదలైంది. ఇప్పుడు ఆన్‌లైన్‌కు వెళ్లవచ్చు.
   hi: शिफ्ट शुरू हो गई। अब आप ऑनलाइन हो सकते हैं।
+  es: Turno iniciado. Ya puedes conectarte.
 shiftEnded
   en: Shift ended. Thank you.
   te: షిఫ్ట్ ముగిసింది. ధన్యవాదాలు.
   hi: शिफ्ट खत्म हुई। धन्यवाद।
+  es: Turno terminado. Quien recibe el efectivo confirmará el monto. Hasta entonces aparece como aún no recibido.
 shiftCheckTitle
   en: Check the car
   te: కారును తనిఖీ చేయండి
   hi: गाड़ी जाँचें
+  es: Revisa el auto
 shiftCheck1
   en: Tyres look fine
   te: టైర్లు బాగున్నాయి
   hi: टायर ठीक हैं
+  es: Las llantas se ven bien
 shiftCheck2
   en: Lights work
   te: లైట్లు పనిచేస్తున్నాయి
   hi: लाइटें काम करती हैं
+  es: Las luces funcionan
 shiftCheck3
   en: Documents are in the car
   te: పత్రాలు కారులో ఉన్నాయి
   hi: कागज़ात गाड़ी में हैं
+  es: Los documentos están en el auto
 shiftCheck4
   en: The inside is clean
   te: లోపల శుభ్రంగా ఉంది
   hi: अंदर से साफ़ है
+  es: El interior está limpio
 shiftCheck5
   en: No warning lights
   te: హెచ్చరిక లైట్లు లేవు
   hi: कोई चेतावनी लाइट नहीं
+  es: Sin luces de advertencia
 shiftOdometer
   en: Odometer (km)
   te: ఓడోమీటర్ (కి.మీ)
   hi: ओडोमीटर (किमी)
+  es: Odómetro (km)
 shiftFuel
   en: Fuel (%)
   te: ఇంధనం (%)
   hi: ईंधन (%)
+  es: Combustible (%)
 shiftBattery
   en: Battery (%)
   te: బ్యాటరీ (%)
   hi: बैटरी (%)
+  es: Batería (%)
 shiftRange
   en: Range (km)
   te: రేంజ్ (కి.మీ)
   hi: रेंज (किमी)
+  es: Autonomía (km)
 shiftPhotosTitle
   en: Photos
   te: ఫోటోలు
   hi: फ़ोटो
+  es: Fotos
 shiftPhotoFront
   en: Front
   te: ముందు
   hi: आगे
+  es: Frente
 shiftPhotoBack
   en: Back
   te: వెనుక
   hi: पीछे
+  es: Atrás
 shiftPhotoLeft
   en: Left side
   te: ఎడమ వైపు
   hi: बायाँ हिस्सा
+  es: Izquierda
 shiftPhotoRight
   en: Right side
   te: కుడి వైపు
   hi: दायाँ हिस्सा
+  es: Derecha
 shiftPhotoInterior
   en: Inside
   te: లోపల
   hi: अंदर
+  es: Interior
 shiftPhotoDashboard
   en: Dashboard
   te: డ్యాష్‌బోర్డ్
   hi: डैशबोर्ड
+  es: Tablero
 shiftPhotoTake
   en: Take photo
   te: ఫోటో తీయండి
   hi: फ़ोटो लें
+  es: Tomar foto
 shiftPhotoRetake
   en: Retake
   te: మళ్లీ తీయండి
   hi: दोबारा लें
+  es: Volver a tomar
 shiftDamageTitle
   en: New damage
   te: కొత్త నష్టం
   hi: नई टूट-फूट
+  es: Daño nuevo
 shiftDamageAdd
   en: Add damage
   te: నష్టాన్ని జోడించండి
   hi: टूट-फूट जोड़ें
+  es: Agregar daño
 shiftDamageNotes
   en: What is damaged?
   te: ఏది దెబ్బతింది?
   hi: क्या टूटा है?
+  es: ¿Qué está dañado?
 shiftCashTitle
   en: Cash
   te: నగదు
   hi: नकद
+  es: Efectivo
 shiftCashToHand
   en: Cash to hand over: {amount}
   te: అప్పగించాల్సిన నగదు: {amount}
   hi: सौंपने वाला नकद: {amount}
+  es: Efectivo por entregar: {amount}
 shiftCashHanded
   en: Cash you handed over
   te: మీరు అప్పగించిన నగదు
   hi: आपने जो नकद सौंपा
+  es: Efectivo que entregas
 shiftReceivedBy
   en: Received by
   te: తీసుకున్నవారు
@@ -1151,26 +1418,32 @@ shiftFixOdometer
   en: Enter the odometer reading.
   te: ఓడోమీటర్ రీడింగ్ నమోదు చేయండి.
   hi: ओडोमीटर की रीडिंग भरें।
+  es: Ingresa la lectura del odómetro.
 shiftFixFuel
   en: Enter a percentage from 0 to 100.
   te: 0 నుండి 100 మధ్య శాతం నమోదు చేయండి.
   hi: 0 से 100 के बीच प्रतिशत भरें।
+  es: Ingresa un porcentaje de 0 a 100.
 shiftFixRange
   en: Enter the range in km.
   te: రేంజ్ కి.మీలో నమోదు చేయండి.
   hi: रेंज किमी में भरें।
+  es: Ingresa la autonomía en km.
 shiftFixChecklist
   en: Answer every check.
   te: ప్రతి తనిఖీకి సమాధానం ఇవ్వండి.
   hi: हर जाँच का जवाब दें।
+  es: Responde cada revisión.
 shiftFixPhotos
   en: Take all six photos.
   te: ఆరు ఫోటోలూ తీయండి.
   hi: सभी छह फ़ोटो लें।
+  es: Toma las seis fotos.
 shiftFixCash
   en: Enter the cash you handed over (0 if none).
   te: అప్పగించిన నగదు నమోదు చేయండి (లేకపోతే 0).
   hi: सौंपा गया नकद भरें (नहीं तो 0)।
+  es: Ingresa el efectivo que entregaste (0 si ninguno).
 shiftFixReceivedBy
   en: Say who received the cash.
   te: నగదు ఎవరు తీసుకున్నారో రాయండి.
@@ -1179,106 +1452,132 @@ shiftErrNoPlanned
   en: You have no shift planned. Ask your fleet to plan one.
   te: మీకు షిఫ్ట్ ప్లాన్ చేయలేదు. ఫ్లీట్‌ను అడగండి.
   hi: आपकी कोई शिफ्ट तय नहीं है। अपनी फ़्लीट से कहें।
+  es: No tienes un turno planificado. Pídele a tu flota que planifique uno.
 shiftErrOpen
   en: You already have a shift open. End it first.
   te: మీ షిఫ్ట్ ఇప్పటికే తెరిచి ఉంది. ముందు దాన్ని ముగించండి.
   hi: आपकी एक शिफ्ट पहले से खुली है। पहले उसे खत्म करें।
+  es: Ya tienes un turno abierto. Termínalo primero.
 shiftErrVehicleOut
   en: This car is still out with another driver. Ask your fleet.
   te: ఈ కారు ఇంకా వేరే డ్రైవర్ వద్ద ఉంది. ఫ్లీట్‌ను అడగండి.
   hi: यह गाड़ी अभी किसी और ड्राइवर के पास है। फ़्लीट से पूछें।
+  es: Este auto sigue con otro conductor. Pregunta a tu flota.
 shiftErrDocument
   en: A document for this car expires before the shift ends. Ask your fleet to renew it.
   te: ఈ కారు పత్రం షిఫ్ట్ ముగిసేలోపు గడువు ముగుస్తుంది. ఫ్లీట్‌కు చెప్పండి.
   hi: इस गाड़ी का एक कागज़ शिफ्ट खत्म होने से पहले खत्म हो जाएगा। फ़्लीट से कहें।
+  es: Un documento de este auto vence antes de que termine el turno. Pídele a tu flota que lo renueve.
 shiftErrNotReady
   en: This car is not ready for use yet. Ask your fleet.
   te: ఈ కారు ఇంకా సిద్ధంగా లేదు. ఫ్లీట్‌ను అడగండి.
   hi: यह गाड़ी अभी तैयार नहीं है। फ़्लीट से पूछें।
+  es: Este auto aún no está listo para usarse. Pregunta a tu flota.
 shiftErrTrip
   en: Finish your trip before you end your shift.
   te: షిఫ్ట్ ముగించే ముందు మీ ట్రిప్ పూర్తి చేయండి.
   hi: शिफ्ट खत्म करने से पहले अपनी ट्रिप पूरी करें।
+  es: Termina tu viaje antes de terminar tu turno.
 shiftErrNoOpen
   en: You have no open shift to end.
   te: ముగించడానికి తెరిచిన షిఫ్ట్ లేదు.
   hi: खत्म करने के लिए कोई खुली शिफ्ट नहीं है।
+  es: No tienes un turno abierto que terminar.
 shiftErrOdometer
   en: The odometer reads less than when you started. Check the number.
   te: ఓడోమీటర్ ప్రారంభంలో కంటే తక్కువగా ఉంది. సంఖ్యను చూడండి.
   hi: ओडोमीटर शुरू से कम दिख रहा है। संख्या जाँचें।
+  es: El odómetro marca menos que cuando empezaste. Revisa el número.
 shiftErrPhoto
   en: A photo could not be read. Take it again.
   te: ఒక ఫోటో చదవలేకపోయాం. మళ్లీ తీయండి.
   hi: एक फ़ोटो पढ़ी नहीं जा सकी। दोबारा लें।
+  es: No se pudo leer una foto. Tómala de nuevo.
 shiftErrDisabled
   en: Fleet shifts are not switched on in your country yet.
   te: మీ దేశంలో ఫ్లీట్ షిఫ్ట్‌లు ఇంకా ప్రారంభం కాలేదు.
   hi: आपके देश में फ़्लीट शिफ्ट अभी चालू नहीं हैं।
+  es: Los turnos de flota aún no están activados en tu país.
 shiftErrRequired
   en: Something is missing. Check every field.
   te: ఏదో లేదు. అన్ని ఫీల్డ్‌లను చూడండి.
   hi: कुछ छूट गया है। हर खाना जाँचें।
+  es: Falta algo. Revisa cada campo.
 shiftErrRange
   en: A number is out of range. Check the odometer and percentages.
   te: ఒక సంఖ్య పరిధి దాటింది. ఓడోమీటర్, శాతాలను చూడండి.
   hi: कोई संख्या सीमा से बाहर है। ओडोमीटर और प्रतिशत जाँचें।
+  es: Un número está fuera de rango. Revisa el odómetro y los porcentajes.
 shiftErrGeneral
   en: We couldn't save that. Please try again.
   te: సేవ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.
   hi: सेव नहीं हो सका। फिर कोशिश करें।
+  es: No pudimos guardarlo. Inténtalo de nuevo.
 shiftOneEngagement
   en: You drive for {fleet} now. To use your own car, ask {fleet} to end your engagement first.
   te: మీరు ఇప్పుడు {fleet} కోసం నడుపుతున్నారు. మీ సొంత కారు వాడాలంటే, ముందుగా మీ ఎంగేజ్‌మెంట్ ముగించమని {fleet}ని అడగండి.
   hi: आप अभी {fleet} के लिए चलाते हैं। अपनी गाड़ी चलाने के लिए पहले {fleet} से अपना जुड़ाव खत्म करने को कहें।
+  es: Ahora conduces para {fleet}. Para usar tu propio auto, pídele a {fleet} que termine tu contrato primero.
 shiftTimes
   en: {start} – {end}
   te: {start} – {end}
   hi: {start} – {end}
+  es: {start} – {end}
 shiftPhotoLeft
   en: Left
   te: ఎడమ
   hi: बायाँ
+  es: Izquierda
 shiftPhotoRight
   en: Right
   te: కుడి
   hi: दायाँ
+  es: Derecha
 shiftPhotoInterior
   en: Interior
   te: లోపల
   hi: अंदर
+  es: Interior
 shiftCashHanded
   en: Cash you hand over
   te: మీరు అప్పగించే నగదు
   hi: आप जो नकद सौंप रहे हैं
+  es: Efectivo que entregas
 shiftEnded
   en: Shift ended. The person who receives the cash will confirm the amount. Until then it shows as not yet received.
   te: షిఫ్ట్ ముగిసింది. నగదు తీసుకునే వ్యక్తి మొత్తాన్ని నిర్ధారిస్తారు. అప్పటివరకు అది ఇంకా అందలేదని చూపిస్తుంది.
   hi: शिफ्ट खत्म हुई। नकद लेने वाला व्यक्ति राशि की पुष्टि करेगा। तब तक यह अभी प्राप्त नहीं हुआ दिखेगा।
+  es: Turno terminado. Quien recibe el efectivo confirmará el monto. Hasta entonces aparece como aún no recibido.
 shiftCashNote
   en: The person who receives the cash confirms the amount. Until then it shows as not yet received.
   te: నగదు తీసుకునే వ్యక్తి మొత్తాన్ని నిర్ధారిస్తారు. అప్పటివరకు అది ఇంకా అందలేదని చూపిస్తుంది.
   hi: नकद लेने वाला व्यक्ति राशि की पुष्टि करता है। तब तक यह अभी प्राप्त नहीं हुआ दिखेगा।
+  es: Quien recibe el efectivo confirma el monto. Hasta entonces aparece como aún no recibido.
 shiftFuelPetrol
   en: Petrol
   te: పెట్రోల్
   hi: पेट्रोल
+  es: Gasolina
 shiftFuelDiesel
   en: Diesel
   te: డీజిల్
   hi: डीज़ल
+  es: Diésel
 shiftFuelCng
   en: CNG
   te: సీఎన్‌జీ
   hi: सीएनजी
+  es: GNC
 shiftFuelElectric
   en: Electric
   te: ఎలక్ట్రిక్
   hi: इलेक्ट्रिक
+  es: Eléctrico
 shiftCarFromFleet
   en: Your car comes from {fleet}. To use your own car, ask {fleet} to end your engagement first.
   te: మీ కారు {fleet} నుండి వచ్చింది. మీ సొంత కారు వాడాలంటే, ముందుగా మీ ఎంగేజ్‌మెంట్ ముగించమని {fleet}ని అడగండి.
   hi: आपकी गाड़ी {fleet} से आती है। अपनी गाड़ी चलाने के लिए पहले {fleet} से अपना जुड़ाव खत्म करने को कहें।
+  es: Tu auto viene de {fleet}. Para usar tu propio auto, pídele a {fleet} que termine tu contrato primero.
 
 # Welfare Board notice (14 Dec): UI strings only; the notice text itself comes from the backend.
 
@@ -1286,812 +1585,1012 @@ boardNoticeTitle
   en: Welfare Board notice
   te: వెల్ఫేర్ బోర్డ్ నోటీసు
   hi: वेलफेयर बोर्ड सूचना
+  es: Aviso de la Junta de Bienestar
 boardNoticeTranslationPending
   en: A translation in your language is coming. Until then, this notice is in English.
   te: మీ భాషలో అనువాదం త్వరలో వస్తుంది. అప్పటివరకు ఈ నోటీసు ఇంగ్లీషులో ఉంటుంది.
   hi: आपकी भाषा में अनुवाद जल्द आ रहा है। तब तक यह सूचना अंग्रेज़ी में है।
+  es: Pronto habrá una traducción en tu idioma. Mientras tanto, este aviso está en inglés.
 boardNoticeLoadFailed
   en: We couldn't load the notice.
   te: నోటీసును లోడ్ చేయలేకపోయాము.
   hi: हम सूचना लोड नहीं कर सके।
+  es: No pudimos cargar el aviso.
 boardNoticeRetry
   en: Try again
   te: మళ్ళీ ప్రయత్నించండి
   hi: फिर कोशिश करें
+  es: Intentar de nuevo
 boardNoticeSaveFailed
   en: We could not save that. Try again.
   te: దాన్ని సేవ్ చేయలేకపోయాము. మళ్ళీ ప్రయత్నించండి.
   hi: हम इसे सहेज नहीं सके। फिर कोशिश करें।
+  es: No pudimos guardarlo. Inténtalo de nuevo.
 boardNoticeUpdated
   en: This notice has changed. Please read the new version.
   te: ఈ నోటీసు మారింది. దయచేసి కొత్త వెర్షన్ చదవండి.
   hi: यह सूचना बदल गई है। कृपया नया संस्करण पढ़ें।
+  es: Este aviso cambió. Lee la nueva versión.
 boardNoticeAccepted
   en: You have accepted this notice.
   te: మీరు ఈ నోటీసును అంగీకరించారు.
   hi: आपने यह सूचना स्वीकार कर ली है।
+  es: Aceptaste este aviso.
 boardNoticeTileHint
   en: How your details are shared with the Board
   te: మీ వివరాలు బోర్డ్‌తో ఎలా పంచుకుంటారు
   hi: आपकी जानकारी बोर्ड के साथ कैसे साझा होती है
+  es: Cómo se comparten tus datos con la Junta
 boardNoticePromptTitle
   en: A notice about your details
   te: మీ వివరాల గురించి నోటీసు
   hi: आपकी जानकारी के बारे में सूचना
+  es: Un aviso sobre tus datos
 boardNoticePromptBody
   en: Please read how your details are shared with the Telangana Gig Workers Welfare Board. You can keep driving meanwhile.
   te: మీ వివరాలు తెలంగాణ గిగ్ వర్కర్స్ వెల్ఫేర్ బోర్డ్‌తో ఎలా పంచుకుంటారో దయచేసి చదవండి. ఈలోగా మీరు డ్రైవింగ్ కొనసాగించవచ్చు.
   hi: कृपया पढ़ें कि आपकी जानकारी तेलंगाना गिग वर्कर्स वेलफेयर बोर्ड के साथ कैसे साझा होती है। इस बीच आप गाड़ी चलाते रह सकते हैं।
+  es: Lee cómo se comparten tus datos con la Junta de Bienestar de Trabajadores de Plataformas de Telangana. Mientras tanto puedes seguir conduciendo.
 boardNoticeRead
   en: Read notice
   te: నోటీసు చదవండి
   hi: सूचना पढ़ें
+  es: Leer aviso
 boardNoticeLater
   en: Later
   te: తర్వాత
   hi: बाद में
+  es: Más tarde
 
 # Background location disclosure (15 Dec 2026): hi and te drafts, need native review.
 bgLocTitle
   en: Location in the background
   te: నేపథ్యంలో లొకేషన్
   hi: बैकग्राउंड में लोकेशन
+  es: Ubicación en segundo plano
 bgLocWhat
   en: SaaradhiGo Driver collects your location, including when the app is closed or not on screen.
   te: యాప్ మూసివేసినా లేదా స్క్రీన్‌పై లేకపోయినా SaaradhiGo Driver మీ లొకేషన్‌ను సేకరిస్తుంది.
   hi: ऐप बंद होने या स्क्रीन पर न होने पर भी SaaradhiGo Driver आपकी लोकेशन एकत्र करता है।
+  es: SaaradhiGo Driver recopila tu ubicación, incluso cuando la app está cerrada o no está en pantalla.
 bgLocWhy
   en: It is used to send you nearby ride requests, and to share your live position with the rider, for dispatch and trip safety.
   te: సమీపంలోని రైడ్ అభ్యర్థనలు పంపడానికి, డిస్పాచ్ మరియు ట్రిప్ భద్రత కోసం మీ ప్రత్యక్ష స్థానాన్ని రైడర్‌తో పంచుకోవడానికి ఇది ఉపయోగిస్తారు.
   hi: इसका उपयोग आपको पास की राइड रिक्वेस्ट भेजने और डिस्पैच व ट्रिप की सुरक्षा के लिए राइडर के साथ आपकी लाइव लोकेशन साझा करने में होता है।
+  es: Se usa para enviarte solicitudes de viaje cercanas y para compartir tu posición en vivo con el pasajero, por despacho y seguridad del viaje.
 bgLocWhen
   en: Only while you are online. When you go offline, collection stops.
   te: మీరు ఆన్‌లైన్‌లో ఉన్నప్పుడు మాత్రమే. ఆఫ్‌లైన్‌కు వెళ్లగానే సేకరణ ఆగిపోతుంది.
   hi: केवल तब, जब आप ऑनलाइन हों। ऑफ़लाइन होते ही संग्रह बंद हो जाता है।
+  es: Solo mientras estás en línea. Cuando te desconectas, la recopilación se detiene.
 bgLocNoAds
   en: Your location is never used for advertising and is never sold.
   te: మీ లొకేషన్ ప్రకటనల కోసం ఎప్పుడూ ఉపయోగించబడదు, ఎప్పుడూ అమ్మబడదు.
   hi: आपकी लोकेशन का उपयोग कभी विज्ञापन के लिए नहीं होता और इसे कभी बेचा नहीं जाता।
+  es: Tu ubicación nunca se usa para publicidad y nunca se vende.
 bgLocAccept
   en: Accept
   te: అంగీకరిస్తున్నాను
   hi: स्वीकार करें
+  es: Aceptar
 bgLocNotNow
   en: Not now
   te: ఇప్పుడు కాదు
   hi: अभी नहीं
+  es: Ahora no
 bgLocNext
   en: On the next screen, choose “Allow all the time”.
   te: తర్వాతి స్క్రీన్‌లో “ఎల్లప్పుడూ అనుమతించు” ఎంచుకోండి.
   hi: अगली स्क्रीन पर “हमेशा अनुमति दें” चुनें।
+  es: En la siguiente pantalla, elige “Permitir todo el tiempo”.
 earnPayoutMissingUs
   en: Add your bank account to withdraw.
   te: విత్‌డ్రా చేయడానికి మీ బ్యాంక్ ఖాతా జోడించండి.
   hi: निकालने के लिए अपना बैंक खाता जोड़ें।
+  es: Agrega tu cuenta bancaria para retirar.
 summaryRiderPaysOnline
   en: Rider pays online
   te: రైడర్ ఆన్‌లైన్‌లో చెల్లిస్తారు
   hi: राइडर ऑनलाइन भुगतान करेंगे
+  es: El pasajero paga en línea
 summaryPaidOnline
   en: Paid online
   te: ఆన్‌లైన్‌లో చెల్లించబడింది
   hi: ऑनलाइन भुगतान हुआ
+  es: Pagado en línea
 
 # Adaptive layout / sign-in (Dec 2026): te/hi drafts, all keys below.
 loginTabMobile
   en: Mobile
   te: మొబైల్
   hi: मोबाइल
+  es: Celular
 loginTabEmail
   en: Email
   te: ఇమెయిల్
   hi: ईमेल
+  es: Correo
 loginHeadline
   en: Drive with SaaradhiGo
   te: SaaradhiGoతో డ్రైవ్ చేయండి
   hi: SaaradhiGo के साथ चलाएँ
+  es: Conduce con SaaradhiGo
 loginMobileIntro
   en: Enter your mobile number. We will text you a code.
   te: మీ మొబైల్ నంబర్ ఇవ్వండి. మేము మీకు కోడ్ పంపుతాము.
   hi: अपना मोबाइल नंबर दर्ज करें। हम आपको कोड भेजेंगे।
+  es: Ingresa tu número de celular. Te enviaremos un código por mensaje de texto.
 loginMobileLabel
   en: Mobile number
   te: మొబైల్ నంబర్
   hi: मोबाइल नंबर
+  es: Número de celular
 loginPhoneRequired
   en: Please enter your mobile number
   te: దయచేసి మీ మొబైల్ నంబర్ ఇవ్వండి
   hi: कृपया अपना मोबाइल नंबर दर्ज करें
+  es: Ingresa tu número de celular
 loginPhoneInvalid
   en: Please enter a valid 10-digit number
   te: దయచేసి సరైన 10 అంకెల నంబర్ ఇవ్వండి
   hi: कृपया सही 10 अंकों का नंबर दर्ज करें
+  es: Ingresa un número válido de 10 dígitos
 loginSendCode
   en: Send code
   te: కోడ్ పంపండి
   hi: कोड भेजें
+  es: Enviar código
 smsConsentLine
   en: We'll text you a one-time code. Msg & data rates may apply.
   te: మేము మీకు ఒక్కసారి వాడే కోడ్‌ను SMS చేస్తాము. సందేశం మరియు డేటా ఛార్జీలు వర్తించవచ్చు.
   hi: हम आपको एक बार का कोड SMS करेंगे। संदेश और डेटा शुल्क लागू हो सकते हैं।
+  es: Te enviaremos un código de un solo uso por mensaje de texto. Pueden aplicarse tarifas de mensajes y datos.
 loginEmailHeadline
   en: Sign in with email
   te: ఇమెయిల్‌తో సైన్ ఇన్ చేయండి
   hi: ईमेल से साइन इन करें
+  es: Inicia sesión con correo
 loginEmailIntro
   en: Use the address your account was registered with.
   te: మీ ఖాతా నమోదు చేసిన చిరునామాను వాడండి.
   hi: वही पता उपयोग करें जिससे आपका खाता पंजीकृत है।
+  es: Usa el correo con el que se registró tu cuenta.
 loginEmailLabel
   en: Email
   te: ఇమెయిల్
   hi: ईमेल
+  es: Correo
 loginEmailRequired
   en: Please enter your email address
   te: దయచేసి మీ ఇమెయిల్ చిరునామా ఇవ్వండి
   hi: कृपया अपना ईमेल पता दर्ज करें
+  es: Ingresa tu correo electrónico
 loginEmailInvalid
   en: Please enter a valid email address
   te: దయచేసి సరైన ఇమెయిల్ చిరునామా ఇవ్వండి
   hi: कृपया सही ईमेल पता दर्ज करें
+  es: Ingresa un correo electrónico válido
 loginPasswordLabel
   en: Password
   te: పాస్‌వర్డ్
   hi: पासवर्ड
+  es: Contraseña
 loginPasswordRequired
   en: Please enter your password
   te: దయచేసి మీ పాస్‌వర్డ్ ఇవ్వండి
   hi: कृपया अपना पासवर्ड दर्ज करें
+  es: Ingresa tu contraseña
 loginShowPassword
   en: Show password
   te: పాస్‌వర్డ్ చూపించు
   hi: पासवर्ड दिखाएँ
+  es: Mostrar contraseña
 loginHidePassword
   en: Hide password
   te: పాస్‌వర్డ్ దాచు
   hi: पासवर्ड छिपाएँ
+  es: Ocultar contraseña
 loginSignIn
   en: Sign in
   te: సైన్ ఇన్
   hi: साइन इन
+  es: Iniciar sesión
 loginForgotPassword
   en: Forgot password?
   te: పాస్‌వర్డ్ మర్చిపోయారా?
   hi: पासवर्ड भूल गए?
+  es: ¿Olvidaste tu contraseña?
 loginEnterEmailFirst
   en: Enter your email address first, then tap Forgot password.
   te: ముందు మీ ఇమెయిల్ చిరునామా ఇవ్వండి, తర్వాత పాస్‌వర్డ్ మర్చిపోయారా? నొక్కండి.
   hi: पहले अपना ईमेल पता दर्ज करें, फिर पासवर्ड भूल गए? दबाएँ।
+  es: Primero ingresa tu correo electrónico y luego toca Olvidé mi contraseña.
 loginServerUnreachable
   en: Could not reach the server. Check your connection and retry.
   te: సర్వర్‌ను చేరుకోలేకపోయాము. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.
   hi: सर्वर तक नहीं पहुँच सके। कनेक्शन जाँचें और फिर कोशिश करें।
+  es: No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.
 
 # Enter-the-code screen (adaptive layout PR): te/hi drafts.
 otpHeadline
   en: Enter the code
   te: కోడ్ ఇవ్వండి
   hi: कोड दर्ज करें
+  es: Ingresa el código
 otpSentTo
   en: We sent a 6-digit code to {phone}.
   te: మేము {phone} కు 6 అంకెల కోడ్ పంపాము.
   hi: हमने {phone} पर 6 अंकों का कोड भेजा है।
+  es: Enviamos un código de 6 dígitos a {phone}.
 otpEnterCode
   en: Enter the code we sent
   te: మేము పంపిన కోడ్ ఇవ్వండి
   hi: हमारा भेजा हुआ कोड दर्ज करें
+  es: Ingresa el código que enviamos
 otpSixDigits
   en: The code is 6 digits
   te: కోడ్ 6 అంకెలు
   hi: कोड 6 अंकों का है
+  es: El código tiene 6 dígitos
 otpContinue
   en: Continue
   te: కొనసాగించండి
   hi: जारी रखें
+  es: Continuar
 otpResend
   en: Send a new code
   te: కొత్త కోడ్ పంపండి
   hi: नया कोड भेजें
+  es: Enviar un código nuevo
 otpResendIn
   en: New code in {seconds}s
   te: {seconds} సెకన్లలో కొత్త కోడ్
   hi: {seconds} सेकंड में नया कोड
+  es: Código nuevo en {seconds} s
 
 # Hardcoded English moved to l10n (adaptive layout PR): te/hi drafts.
 availOffline
   en: No internet connection. Reconnect to go online.
   te: ఇంటర్నెట్ లేదు. ఆన్‌లైన్‌కు వెళ్లడానికి మళ్లీ కనెక్ట్ అవ్వండి.
   hi: इंटरनेट नहीं है। ऑनलाइन जाने के लिए फिर से कनेक्ट करें।
+  es: Sin conexión a internet. Reconéctate para conectarte.
 availLoadingProfile
   en: Loading your profile. Please wait…
   te: మీ ప్రొఫైల్ లోడ్ అవుతోంది. దయచేసి వేచి ఉండండి…
   hi: आपकी प्रोफ़ाइल लोड हो रही है। कृपया प्रतीक्षा करें…
+  es: Cargando tu perfil. Espera…
 availProfileFailed
   en: Could not load your profile: {message}
   te: మీ ప్రొఫైల్‌ను లోడ్ చేయలేకపోయాము: {message}
   hi: आपकी प्रोफ़ाइल लोड नहीं हो सकी: {message}
+  es: No se pudo cargar tu perfil: {message}
 availAddVehicle
   en: Add an active vehicle before going online.
   te: ఆన్‌లైన్‌కు వెళ్లే ముందు ఒక యాక్టివ్ వాహనాన్ని జోడించండి.
   hi: ऑनलाइन जाने से पहले एक सक्रिय वाहन जोड़ें।
+  es: Agrega un vehículo activo antes de conectarte.
 availLocationServices
   en: Turn on device location services to go online.
   te: ఆన్‌లైన్‌కు వెళ్లడానికి పరికర లొకేషన్ సేవలను ఆన్ చేయండి.
   hi: ऑनलाइन जाने के लिए डिवाइस की लोकेशन सेवाएँ चालू करें।
+  es: Activa los servicios de ubicación del dispositivo para conectarte.
 availLocationPermission
   en: Location permission is required to receive ride requests.
   te: రైడ్ అభ్యర్థనలు పొందడానికి లొకేషన్ అనుమతి అవసరం.
   hi: राइड अनुरोध पाने के लिए लोकेशन की अनुमति ज़रूरी है।
+  es: Se requiere permiso de ubicación para recibir solicitudes de viaje.
 availGettingLocation
   en: Getting your location. Please wait…
   te: మీ లొకేషన్ తెలుసుకుంటున్నాము. దయచేసి వేచి ఉండండి…
   hi: आपकी लोकेशन मिल रही है। कृपया प्रतीक्षा करें…
+  es: Obteniendo tu ubicación. Espera…
 availNotifSubtitle
   en: Active & ready for ride dispatches
   te: యాక్టివ్‌గా ఉన్నారు, రైడ్‌లకు సిద్ధం
   hi: सक्रिय और राइड के लिए तैयार
+  es: Activo y listo para recibir viajes
 availNotifReconnecting
   en: Reconnecting to dispatch...
   te: డిస్పాచ్‌కు మళ్లీ కనెక్ట్ అవుతోంది...
   hi: डिस्पैच से फिर जुड़ रहा है...
+  es: Reconectando con despacho...
 earnBonuses
   en: Bonuses & Incentives
   te: బోనస్‌లు మరియు ఇన్సెంటివ్‌లు
   hi: बोनस और इंसेंटिव
+  es: Bonos e incentivos
 earnIncentiveRewards
   en: Incentive rewards
   te: ఇన్సెంటివ్ రివార్డ్‌లు
   hi: इंसेंटिव रिवॉर्ड
+  es: Recompensas por incentivos
 earnReferralRewards
   en: Referral rewards
   te: రిఫరల్ రివార్డ్‌లు
   hi: रेफ़रल रिवॉर्ड
+  es: Recompensas por referidos
 earnToRecover
   en: Still to be recovered
   te: ఇంకా వసూలు చేయాల్సినది
   hi: अभी वसूलना बाकी
+  es: Aún por recuperar
 earnToRecoverNote
   en: Taken from future payouts
   te: భవిష్యత్ చెల్లింపుల నుండి తీసుకుంటారు
   hi: आगे के भुगतानों से लिया जाएगा
+  es: Se descuenta de pagos futuros
 earnRegFeesRemitted
   en: Regulatory fees collected (remitted by SaaradhiGo)
   te: వసూలు చేసిన నియంత్రణ రుసుములు (SaaradhiGo జమ చేస్తుంది)
   hi: एकत्र नियामक शुल्क (SaaradhiGo जमा करेगा)
+  es: Cargos regulatorios cobrados (remitidos por SaaradhiGo)
 earnRegFeeRemitted
   en: Regulatory fee collected (remitted by SaaradhiGo)
   te: వసూలు చేసిన నియంత్రణ రుసుము (SaaradhiGo జమ చేస్తుంది)
   hi: एकत्र नियामक शुल्क (SaaradhiGo जमा करेगा)
+  es: Cargo regulatorio cobrado (remitido por SaaradhiGo)
 earnSalesTaxRemitted
   en: Sales tax collected (remitted by SaaradhiGo)
   te: వసూలు చేసిన సేల్స్ ట్యాక్స్ (SaaradhiGo జమ చేస్తుంది)
   hi: एकत्र बिक्री कर (SaaradhiGo जमा करेगा)
+  es: Impuesto sobre ventas cobrado (remitido por SaaradhiGo)
 earnFare
   en: Fare
   te: ఛార్జీ
   hi: किराया
+  es: Tarifa
 earnPlatformFee
   en: Platform fee
   te: ప్లాట్‌ఫాం రుసుము
   hi: प्लेटफ़ॉर्म शुल्क
+  es: Comisión de plataforma
 earnCollect
   en: Collect
   te: వసూలు చేయండి
   hi: वसूलें
+  es: Cobrar
 earnClaimToll
   en: Paid a toll not in the fare? Claim it
   te: ఛార్జీలో లేని టోల్ చెల్లించారా? క్లెయిమ్ చేయండి
   hi: ऐसा टोल दिया जो किराए में नहीं था? क्लेम करें
+  es: ¿Pagaste un peaje que no está en la tarifa? Reclámalo
 marketUpdate
   en: Update
   te: అప్‌డేట్
   hi: अपडेट
+  es: Actualizar
 mapYou
   en: You
   te: మీరు
   hi: आप
+  es: Tú
 sosMistake
   en: Tap if this was a mistake
   te: పొరపాటు అయితే నొక్కండి
   hi: गलती से हुआ हो तो दबाएँ
+  es: Toca si fue un error
 docNameLicenseFront
   en: Driving licence (front)
   te: డ్రైవింగ్ లైసెన్స్ (ముందు)
   hi: ड्राइविंग लाइसेंस (आगे)
+  es: Licencia de conducir (frente)
 docNameLicenseBack
   en: Driving licence (back)
   te: డ్రైవింగ్ లైసెన్స్ (వెనుక)
   hi: ड्राइविंग लाइसेंस (पीछे)
+  es: Licencia de conducir (reverso)
 docNameRc
   en: Registration (RC)
   te: రిజిస్ట్రేషన్ (RC)
   hi: पंजीकरण (RC)
+  es: Registro del vehículo (RC)
 docNameInsurance
   en: Insurance
   te: బీమా
   hi: बीमा
+  es: Seguro
 docNamePermit
   en: Permit
   te: పర్మిట్
   hi: परमिट
+  es: Permiso
 docNameFitness
   en: Fitness certificate
   te: ఫిట్‌నెస్ సర్టిఫికెట్
   hi: फ़िटनेस प्रमाणपत्र
+  es: Certificado de aptitud
 docNamePollution
   en: Pollution certificate
   te: కాలుష్య సర్టిఫికెట్
   hi: प्रदूषण प्रमाणपत्र
+  es: Certificado de emisiones
 docNameAadhaar
   en: Aadhaar
   te: ఆధార్
   hi: आधार
+  es: Aadhaar
 docNamePan
   en: PAN card
   te: పాన్ కార్డ్
   hi: पैन कार्ड
+  es: Tarjeta PAN
 docNameProfilePhoto
   en: Profile photo
   te: ప్రొఫైల్ ఫోటో
   hi: प्रोफ़ाइल फ़ोटो
+  es: Foto de perfil
 docNamePolice
   en: Police verification
   te: పోలీస్ వెరిఫికేషన్
   hi: पुलिस सत्यापन
+  es: Verificación policial
 docNameVehiclePhotos
   en: Vehicle photos
   te: వాహనం ఫోటోలు
   hi: वाहन की फ़ोटो
+  es: Fotos del vehículo
 docNameBackgroundCheck
   en: Background check
   te: బ్యాక్‌గ్రౌండ్ చెక్
   hi: बैकग्राउंड जाँच
+  es: Verificación de antecedentes
 
 # Remaining hardcoded English moved to l10n (adaptive layout PR): te/hi drafts.
 cmRetry
   en: Retry
   te: మళ్లీ ప్రయత్నించండి
   hi: फिर कोशिश करें
+  es: Reintentar
 cmRefresh
   en: Refresh
   te: రిఫ్రెష్ చేయండి
   hi: रिफ़्रेश करें
+  es: Actualizar
 cmCancel
   en: Cancel
   te: రద్దు చేయండి
   hi: रद्द करें
+  es: Cancelar
 cmActivate
   en: Activate
   te: యాక్టివేట్ చేయండి
   hi: सक्रिय करें
+  es: Activar
 cmAddNewVehicle
   en: Add New Vehicle
   te: కొత్త వాహనాన్ని జోడించండి
   hi: नया वाहन जोड़ें
+  es: Agregar vehículo nuevo
 cmCopy
   en: Copy
   te: కాపీ చేయండి
   hi: कॉपी करें
+  es: Copiar
 cmShare
   en: Share
   te: షేర్ చేయండి
   hi: शेयर करें
+  es: Compartir
 cmAll
   en: All
   te: అన్నీ
   hi: सभी
+  es: Todos
 cmCompleted
   en: Completed
   te: పూర్తయినవి
   hi: पूर्ण
+  es: Completados
 cmCancelled
   en: Cancelled
   te: రద్దయినవి
   hi: रद्द
+  es: Cancelados
 cmClearFilters
   en: Clear Filters
   te: ఫిల్టర్లను తొలగించండి
   hi: फ़िल्टर हटाएँ
+  es: Borrar filtros
 cmLoading
   en: Loading
   te: లోడ్ అవుతోంది
   hi: लोड हो रहा है
+  es: Cargando
 aboutTitle
   en: About
   te: గురించి
   hi: जानकारी
+  es: Acerca de
 aboutPolicies
   en: POLICIES AND INFORMATION
   te: విధానాలు మరియు సమాచారం
   hi: नीतियाँ और जानकारी
+  es: POLÍTICAS E INFORMACIÓN
 authTooMany
   en: Too many attempts. Please try again later.
   te: చాలా ప్రయత్నాలు జరిగాయి. దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.
   hi: बहुत ज़्यादा कोशिशें हुईं। कृपया बाद में फिर कोशिश करें।
+  es: Demasiados intentos. Inténtalo de nuevo más tarde.
 tollTitle
   en: Claim a toll
   te: టోల్ క్లెయిమ్ చేయండి
   hi: टोल का क्लेम करें
+  es: Reclamar un peaje
 tollWhere
   en: Toll plaza or road
   te: టోల్ ప్లాజా లేదా రోడ్డు
   hi: टोल प्लाज़ा या सड़क
+  es: Caseta de peaje o carretera
 tollAmount
   en: Amount on the receipt
   te: రసీదుపై మొత్తం
   hi: रसीद पर राशि
+  es: Monto del recibo
 tollNote
   en: Note (optional)
   te: గమనిక (ఐచ్ఛికం)
   hi: नोट (वैकल्पिक)
+  es: Nota (opcional)
 tollTakePhoto
   en: Take a photo
   te: ఫోటో తీయండి
   hi: फ़ोटो लें
+  es: Tomar una foto
 tollChoosePhoto
   en: Choose a photo
   te: ఫోటో ఎంచుకోండి
   hi: फ़ोटो चुनें
+  es: Elegir una foto
 tollClaims
   en: Claims for this trip
   te: ఈ ట్రిప్ క్లెయిమ్‌లు
   hi: इस ट्रिप के क्लेम
+  es: Reclamos de este viaje
 earnNotWithdrawable
   en: Not included in what you can withdraw yet
   te: ఇంకా మీరు విత్‌డ్రా చేయగలదానిలో చేర్చలేదు
   hi: अभी निकासी योग्य राशि में शामिल नहीं
+  es: Aún no se incluye en lo que puedes retirar
 incViewQuests
   en: View Active Quests & Bonuses
   te: యాక్టివ్ క్వెస్ట్‌లు, బోనస్‌లు చూడండి
   hi: सक्रिय क्वेस्ट और बोनस देखें
+  es: Ver misiones y bonos activos
 incRating
   en: Rating
   te: రేటింగ్
   hi: रेटिंग
+  es: Calificación
 incAcceptance
   en: Acceptance
   te: అంగీకార రేటు
   hi: स्वीकृति दर
+  es: Aceptación
 incCancellation
   en: Cancellation
   te: రద్దు రేటు
   hi: रद्दीकरण दर
+  es: Cancelación
 incDailyGoal
   en: Daily Goal
   te: రోజువారీ లక్ష్యం
   hi: दैनिक लक्ष्य
+  es: Meta diaria
 incWeeklyMilestone
   en: Weekly Milestone
   te: వారపు మైలురాయి
   hi: साप्ताहिक मील का पत्थर
+  es: Meta semanal
 incViewEarnings
   en: View in Earnings
   te: ఆదాయంలో చూడండి
   hi: कमाई में देखें
+  es: Ver en Ganancias
 notifAlwaysOn
   en: Always on. Needed for your trips and your safety.
   te: ఎల్లప్పుడూ ఆన్. మీ ట్రిప్‌లకు, భద్రతకు అవసరం.
   hi: हमेशा चालू। आपकी ट्रिप और सुरक्षा के लिए ज़रूरी।
+  es: Siempre activas. Necesarias para tus viajes y tu seguridad.
 notifOffDefault
   en: Off unless you turn it on.
   te: మీరు ఆన్ చేస్తే తప్ప ఆఫ్‌లో ఉంటుంది.
   hi: जब तक आप चालू न करें, बंद रहेगा।
+  es: Desactivadas, a menos que las actives.
 notifWaTrips
   en: Trip updates on WhatsApp
   te: వాట్సాప్‌లో ట్రిప్ అప్‌డేట్‌లు
   hi: व्हाट्सऐप पर ट्रिप अपडेट
+  es: Novedades de viajes por WhatsApp
 notifWaOffers
   en: Offers on WhatsApp
   te: వాట్సాప్‌లో ఆఫర్లు
   hi: व्हाट्सऐप पर ऑफ़र
+  es: Ofertas por WhatsApp
 kycIdentity
   en: Identity & Profile Photo
   te: గుర్తింపు మరియు ప్రొఫైల్ ఫోటో
   hi: पहचान और प्रोफ़ाइल फ़ोटो
+  es: Identidad y foto de perfil
 kycLicence
   en: Driving Licence
   te: డ్రైవింగ్ లైసెన్స్
   hi: ड्राइविंग लाइसेंस
+  es: Licencia de conducir
 kycVehicle
   en: Vehicle Registration & RC
   te: వాహన రిజిస్ట్రేషన్ మరియు RC
   hi: वाहन पंजीकरण और RC
+  es: Registro del vehículo y RC
 kycBank
   en: Bank Account & Payout Details
   te: బ్యాంక్ ఖాతా మరియు చెల్లింపు వివరాలు
   hi: बैंक खाता और भुगतान विवरण
+  es: Cuenta bancaria y datos de pago
 obUploadLicenceFront
   en: Please upload the front of your Driving Licence
   te: దయచేసి మీ డ్రైవింగ్ లైసెన్స్ ముందు వైపు అప్‌లోడ్ చేయండి
   hi: कृपया अपने ड्राइविंग लाइसेंस का अगला हिस्सा अपलोड करें
+  es: Sube el frente de tu licencia de conducir
 obLicenceNumber
   en: Licence Number
   te: లైసెన్స్ నంబర్
   hi: लाइसेंस नंबर
+  es: Número de licencia
 obExpiry
   en: Expiry Date (YYYY-MM-DD)
   te: గడువు తేదీ (YYYY-MM-DD)
   hi: समाप्ति तिथि (YYYY-MM-DD)
+  es: Fecha de vencimiento (AAAA-MM-DD)
 obFullName
   en: Full Name
   te: పూర్తి పేరు
   hi: पूरा नाम
+  es: Nombre completo
 obEmail
   en: Email Address
   te: ఇమెయిల్ చిరునామా
   hi: ईमेल पता
+  es: Correo electrónico
 obBankName
   en: Bank Name
   te: బ్యాంక్ పేరు
   hi: बैंक का नाम
+  es: Nombre del banco
 obAccountNumber
   en: Account Number
   te: ఖాతా నంబర్
   hi: खाता संख्या
+  es: Número de cuenta
 obSubmit
   en: Submit for Verification
   te: ధృవీకరణ కోసం సమర్పించండి
   hi: सत्यापन के लिए जमा करें
+  es: Enviar para verificación
 obUploadRc
   en: Please upload RC Document
   te: దయచేసి RC పత్రాన్ని అప్‌లోడ్ చేయండి
   hi: कृपया RC दस्तावेज़ अपलोड करें
+  es: Sube el documento RC
 obMake
   en: Vehicle Make (e.g. Maruti)
   te: వాహన తయారీదారు (ఉదా. మారుతి)
   hi: वाहन निर्माता (जैसे मारुति)
+  es: Marca del vehículo (p. ej., Maruti)
 obModel
   en: Vehicle Model (e.g. Swift)
   te: వాహన మోడల్ (ఉదా. స్విఫ్ట్)
   hi: वाहन मॉडल (जैसे स्विफ्ट)
+  es: Modelo del vehículo (p. ej., Swift)
 obPlate
   en: License Plate Number
   te: నంబర్ ప్లేట్
   hi: नंबर प्लेट
+  es: Número de placa
 obYear
   en: Registration Year
   te: రిజిస్ట్రేషన్ సంవత్సరం
   hi: पंजीकरण वर्ष
+  es: Año de registro
 obColor
   en: Vehicle Color
   te: వాహనం రంగు
   hi: वाहन का रंग
+  es: Color del vehículo
 obVehicleType
   en: Vehicle Type
   te: వాహన రకం
   hi: वाहन का प्रकार
+  es: Tipo de vehículo
 obRefreshStatus
   en: Refresh Status
   te: స్థితిని రిఫ్రెష్ చేయండి
   hi: स्थिति रिफ़्रेश करें
+  es: Actualizar estado
 obContactSupport
   en: Contact Support
   te: సపోర్ట్‌ను సంప్రదించండి
   hi: सहायता से संपर्क करें
+  es: Contactar a soporte
 obEnterDashboard
   en: Enter Dashboard
   te: డాష్‌బోర్డ్‌లోకి వెళ్లండి
   hi: डैशबोर्ड में जाएँ
+  es: Entrar al panel
 delTitle
   en: Delete account
   te: ఖాతాను తొలగించండి
   hi: खाता हटाएँ
+  es: Eliminar cuenta
 delWhy
   en: Why are you leaving? (optional)
   te: ఎందుకు వెళ్తున్నారు? (ఐచ్ఛికం)
   hi: आप क्यों जा रहे हैं? (वैकल्पिक)
+  es: ¿Por qué te vas? (opcional)
 delTypeConfirm
   en: Type DELETE to confirm
   te: నిర్ధారించడానికి DELETE అని టైప్ చేయండి
   hi: पुष्टि के लिए DELETE टाइप करें
+  es: Escribe DELETE para confirmar
 profLogout
   en: Log Out
   te: లాగ్ అవుట్
   hi: लॉग आउट
+  es: Cerrar sesión
 profSelectVehicle
   en: Select Active Vehicle
   te: యాక్టివ్ వాహనాన్ని ఎంచుకోండి
   hi: सक्रिय वाहन चुनें
+  es: Elegir vehículo activo
 refCopied
   en: Copied. Paste it into any chat.
   te: కాపీ అయింది. ఏదైనా చాట్‌లో పేస్ట్ చేయండి.
   hi: कॉपी हो गया। किसी भी चैट में पेस्ट करें।
+  es: Copiado. Pégalo en cualquier chat.
 refCodeCopied
   en: Referral code copied
   te: రిఫరల్ కోడ్ కాపీ అయింది
   hi: रेफ़रल कोड कॉपी हुआ
+  es: Código de referido copiado
 ecEnterPhone
   en: Please enter a phone number to save.
   te: సేవ్ చేయడానికి ఫోన్ నంబర్ ఇవ్వండి.
   hi: सेव करने के लिए फ़ोन नंबर दर्ज करें।
+  es: Ingresa un número de teléfono para guardar.
 ecEdit
   en: Edit contact
   te: కాంటాక్ట్‌ను సవరించండి
   hi: संपर्क बदलें
+  es: Editar contacto
 incDescribe
   en: Describe what happened in detail…
   te: ఏం జరిగిందో వివరంగా రాయండి…
   hi: विस्तार से बताएँ क्या हुआ…
+  es: Describe en detalle lo que pasó…
 safeSos
   en: Emergency SOS
   te: అత్యవసర SOS
   hi: आपातकालीन SOS
+  es: SOS de emergencia
 safeSupport
   en: SaaradhiGo support
   te: SaaradhiGo సపోర్ట్
   hi: SaaradhiGo सहायता
+  es: Soporte de SaaradhiGo
 safeContacts
   en: Emergency Contacts
   te: అత్యవసర కాంటాక్ట్‌లు
   hi: आपातकालीन संपर्क
+  es: Contactos de emergencia
 safeContactsSub
   en: Manage the trusted contact notified during SOS
   te: SOS సమయంలో తెలియజేసే నమ్మకమైన కాంటాక్ట్‌ను నిర్వహించండి
   hi: SOS के दौरान सूचित होने वाले भरोसेमंद संपर्क को संभालें
+  es: Administra el contacto de confianza al que se avisa en un SOS
 safeReport
   en: Report an Incident
   te: సంఘటనను నివేదించండి
   hi: घटना की रिपोर्ट करें
+  es: Reportar un incidente
 safeReportSub
   en: Report safety concerns, crashes or disputes
   te: భద్రతా సమస్యలు, ప్రమాదాలు లేదా వివాదాలను నివేదించండి
   hi: सुरक्षा संबंधी चिंता, दुर्घटना या विवाद की रिपोर्ट करें
+  es: Reporta problemas de seguridad, choques o disputas
 safeHelp
   en: Help & Support
   te: సహాయం మరియు సపోర్ట్
   hi: सहायता और सपोर्ट
+  es: Ayuda y soporte
 safeHelpSub
   en: View your tickets or raise a new one
   te: మీ టికెట్‌లను చూడండి లేదా కొత్తది పెట్టండి
   hi: अपने टिकट देखें या नया बनाएँ
+  es: Ve tus tickets o crea uno nuevo
 tkReply
   en: Write a reply…
   te: సమాధానం రాయండి…
   hi: जवाब लिखें…
+  es: Escribe una respuesta…
 chatCall
   en: Call rider
   te: రైడర్‌కు కాల్ చేయండి
   hi: राइडर को कॉल करें
+  es: Llamar al pasajero
 chatNoCall
   en: Calling is not available for this trip yet.
   te: ఈ ట్రిప్‌కు ఇంకా కాలింగ్ అందుబాటులో లేదు.
   hi: इस ट्रिप के लिए अभी कॉलिंग उपलब्ध नहीं है।
+  es: Aún no se puede llamar en este viaje.
 rateChoose
   en: Choose between 1 and 5 stars.
   te: 1 నుండి 5 స్టార్‌ల మధ్య ఎంచుకోండి.
   hi: 1 से 5 स्टार के बीच चुनें।
+  es: Elige entre 1 y 5 estrellas.
 rateNoServer
   en: Could not reach the server. Your rating was not saved.
   te: సర్వర్‌ను చేరుకోలేకపోయాము. మీ రేటింగ్ సేవ్ కాలేదు.
   hi: सर्वर तक नहीं पहुँच सके। आपकी रेटिंग सेव नहीं हुई।
+  es: No se pudo conectar con el servidor. Tu calificación no se guardó.
 rateNotSaved
   en: Could not save your rating.
   te: మీ రేటింగ్‌ను సేవ్ చేయలేకపోయాము.
   hi: आपकी रेटिंग सेव नहीं हो सकी।
+  es: No se pudo guardar tu calificación.
 vehBrand
   en: Brand / Make
   te: బ్రాండ్ / తయారీదారు
   hi: ब्रांड / निर्माता
+  es: Marca
 vehModelName
   en: Model Name
   te: మోడల్ పేరు
   hi: मॉडल का नाम
+  es: Nombre del modelo
 vehPlateReg
   en: License Plate / Registration Number
   te: నంబర్ ప్లేట్ / రిజిస్ట్రేషన్ నంబర్
   hi: नंबर प्लेट / पंजीकरण संख्या
+  es: Placa / número de registro
 vehYear
   en: Year
   te: సంవత్సరం
   hi: वर्ष
+  es: Año
 vehColor
   en: Exterior Color
   te: బయటి రంగు
   hi: बाहरी रंग
+  es: Color exterior
 vehColorHint
   en: White, Silver, Black
   te: తెలుపు, వెండి, నలుపు
   hi: सफ़ेद, सिल्वर, काला
+  es: Blanco, plata, negro
 vehRcTitle
   en: Registration Certificate (RC)
   te: రిజిస్ట్రేషన్ సర్టిఫికెట్ (RC)
   hi: पंजीकरण प्रमाणपत्र (RC)
+  es: Tarjeta de circulación (RC)
 vehPhotoTitle
   en: Vehicle Front/Side Photo
   te: వాహనం ముందు/పక్క ఫోటో
   hi: वाहन की आगे/बगल की फ़ोटो
+  es: Foto del frente o lateral del vehículo
 vehPhotoSub
   en: Clear daylight photo of the vehicle (Optional)
   te: పగటి వెలుతురులో స్పష్టమైన వాహనం ఫోటో (ఐచ్ఛికం)
   hi: दिन की रोशनी में वाहन की साफ़ फ़ोटो (वैकल्पिक)
+  es: Foto clara del vehículo a la luz del día (opcional)
 vehRegister
   en: Register & Set Active Vehicle
   te: నమోదు చేసి యాక్టివ్ వాహనంగా సెట్ చేయండి
   hi: पंजीकरण करें और सक्रिय वाहन बनाएँ
+  es: Registrar y activar vehículo
 vehRemoveFile
   en: Remove file
   te: ఫైల్‌ను తొలగించండి
   hi: फ़ाइल हटाएँ
+  es: Quitar archivo
 vehAdd
   en: Add Vehicle
   te: వాహనాన్ని జోడించండి
   hi: वाहन जोड़ें
+  es: Agregar vehículo
 vehUpdateDocs
   en: Update Vehicle Documents
   te: వాహన పత్రాలను అప్‌డేట్ చేయండి
   hi: वाहन दस्तावेज़ अपडेट करें
+  es: Actualizar documentos del vehículo
 vehInspection
   en: View Inspection Report
   te: తనిఖీ నివేదిక చూడండి
   hi: निरीक्षण रिपोर्ट देखें
+  es: Ver informe de inspección
 vehSwitch
   en: Switch Active Fleet Vehicle
   te: యాక్టివ్ ఫ్లీట్ వాహనాన్ని మార్చండి
   hi: सक्रिय फ़्लीट वाहन बदलें
+  es: Cambiar vehículo activo de la flota
 vehPlate
   en: Registration Plate
   te: రిజిస్ట్రేషన్ ప్లేట్
   hi: पंजीकरण प्लेट
+  es: Placa de registro
 vehModelYear
   en: Model Year
   te: మోడల్ సంవత్సరం
   hi: मॉडल वर्ष
+  es: Año del modelo
 vehSeats
   en: Seating Capacity
   te: సీట్ల సామర్థ్యం
   hi: बैठने की क्षमता
+  es: Número de asientos
 vehFuel
   en: Fuel Type
   te: ఇంధన రకం
   hi: ईंधन का प्रकार
+  es: Tipo de combustible
 vehCategory
   en: Category
   te: వర్గం
   hi: श्रेणी
+  es: Categoría
 vehNa
   en: N/A
   te: వర్తించదు
   hi: लागू नहीं
+  es: N/D
 pnfTitle
   en: Page Not Found
   te: పేజీ దొరకలేదు
   hi: पेज नहीं मिला
+  es: Página no encontrada
 pnfHome
   en: Go to Home
   te: హోమ్‌కు వెళ్లండి
   hi: होम पर जाएँ
+  es: Ir al inicio
 aboutVersion
   en: Version {version}
   te: వెర్షన్ {version}
   hi: संस्करण {version}
+  es: Versión {version}
 thDropped
   en: Dropped {when}
   te: {when} డ్రాప్ చేశారు
   hi: {when} ड्रॉप किया
+  es: Destino {when}
 safeDial
   en: Please dial {number} from your phone.
   te: దయచేసి మీ ఫోన్ నుండి {number} కు డయల్ చేయండి.
   hi: कृपया अपने फ़ोन से {number} डायल करें।
+  es: Marca {number} desde tu teléfono.
 chatMessage
   en: Message {name}…
   te: {name} కు సందేశం…
   hi: {name} को संदेश…
+  es: Mensaje a {name}…
 vehPickRcFailed
   en: Failed to pick RC document: {error}
   te: RC పత్రాన్ని ఎంచుకోవడం విఫలమైంది: {error}
   hi: RC दस्तावेज़ चुनना विफल: {error}
+  es: No se pudo elegir el documento RC: {error}
 vehPickPhotoFailed
   en: Failed to pick vehicle photo: {error}
   te: వాహనం ఫోటోను ఎంచుకోవడం విఫలమైంది: {error}
   hi: वाहन की फ़ोटो चुनना विफल: {error}
+  es: No se pudo elegir la foto del vehículo: {error}
 holdHint
   en: Press and hold for {seconds} seconds to send
   te: పంపడానికి {seconds} సెకన్లు నొక్కి పట్టుకోండి
   hi: भेजने के लिए {seconds} सेकंड दबाए रखें
+  es: Mantén presionado {seconds} segundos para enviar
 docReviewerNote
   en: Reviewer's note:
   te: సమీక్షకుని గమనిక:
   hi: समीक्षक का नोट:
+  es: Nota del revisor:
 txPending
 txPendingReview
 txPaidInYourWeekly
@@ -2432,27 +2931,59 @@ loginEnterMobileHeading
   en: Enter your mobile number
   te: మీ మొబైల్ నంబర్ నమోదు చేయండి
   hi: अपना मोबाइल नंबर दर्ज करें
+  es: Ingresa tu número de celular
 loginContinue
   en: Continue
   te: కొనసాగించండి
   hi: जारी रखें
+  es: Continuar
 loginUseEmail
   en: Use email instead
   te: బదులుగా ఇమెయిల్ ఉపయోగించండి
   hi: इसके बजाय ईमेल का उपयोग करें
+  es: Usar correo en su lugar
 loginUseMobile
   en: Use mobile number instead
   te: బదులుగా మొబైల్ నంబర్ ఉపయోగించండి
   hi: इसके बजाय मोबाइल नंबर का उपयोग करें
+  es: Usar número de celular en su lugar
 loginDataRates
   en: Msg & data rates may apply.
   te: సందేశం మరియు డేటా ఛార్జీలు వర్తించవచ్చు.
   hi: संदेश और डेटा शुल्क लागू हो सकते हैं।
+  es: Pueden aplicarse tarifas de mensajes y datos.
 loginCountryUnitedStates
   en: United States
   te: యునైటెడ్ స్టేట్స్
   hi: संयुक्त राज्य अमेरिका
+  es: Estados Unidos
 loginTermsLine
   en: By continuing you agree to the {terms} and {privacy}.
   te: కొనసాగించడం ద్వారా మీరు {terms} మరియు {privacy}కు అంగీకరిస్తున్నారు.
   hi: जारी रखकर आप {terms} और {privacy} से सहमत होते हैं।
+  es: Al continuar, aceptas los {terms} y la {privacy}.
+
+# Sign-up and Spanish round (2026-12-20)
+
+loginSignUpLink
+  en: Want to drive? Sign up
+  te: డ్రైవ్ చేయాలనుకుంటున్నారా? సైన్ అప్ చేయండి
+  hi: ड्राइव करना चाहते हैं? साइन अप करें
+  es: ¿Quieres conducir? Regístrate
+loginSignUpHeading
+  en: Sign up to drive
+  te: డ్రైవ్ చేయడానికి సైన్ అప్ చేయండి
+  hi: ड्राइव करने के लिए साइन अप करें
+  es: Regístrate para conducir
+loginHaveAccount
+  en: Already a driver? Sign in
+  te: ఇప్పటికే డ్రైవర్‌వా? సైన్ ఇన్ చేయండి
+  hi: पहले से ड्राइवर हैं? साइन इन करें
+  es: ¿Ya eres conductor? Inicia sesión
+loginNoDriverAccount
+  en: No driver account for this number yet. Sign up to drive
+  te: ఈ నంబర్‌కు ఇంకా డ్రైవర్ ఖాతా లేదు. డ్రైవ్ చేయడానికి సైన్ అప్ చేయండి
+  hi: इस नंबर का अभी कोई ड्राइवर खाता नहीं है। ड्राइव करने के लिए साइन अप करें
+  es: Aún no hay una cuenta de conductor para este número. Regístrate para conducir
+
+# app_es.arb as a whole is a draft; where the website had the same English string its Spanish wording was reused.

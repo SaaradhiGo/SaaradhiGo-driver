@@ -2842,5 +2842,15 @@
   "loginCountryUnitedStates": "संयुक्त राज्य अमेरिका",
   "@loginCountryUnitedStates": {"description": "needs native review"},
   "loginTermsLine": "जारी रखकर आप {terms} और {privacy} से सहमत होते हैं।",
-  "@loginTermsLine": {"description": "needs native review", "placeholders": {"terms": {"type": "String"}, "privacy": {"type": "String"}}}
+  "@loginTermsLine": {"description": "needs native review", "placeholders": {"terms": {"type": "String"}, "privacy": {"type": "String"}}},
+  "loginSignUpLink": "ड्राइव करना चाहते हैं? साइन अप करें",
+  "@loginSignUpLink": {"description": "needs native review"},
+  "loginSignUpHeading": "ड्राइव करने के लिए साइन अप करें",
+  "@loginSignUpHeading": {"description": "needs native review"},
+  "loginHaveAccount": "पहले से ड्राइवर हैं? साइन इन करें",
+  "@loginHaveAccount": {"description": "needs native review"},
+  "languageSpanish": "Español",
+  "@languageSpanish": {"description": "needs native review"},
+  "loginNoDriverAccount": "इस नंबर का अभी कोई ड्राइवर खाता नहीं है। ड्राइव करने के लिए साइन अप करें",
+  "@loginNoDriverAccount": {"description": "needs native review"}
 }

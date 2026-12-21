@@ -80,6 +80,9 @@ MarketConfig _cfg(Map<String, dynamic> body) =>
 
 class _NoAuthRepo implements AuthRepository {
   @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
+  @override
   Future<void> requestOtp(String phoneNumber) async {}
   @override
   Future<UserModel?> verifyOtp(String phoneNumber, String otp) async => null;

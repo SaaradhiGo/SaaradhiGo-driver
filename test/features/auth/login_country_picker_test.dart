@@ -24,6 +24,9 @@ import 'package:saaradhigo_driver/features/auth/presentation/otp_verification_sc
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Repo implements AuthRepository {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
   final List<String> otpRequests = [];
 
   @override

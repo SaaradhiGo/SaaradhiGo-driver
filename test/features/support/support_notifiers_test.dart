@@ -21,6 +21,9 @@ import '../../core/network/test_websocket_channel.dart';
 /// its network layer) out of these unit tests.
 class StubAuthRepository implements AuthRepository {
   @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
+  @override
   Future<void> requestOtp(String phoneNumber) async {}
 
   @override

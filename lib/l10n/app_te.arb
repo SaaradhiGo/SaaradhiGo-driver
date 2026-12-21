@@ -2842,5 +2842,15 @@
   "loginCountryUnitedStates": "యునైటెడ్ స్టేట్స్",
   "@loginCountryUnitedStates": {"description": "needs native review"},
   "loginTermsLine": "కొనసాగించడం ద్వారా మీరు {terms} మరియు {privacy}కు అంగీకరిస్తున్నారు.",
-  "@loginTermsLine": {"description": "needs native review", "placeholders": {"terms": {"type": "String"}, "privacy": {"type": "String"}}}
+  "@loginTermsLine": {"description": "needs native review", "placeholders": {"terms": {"type": "String"}, "privacy": {"type": "String"}}},
+  "loginSignUpLink": "డ్రైవ్ చేయాలనుకుంటున్నారా? సైన్ అప్ చేయండి",
+  "@loginSignUpLink": {"description": "needs native review"},
+  "loginSignUpHeading": "డ్రైవ్ చేయడానికి సైన్ అప్ చేయండి",
+  "@loginSignUpHeading": {"description": "needs native review"},
+  "loginHaveAccount": "ఇప్పటికే డ్రైవర్‌వా? సైన్ ఇన్ చేయండి",
+  "@loginHaveAccount": {"description": "needs native review"},
+  "languageSpanish": "Español",
+  "@languageSpanish": {"description": "needs native review"},
+  "loginNoDriverAccount": "ఈ నంబర్‌కు ఇంకా డ్రైవర్ ఖాతా లేదు. డ్రైవ్ చేయడానికి సైన్ అప్ చేయండి",
+  "@loginNoDriverAccount": {"description": "needs native review"}
 }

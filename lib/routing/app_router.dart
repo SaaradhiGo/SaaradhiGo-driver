@@ -84,6 +84,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         return !isGoingToOtp
             ? Uri(
                 path: '/otp',
+                queryParameters: {
+                  'phone': authState.phoneNumber,
+                  if (authState.signUp) 'signup': '1',
+                },
+              ).toString()
+            : null;
+      } else if (authState is AuthAccountNotFound) {
+        // Stay on the code screen, which asks whether to sign up.
+        return !isGoingToOtp
+            ? Uri(
+                path: '/otp',
                 queryParameters: {'phone': authState.phoneNumber},
               ).toString()
             : null;
@@ -204,7 +215,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: AppRoute.otp.name,
         builder: (context, state) {
           final phone = state.uri.queryParameters['phone'] ?? '';
-          return OtpVerificationScreen(phoneNumber: phone);
+          return OtpVerificationScreen(
+            phoneNumber: phone,
+            signUp: state.uri.queryParameters['signup'] == '1',
+          );
         },
       ),
       StatefulShellRoute.indexedStack(

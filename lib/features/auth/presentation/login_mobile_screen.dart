@@ -1,8 +1,6 @@
 import '../../about/about_screen.dart'
     show PolicyLink, kDriverPolicyLinks, openPolicy;
 
-import 'dart:ui' show FontFeature;
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'
@@ -46,6 +44,11 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
   final _sendKey = GlobalKey();
 
   bool _emailMode = false;
+
+  /// Sign-up mode: the same number flow with its own heading. The server
+  /// creates the account on the first verified code (the request already
+  /// names role=driver), and a number that already exists simply signs in.
+  bool _signUp = false;
   bool _obscurePassword = true;
 
   /// The inset and mode the form was last brought into view for. The keyboard
@@ -112,7 +115,9 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
       // its own dialling code from app-config.
       final phone =
           '${ref.read(marketConfigProvider).dialPrefix}${_phoneController.text.trim()}';
-      ref.read(authNotifierProvider.notifier).requestOtp(phone);
+      ref
+          .read(authNotifierProvider.notifier)
+          .requestOtp(phone, signUp: _signUp);
     }
   }
 
@@ -192,22 +197,30 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
     await ref.read(marketConfigStoreProvider).selectCountry(picked.code);
   }
 
+  /// Each language in its own script, whatever the app language is.
+  static String _languageName(String code) => switch (code) {
+    'te' => 'తెలుగు',
+    'hi' => 'हिन्दी',
+    'es' => 'Español',
+    _ => 'English',
+  };
+
   Future<void> _openLanguageSheet() async {
     final current = ref.read(localeControllerProvider).languageCode;
     FocusManager.instance.primaryFocus?.unfocus();
+    final country = ref.read(marketConfigProvider).countryCode;
     final picked = await showModalBottomSheet<String>(
       context: context,
       builder: (sheet) => _ChoiceSheet<String>(
         title: sgL10n(sheet).languageTitle,
         selected: current,
-        options: const [
-          _Choice(value: 'te', key: Key('language_option_te'), label: 'తెలుగు'),
-          _Choice(value: 'hi', key: Key('language_option_hi'), label: 'हिन्दी'),
-          _Choice(
-            value: 'en',
-            key: Key('language_option_en'),
-            label: 'English',
-          ),
+        options: [
+          for (final code in languagesForCountry(country))
+            _Choice(
+              value: code,
+              key: Key('language_option_$code'),
+              label: _languageName(code),
+            ),
         ],
       ),
     );
@@ -318,6 +331,8 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
                       Text(
                         _emailMode
                             ? l.loginEmailHeadline
+                            : _signUp
+                            ? l.loginSignUpHeading
                             : l.loginEnterMobileHeading,
                         key: const Key('login_heading'),
                         style: SgText.title,
@@ -488,28 +503,45 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
             const SizedBox(height: SgSpace.s1),
           ],
           const SizedBox(height: SgSpace.s1),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
+          // Email is for signing in only; a new driver signs up with a number.
+          if (!_signUp)
+            _linkButton(
               key: const Key('login_use_email'),
-              style: TextButton.styleFrom(
-                minimumSize: const Size(0, kSgTouch),
-                padding: EdgeInsets.zero,
-              ),
+              text: l.loginUseEmail,
               onPressed: () => setState(() => _emailMode = true),
-              child: Text(
-                l.loginUseEmail,
-                style: SgText.body.copyWith(
-                  color: SgColors.goldText,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
             ),
+          _linkButton(
+            key: Key(_signUp ? 'login_sign_in_link' : 'login_sign_up_link'),
+            text: _signUp ? l.loginHaveAccount : l.loginSignUpLink,
+            onPressed: () => setState(() => _signUp = !_signUp),
           ),
         ],
       ),
     );
   }
+
+  Widget _linkButton({
+    required Key key,
+    required String text,
+    required VoidCallback onPressed,
+  }) => Align(
+    alignment: Alignment.centerLeft,
+    child: TextButton(
+      key: key,
+      style: TextButton.styleFrom(
+        minimumSize: const Size(0, kSgTouch),
+        padding: EdgeInsets.zero,
+      ),
+      onPressed: onPressed,
+      child: Text(
+        text,
+        style: SgText.body.copyWith(
+          color: SgColors.goldText,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ),
+  );
 
   Widget _emailForm(bool isLoading, bool keyboardOpen) {
     final layout = SgLayout.current;

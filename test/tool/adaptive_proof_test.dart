@@ -118,6 +118,7 @@ Future<void> _shoot(
   bool emailTab = false,
   bool us = false,
   String? outDir,
+  Future<void> Function(WidgetTester t)? after,
 }) async {
   t.view.devicePixelRatio = 2.0;
   t.view.physicalSize = size * 2.0;
@@ -144,6 +145,10 @@ Future<void> _shoot(
   if (emailTab) {
     await t.tap(find.byKey(const Key('login_use_email')));
     await t.pump(const Duration(milliseconds: 400));
+  }
+  if (after != null) {
+    await after(t);
+    await t.pump(const Duration(milliseconds: 500));
   }
   await t.pump(const Duration(milliseconds: 900));
   await t.pump(const Duration(milliseconds: 300));
@@ -353,15 +358,24 @@ void main() {
     }
   }
 
-  // Sign-in v2: 360x640 and 393x852, en and te, keyboard closed and open,
-  // +91 and +1. Flat files in <dir>/signin-v2/.
+  // Sign-in v2: 360x640 and 393x852, keyboard closed and open, +91 and +1.
+  // India shows en and te, the United States en and es. Plus the language
+  // sheet per market and the sign-up mode. Flat files in <dir>/signin-v2/.
+  const combos = <(String, bool)>[
+    ('en', false),
+    ('te', false),
+    ('en', true),
+    ('es', true),
+  ];
   for (final size in const [Size(360, 640), Size(393, 852)]) {
-    for (final lang in ['en', 'te']) {
+    for (final (lang, us) in combos) {
       for (final kb in [false, true]) {
-        for (final us in [false, true]) {
+        for (final variant in ['', '-signup', '-language-sheet']) {
+          if (kb && variant == '-language-sheet') continue;
           final name =
               '${size.width.toInt()}x${size.height.toInt()}-$lang-'
-              'keyboard-${kb ? 'open' : 'closed'}-${us ? 'plus1' : 'plus91'}';
+              'keyboard-${kb ? 'open' : 'closed'}-${us ? 'plus1' : 'plus91'}'
+              '$variant';
           testWidgets('signin-v2 $name', (t) async {
             addTearDown(t.view.reset);
             addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
@@ -377,6 +391,22 @@ void main() {
               keyboard: kb ? 310 : 0,
               us: us,
               outDir: '$_dir/signin-v2',
+              after: variant.isEmpty
+                  ? null
+                  : (t) async {
+                      if (variant == '-signup') {
+                        final link = find.byKey(
+                          const Key('login_sign_up_link'),
+                        );
+                        await t.ensureVisible(link);
+                        await t.tap(link);
+                      } else {
+                        await t.tap(
+                          find.byKey(const Key('login_language_button')),
+                        );
+                      }
+                      await t.pump(const Duration(milliseconds: 600));
+                    },
             );
           });
         }
