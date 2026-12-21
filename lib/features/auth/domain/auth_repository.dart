@@ -117,7 +117,23 @@ class AuthRepository {
       if (proof is! String || proof.isEmpty) {
         throw Exception(_messageFrom(verified) ?? 'Failed to verify the code');
       }
-      return await finishSignUp(phoneNumber, proof);
+      try {
+        return await finishSignUp(phoneNumber, proof);
+      } on RoleMismatchFailure {
+        rethrow;
+      } on PhoneProofFailure catch (e) {
+        throw CodeSpentFailure(e.message);
+      } on Failure {
+        // One retry with the same proof (a dropped connection, say).
+        try {
+          return await finishSignUp(phoneNumber, proof);
+        } on RoleMismatchFailure {
+          rethrow;
+        } on Failure catch (e) {
+          // The code is spent: never leave the driver on the code screen.
+          throw CodeSpentFailure(e.message);
+        }
+      }
     } on Failure {
       rethrow;
     } catch (e) {

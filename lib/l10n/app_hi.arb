@@ -2854,5 +2854,9 @@
   "loginNoDriverAccount": "इस नंबर का अभी कोई ड्राइवर खाता नहीं है। ड्राइव करने के लिए साइन अप करें",
   "@loginNoDriverAccount": {"description": "needs native review"},
   "loginRoleMismatch": "यह नंबर राइडर खाते के लिए पंजीकृत है। ड्राइव करने के लिए दूसरा नंबर इस्तेमाल करें।",
-  "@loginRoleMismatch": {"description": "needs native review"}
+  "@loginRoleMismatch": {"description": "needs native review"},
+  "loginVerificationExpired": "आपका सत्यापन समाप्त हो गया। हम नया कोड भेजेंगे।",
+  "@loginVerificationExpired": {"description": "needs native review"},
+  "loginSignUpUnfinished": "साइन अप पूरा नहीं हो सका। फिर से शुरू करें, हम नया कोड भेजेंगे।",
+  "@loginSignUpUnfinished": {"description": "needs native review"}
 }

@@ -108,6 +108,36 @@ void main() {
       expect(transport.permissionRequests, 0);
     });
 
+    test('not asked when the start-up check finds a stored session', () async {
+      final push = registrar();
+      await push.initialize();
+      await askPushAfterSignIn(
+        const AuthUnknown(),
+        const AuthAuthenticated(),
+        push,
+      );
+      await askPushAfterSignIn(null, const AuthAuthenticated(), push);
+      expect(transport.permissionRequests, 0);
+    });
+
+    test('asked after each kind of real sign-in', () async {
+      final push = registrar();
+      await push.initialize();
+      var asked = 0;
+      for (final from in <AuthState>[
+        const AuthUnauthenticated(),
+        const AuthVerifyingOtp(phoneNumber: '+910000000000'),
+        const AuthVerifyingOtp(phoneNumber: '+910000000000', signUp: true),
+        const AuthSigningIn(),
+        const AuthAccountNotFound(phoneNumber: '+910', phoneProof: 'p'),
+      ]) {
+        await askPushAfterSignIn(from, const AuthAuthenticated(), push);
+        asked++;
+        expect(transport.permissionRequests, greaterThanOrEqualTo(1));
+      }
+      expect(asked, 5);
+    });
+
     test(
       'asked once on the move to authenticated, not on later states',
       () async {

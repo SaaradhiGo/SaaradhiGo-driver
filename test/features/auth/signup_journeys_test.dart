@@ -81,7 +81,7 @@ class _Recorder implements HttpClientAdapter {
 /// Answers each path from a table and records the bodies in order.
 class _Scripted implements HttpClientAdapter {
   _Scripted(this.answers);
-  final Map<String, (int, Map<String, Object?>)> answers;
+  final Map<String, Object> answers;
   final calls = <(String, Map)>[];
 
   @override
@@ -91,7 +91,11 @@ class _Scripted implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     calls.add((options.path, Map.of(options.data as Map)));
-    final (code, body) = answers[options.path]!;
+    final a = answers[options.path]!;
+    final (code, body) = a is List
+        ? (a.length > 1 ? a.removeAt(0) : a.first)
+              as (int, Map<String, Object?>)
+        : a as (int, Map<String, Object?>);
     return ResponseBody.fromString(
       jsonEncode(body),
       code,
@@ -119,6 +123,8 @@ class _FakeRepo implements AuthRepository {
   final calls = <String>[];
   bool unknownNumber = false;
   bool finishFails = false;
+  Failure? finishError;
+  int? proofExpiresIn;
 
   @override
   Future<UserModel?> signUpWithCode(String phoneNumber, String otp) async {
@@ -129,6 +135,7 @@ class _FakeRepo implements AuthRepository {
   @override
   Future<UserModel?> finishSignUp(String phoneNumber, String proof) async {
     calls.add('finishSignUp $phoneNumber $proof');
+    if (finishError != null) throw finishError!;
     if (finishFails) throw const ValidationFailure('try again');
     return null;
   }
@@ -141,7 +148,11 @@ class _FakeRepo implements AuthRepository {
   Future<UserModel?> verifyOtp(String phoneNumber, String otp) async {
     calls.add('verifyOtp $phoneNumber $otp');
     if (unknownNumber) {
-      throw const AccountNotFoundFailure('none', phoneProof: 'proof-1');
+      throw AccountNotFoundFailure(
+        'none',
+        phoneProof: 'proof-1',
+        expiresIn: proofExpiresIn,
+      );
     }
     return null;
   }
@@ -574,6 +585,119 @@ void main() {
         router.routerDelegate.currentConfiguration.uri.path,
         '/onboarding/ready',
       );
+    });
+  });
+
+  group('review fixes: dead proof, spent code', () {
+    AuthRepository repoWith(_Scripted a) {
+      final client = DioClient();
+      client.dio.httpClientAdapter = a;
+      return AuthRepository(client);
+    }
+
+    const verified = (
+      200,
+      {
+        'status': 'success',
+        'data': {'phone_proof': 'proof-9', 'expires_in': 600},
+      },
+    );
+    const serverDown = (500, {'status': 'error'});
+    const proofGone = (
+      409,
+      {
+        'status': 'error',
+        'error': {'code': 'AUTH_PHONE_PROOF_EXPIRED', 'message': 'expired'},
+      },
+    );
+
+    Future<ProviderContainer> held(_FakeRepo repo) async {
+      final c = ProviderContainer(
+        overrides: [authRepositoryProvider.overrideWithValue(repo)],
+      );
+      addTearDown(c.dispose);
+      c.listen(authNotifierProvider, (_, _) {});
+      await c
+          .read(authNotifierProvider.notifier)
+          .verifyOtp('+919876543210', '1');
+      expect(c.read(authNotifierProvider), isA<AuthAccountNotFound>());
+      return c;
+    }
+
+    test('an expired/used/invalid proof goes back to the number step with a '
+        'fresh-code message, no dead dialog', () async {
+      final repo = _FakeRepo()..unknownNumber = true;
+      final c = await held(repo);
+      repo.finishError = const PhoneProofFailure('expired');
+      await c.read(authNotifierProvider.notifier).confirmSignUp();
+      final st = c.read(authNotifierProvider);
+      expect(st, isA<AuthError>());
+      expect(
+        (st as AuthError).message,
+        "Your verification expired. We'll send a new code.",
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 3200));
+      expect(c.read(authNotifierProvider), isA<AuthUnauthenticated>());
+    });
+
+    test('a proof older than its expires_in is not even tried', () async {
+      final repo = _FakeRepo()
+        ..unknownNumber = true
+        ..proofExpiresIn = 0;
+      final c = await held(repo);
+      await c.read(authNotifierProvider.notifier).confirmSignUp();
+      expect(repo.calls.where((x) => x.startsWith('finishSignUp')), isEmpty);
+      expect(
+        (c.read(authNotifierProvider) as AuthError).message,
+        "Your verification expired. We'll send a new code.",
+      );
+    });
+
+    test('server code AUTH_PHONE_PROOF_* is read as a dead proof', () async {
+      final a = _Scripted({
+        '/auth/otp/verify/': verified,
+        '/auth/login/': proofGone,
+      });
+      await expectLater(
+        repoWith(a).signUpWithCode('+919876543210', '123456'),
+        throwsA(isA<CodeSpentFailure>()),
+      );
+    });
+
+    test(
+      'sign-up: a failed account step retries once with the same proof',
+      () async {
+        final a = _Scripted({
+          '/auth/otp/verify/': verified,
+          '/auth/login/': [serverDown, (200, _session)],
+        });
+        await repoWith(a).signUpWithCode('+919876543210', '123456');
+        final logins = a.calls.where((c) => c.$1 == '/auth/login/').toList();
+        expect(logins.length, 2);
+        expect(logins[1].$2['phone_proof'], 'proof-9');
+        expect(a.calls.where((c) => c.$1 == '/auth/otp/verify/').length, 1);
+      },
+    );
+
+    test('sign-up: still failing after the retry sends the driver back for '
+        'a new code, never to a spent code screen', () async {
+      final a = _Scripted({
+        '/auth/otp/verify/': verified,
+        '/auth/login/': [serverDown],
+      });
+      final c = ProviderContainer(
+        overrides: [authRepositoryProvider.overrideWithValue(repoWith(a))],
+      );
+      addTearDown(c.dispose);
+      c.listen(authNotifierProvider, (_, _) {});
+      await c
+          .read(authNotifierProvider.notifier)
+          .verifyOtp('+919876543210', '123456', signUp: true);
+      final st = c.read(authNotifierProvider);
+      expect(st, isA<AuthError>());
+      expect((st as AuthError).message, contains('send a new code'));
+      await Future<void>.delayed(const Duration(milliseconds: 3200));
+      expect(c.read(authNotifierProvider), isA<AuthUnauthenticated>());
     });
   });
 

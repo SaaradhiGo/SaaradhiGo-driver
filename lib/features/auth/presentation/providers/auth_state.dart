@@ -37,9 +37,13 @@ class AuthVerifyingOtp extends AuthState {
 class AuthAccountNotFound extends AuthState {
   final String phoneNumber;
   final String phoneProof;
+
+  /// When the proof stops being valid, if the server said.
+  final DateTime? expiresAt;
   const AuthAccountNotFound({
     required this.phoneNumber,
     required this.phoneProof,
+    this.expiresAt,
   });
 }
 

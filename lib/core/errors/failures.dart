@@ -35,8 +35,27 @@ class UnknownFailure extends Failure {
 /// Sign in with a number that has no driver account yet. The server created
 /// nothing; [phoneProof] lets the app finish sign-up without a second code.
 class AccountNotFoundFailure extends Failure {
-  const AccountNotFoundFailure(super.message, {required this.phoneProof});
+  const AccountNotFoundFailure(
+    super.message, {
+    required this.phoneProof,
+    this.expiresIn,
+  });
   final String phoneProof;
+
+  /// Seconds the proof stays valid, as the server said.
+  final int? expiresIn;
+}
+
+/// The phone_proof was refused (AUTH_PHONE_PROOF_*: expired, used or
+/// invalid). It cannot be tried again; a fresh code is needed.
+class PhoneProofFailure extends Failure {
+  const PhoneProofFailure(super.message);
+}
+
+/// The code was verified (and so spent) but the account step failed even
+/// after one retry with the same proof. The driver must ask for a new code.
+class CodeSpentFailure extends Failure {
+  const CodeSpentFailure(super.message);
 }
 
 /// The number belongs to an account of another role (HTTP 409

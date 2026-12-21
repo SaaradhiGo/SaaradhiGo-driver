@@ -118,6 +118,21 @@ class DioClient {
     return null;
   }
 
+  int? _accountNotFoundExpiresIn(dynamic body) {
+    if (body is! Map) return null;
+    final error = body['error'];
+    for (final holder in [
+      body['data'],
+      if (error is Map) error['data'],
+      body,
+    ]) {
+      if (holder is Map && holder['expires_in'] is num) {
+        return (holder['expires_in'] as num).toInt();
+      }
+    }
+    return null;
+  }
+
   void _handleDioError(DioException e) {
     if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.sendTimeout ||
@@ -132,11 +147,17 @@ class DioClient {
 
       final errorMessage = _messageFrom(data);
 
+      final code = _errorCode(data);
+      if (code != null && code.startsWith('AUTH_PHONE_PROOF')) {
+        throw PhoneProofFailure(errorMessage ?? 'Verification expired');
+      }
+
       final proof = _accountNotFoundProof(data);
       if (statusCode == 404 && proof != null) {
         throw AccountNotFoundFailure(
           errorMessage ?? 'No account for this number',
           phoneProof: proof,
+          expiresIn: _accountNotFoundExpiresIn(data),
         );
       }
 

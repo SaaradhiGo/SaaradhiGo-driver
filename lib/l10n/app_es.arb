@@ -4905,5 +4905,13 @@
   "loginRoleMismatch": "Este número está registrado en una cuenta de pasajero. Usa otro número para conducir.",
   "@loginRoleMismatch": {
     "description": "needs native review"
+  },
+  "loginVerificationExpired": "Tu verificación venció. Te enviaremos un código nuevo.",
+  "@loginVerificationExpired": {
+    "description": "needs native review"
+  },
+  "loginSignUpUnfinished": "No pudimos terminar el registro. Empieza de nuevo y te enviaremos un código nuevo.",
+  "@loginSignUpUnfinished": {
+    "description": "needs native review"
   }
 }

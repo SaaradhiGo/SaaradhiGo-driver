@@ -160,9 +160,18 @@ class AuthNotifier extends Notifier<AuthState> {
       _roleMismatch();
     } on AccountNotFoundFailure catch (e) {
       // Nothing was created. The screen asks whether to sign up.
+      final seconds = e.expiresIn;
       _setState(
-        AuthAccountNotFound(phoneNumber: phoneNumber, phoneProof: e.phoneProof),
+        AuthAccountNotFound(
+          phoneNumber: phoneNumber,
+          phoneProof: e.phoneProof,
+          expiresAt: seconds == null
+              ? null
+              : DateTime.now().add(Duration(seconds: seconds)),
+        ),
       );
+    } on CodeSpentFailure {
+      _backToNumber(sgStrings().loginSignUpUnfinished);
     } on Failure catch (e) {
       _setState(AuthError(message: e.message));
       Future.delayed(const Duration(seconds: 3), () {
@@ -182,6 +191,14 @@ class AuthNotifier extends Notifier<AuthState> {
     return created;
   }
 
+  /// Say why, then go back to the number step for a fresh code.
+  void _backToNumber(String message) {
+    _setState(AuthError(message: message));
+    Future.delayed(const Duration(seconds: 3), () {
+      _setState(const AuthUnauthenticated());
+    });
+  }
+
   /// A rider's number was used to drive: say so and go back to sign-in. No
   /// session was stored.
   void _roleMismatch() {
@@ -196,6 +213,12 @@ class AuthNotifier extends Notifier<AuthState> {
   Future<void> confirmSignUp() async {
     final pending = state;
     if (pending is! AuthAccountNotFound) return;
+    final expiresAt = pending.expiresAt;
+    if (expiresAt != null && !DateTime.now().isBefore(expiresAt)) {
+      // The held proof is dead: a fresh code, not the same question again.
+      _backToNumber(sgStrings().loginVerificationExpired);
+      return;
+    }
     _setState(AuthVerifyingOtp(phoneNumber: pending.phoneNumber, signUp: true));
     try {
       final user = await _repository.finishSignUp(
@@ -205,6 +228,8 @@ class AuthNotifier extends Notifier<AuthState> {
       _setState(AuthAuthenticated(user: user, created: _takeCreated()));
     } on RoleMismatchFailure {
       _roleMismatch();
+    } on PhoneProofFailure {
+      _backToNumber(sgStrings().loginVerificationExpired);
     } on Failure catch (e) {
       // The proof is still held: back to the question, not to a new code.
       _setState(AuthError(message: e.message));

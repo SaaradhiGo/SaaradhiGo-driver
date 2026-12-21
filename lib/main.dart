@@ -96,7 +96,13 @@ Future<void> askPushAfterSignIn(
   AuthState next,
   PushRegistrar registrar,
 ) async {
-  if (next is AuthAuthenticated && previous is! AuthAuthenticated) {
+  // A real sign-in comes from a sign-in state. Unknown to authenticated is
+  // the start-up check finding a stored session: no prompt then.
+  final fromSignIn =
+      previous != null &&
+      previous is! AuthUnknown &&
+      previous is! AuthAuthenticated;
+  if (next is AuthAuthenticated && fromSignIn) {
     await registrar.askAfterSignIn();
   }
 }

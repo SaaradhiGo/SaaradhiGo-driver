@@ -3083,5 +3083,9 @@
   "loginNoDriverAccount": "No driver account for this number yet. Sign up to drive",
   "@loginNoDriverAccount": {"description": "Sign-in screen"},
   "loginRoleMismatch": "This number is registered for a rider account. Use another number to drive.",
-  "@loginRoleMismatch": {"description": "Sign-in screen"}
+  "@loginRoleMismatch": {"description": "Sign-in screen"},
+  "loginVerificationExpired": "Your verification expired. We'll send a new code.",
+  "@loginVerificationExpired": {"description": "Sign-in screen"},
+  "loginSignUpUnfinished": "We could not finish sign-up. Start again and we'll send a new code.",
+  "@loginSignUpUnfinished": {"description": "Sign-in screen"}
 }
