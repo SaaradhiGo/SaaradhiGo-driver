@@ -280,24 +280,24 @@ void main() {
     });
   });
 
-  group('the QA tab', () {
-    for (final size in const [Size(360, 640), Size(393, 852)]) {
+  group('the QA tag', () {
+    for (final size in const [Size(360, 640), Size(412, 915)]) {
       for (final keyboard in const [0.0, 310.0]) {
-        testWidgets('is a slim left-edge tab clear of everything at '
+        testWidgets('is top-right under the status bar, clear of everything at '
             '${size.width.toInt()}x${size.height.toInt()} kb=$keyboard', (
           tester,
         ) async {
           await pump(tester, size: size, keyboard: keyboard, badge: true);
           final badge = tester.getRect(find.byKey(const Key('qa_badge')));
-          expect(badge.width, lessThanOrEqualTo(14));
-          expect(badge.left, 0);
-          // Clear of the header band at the top and the nav band at the bottom.
-          expect(badge.top, greaterThan(56 + 72));
-          expect(badge.bottom, lessThan(size.height - 100));
+          // Status bar inset is 28 logical px in this harness.
+          expect(badge.top, 28);
+          expect(badge.right, size.width);
+          expect(badge.height, lessThanOrEqualTo(16));
           final others = <Finder>[
             find.byKey(const Key('login_language_button')),
             find.byType(SgBrandLockup),
             find.byKey(const Key('login_driver_pill')),
+            find.byKey(const Key('login_heading')),
             phoneField(),
             find.text('Continue'),
             find.text('Use email instead'),
@@ -307,7 +307,7 @@ void main() {
             expect(
               badge.overlaps(tester.getRect(f)),
               isFalse,
-              reason: '$f overlaps the QA tab',
+              reason: '$f overlaps the QA tag',
             );
           }
         });

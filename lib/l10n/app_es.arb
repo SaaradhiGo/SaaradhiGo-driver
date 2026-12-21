@@ -4913,5 +4913,25 @@
   "loginSignUpUnfinished": "No pudimos terminar el registro. Empieza de nuevo y te enviaremos un código nuevo.",
   "@loginSignUpUnfinished": {
     "description": "needs native review"
-  }
+  },
+  "signupDetailsTitle": "Tus datos",
+  "@signupDetailsTitle": {"description": "needs native review"},
+  "signupDetailsHint": "Usamos tu nombre y correo para tu cuenta, los recibos y la recuperación de la cuenta.",
+  "@signupDetailsHint": {"description": "needs native review"},
+  "signupFirstName": "Nombre",
+  "@signupFirstName": {"description": "needs native review"},
+  "signupLastName": "Apellido",
+  "@signupLastName": {"description": "needs native review"},
+  "signupEmail": "Correo electrónico",
+  "@signupEmail": {"description": "needs native review"},
+  "signupFirstNameRequired": "Escribe tu nombre",
+  "@signupFirstNameRequired": {"description": "needs native review"},
+  "signupLastNameRequired": "Escribe tu apellido",
+  "@signupLastNameRequired": {"description": "needs native review"},
+  "signupEmailRequired": "Escribe tu correo electrónico",
+  "@signupEmailRequired": {"description": "needs native review"},
+  "signupEmailInvalid": "Escribe un correo electrónico válido",
+  "@signupEmailInvalid": {"description": "needs native review"},
+  "signupSaveFailed": "No pudimos guardar tus datos. Revisa tu conexión e inténtalo de nuevo.",
+  "@signupSaveFailed": {"description": "needs native review"}
 }

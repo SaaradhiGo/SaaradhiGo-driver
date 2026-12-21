@@ -63,3 +63,9 @@ class CodeSpentFailure extends Failure {
 class RoleMismatchFailure extends Failure {
   const RoleMismatchFailure(super.message);
 }
+
+/// The address belongs to another account (HTTP 409 AUTH_EMAIL_IN_USE). Shown
+/// on the email field; the driver can change it and try again.
+class EmailInUseFailure extends Failure {
+  const EmailInUseFailure(super.message);
+}

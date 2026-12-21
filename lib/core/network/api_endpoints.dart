@@ -19,6 +19,7 @@ class ApiEndpoints {
   // Email + password, alongside phone + OTP. Paths taken from the
   // generated contract (test/contracts/auth_contracts.json), not guessed.
   static const String emailLogin = '/auth/email/login/';
+  static const String emailVerifyRequest = '/auth/email/verify/request/';
   static const String passwordForgot = '/auth/password/forgot/';
 
   // Driver Profile & Vehicles

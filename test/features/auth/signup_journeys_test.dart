@@ -157,6 +157,18 @@ class _FakeRepo implements AuthRepository {
     return null;
   }
 
+  final saved = <String>[];
+  Failure? saveError;
+
+  @override
+  Future<void> saveSignupDetails({
+    required String fullName,
+    required String email,
+  }) async {
+    saved.add('$fullName <$email>');
+    if (saveError != null) throw saveError!;
+  }
+
   @override
   Future<void> logout() async {}
 
@@ -186,7 +198,24 @@ class _Profile extends ProfileNotifier {
 
 class _SignedInCreated extends AuthNotifier {
   @override
-  AuthState build() => const AuthAuthenticated(created: true);
+  AuthState build() => const AuthAuthenticated(
+    created: true,
+    user: UserModel(id: 9, fullName: 'Asha Rao', email: 'asha@example.com'),
+  );
+}
+
+/// Signed in, account made, but the name and email were never saved.
+class _SignedInOwing extends AuthNotifier {
+  @override
+  AuthState build() =>
+      const AuthAuthenticated(created: true, user: UserModel(id: 9));
+}
+
+/// A returning signed-in driver (killed the app after the code) whose
+/// account still has no name or email.
+class _SignedInReturningOwing extends AuthNotifier {
+  @override
+  AuthState build() => const AuthAuthenticated(user: UserModel(id: 9));
 }
 
 void main() {
@@ -241,12 +270,13 @@ void main() {
     DriverProfileModel profile, {
     bool created = false,
     bool profileFails = false,
+    AuthNotifier Function()? auth,
   }) async {
     final container = ProviderContainer(
       overrides: [
         marketConfigStoreProvider.overrideWithValue(store),
         authNotifierProvider.overrideWith(
-          created ? _SignedInCreated.new : _SignedIn.new,
+          auth ?? (created ? _SignedInCreated.new : _SignedIn.new),
         ),
         driverProfileNotifierProvider.overrideWith(
           () => _Profile(profile, failed: profileFails),
@@ -343,6 +373,48 @@ void main() {
       final path = router.routerDelegate.currentConfiguration.uri.path;
       expect(path, '/onboarding/ready');
       expect(find.text('Get ready to drive'), findsOneWidget);
+    });
+
+    testWidgets('a new account with no name or email lands on the sign-up '
+        'details before onboarding', (tester) async {
+      final router = await pumpRouter(
+        tester,
+        const DriverProfileModel(id: 7, approved: false),
+        auth: _SignedInOwing.new,
+      );
+      expect(
+        router.routerDelegate.currentConfiguration.uri.path,
+        '/signup-details',
+      );
+      expect(find.byKey(const Key('signup_email')), findsOneWidget);
+    });
+
+    testWidgets('launch rule: a signed-in, unapproved driver with no name or '
+        'email lands on the details again; an approved one goes Home', (
+      tester,
+    ) async {
+      final router = await pumpRouter(
+        tester,
+        const DriverProfileModel(id: 7, approved: false),
+        auth: _SignedInReturningOwing.new,
+      );
+      expect(
+        router.routerDelegate.currentConfiguration.uri.path,
+        '/signup-details',
+      );
+    });
+
+    testWidgets('an approved driver is never held on the details', (
+      tester,
+    ) async {
+      final router = await pumpRouter(
+        tester,
+        const DriverProfileModel(id: 7, approved: true),
+        auth: _SignedInReturningOwing.new,
+      );
+      expect(router.routerDelegate.currentConfiguration.uri.path, '/');
+      await tester.pump(const Duration(seconds: 15));
+      await tester.pump(const Duration(seconds: 15));
     });
   });
 
@@ -580,6 +652,7 @@ void main() {
         const DriverProfileModel(id: 7),
         created: true,
         profileFails: true,
+        auth: _SignedInCreated.new,
       );
       expect(
         router.routerDelegate.currentConfiguration.uri.path,

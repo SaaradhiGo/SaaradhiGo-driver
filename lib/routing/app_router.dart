@@ -8,6 +8,7 @@ import '../features/auth/presentation/login_mobile_screen.dart';
 import '../features/auth/presentation/otp_verification_screen.dart';
 import '../features/auth/presentation/providers/auth_notifier.dart';
 import '../features/auth/presentation/providers/auth_state.dart';
+import '../features/auth/presentation/signup_details_screen.dart';
 import '../features/dashboard/presentation/driver_dashboard_screen.dart';
 import '../features/earnings/presentation/screens/driver_earnings_tab.dart';
 import '../features/earnings/presentation/screens/earnings_dashboard_screen.dart';
@@ -58,6 +59,12 @@ enum AppRoute { splash, login, otp, home, ride }
 bool isOnboardingPageForApprovedDriver(String path) =>
     path.startsWith('/onboarding/step/') || path == '/onboarding/board-notice';
 
+/// A signed-in driver whose account has no usable name or email yet.
+bool _owesDetails(AuthAuthenticated s) {
+  final u = s.user;
+  return u == null ? s.created : owesSignupDetails(u.fullName, u.email);
+}
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/splash',
@@ -74,6 +81,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isGoingToVerificationStatus =
           state.uri.path == '/verification-status';
       final isOnboarding = state.uri.path.startsWith('/onboarding');
+      final isGoingToDetails = state.uri.path == '/signup-details';
 
       if (authState is AuthUnknown) {
         return !isGoingToSplash ? '/splash' : null;
@@ -136,7 +144,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           loading: (_) => null,
           error: (err) {
             debugPrint('Router Profile Error: ${err.message}');
-            // A driver the login just created starts at onboarding step 1.
+            // A driver the login just created owes the sign-up details, then
+            // starts at onboarding step 1.
+            final owes = authState.created && _owesDetails(authState);
+            if (owes) return isGoingToDetails ? null : '/signup-details';
+            if (isGoingToDetails) return '/onboarding/ready';
             return authState.created && !isOnboarding
                 ? '/onboarding/ready'
                 : null;
@@ -169,6 +181,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             if (profile.approved || profile.dispatchEligible) {
               // 13 Nov: Profile > Edit opens one setup step (/onboarding/step/<key>) for an
               // approved driver too; only the rest of the wizard sends them home.
+              if (isGoingToDetails) return '/';
               final editingAStep = isOnboardingPageForApprovedDriver(
                 state.uri.path,
               );
@@ -179,6 +192,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                       (isOnboarding && !editingAStep))
                   ? '/'
                   : null;
+            }
+
+            // 1b. Signed up but the name or email was never saved (the app was
+            // closed after the code): ask for them before onboarding.
+            if (_owesDetails(authState)) {
+              return isGoingToDetails ? null : '/signup-details';
             }
 
             // 2. Not approved yet: the server's checklist (/onboarding/ready)
@@ -212,6 +231,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/login',
         name: AppRoute.login.name,
         builder: (context, state) => const LoginMobileScreen(),
+      ),
+      GoRoute(
+        path: '/signup-details',
+        builder: (context, state) => const SignupDetailsScreen(),
       ),
       GoRoute(
         path: '/otp',

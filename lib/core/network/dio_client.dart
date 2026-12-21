@@ -165,6 +165,10 @@ class DioClient {
         throw RoleMismatchFailure(errorMessage ?? 'Wrong account type');
       }
 
+      if (statusCode == 409 && _errorCode(data) == 'AUTH_EMAIL_IN_USE') {
+        throw EmailInUseFailure(errorMessage ?? 'Email already in use');
+      }
+
       if (statusCode == 401 || statusCode == 403) {
         throw AuthFailure(errorMessage ?? 'Authentication failed');
       } else if (statusCode == 400 || statusCode == 422) {

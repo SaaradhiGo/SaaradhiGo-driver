@@ -242,48 +242,42 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
     return withQaBadge(child);
   }
 
-  /// [child] with the QA tab drawn over it: a slim vertical tab on the left
-  /// screen edge, about 40% of the way down. The top holds the header and
-  /// logo and the bottom holds the nav bar, so the middle of the left edge is
-  /// the one strip no screen puts a control in. At most 14dp wide, which fits
-  /// inside every screen's side margin, and it never takes a touch.
+  /// [child] with the QA tag drawn over it: a small red tab at the top-right,
+  /// just below the status bar (the rider app's placement). It is 16dp tall,
+  /// so it ends before the sign-in globe (which starts 16dp under the status
+  /// bar) and sits above every title and control; it never takes a touch.
   @visibleForTesting
   static Widget withQaBadge(Widget child) {
     return Stack(
       textDirection: TextDirection.ltr,
       children: [
         Positioned.fill(child: child),
-        Positioned.fill(
-          child: SafeArea(
-            top: false,
-            bottom: false,
-            right: false,
-            child: Align(
-              alignment: const Alignment(-1, -0.2),
-              child: IgnorePointer(
-                child: Container(
-                  key: const Key('qa_badge'),
-                  width: 14,
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  decoration: BoxDecoration(
-                    color: SgColors.danger,
-                    borderRadius: const BorderRadius.horizontal(
-                      right: Radius.circular(SgRadius.sm),
-                    ),
+        Builder(
+          builder: (context) => Positioned(
+            top: MediaQuery.paddingOf(context).top,
+            right: 0,
+            child: IgnorePointer(
+              child: Container(
+                key: const Key('qa_badge'),
+                height: 16,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: SgColors.danger,
+                  borderRadius: const BorderRadius.only(
+                    bottomLeft: Radius.circular(SgRadius.sm),
                   ),
-                  child: RotatedBox(
-                    quarterTurns: 3,
-                    child: Text(
-                      'QA',
-                      textDirection: TextDirection.ltr,
-                      maxLines: 1,
-                      textAlign: TextAlign.center,
-                      style: SgText.label.copyWith(
-                        color: SgColors.onDanger,
-                        decoration: TextDecoration.none,
-                        height: 1.0,
-                      ),
-                    ),
+                ),
+                child: Text(
+                  'QA',
+                  textDirection: TextDirection.ltr,
+                  maxLines: 1,
+                  textScaler: TextScaler.noScaling,
+                  style: SgText.label.copyWith(
+                    color: SgColors.onDanger,
+                    decoration: TextDecoration.none,
+                    fontSize: 11,
+                    height: 1.0,
                   ),
                 ),
               ),

@@ -263,6 +263,62 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // The top row is fixed: it stays put with the keyboard open.
+              Padding(
+                padding: EdgeInsets.fromLTRB(side, SgSpace.s4, side, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SgBrandLockup(badgeSize: _badgeSize(layout)),
+                            const SizedBox(width: SgSpace.s2),
+                            Container(
+                              key: const Key('login_driver_pill'),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: SgNoir.amber,
+                                borderRadius: BorderRadius.circular(
+                                  SgRadius.pill,
+                                ),
+                              ),
+                              child: Text(
+                                l.shellDriverBadge,
+                                style: SgText.small.copyWith(
+                                  color: SgNoir.onAmber,
+                                  fontWeight: FontWeight.w600,
+                                  height: 1.2,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      key: const Key('login_language_button'),
+                      tooltip: l.languageTitle,
+                      constraints: const BoxConstraints(
+                        minWidth: 44,
+                        minHeight: 44,
+                      ),
+                      onPressed: _openLanguageSheet,
+                      icon: Icon(
+                        Icons.language,
+                        color: SgColors.inkMuted,
+                        size: 24,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               Expanded(
                 child: SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(
@@ -274,59 +330,6 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // The top row stays with the keyboard open.
-                      Row(
-                        children: [
-                          Expanded(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  SgBrandLockup(badgeSize: _badgeSize(layout)),
-                                  const SizedBox(width: SgSpace.s2),
-                                  Container(
-                                    key: const Key('login_driver_pill'),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 10,
-                                      vertical: 2,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: SgNoir.amber,
-                                      borderRadius: BorderRadius.circular(
-                                        SgRadius.pill,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      l.shellDriverBadge,
-                                      style: SgText.small.copyWith(
-                                        color: SgNoir.onAmber,
-                                        fontWeight: FontWeight.w600,
-                                        height: 1.2,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          IconButton(
-                            key: const Key('login_language_button'),
-                            tooltip: l.languageTitle,
-                            constraints: const BoxConstraints(
-                              minWidth: 44,
-                              minHeight: 44,
-                            ),
-                            onPressed: _openLanguageSheet,
-                            icon: Icon(
-                              Icons.language,
-                              color: SgColors.inkMuted,
-                              size: 24,
-                            ),
-                          ),
-                        ],
-                      ),
                       const SizedBox(height: SgSpace.s6),
                       Text(
                         _emailMode

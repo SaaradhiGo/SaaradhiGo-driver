@@ -72,6 +72,28 @@ class AuthRepository {
     return body;
   }
 
+  /// Sign-up details: saves the name (`PATCH /auth/update/`), then links the
+  /// email and sends the verification link
+  /// (`POST /auth/email/verify/request/`). Throws [EmailInUseFailure] or a
+  /// [ValidationFailure] whose message belongs on the email field.
+  Future<void> saveSignupDetails({
+    required String fullName,
+    required String email,
+  }) async {
+    await _dioClient.request(
+      () => _dioClient.dio.patch(
+        ApiEndpoints.updateProfile,
+        data: {'full_name': fullName},
+      ),
+    );
+    await _dioClient.request(
+      () => _dioClient.dio.post(
+        ApiEndpoints.emailVerifyRequest,
+        data: {'email': email},
+      ),
+    );
+  }
+
   Future<void> requestOtp(String phoneNumber) async {
     try {
       final responseData = await _dioClient.request(

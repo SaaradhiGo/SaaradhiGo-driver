@@ -3006,3 +3006,53 @@ loginSignUpUnfinished
   te: సైన్ అప్ పూర్తి కాలేదు. మళ్లీ ప్రారంభించండి, మేము కొత్త కోడ్ పంపుతాము.
   hi: साइन अप पूरा नहीं हो सका। फिर से शुरू करें, हम नया कोड भेजेंगे।
   es: No pudimos terminar el registro. Empieza de nuevo y te enviaremos un código nuevo.
+signupDetailsTitle
+  en: Your details
+  te: మీ వివరాలు
+  hi: आपकी जानकारी
+  es: Tus datos
+signupDetailsHint
+  en: Your name and email are used for your account, receipts and account recovery.
+  te: మీ పేరు మరియు ఇమెయిల్ మీ ఖాతా, రసీదులు మరియు ఖాతా రికవరీ కోసం ఉపయోగించబడతాయి.
+  hi: आपका नाम और ईमेल आपके खाते, रसीदों और खाता रिकवरी के लिए इस्तेमाल होते हैं।
+  es: Usamos tu nombre y correo para tu cuenta, los recibos y la recuperación de la cuenta.
+signupFirstName
+  en: First name
+  te: మొదటి పేరు
+  hi: पहला नाम
+  es: Nombre
+signupLastName
+  en: Last name
+  te: ఇంటి పేరు
+  hi: उपनाम
+  es: Apellido
+signupEmail
+  en: Email
+  te: ఇమెయిల్
+  hi: ईमेल
+  es: Correo electrónico
+signupFirstNameRequired
+  en: Enter your first name
+  te: మీ మొదటి పేరు నమోదు చేయండి
+  hi: अपना पहला नाम दर्ज करें
+  es: Escribe tu nombre
+signupLastNameRequired
+  en: Enter your last name
+  te: మీ ఇంటి పేరు నమోదు చేయండి
+  hi: अपना उपनाम दर्ज करें
+  es: Escribe tu apellido
+signupEmailRequired
+  en: Enter your email
+  te: మీ ఇమెయిల్ నమోదు చేయండి
+  hi: अपना ईमेल दर्ज करें
+  es: Escribe tu correo electrónico
+signupEmailInvalid
+  en: Enter a valid email address
+  te: చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామా నమోదు చేయండి
+  hi: मान्य ईमेल पता दर्ज करें
+  es: Escribe un correo electrónico válido
+signupSaveFailed
+  en: We could not save your details. Check your connection and try again.
+  te: మీ వివరాలను సేవ్ చేయలేకపోయాము. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.
+  hi: हम आपकी जानकारी सहेज नहीं सके। कनेक्शन जांचें और फिर कोशिश करें।
+  es: No pudimos guardar tus datos. Revisa tu conexión e inténtalo de nuevo.

@@ -297,6 +297,29 @@ class AuthNotifier extends Notifier<AuthState> {
     _setState(AuthAuthenticated(user: user, created: _takeCreated()));
   }
 
+  /// Saves the sign-up details (name, then email + verification link) and
+  /// puts them on the signed-in user. Failures are thrown for the screen to
+  /// show on the right field.
+  Future<void> saveSignupDetails({
+    required String firstName,
+    required String lastName,
+    required String email,
+  }) async {
+    final fullName = '${firstName.trim()} ${lastName.trim()}';
+    final cleanEmail = email.trim();
+    await ref
+        .read(authRepositoryProvider)
+        .saveSignupDetails(fullName: fullName, email: cleanEmail);
+    final current = state;
+    final user = current is AuthAuthenticated ? current.user : null;
+    await updateUser(
+      (user ?? const UserModel(id: 0)).copyWith(
+        fullName: fullName,
+        email: cleanEmail,
+      ),
+    );
+  }
+
   /// Ends the session locally no matter what the stores do.
   ///
   /// The state change used to sit on the line AFTER `await
