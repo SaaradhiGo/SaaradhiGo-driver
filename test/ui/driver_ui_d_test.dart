@@ -38,7 +38,7 @@ void main() {
       expect(find.text("You're offline"), findsOneWidget);
       expect(find.text('Requests appear here when you go online.'),
           findsOneWidget);
-      expect(find.text('Offline'), findsOneWidget);
+      expect(find.text('Offline'), findsNothing); // heading only, no duplicate pill
       expect(find.text('DRIVER'), findsOneWidget);
       expect(find.text('Go online'), findsOneWidget);
       expect(find.text('Go offline'), findsNothing);

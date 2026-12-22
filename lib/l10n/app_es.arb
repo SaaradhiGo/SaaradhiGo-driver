@@ -4997,5 +4997,15 @@
   "wdNextPayout": "Se paga automáticamente el {date}.",
   "@wdNextPayout": {"description": "needs native review"},
   "wdEarlyFee": "¿Lo necesitas antes? Retirar ahora solo cuesta la comisión de transferencia de {provider}. SaaradhiGo no cobra nada.",
-  "@wdEarlyFee": {"description": "needs native review"}
+  "@wdEarlyFee": {"description": "needs native review"},
+  "homeNoticeLocationUnavailable": "No pudimos obtener tu ubicación.",
+  "@homeNoticeLocationUnavailable": {"description": "needs native review"},
+  "homeNoticeLocationRetry": "Reintentar",
+  "@homeNoticeLocationRetry": {"description": "needs native review"},
+  "payStepAddUs": "Agrega una cuenta bancaria para cobrar",
+  "@payStepAddUs": {"description": "needs native review"},
+  "txYourDocumentsAndBankUs": "Tus documentos y datos bancarios.",
+  "@txYourDocumentsAndBankUs": {"description": "needs native review"},
+  "obExpiryDate": "Fecha de vencimiento",
+  "@obExpiryDate": {"description": "needs native review"}
 }

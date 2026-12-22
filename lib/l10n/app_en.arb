@@ -634,15 +634,15 @@
   "@tripNoneBody": {
     "description": "Trip screen body"
   },
-  "tripSupportReleasedBody": "SaaradhiGo support cancelled this trip. You are free to take new trips.",
+  "tripSupportReleasedBody": "SaaradhiGo support canceled this trip. You are free to take new trips.",
   "@tripSupportReleasedBody": {
     "description": "Trip screen: support released the driver"
   },
-  "tripCancelledTitle": "Ride cancelled",
+  "tripCancelledTitle": "Ride canceled",
   "@tripCancelledTitle": {
     "description": "Trip screen: cancelled"
   },
-  "tripCancelledBody": "This ride has been cancelled by the passenger.",
+  "tripCancelledBody": "This ride has been canceled by the passenger.",
   "@tripCancelledBody": {
     "description": "Trip screen body"
   },
@@ -658,11 +658,11 @@
   "@tripBackHome": {
     "description": "Trip ended button"
   },
-  "tripCancelledByPassenger": "Ride Cancelled by Passenger",
+  "tripCancelledByPassenger": "Ride canceled by passenger",
   "@tripCancelledByPassenger": {
     "description": "Cancelled sheet title"
   },
-  "tripCancelledDefaultReason": "The passenger has cancelled this ride request.",
+  "tripCancelledDefaultReason": "The passenger has canceled this ride request.",
   "@tripCancelledDefaultReason": {
     "description": "Cancelled sheet body when the server gave no reason"
   },
@@ -883,15 +883,15 @@
   "@tripNoMapApp": {
     "description": "Snackbar when no navigation app opens"
   },
-  "tripCancelledByYou": "Cancelled by you",
+  "tripCancelledByYou": "Canceled by you",
   "@tripCancelledByYou": {
     "description": "Cancelled screen title when the server says the driver cancelled"
   },
-  "tripCancelledByRider": "Cancelled by the rider",
+  "tripCancelledByRider": "Canceled by the rider",
   "@tripCancelledByRider": {
     "description": "Cancelled screen title when the server says the rider cancelled"
   },
-  "tripCancelledNeutral": "Trip cancelled",
+  "tripCancelledNeutral": "Trip canceled",
   "@tripCancelledNeutral": {
     "description": "Cancelled screen title when the server does not say who cancelled"
   },
@@ -916,7 +916,7 @@
   "@tripSupportEndedPlatformPaid": {
     "description": "Note when support ended the trip and the platform pays"
   },
-  "tripSupportReleasedTitle": "Trip cancelled by SaaradhiGo",
+  "tripSupportReleasedTitle": "Trip canceled by SaaradhiGo",
   "@tripSupportReleasedTitle": {
     "description": "Title when support released the trip before pickup"
   },
@@ -2516,7 +2516,7 @@
   "@cmAll": {"description": "Same string at every screen size"},
   "cmCompleted": "Completed",
   "@cmCompleted": {"description": "Same string at every screen size"},
-  "cmCancelled": "Cancelled",
+  "cmCancelled": "Canceled",
   "@cmCancelled": {"description": "Same string at every screen size"},
   "cmClearFilters": "Clear Filters",
   "@cmClearFilters": {"description": "Same string at every screen size"},
@@ -2934,8 +2934,8 @@
   "txDestination": "DESTINATION",
   "txDestinationAddress": "Destination Address",
   "txPayment": "PAYMENT",
-  "txTripCancelled": "Trip Cancelled",
-  "txThisTripWasCancelled": "This trip was cancelled before completion.",
+  "txTripCancelled": "Trip canceled",
+  "txThisTripWasCancelled": "This trip was canceled before completion.",
   "txEarningsBreakdown": "Earnings Breakdown",
   "txTripFare": "Trip Fare",
   "txCancellationAdjustment": "Cancellation Adjustment",
@@ -3159,5 +3159,15 @@
   "wdNextPayout": "Paid automatically on {date}.",
   "@wdNextPayout": {"placeholders": {"date": {"type": "String"}}},
   "wdEarlyFee": "Need it sooner? Withdraw now costs only the {provider} transfer fee. SaaradhiGo charges nothing.",
-  "@wdEarlyFee": {"placeholders": {"provider": {"type": "String"}}}
+  "@wdEarlyFee": {"placeholders": {"provider": {"type": "String"}}},
+  "homeNoticeLocationUnavailable": "We couldn't get your location.",
+  "@homeNoticeLocationUnavailable": {"description": "Home notice when no GPS fix arrived"},
+  "homeNoticeLocationRetry": "Try again",
+  "@homeNoticeLocationRetry": {"description": "Button on the no-location notice"},
+  "payStepAddUs": "Add a bank account to get paid",
+  "@payStepAddUs": {"description": "Payout step and home banner, US drivers (bank only, no UPI)"},
+  "txYourDocumentsAndBankUs": "Your documents and bank details.",
+  "@txYourDocumentsAndBankUs": {"description": "Delete account list, US drivers (no UPI)"},
+  "obExpiryDate": "Expiry date",
+  "@obExpiryDate": {"description": "Licence expiry field label (US, date picker)"}
 }

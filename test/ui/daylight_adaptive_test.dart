@@ -219,9 +219,9 @@ void main() {
     });
 
     for (final (actor, title) in [
-      (CancelActor.you, 'Cancelled by you'),
-      (CancelActor.rider, 'Cancelled by the rider'),
-      (CancelActor.unknown, 'Trip cancelled'),
+      (CancelActor.you, 'Canceled by you'),
+      (CancelActor.rider, 'Canceled by the rider'),
+      (CancelActor.unknown, 'Trip canceled'),
     ]) {
       testWidgets('the cancelled sheet says "$title"', (tester) async {
         await tester.pumpWidget(

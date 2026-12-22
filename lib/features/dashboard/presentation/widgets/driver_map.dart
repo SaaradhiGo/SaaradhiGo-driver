@@ -3,11 +3,28 @@ import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../../core/maps/sg_map.dart';
+import '../../../../core/market/market_config_store.dart';
 import '../../../../ui/sg_tokens.dart';
 
 /// Fallback centre used until the first fix lands (Hyderabad — the launch city
 /// used throughout the backend docs' sample payloads).
 const LatLng kFallbackMapCenter = LatLng(17.3850, 78.4867);
+
+/// Boise, Idaho: the centre of the Treasure Valley market, used for a US driver
+/// until the first fix (never Hyderabad).
+const LatLng kUsFallbackMapCenter = LatLng(43.6150, -116.2023);
+
+/// Where the home map opens before a fix is known: the market's first city
+/// centre when the server names one, else Boise for a US driver; India keeps
+/// [kFallbackMapCenter].
+LatLng marketFallbackCenter() {
+  final market = MarketConfigStore.instance.current;
+  if (market.countryCode != 'US') return kFallbackMapCenter;
+  for (final c in market.cities) {
+    if (c.center != null) return c.center!;
+  }
+  return kUsFallbackMapCenter;
+}
 
 const double kDefaultMapZoom = 15.0;
 
@@ -33,7 +50,7 @@ class DriverMap extends StatelessWidget {
   });
 
   /// Null before the first fix — the map still renders, centred on
-  /// [kFallbackMapCenter], without a driver marker.
+  /// [marketFallbackCenter], without a driver marker.
   final LatLng? position;
 
   final ValueChanged<SgMapController>? onMapCreated;
@@ -51,7 +68,7 @@ class DriverMap extends StatelessWidget {
     final h = heading;
     final pointing = h != null && h.isFinite && h >= 0;
     return SgMap(
-      initialCenter: position ?? kFallbackMapCenter,
+      initialCenter: position ?? marketFallbackCenter(),
       initialZoom: kDefaultMapZoom,
       onMapCreated: onMapCreated,
       onCameraMove: onCameraMove,

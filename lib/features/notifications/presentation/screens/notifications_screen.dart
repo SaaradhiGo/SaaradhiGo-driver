@@ -10,7 +10,6 @@ import '../../../../domain/models/notification_model.dart';
 import '../../../../shared/widgets/buttons.dart';
 import '../../../../shared/widgets/glass_panel.dart';
 import '../providers/notifications_providers.dart';
-import 'package:saaradhigo_driver/ui/sg_format.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
 class NotificationsScreen extends ConsumerStatefulWidget {
@@ -251,18 +250,19 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     }
 
     // Group notifications by date
-    final now = sgMarketNow();
+    // Notification times are the phone's own clock (server stamps are UTC).
+    final now = DateTime.now();
     final today = <NotificationModel>[];
     final yesterday = <NotificationModel>[];
     final earlier = <NotificationModel>[];
 
     for (final item in state.notifications) {
-      final date = item.createdAt;
+      final date = item.createdAt?.toLocal();
       if (date == null) {
         earlier.add(item);
         continue;
       }
-      final diffDays = now.difference(sgMarketNow(date)).inDays;
+      final diffDays = now.difference(date).inDays;
       if (diffDays == 0 && date.day == now.day) {
         today.add(item);
       } else if (diffDays <= 1 || (diffDays == 0 && date.day != now.day)) {
@@ -361,7 +361,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         icon = Icons.verified_user_rounded;
     }
 
-    final formattedTime = _formatTime(item.createdAt);
+    final formattedTime = formatNotificationTime(item.createdAt);
 
     return InkWell(
       onTap: () => _handleNotificationTap(context, item),
@@ -481,14 +481,6 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     );
   }
 
-  String _formatTime(DateTime? dt) {
-    if (dt == null) return '';
-    final hour = dt.hour > 12 ? dt.hour - 12 : (dt.hour == 0 ? 12 : dt.hour);
-    final minute = dt.minute.toString().padLeft(2, '0');
-    final period = dt.hour >= 12 ? 'PM' : 'AM';
-    return '$hour:$minute $period';
-  }
-
   void _handleNotificationTap(BuildContext context, NotificationModel item) {
     if (!item.isRead) {
       ref.read(notificationsNotifierProvider.notifier).markAsRead(item.id);
@@ -507,4 +499,16 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         context.push('/profile');
     }
   }
+}
+
+/// "9:12 AM" on the phone's own clock: server stamps are UTC, so [at] is
+/// converted first (the 22 Dec report showed UTC).
+@visibleForTesting
+String formatNotificationTime(DateTime? at) {
+  if (at == null) return '';
+  final dt = at.toLocal();
+  final hour = dt.hour > 12 ? dt.hour - 12 : (dt.hour == 0 ? 12 : dt.hour);
+  final minute = dt.minute.toString().padLeft(2, '0');
+  final period = dt.hour >= 12 ? 'PM' : 'AM';
+  return '$hour:$minute $period';
 }

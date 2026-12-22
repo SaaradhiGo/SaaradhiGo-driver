@@ -7,6 +7,9 @@ class FloatingTextField extends StatelessWidget {
   final TextEditingController controller;
   final TextInputType keyboardType;
   final FormFieldValidator<String>? validator;
+  final bool readOnly;
+  final VoidCallback? onTap;
+  final String? hint;
 
   const FloatingTextField({
     super.key,
@@ -14,6 +17,9 @@ class FloatingTextField extends StatelessWidget {
     required this.controller,
     this.keyboardType = TextInputType.text,
     this.validator,
+    this.readOnly = false,
+    this.onTap,
+    this.hint,
   });
 
   @override
@@ -27,9 +33,12 @@ class FloatingTextField extends StatelessWidget {
         controller: controller,
         keyboardType: keyboardType,
         validator: validator,
+        readOnly: readOnly,
+        onTap: onTap,
         style: AppTypography.bodyLg.copyWith(color: AppColors.onBackground),
         decoration: InputDecoration(
           labelText: label,
+          hintText: hint,
           labelStyle: AppTypography.bodyMd.copyWith(
             color: AppColors.onSurfaceVariant,
           ),

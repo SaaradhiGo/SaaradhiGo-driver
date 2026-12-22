@@ -24,7 +24,9 @@ const kDeleteWord = 'DELETE';
 
 List<String> get kFallbackDeleted => [
   sgStrings().txYourProfilePhotoAnd,
-  sgStrings().txYourDocumentsAndBank,
+  sgIsUsTrip(null)
+      ? sgStrings().txYourDocumentsAndBankUs
+      : sgStrings().txYourDocumentsAndBank,
   sgStrings().txYourSignInOn,
 ];
 List<String> get kFallbackKept => [sgStrings().delKeptFallback];

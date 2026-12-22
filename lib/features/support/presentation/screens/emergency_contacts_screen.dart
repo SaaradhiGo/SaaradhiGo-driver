@@ -1,4 +1,5 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
+import 'package:saaradhigo_driver/ui/sg_format.dart';
 import '../../../../core/market/market_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -339,7 +340,10 @@ class _ContactSheetState extends ConsumerState<_ContactSheet> {
                   // India keeps its sample number; another market gets its own prefix.
                   hintText: ref.watch(marketConfigProvider).callingCode == '91'
                       ? '+91 98XXXXXXXX'
-                      : '${ref.watch(marketConfigProvider).dialPrefix} XXXXXXXXXX',
+                      : (sgPhoneExample(
+                              ref.watch(marketConfigProvider).countryCode,
+                            ) ??
+                            '${ref.watch(marketConfigProvider).dialPrefix} XXXXXXXXXX'),
                   hintStyle: AppTypography.bodyLg.copyWith(
                     color: AppColors.onSurfaceVariant.withValues(alpha: 0.5),
                   ),

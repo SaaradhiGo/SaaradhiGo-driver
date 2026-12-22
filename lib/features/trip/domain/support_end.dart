@@ -28,4 +28,4 @@ const String kSupportEndedPlatformPaid =
     'Trip ended by SaaradhiGo: earnings paid by SaaradhiGo';
 
 /// The headline for a trip support released before pickup.
-const String kSupportReleasedTitle = 'Trip cancelled by SaaradhiGo';
+const String kSupportReleasedTitle = 'Trip canceled by SaaradhiGo';

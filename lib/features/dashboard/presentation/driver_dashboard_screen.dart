@@ -394,6 +394,10 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
           onMapCreated: (c) {
             _mapController = c;
             _mapReady = true;
+            // A fix that landed before the map was ready never moved the
+            // camera (the listener skips until ready): centre on it now.
+            final here = ref.read(driverPositionProvider);
+            if (here != null && _followDriver) c.moveTo(here);
           },
           onCameraMove: (camera) {
             if (camera.byGesture && _followDriver && mounted) {
@@ -458,7 +462,16 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
               !locationState.hasBackgroundAccess)
             const LimitedBackgroundBanner(),
           if (position == null && blocker == null && !engaged)
-            HomeNotice(l.homeNoticeFindingLocation),
+            // Once the platform gave up (25 s with no fix, or a stream error)
+            // say so and offer a retry instead of "Finding..." forever.
+            locationState is LocationStateError
+                ? HomeNotice(
+                    l.homeNoticeLocationUnavailable,
+                    actionLabel: l.homeNoticeLocationRetry,
+                    onAction: () =>
+                        ref.read(locationNotifierProvider.notifier).retry(),
+                  )
+                : HomeNotice(l.homeNoticeFindingLocation),
         ],
         onMenu: _showMenu,
         onSafety: () => context.push('/safety'),

@@ -458,7 +458,9 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
                       errorBorder: InputBorder.none,
                       focusedErrorBorder: InputBorder.none,
                       filled: false,
-                      hintText: l.loginMobileLabel,
+                      hintText: country.dialPrefix == '+1'
+                          ? '(208) 555-0123'
+                          : l.loginMobileLabel,
                       hintStyle: SgText.body.copyWith(
                         color: SgColors.inkSubtle,
                       ),

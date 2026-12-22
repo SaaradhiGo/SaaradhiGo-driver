@@ -69,7 +69,7 @@ void main() {
     expect(find.text('Date Range'), findsOneWidget);
     expect(find.text('All'), findsOneWidget);
     expect(find.text('Completed'), findsNWidgets(2));
-    expect(find.text('Cancelled'), findsNWidgets(2));
+    expect(find.text('Canceled'), findsNWidgets(2));
 
     expect(find.byType(TripHistoryCard), findsNWidgets(2));
     expect(find.text('Rahul Sharma'), findsOneWidget);

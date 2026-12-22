@@ -835,11 +835,11 @@ void main() {
         await t.pump(const Duration(milliseconds: 100));
         expect(find.text(kSupportReleasedTitle), findsOneWidget);
         expect(
-          find.textContaining('SaaradhiGo support cancelled this trip'),
+          find.textContaining('SaaradhiGo support canceled this trip'),
           findsOneWidget,
         );
         // Not the rider-cancellation wording or sheet.
-        expect(find.text('Ride cancelled'), findsNothing);
+        expect(find.text('Ride canceled'), findsNothing);
         expect(find.textContaining('by the passenger'), findsNothing);
         expect(find.text('Back to home'), findsOneWidget);
       },

@@ -77,6 +77,7 @@ Widget _field(
   Key? key,
   TextInputType? type,
   int? max,
+  String? hint,
   VoidCallback? onLeave,
 }) => Padding(
   padding: const EdgeInsets.symmetric(vertical: SgSpace.s1),
@@ -91,7 +92,11 @@ Widget _field(
       controller: c,
       keyboardType: type,
       maxLength: max,
-      decoration: InputDecoration(labelText: label, counterText: ''),
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hint,
+        counterText: '',
+      ),
     ),
   ),
 );
@@ -372,6 +377,7 @@ class _PersonalState extends ConsumerState<PersonalReqScreen> with _Saver {
               key: const Key('req_pin'),
               type: TextInputType.number,
               max: r.country == 'US' ? 5 : 6,
+              hint: sgPostalHint(r.country),
               onLeave: leave,
             ),
             if (r.asks('permanent_address'))

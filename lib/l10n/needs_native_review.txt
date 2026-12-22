@@ -3141,3 +3141,28 @@ wdEarlyFee
   te: ముందే కావాలా? ఇప్పుడే విత్‌డ్రా చేస్తే {provider} బదిలీ రుసుము మాత్రమే. SaaradhiGo ఏమీ వసూలు చేయదు.
   hi: पहले चाहिए? अभी निकालने पर सिर्फ़ {provider} का ट्रांसफ़र शुल्क लगता है। SaaradhiGo कुछ नहीं लेता।
   es: ¿Lo necesitas antes? Retirar ahora solo cuesta la comisión de transferencia de {provider}. SaaradhiGo no cobra nada.
+homeNoticeLocationUnavailable
+  en: We couldn't get your location.
+  te: మీ స్థానాన్ని పొందలేకపోయాం.
+  hi: आपकी लोकेशन नहीं मिल सकी।
+  es: No pudimos obtener tu ubicación.
+homeNoticeLocationRetry
+  en: Try again
+  te: మళ్లీ ప్రయత్నించండి
+  hi: फिर से कोशिश करें
+  es: Reintentar
+payStepAddUs
+  en: Add a bank account to get paid
+  te: డబ్బు అందుకోవడానికి బ్యాంక్ ఖాతాను జోడించండి
+  hi: भुगतान पाने के लिए बैंक खाता जोड़ें
+  es: Agrega una cuenta bancaria para cobrar
+txYourDocumentsAndBankUs
+  en: Your documents and bank details.
+  te: మీ పత్రాలు మరియు బ్యాంక్ వివరాలు.
+  hi: आपके दस्तावेज़ और बैंक विवरण।
+  es: Tus documentos y datos bancarios.
+obExpiryDate
+  en: Expiry date
+  te: గడువు తేదీ
+  hi: समाप्ति तिथि
+  es: Fecha de vencimiento

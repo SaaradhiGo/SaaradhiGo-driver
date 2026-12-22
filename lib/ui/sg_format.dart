@@ -265,6 +265,14 @@ String sgColour(String? raw) => (raw ?? '')
     .map((w) => w[0].toUpperCase() + w.substring(1).toLowerCase())
     .join(' ');
 
+/// A sample phone number in the market's own style, or null when the app keeps
+/// its existing hint (India).
+String? sgPhoneExample(String? country) =>
+    country == 'US' ? '+1 (208) 555-0123' : null;
+
+/// The sample ZIP code for the US market; null elsewhere (India keeps its PIN hint).
+String? sgPostalHint(String? country) => country == 'US' ? '83642' : null;
+
 /// The hint for a date input in the market's order.
 String sgDateHint(String? country) =>
     country == 'US' ? 'mm/dd/yyyy' : 'dd/mm/yyyy';
