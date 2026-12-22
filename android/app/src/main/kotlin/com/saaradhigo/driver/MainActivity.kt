@@ -6,8 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.AudioManager
-import android.media.Ringtone
-import android.media.RingtoneManager
+import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -24,7 +23,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     // The ring of an offer that is up, so it can be stopped when it is answered.
-    private var offerRingtone: Ringtone? = null
+    private var offerRingtone: MediaPlayer? = null
     private val handler = Handler(Looper.getMainLooper())
     private val stopOffer = Runnable { stopOfferAlert() }
 
@@ -145,6 +144,7 @@ class MainActivity : FlutterActivity() {
         handler.removeCallbacks(stopOffer)
         try {
             offerRingtone?.stop()
+            offerRingtone?.release()
         } catch (e: Exception) {
         }
         offerRingtone = null
@@ -169,17 +169,23 @@ class MainActivity : FlutterActivity() {
         handler.postDelayed(stopOffer, 95_000L)
         if (mode == AudioManager.RINGER_MODE_NORMAL) {
             try {
-                // The phone's ringtone, looping like a call (API 28+; older
-                // versions play it once).
-                val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
-                offerRingtone = RingtoneManager.getRingtone(applicationContext, uri)?.apply {
-                    audioAttributes = AudioAttributes.Builder()
+                // Our own bundled ring (res/raw/sg_ride_ring), looping like a
+                // call. The phone's ringtone is not used: a phone with none set
+                // played nothing.
+                val player = MediaPlayer()
+                offerRingtone = player
+                resources.openRawResourceFd(R.raw.sg_ride_ring).use { fd ->
+                    player.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+                }
+                player.setAudioAttributes(
+                    AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                         .build()
-                    if (Build.VERSION.SDK_INT >= 28) isLooping = true
-                    play()
-                }
+                )
+                player.isLooping = true
+                player.prepare()
+                player.start()
             } catch (e: Exception) {
                 // No sound is better than a crash on an offer.
             }

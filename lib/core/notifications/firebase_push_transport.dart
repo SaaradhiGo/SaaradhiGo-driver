@@ -114,11 +114,12 @@ class FirebasePushTransport implements PushTransport {
     try {
       FirebaseMessaging.onBackgroundMessage(driverPushBackgroundHandler);
 
-      await _local
+      final android = _local
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
-          >()
-          ?.createNotificationChannel(rideRequestsChannel);
+          >();
+      await retireOldRideChannels(android);
+      await android?.createNotificationChannel(rideRequestsChannel);
 
       // v22 takes named parameters. A tap on the ride-request notification
       // (app running) comes back here with the offer in its payload.

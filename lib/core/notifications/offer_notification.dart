@@ -16,9 +16,14 @@ import 'push_offer.dart';
 /// cancelled or times out.
 const int _flagInsistent = 4;
 
-/// The system ringtone, so the offer rings like a call.
-const UriAndroidNotificationSound rideRequestSound =
-    UriAndroidNotificationSound('content://settings/system/ringtone');
+/// Our own two-tone ring (`res/raw/sg_ride_ring.wav`). The phone's ringtone is
+/// not used: a phone with none set (the Moto G) played nothing at all.
+const RawResourceAndroidNotificationSound rideRequestSound =
+    RawResourceAndroidNotificationSound('sg_ride_ring');
+
+/// Channels whose sound is the phone's ringtone; replaced by [rideRequestsChannel]
+/// (a channel's sound cannot change after it is created).
+const retiredRideChannelIds = ['ride_requests', 'ride_offers_v1'];
 
 /// Ring, pause, ring: the pattern the call-style alert vibrates with.
 final Int64List rideRequestVibration = Int64List.fromList([
@@ -31,11 +36,11 @@ final Int64List rideRequestVibration = Int64List.fromList([
 ]);
 
 /// The channel ride requests are posted to. Importance and sound are fixed when
-/// a channel is created, so this id is new (`ride_requests`) and the earlier
-/// `ride_offers_v1` is left unused.
+/// a channel is created, so this id is new (`ride_requests_v2`); the earlier
+/// ones are deleted ([retireOldRideChannels]).
 final AndroidNotificationChannel rideRequestsChannel =
     AndroidNotificationChannel(
-      'ride_requests',
+      'ride_requests_v2',
       'Ride requests',
       description:
           'A rider is requesting a trip. Rings and shows full screen, like a '
@@ -48,6 +53,17 @@ final AndroidNotificationChannel rideRequestsChannel =
       audioAttributesUsage: AudioAttributesUsage.notificationRingtone,
       showBadge: false,
     );
+
+/// Removes the earlier ride-request channels, whose sound was the phone's
+/// ringtone. Safe to call every time.
+Future<void> retireOldRideChannels(
+  AndroidFlutterLocalNotificationsPlugin? android,
+) async {
+  if (android == null) return;
+  for (final id in retiredRideChannelIds) {
+    await android.deleteNotificationChannel(channelId: id);
+  }
+}
 
 /// What a notification says when the server sent no words of its own.
 const defaultOfferTitle = 'New ride request';
@@ -128,11 +144,12 @@ Future<void> postRideRequest(
   required DateTime now,
   bool silent = false,
 }) async {
-  await plugin
+  final android = plugin
       .resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin
-      >()
-      ?.createNotificationChannel(rideRequestsChannel);
+      >();
+  await retireOldRideChannels(android);
+  await android?.createNotificationChannel(rideRequestsChannel);
   await plugin.show(
     // The trip id doubles as the notification id, so a second push for the
     // same trip replaces the first rather than stacking.

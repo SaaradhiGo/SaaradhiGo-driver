@@ -32,7 +32,7 @@ void main() {
 
   group('the notification asks Android for a call-style alert', () {
     test('its own high-importance channel with the ringtone and vibration', () {
-      expect(rideRequestsChannel.id, 'ride_requests');
+      expect(rideRequestsChannel.id, 'ride_requests_v2');
       expect(rideRequestsChannel.importance, Importance.max);
       expect(rideRequestsChannel.playSound, isTrue);
       expect(rideRequestsChannel.enableVibration, isTrue);
@@ -41,10 +41,14 @@ void main() {
         rideRequestsChannel.audioAttributesUsage,
         AudioAttributesUsage.notificationRingtone,
       );
+      // Our own bundled ring, not the phone's ringtone (which may be unset).
       expect(
-        (rideRequestsChannel.sound! as UriAndroidNotificationSound).sound,
-        'content://settings/system/ringtone',
+        (rideRequestsChannel.sound! as RawResourceAndroidNotificationSound)
+            .sound,
+        'sg_ride_ring',
       );
+      expect(retiredRideChannelIds, contains('ride_requests'));
+      expect(retiredRideChannelIds, isNot(contains(rideRequestsChannel.id)));
     });
 
     test(
@@ -54,7 +58,7 @@ void main() {
           offer(expiresAt: now.add(const Duration(seconds: 75))),
           now: now,
         );
-        expect(d.channelId, 'ride_requests');
+        expect(d.channelId, 'ride_requests_v2');
         expect(d.fullScreenIntent, isTrue);
         expect(d.category, AndroidNotificationCategory.call);
         expect(d.importance, Importance.max);
