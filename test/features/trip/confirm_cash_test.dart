@@ -76,7 +76,6 @@ class _Trips implements TripRepository {
   /// What `getTrip` returns (the re-read after a 409).
   TripModel? fresh;
 
-  @override
   bool readFails = false;
 
   @override
