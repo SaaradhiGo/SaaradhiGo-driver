@@ -199,6 +199,20 @@ void main() {
       expect(merged, hasLength(2));
     });
 
+    test('a rider line with a colliding client_id is added, not swallowed', () {
+      final merged = TripChatNotifier.mergeIncoming(
+        [mine],
+        const ChatMessageModel(
+          id: 9,
+          senderRole: 'rider',
+          body: 'other',
+          clientId: 'a',
+        ),
+      );
+      expect(merged, hasLength(2));
+      expect(merged.first.id, 0, reason: 'my pending line is untouched');
+    });
+
     test('a peer line never replaces my pending line', () {
       final merged = TripChatNotifier.mergeIncoming([
         mine,

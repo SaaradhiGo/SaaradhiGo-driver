@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' show Random;
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
@@ -29,6 +30,7 @@ class TripChatNotifier extends Notifier<TripChatState> {
   StreamSubscription<WebSocketState>? _connSub;
   bool _disposed = false;
   int _sentCount = 0;
+  final _random = Random();
 
   @override
   TripChatState build() {
@@ -149,7 +151,11 @@ class TripChatNotifier extends Notifier<TripChatState> {
     ChatMessageModel incoming,
   ) {
     final clientId = incoming.clientId;
-    var pending = clientId == null || clientId.isEmpty
+    // Only the driver's own broadcast can replace the driver's pending line:
+    // the server sends client_id to both sides, so a rider's line carrying a
+    // colliding id must be added, not swallowed.
+    var pending =
+        clientId == null || clientId.isEmpty || incoming.senderRole != 'driver'
         ? -1
         : current.indexWhere((m) => m.id == 0 && m.clientId == clientId);
     if (pending < 0 && incoming.senderRole == 'driver' && incoming.id > 0) {
@@ -180,14 +186,14 @@ class TripChatNotifier extends Notifier<TripChatState> {
     final text = body.trim();
     if (consumer == null || text.isEmpty) {
       if (consumer == null) {
-        state = state.copyWith(
-          errorMessage: sgStrings().txChatIsNotConnected,
-        );
+        state = state.copyWith(errorMessage: sgStrings().txChatIsNotConnected);
       }
       return;
     }
     state = state.copyWith(sending: true, errorMessage: null);
-    final clientId = 'd${DateTime.now().microsecondsSinceEpoch}-${_sentCount++}';
+    final clientId =
+        'd-${DateTime.now().millisecondsSinceEpoch}-'
+        '${_random.nextInt(1 << 32).toRadixString(36)}-${_sentCount++}';
     consumer.sendMessage(text, clientId: clientId);
     final optimistic = ChatMessageModel(
       id: 0,
