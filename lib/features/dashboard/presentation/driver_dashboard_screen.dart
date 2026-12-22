@@ -131,7 +131,12 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
     try {
       final session = ref.read(tripSessionNotifierProvider.notifier);
       final trip = await session.reconcileWithServer();
-      if (!mounted || trip == null) return;
+      if (!mounted) return;
+      if (trip == null) {
+        // A completed cash trip not yet confirmed: back to its summary.
+        if (await session.recoverPendingCash() && mounted) context.go('/ride');
+        return;
+      }
       AppLogger.i(
         'Active trip detected: id=${trip.id}, status=${trip.status.name}. Rejoining /ride...',
       );

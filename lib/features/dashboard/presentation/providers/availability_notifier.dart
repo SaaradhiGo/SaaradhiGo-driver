@@ -12,6 +12,7 @@ import '../../../../core/utils/app_logger.dart';
 import '../../../../domain/models/driver_profile_model.dart';
 import '../../../profile/presentation/providers/profile_providers.dart';
 import '../../../trip/presentation/providers/live_eta_provider.dart';
+import '../../../trip/presentation/providers/trip_providers.dart';
 import '../../data/data_sources/driver_location_consumer.dart';
 import 'dashboard_providers.dart';
 
@@ -73,6 +74,12 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
   /// Runs the pre-flight guard chain and, if it passes, opens the socket.
   Future<void> goOnline() async {
     if (state.isEngaged || _runningOnlinePreflight) return;
+    // Cash from a finished trip is still to be confirmed: no new rides until
+    // it is (the summary, not Home, is where the driver is sent).
+    if (ref.read(tripSessionNotifierProvider).needsCashCollection) {
+      AppLogger.i('Not going online: cash from the last trip is unconfirmed');
+      return;
+    }
     _runningOnlinePreflight = true;
     final generation = ++_preflightGeneration;
 
