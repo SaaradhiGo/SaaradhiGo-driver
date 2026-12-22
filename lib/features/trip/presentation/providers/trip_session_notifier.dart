@@ -280,7 +280,11 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
     final trip = state.trip;
     if (trip == null || state.actionInProgress || state.cashConfirmed) return;
     final generation = _generation;
-    state = state.copyWith(actionInProgress: true, cashError: null);
+    state = state.copyWith(
+      actionInProgress: true,
+      cashError: null,
+      cashCanLeave: false,
+    );
     try {
       await ref.read(tripRepositoryProvider).confirmCash(trip.id);
       if (!ref.mounted || generation != _generation) return;
@@ -288,10 +292,37 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
     } catch (error, stackTrace) {
       AppLogger.w('Cash confirmation failed', error, stackTrace);
       if (!ref.mounted || generation != _generation) return;
+      final conflict =
+          error is DioException && error.response?.statusCode == 409;
+      if (conflict && await _cashAlreadySettled(trip.id, generation)) return;
+      if (!ref.mounted || generation != _generation) return;
       state = state.copyWith(
         actionInProgress: false,
         cashError: _cashMessage(error),
+        // A refusal that retrying cannot change (409 CASH_NOT_CONFIRMED):
+        // Retry would 409 again, so the driver can also leave.
+        cashCanLeave: conflict,
       );
+    }
+  }
+
+  /// After a 409, re-read the trip: when it no longer needs cash collected
+  /// (not a cash trip, waived, or already paid) the summary settles to Done
+  /// and the stored active trip is cleared. True when it did.
+  Future<bool> _cashAlreadySettled(int tripId, int generation) async {
+    try {
+      final fresh = await ref.read(tripRepositoryProvider).getTrip(tripId);
+      if (!ref.mounted || generation != _generation) return true;
+      if (fresh == null) return false;
+      final stillOwed =
+          fresh.paymentMethod == 'cash' &&
+          fresh.paymentStatus != 'waived' &&
+          fresh.paymentStatus != 'completed';
+      if (stillOwed) return false;
+      _applyCashConfirmed();
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -314,6 +345,7 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
       cashConfirmed: true,
       actionInProgress: false,
       cashError: null,
+      cashCanLeave: false,
     );
     _detachConsumer();
     unawaited(LocalStorageService.clearActiveTripId());

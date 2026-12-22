@@ -46,6 +46,10 @@ abstract class TripSessionState with _$TripSessionState {
     /// language, shown beside a Retry. Null when there is nothing to retry.
     String? cashError,
 
+    /// The server refused the confirmation (409) and a re-read did not settle
+    /// it: the driver may leave with Done instead of retrying for ever.
+    @Default(false) bool cashCanLeave,
+
     /// The offer we accepted was gone by the time the backend answered, or
     /// never confirmed. The driver is NOT on a trip and should be back on the
     /// duty screen. Distinct from `takenByOther` (a known race with another

@@ -663,4 +663,80 @@ void main() {
       });
     });
   });
+
+  group('review fixes: an answered offer never rings again', () {
+    PushOffer live(int tripId) => PushOffer(
+      tripId: tripId,
+      source: PushOfferSource.foreground,
+      expiresAt: clock.add(const Duration(seconds: 60)),
+    );
+
+    RideOfferCoordinator coordinatorFor() => RideOfferCoordinator(
+      transport: transport,
+      hasActiveTrip: () => busy,
+      now: () => clock,
+    );
+
+    test('answering remembers the trip (answered, not just removed)', () async {
+      final coordinator = coordinatorFor();
+      addTearDown(coordinator.dispose);
+      coordinator.markSettled(42);
+      await Future<void>.delayed(Duration.zero);
+      expect(transport.dismissed, [42]);
+      expect(transport.answeredTrips, [42]);
+    });
+
+    test('a duplicate push for a settled trip cancels its notification',
+        () async {
+      final coordinator = coordinatorFor();
+      addTearDown(coordinator.dispose);
+      coordinator.markSettled(42);
+      transport.dismissed.clear();
+      expect(coordinator.onPushOffer(live(42)), OfferDecision.duplicate);
+      await Future<void>.delayed(Duration.zero);
+      expect(transport.dismissed, [42]);
+    });
+
+    test('a push while on a trip cancels its notification', () async {
+      busy = true;
+      final coordinator = coordinatorFor();
+      addTearDown(coordinator.dispose);
+      expect(coordinator.onPushOffer(live(42)), OfferDecision.busy);
+      await Future<void>.delayed(Duration.zero);
+      expect(transport.dismissed, [42]);
+    });
+
+    test('a stale push cancels its notification', () async {
+      final coordinator = coordinatorFor();
+      addTearDown(coordinator.dispose);
+      final old = PushOffer(
+        tripId: 42,
+        source: PushOfferSource.foreground,
+        expiresAt: clock.subtract(const Duration(seconds: 5)),
+      );
+      expect(coordinator.onPushOffer(old), OfferDecision.stale);
+      await Future<void>.delayed(Duration.zero);
+      expect(transport.dismissed, [42]);
+    });
+
+    test('the foreground listener rings only for an offer still open',
+        () async {
+      final coordinator = coordinatorFor();
+      addTearDown(coordinator.dispose);
+      await coordinator.start();
+
+      transport.foreground.add(live(1));
+      await Future<void>.delayed(Duration.zero);
+      expect(transport.shownNotifications.map((o) => o.tripId), [1]);
+
+      // Duplicate (already awaiting), settled and busy: nothing more rings.
+      transport.foreground.add(live(1));
+      coordinator.markSettled(2);
+      transport.foreground.add(live(2));
+      busy = true;
+      transport.foreground.add(live(3));
+      await Future<void>.delayed(Duration.zero);
+      expect(transport.shownNotifications.map((o) => o.tripId), [1]);
+    });
+  });
 }

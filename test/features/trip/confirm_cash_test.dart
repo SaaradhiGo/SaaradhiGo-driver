@@ -73,8 +73,11 @@ class _Trips implements TripRepository {
 
   @override
   Future<TripModel?> getActiveTrip() async => null;
+  /// What `getTrip` returns (the re-read after a 409).
+  TripModel? fresh;
+
   @override
-  Future<TripModel?> getTrip(int tripId) async => null;
+  Future<TripModel?> getTrip(int tripId) async => fresh;
   @override
   Future<void> driverCancel(
     int tripId, {
@@ -245,5 +248,62 @@ void main() {
     final s = c.read(tripSessionNotifierProvider);
     expect(s.cashConfirmed, isTrue);
     expect(s.actionInProgress, isFalse);
+  });
+
+  group('a 409 CASH_NOT_CONFIRMED is never a dead end', () {
+    test('the trip no longer needs cash: settles to Done, active trip cleared',
+        () async {
+      await completedCashTrip();
+      await LocalStorageService.setActiveTripId('9');
+      trips.failWith = _response(409, {
+        'status': 'error',
+        'error': {'code': 'CASH_NOT_CONFIRMED', 'message': 'Not confirmed'},
+      });
+      trips.fresh = const TripModel(
+        id: 9,
+        status: TripStatus.completed,
+        paymentMethod: 'cash',
+        paymentStatus: 'completed',
+      );
+      await c.read(tripSessionNotifierProvider.notifier).confirmCash();
+
+      final s = c.read(tripSessionNotifierProvider);
+      expect(s.cashConfirmed, isTrue);
+      expect(s.needsCashCollection, isFalse);
+      expect(s.cashError, isNull);
+      expect(LocalStorageService.getActiveTripId(), isNull);
+    });
+
+    test('still owed: the message shows with Retry and a way to leave',
+        () async {
+      await completedCashTrip();
+      trips.failWith = _response(409, {
+        'status': 'error',
+        'error': {'code': 'CASH_NOT_CONFIRMED', 'message': 'Not confirmed'},
+      });
+      trips.fresh = const TripModel(
+        id: 9,
+        status: TripStatus.completed,
+        paymentMethod: 'cash',
+        paymentStatus: 'pending',
+      );
+      await c.read(tripSessionNotifierProvider.notifier).confirmCash();
+
+      final s = c.read(tripSessionNotifierProvider);
+      expect(s.cashConfirmed, isFalse);
+      expect(s.cashError, 'Not confirmed');
+      expect(s.cashCanLeave, isTrue);
+    });
+
+    test('a network failure keeps Retry only (no way to skip the cash)',
+        () async {
+      await completedCashTrip();
+      trips.failWith = DioException(
+        requestOptions: RequestOptions(path: '/x'),
+        type: DioExceptionType.connectionError,
+      );
+      await c.read(tripSessionNotifierProvider.notifier).confirmCash();
+      expect(c.read(tripSessionNotifierProvider).cashCanLeave, isFalse);
+    });
   });
 }

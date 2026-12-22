@@ -43,17 +43,23 @@ Future<void> driverPushBackgroundHandler(RemoteMessage message) async {
     // The offer can still be shown below: it needs no Firebase.
   }
   try {
-    final offer = PushOffer.tryParse(
+    final now = DateTime.now();
+    final parsed = PushOffer.tryParse(
       message.data,
       source: PushOfferSource.openedFromBackground,
       title: message.notification?.title,
       body: message.notification?.body,
       sentAt: message.sentTime,
     );
-    if (offer == null) return;
-    final now = DateTime.now();
+    if (parsed == null) return;
+    // Time left is measured from receipt, not against this phone's clock.
+    final offer = parsed.rebasedAt(now);
     if (offer.hasExpiredAt(now) == true) return;
-    await const PendingOfferStore().put(offer, now: now);
+    // A trip the driver already answered, or any push while they are on a
+    // trip, must not ring: neither stored nor posted.
+    final store = const PendingOfferStore();
+    if (await store.shouldSkip(offer.tripId, now: now)) return;
+    await store.put(offer, now: now);
     if (message.notification != null) return;
     final plugin = FlutterLocalNotificationsPlugin();
     await plugin.initialize(settings: _androidInit);
@@ -129,7 +135,8 @@ class FirebasePushTransport implements PushTransport {
       _subscriptions.add(
         FirebaseMessaging.onMessage.listen((message) {
           final offer = _parse(message, PushOfferSource.foreground);
-          if (offer != null) _foreground.add(offer);
+          // Received just now: measure the time left from now.
+          if (offer != null) _foreground.add(offer.rebasedAt(DateTime.now()));
         }),
       );
 
@@ -248,10 +255,15 @@ class FirebasePushTransport implements PushTransport {
   }
 
   @override
-  Future<void> dismissOffer(int tripId) async {
+  Future<void> dismissOffer(int tripId, {bool answered = false}) async {
     await silenceOffer(tripId);
     try {
-      await const PendingOfferStore().remove(tripId);
+      final store = const PendingOfferStore();
+      if (answered) {
+        await store.markAnswered(tripId);
+      } else {
+        await store.remove(tripId);
+      }
     } on Object catch (e) {
       AppLogger.w('Could not clear the stored offer: $e');
     }

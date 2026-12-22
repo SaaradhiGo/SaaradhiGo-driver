@@ -82,7 +82,11 @@ abstract class PushTransport {
 
   /// The offer was accepted, declined or ran out: remove its notification and
   /// its stored copy.
-  Future<void> dismissOffer(int tripId);
+  ///
+  /// With [answered] the driver dealt with it (accepted, declined, let it run
+  /// out): the trip is remembered so a late or duplicate push for it never
+  /// rings again, even from the background.
+  Future<void> dismissOffer(int tripId, {bool answered = false});
 
   /// Invalidate the device token at logout, so a push for the next driver to
   /// use this phone cannot be delivered against the previous session.

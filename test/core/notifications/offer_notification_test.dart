@@ -214,7 +214,7 @@ void main() {
     });
 
     test('damaged storage reads as nothing, not a crash', () async {
-      SharedPreferences.setMockInitialValues({'pending_push_offers_v1': '{{{'});
+      SharedPreferences.setMockInitialValues({'pending_push_offer_v2_7': '{{{'});
       expect(await const PendingOfferStore().live(), isEmpty);
     });
 
@@ -268,5 +268,91 @@ void main() {
         expect(await const PendingOfferStore().live(), isEmpty);
       },
     );
+  });
+
+  group('review fixes: answered trips, active trip, clock, isolates', () {
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    Map<String, dynamic> push(int id, {int secondsLeft = 60}) => {
+      'type': 'ride_request',
+      'trip_id': '$id',
+      'expires_at': DateTime.now()
+          .toUtc()
+          .add(Duration(seconds: secondsLeft))
+          .toIso8601String(),
+    };
+
+    test('an answered trip is not stored again by a late push', () async {
+      const store = PendingOfferStore();
+      await store.markAnswered(77);
+      await driverPushBackgroundHandler(RemoteMessage(data: push(77)));
+      expect(await store.live(), isEmpty);
+      expect(await store.shouldSkip(77), isTrue);
+      expect(await store.shouldSkip(78), isFalse);
+    });
+
+    test('while on a trip a push is neither stored nor rung', () async {
+      SharedPreferences.setMockInitialValues({'active_trip_id': '5'});
+      await driverPushBackgroundHandler(RemoteMessage(data: push(80)));
+      expect(await const PendingOfferStore().live(), isEmpty);
+    });
+
+    test('answering removes the stored copy and hides it for good', () async {
+      const store = PendingOfferStore();
+      await driverPushBackgroundHandler(RemoteMessage(data: push(90)));
+      expect((await store.live()).map((o) => o.tripId), [90]);
+      await store.markAnswered(90);
+      expect(await store.live(), isEmpty);
+    });
+
+    test('each offer has its own key: a write cannot lose another', () async {
+      const store = PendingOfferStore();
+      final real = DateTime.now().toUtc();
+      await Future.wait([
+        for (final id in [1, 2, 3])
+          store.put(
+            offer(tripId: id, expiresAt: real.add(const Duration(seconds: 60))),
+          ),
+      ]);
+      expect((await store.live()).map((o) => o.tripId).toSet(), {1, 2, 3});
+    });
+
+    test('time left is measured from receipt, not the phone clock', () {
+      final sent = DateTime.utc(2026, 12, 1, 10, 0, 0);
+      final received = DateTime.utc(2026, 12, 1, 10, 30, 0); // a fast clock
+      final o = PushOffer(
+        tripId: 1,
+        source: PushOfferSource.foreground,
+        sentAt: sent,
+        expiresAt: sent.add(const Duration(seconds: 75)),
+      ).rebasedAt(received);
+      expect(o.expiresAt, received.add(const Duration(seconds: 75)));
+      expect(o.hasExpiredAt(received), isFalse);
+      // Without a send time nothing changes.
+      final plain = PushOffer(
+        tripId: 1,
+        source: PushOfferSource.foreground,
+        expiresAt: sent,
+      );
+      expect(identical(plain.rebasedAt(received), plain), isTrue);
+    });
+
+    test('a phone clock far ahead still keeps a live offer', () async {
+      final sent = DateTime.now().toUtc().subtract(const Duration(hours: 2));
+      await driverPushBackgroundHandler(
+        RemoteMessage(
+          data: {
+            ...push(95),
+            'expires_at': sent
+                .add(const Duration(seconds: 80))
+                .toIso8601String(),
+          },
+          sentTime: sent,
+        ),
+      );
+      expect((await const PendingOfferStore().live()).map((o) => o.tripId), [
+        95,
+      ]);
+    });
   });
 }

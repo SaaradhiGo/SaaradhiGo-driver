@@ -202,6 +202,17 @@ void main() {
     expect(confirmed, 1, reason: 'the button is live again');
   });
 
+  testWidgets('a refused confirmation offers Retry and Done', (tester) async {
+    setPhoneSurface(tester);
+    addTearDown(tester.view.reset);
+    var left = 0;
+    await tester.pumpWidget(sgApp(completeFrame(
+        cashError: 'Not confirmed', onCashDone: () => left++)));
+    expect(find.text('Retry'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('trip_cash_done')));
+    expect(left, 1);
+  });
+
   testWidgets('while the confirmation is in flight the button is busy, no error',
       (tester) async {
     setPhoneSurface(tester);

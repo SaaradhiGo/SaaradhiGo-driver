@@ -119,4 +119,26 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+
+  testWidgets('with the app away the card does not ring; it rings on resume',
+      (tester) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    addTearDown(
+      () => tester.binding.handleAppLifecycleStateChanged(
+        AppLifecycleState.resumed,
+      ),
+    );
+    await pumpCard(tester);
+    expect(calls, isEmpty, reason: 'the push notification is the one ring');
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(calls, ['offer']);
+
+    // Resuming again does not start a second ring.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(calls, ['offer']);
+    await tester.pumpWidget(const SizedBox());
+  });
 }

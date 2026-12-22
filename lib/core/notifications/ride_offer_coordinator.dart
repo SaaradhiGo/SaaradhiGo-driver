@@ -165,7 +165,9 @@ class RideOfferCoordinator {
         // decision below says so -- but the notification is still correct,
         // because a driver with the app open but the screen off needs it.
         final decision = onPushOffer(offer);
-        if (decision != OfferDecision.stale) {
+        // Only an offer the driver can still answer rings. A duplicate (already
+        // shown or answered), a busy driver or a stale offer must not.
+        if (decision == OfferDecision.awaitingSocketDetails) {
           await _transport.showOfferNotification(offer);
         }
       }),
@@ -204,6 +206,11 @@ class RideOfferCoordinator {
     unawaited(_quietly(() => _transport.silenceOffer(tripId)));
   }
 
+  /// Stops and forgets the notification of an offer that must not ring.
+  void _clearNotification(int tripId) {
+    unawaited(_quietly(() => _transport.dismissOffer(tripId)));
+  }
+
   Future<void> _quietly(Future<void> Function() action) async {
     try {
       await action();
@@ -222,6 +229,7 @@ class RideOfferCoordinator {
         'Push offer for trip ${offer.tripId} ignored: the server said it '
         'expired at ${offer.expiresAt}',
       );
+      _clearNotification(offer.tripId);
       return lastDecision = OfferDecision.stale;
     }
 
@@ -231,15 +239,19 @@ class RideOfferCoordinator {
         'Push offer for trip ${offer.tripId} ignored: ${age.inSeconds}s old, '
         'past the ${offerLifetime.inSeconds}s accept timeout',
       );
+      _clearNotification(offer.tripId);
       return lastDecision = OfferDecision.stale;
     }
     if (_settled.contains(offer.tripId)) {
+      // Already shown or answered: any ringing notification for it stops.
+      _clearNotification(offer.tripId);
       return lastDecision = OfferDecision.duplicate;
     }
     if (_hasActiveTrip()) {
       AppLogger.i(
         'Push offer for trip ${offer.tripId} ignored: already on a trip',
       );
+      _clearNotification(offer.tripId);
       return lastDecision = OfferDecision.busy;
     }
     if (_awaitingDetails.containsKey(offer.tripId)) {
@@ -300,9 +312,11 @@ class RideOfferCoordinator {
   /// one that carries the rider, the pickup and the fare.
   OfferDecision onSocketOffer(int tripId, Map<String, dynamic> payload) {
     if (_settled.contains(tripId)) {
+      _clearNotification(tripId);
       return lastDecision = OfferDecision.duplicate;
     }
     if (_hasActiveTrip()) {
+      _clearNotification(tripId);
       return lastDecision = OfferDecision.busy;
     }
 
@@ -330,7 +344,9 @@ class RideOfferCoordinator {
     _awaitingDetails.remove(tripId)?.cancel();
     if (pendingOffer?.tripId == tripId) pendingOffer = null;
     // Its notification stops ringing and its stored copy goes.
-    unawaited(_quietly(() => _transport.dismissOffer(tripId)));
+    unawaited(
+      _quietly(() => _transport.dismissOffer(tripId, answered: true)),
+    );
   }
 
   /// Has this trip already been presented, accepted or declined?

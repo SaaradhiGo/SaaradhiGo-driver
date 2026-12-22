@@ -34,6 +34,7 @@ class FakePushTransport implements PushTransport {
   List<PushOffer> stored = [];
   final List<int> silenced = [];
   final List<int> dismissed = [];
+  final List<int> answeredTrips = [];
 
   final foreground = StreamController<PushOffer>.broadcast();
   final opened = StreamController<PushOffer>.broadcast();
@@ -92,8 +93,9 @@ class FakePushTransport implements PushTransport {
   Future<void> silenceOffer(int tripId) async => silenced.add(tripId);
 
   @override
-  Future<void> dismissOffer(int tripId) async {
+  Future<void> dismissOffer(int tripId, {bool answered = false}) async {
     dismissed.add(tripId);
+    if (answered) answeredTrips.add(tripId);
     stored.removeWhere((o) => o.tripId == tripId);
   }
 
@@ -152,7 +154,7 @@ class HostilePushTransport implements PushTransport {
       throw StateError('play services missing');
 
   @override
-  Future<void> dismissOffer(int tripId) async =>
+  Future<void> dismissOffer(int tripId, {bool answered = false}) async =>
       throw StateError('play services missing');
 
   @override

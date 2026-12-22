@@ -140,6 +140,28 @@ class PushOffer {
     return text == null || text.isEmpty ? null : text;
   }
 
+  /// This offer with its expiry measured from [receivedAt] on this phone's own
+  /// clock: the time left when it was sent (`expires_at` minus FCM's send
+  /// time, both from the servers' clocks) applied from receipt. A phone clock
+  /// that is fast or slow then cannot drop a live offer or keep a dead one.
+  /// Unchanged when either time is missing or the gap is implausible.
+  PushOffer rebasedAt(DateTime receivedAt) {
+    final sent = sentAt;
+    final expiry = expiresAt;
+    if (sent == null || expiry == null) return this;
+    final left = expiry.difference(sent);
+    if (left.isNegative || left > const Duration(minutes: 10)) return this;
+    return PushOffer(
+      tripId: tripId,
+      source: source,
+      title: title,
+      body: body,
+      sentAt: receivedAt.toUtc(),
+      expiresAt: receivedAt.toUtc().add(left),
+      vehicleType: vehicleType,
+    );
+  }
+
   /// True when the server's own expiry has passed. Null when it said nothing.
   bool? hasExpiredAt(DateTime now) {
     final expiry = expiresAt;
