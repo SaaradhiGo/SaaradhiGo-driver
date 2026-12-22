@@ -2941,6 +2941,6 @@
   "@wdBelowMin": {"description": "needs native review"},
   "wdNextPayout": "{date} న ఆటోమేటిక్‌గా చెల్లిస్తాం.",
   "@wdNextPayout": {"description": "needs native review"},
-  "wdEarlyFee": "అంతకు ముందే విత్‌డ్రా చేస్తే {provider} బదిలీ రుసుము మాత్రమే. SaaradhiGo ఏమీ వసూలు చేయదు.",
+  "wdEarlyFee": "ముందే కావాలా? ఇప్పుడే విత్‌డ్రా చేస్తే {provider} బదిలీ రుసుము మాత్రమే. SaaradhiGo ఏమీ వసూలు చేయదు.",
   "@wdEarlyFee": {"description": "needs native review"}
 }

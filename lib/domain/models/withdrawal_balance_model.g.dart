@@ -31,6 +31,9 @@ _WithdrawalBalanceModel _$WithdrawalBalanceModelFromJson(
   nextPayoutAt: _nextPayoutAt(json['next_payout']),
   instantProvider: _instantProvider(json['instant']),
   saaradhigoFee: _readSaaradhigoFee(json, 'saaradhigoFee') as String?,
+  instantAvailable: _readInstantAvailable(json, 'instantAvailable') == null
+      ? false
+      : boolFromJson(_readInstantAvailable(json, 'instantAvailable')),
 );
 
 Map<String, dynamic> _$WithdrawalBalanceModelToJson(
@@ -50,4 +53,5 @@ Map<String, dynamic> _$WithdrawalBalanceModelToJson(
   'next_payout': instance.nextPayoutAt,
   'instant': instance.instantProvider,
   'saaradhigoFee': instance.saaradhigoFee,
+  'instantAvailable': instance.instantAvailable,
 };

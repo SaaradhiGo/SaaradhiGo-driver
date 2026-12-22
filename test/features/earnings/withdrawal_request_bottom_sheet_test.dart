@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:saaradhigo_driver/core/theme/app_theme.dart';
 import 'package:saaradhigo_driver/domain/models/withdrawal_balance_model.dart';
 import 'package:saaradhigo_driver/features/earnings/presentation/providers/earnings_notifier.dart';
@@ -33,6 +34,7 @@ final _ready = WithdrawalBalanceModel(
   nextPayoutAt: DateTime.now().add(const Duration(days: 3)).toIso8601String(),
   instantProvider: 'RazorpayX',
   saaradhigoFee: '0',
+  instantAvailable: true,
 );
 
 void main() {
@@ -264,7 +266,6 @@ void main() {
       );
       expect(find.text('Transfer fee'), findsOneWidget);
       expect(find.text('1.5%'), findsOneWidget);
-      expect(find.byKey(const Key('withdraw_early_fee')), findsNothing);
       expect(
         find.textContaining('Minimum withdrawal is \u20B9500.'),
         findsOneWidget,
@@ -288,6 +289,106 @@ void main() {
         find.textContaining('Minimum withdrawal is \u20B9500.'),
         findsOneWidget,
       );
+    });
+    testWidgets('no provider-fee line where Withdraw now is off', (
+      tester,
+    ) async {
+      await pumpSheet(tester, _ready.copyWith(instantAvailable: false));
+      expect(find.byKey(const Key('withdraw_early_fee')), findsNothing);
+      expect(find.byKey(const Key('withdraw_next_payout')), findsOneWidget);
+    });
+
+    testWidgets('the 7-day wait: says the day, Confirm off', (tester) async {
+      await pumpSheet(
+        tester,
+        _ready.copyWith(blocked: true, blockRemainingSeconds: 3 * 86400),
+      );
+      expect(find.textContaining('You can withdraw again on '), findsOneWidget);
+      expect(confirmEnabled(tester), isFalse);
+    });
+
+    testWidgets('on hold: the neutral words only, Confirm off', (tester) async {
+      await pumpSheet(
+        tester,
+        _ready.copyWith(
+          withdrawalsAvailable: false,
+          blockCode: 'PAYOUT_ON_HOLD',
+          message:
+              'Your payouts are on hold right now. Please contact support.',
+        ),
+      );
+      expect(find.text(kPayoutOnHoldMessage), findsOneWidget);
+      expect(find.textContaining('support'), findsNothing);
+      expect(confirmEnabled(tester), isFalse);
+    });
+
+    testWidgets('details just changed: says from when', (tester) async {
+      await pumpSheet(
+        tester,
+        _ready.copyWith(
+          withdrawalsAvailable: false,
+          blockCode: 'PAYOUT_DETAILS_CHANGED',
+          blockUntil: DateTime.now()
+              .add(const Duration(hours: 20))
+              .toUtc()
+              .toIso8601String(),
+        ),
+      );
+      expect(
+        find.textContaining('For your safety, you can withdraw from '),
+        findsOneWidget,
+      );
+      expect(confirmEnabled(tester), isFalse);
+    });
+
+    testWidgets('the fix button closes the sheet and opens Payout details', (
+      tester,
+    ) async {
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (context, _) => Scaffold(
+              body: Center(
+                child: TextButton(
+                  onPressed: () => WithdrawalRequestBottomSheet.show(context),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+          GoRoute(
+            path: kPayoutDetailsRoute,
+            builder: (_, _) => const Scaffold(body: Text('payout details')),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      notifier = _FakeEarningsNotifier(
+        EarningsState(
+          withdrawalBalance: _ready.copyWith(
+            withdrawalsAvailable: false,
+            blockCode: 'PAYOUT_DETAILS_MISSING',
+          ),
+        ),
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [earningsNotifierProvider.overrideWith(() => notifier)],
+          child: MaterialApp.router(
+            routerConfig: router,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: AppTheme.darkTheme,
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('withdraw_block_action')));
+      await tester.pumpAndSettle();
+      expect(find.byType(WithdrawalRequestBottomSheet), findsNothing);
+      expect(find.text('payout details'), findsOneWidget);
     });
   });
 }

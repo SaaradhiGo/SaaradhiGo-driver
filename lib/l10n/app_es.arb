@@ -4996,6 +4996,6 @@
   "@wdBelowMin": {"description": "needs native review"},
   "wdNextPayout": "Se paga automáticamente el {date}.",
   "@wdNextPayout": {"description": "needs native review"},
-  "wdEarlyFee": "Retirar antes solo cuesta la comisión de transferencia de {provider}. SaaradhiGo no cobra nada.",
+  "wdEarlyFee": "¿Lo necesitas antes? Retirar ahora solo cuesta la comisión de transferencia de {provider}. SaaradhiGo no cobra nada.",
   "@wdEarlyFee": {"description": "needs native review"}
 }

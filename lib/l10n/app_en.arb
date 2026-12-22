@@ -3158,6 +3158,6 @@
   "@wdBelowMin": {"placeholders": {"min": {"type": "String"}, "balance": {"type": "String"}}},
   "wdNextPayout": "Paid automatically on {date}.",
   "@wdNextPayout": {"placeholders": {"date": {"type": "String"}}},
-  "wdEarlyFee": "Withdrawing before then costs only the {provider} transfer fee. SaaradhiGo charges nothing.",
+  "wdEarlyFee": "Need it sooner? Withdraw now costs only the {provider} transfer fee. SaaradhiGo charges nothing.",
   "@wdEarlyFee": {"placeholders": {"provider": {"type": "String"}}}
 }

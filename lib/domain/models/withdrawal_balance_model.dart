@@ -44,6 +44,10 @@ abstract class WithdrawalBalanceModel with _$WithdrawalBalanceModel {
     @JsonKey(name: 'instant', fromJson: _instantProvider)
     String? instantProvider,
     @JsonKey(readValue: _readSaaradhigoFee) String? saaradhigoFee,
+    // Whether Withdraw now (instant, at the provider's fee) is on here.
+    @JsonKey(readValue: _readInstantAvailable, fromJson: boolFromJson)
+    @Default(false)
+    bool instantAvailable,
   }) = _WithdrawalBalanceModel;
 
   factory WithdrawalBalanceModel.fromJson(Map<String, dynamic> json) =>
@@ -57,6 +61,11 @@ String? _nextPayoutAt(dynamic v) => v is Map ? v['at']?.toString() : null;
 String? _instantProvider(dynamic v) {
   final p = v is Map ? v['provider']?.toString().trim() : null;
   return (p == null || p.isEmpty) ? null : p;
+}
+
+Object? _readInstantAvailable(Map json, String _) {
+  final i = json['instant'];
+  return i is Map ? i['available'] : null;
 }
 
 Object? _readSaaradhigoFee(Map json, String _) {

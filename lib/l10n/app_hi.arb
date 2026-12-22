@@ -2941,6 +2941,6 @@
   "@wdBelowMin": {"description": "needs native review"},
   "wdNextPayout": "{date} को अपने आप भुगतान होगा।",
   "@wdNextPayout": {"description": "needs native review"},
-  "wdEarlyFee": "उससे पहले निकालने पर सिर्फ़ {provider} का ट्रांसफ़र शुल्क लगता है। SaaradhiGo कुछ नहीं लेता।",
+  "wdEarlyFee": "पहले चाहिए? अभी निकालने पर सिर्फ़ {provider} का ट्रांसफ़र शुल्क लगता है। SaaradhiGo कुछ नहीं लेता।",
   "@wdEarlyFee": {"description": "needs native review"}
 }

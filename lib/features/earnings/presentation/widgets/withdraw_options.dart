@@ -89,7 +89,11 @@ WithdrawBlock? withdrawBlockOf(
     case 'PAYOUT_DETAILS_CHANGED':
       final at = sgTripDayTime(b.blockUntil, currency: b.currency);
       return WithdrawBlock(
-        at == null ? l.wdBlockNotActive : l.wdBlockChanged(at),
+        at == null
+            ? ((b.message ?? '').trim().isEmpty
+                  ? l.wdBlockNotAvailable
+                  : b.message!.trim())
+            : l.wdBlockChanged(at),
       );
     case 'PAYOUT_ON_HOLD':
       return WithdrawBlock(l.wdBlockOnHold);
@@ -133,13 +137,12 @@ String? nextPayoutLine(AppLocalizations l, WithdrawalBalanceModel b) {
   );
 }
 
-/// Owner's rule: withdrawing before the scheduled day costs only the payout
-/// provider's fee. Said only when the server names the provider, says
-/// SaaradhiGo's fee is zero and charges no transfer fee of its own.
+/// Owner's rule: withdrawing early costs only the payout provider's fee.
+/// That is Withdraw now (instant), so the line shows only where the server
+/// says it is on, names the provider and says SaaradhiGo's fee is zero.
 String? earlyFeeLine(AppLocalizations l, WithdrawalBalanceModel b) {
   final provider = b.instantProvider;
   final ours = double.tryParse((b.saaradhigoFee ?? '').trim());
-  if (b.nextPayoutAt == null || provider == null) return null;
-  if (ours != 0 || b.feeDisplay != null) return null;
+  if (!b.instantAvailable || provider == null || ours != 0) return null;
   return l.wdEarlyFee(provider);
 }

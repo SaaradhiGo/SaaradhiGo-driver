@@ -3137,7 +3137,7 @@ wdNextPayout
   hi: {date} को अपने आप भुगतान होगा।
   es: Se paga automáticamente el {date}.
 wdEarlyFee
-  en: Withdrawing before then costs only the {provider} transfer fee. SaaradhiGo charges nothing.
-  te: అంతకు ముందే విత్‌డ్రా చేస్తే {provider} బదిలీ రుసుము మాత్రమే. SaaradhiGo ఏమీ వసూలు చేయదు.
-  hi: उससे पहले निकालने पर सिर्फ़ {provider} का ट्रांसफ़र शुल्क लगता है। SaaradhiGo कुछ नहीं लेता।
-  es: Retirar antes solo cuesta la comisión de transferencia de {provider}. SaaradhiGo no cobra nada.
+  en: Need it sooner? Withdraw now costs only the {provider} transfer fee. SaaradhiGo charges nothing.
+  te: ముందే కావాలా? ఇప్పుడే విత్‌డ్రా చేస్తే {provider} బదిలీ రుసుము మాత్రమే. SaaradhiGo ఏమీ వసూలు చేయదు.
+  hi: पहले चाहिए? अभी निकालने पर सिर्फ़ {provider} का ट्रांसफ़र शुल्क लगता है। SaaradhiGo कुछ नहीं लेता।
+  es: ¿Lo necesitas antes? Retirar ahora solo cuesta la comisión de transferencia de {provider}. SaaradhiGo no cobra nada.
