@@ -201,11 +201,19 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
   Future<bool> recoverPendingCash() async {
     if (state.needsCashCollection) return true;
     if (state.isActive || _pendingAccept) return false;
-    final stored = int.tryParse(LocalStorageService.getActiveTripId() ?? '');
-    if (stored == null) return false;
+    var stored = int.tryParse(LocalStorageService.getActiveTripId() ?? '');
     final generation = _generation;
     try {
-      final trip = await ref.read(tripRepositoryProvider).getTrip(stored);
+      final repo = ref.read(tripRepositoryProvider);
+      if (stored == null) {
+        // No stored id (it was cleared, or never written for a trip accepted
+        // from a notification): the server's own "active" trip still names a
+        // completed trip whose cash is unconfirmed (seen on the Moto G, trip
+        // 1460: GET /ride/active/ returned it with 200).
+        stored = (await repo.getActiveTrip())?.id;
+        if (stored == null) return false;
+      }
+      final trip = await repo.getTrip(stored);
       if (!ref.mounted || generation != _generation || state.isActive) {
         return false;
       }
@@ -507,8 +515,9 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
         // A completed cash trip, or one support ended, is read back from the
         // server: its final fare, and `rider_payable` when a promo held on it
         // (the cash to collect), are not on the socket.
-        if (status == TripStatus.completed &&
-            (endedBySupport || trip?.paymentMethod == 'cash')) {
+        // A trip accepted from a notification has no payment method yet
+        // either: read it back for every completed trip.
+        if (status == TripStatus.completed) {
           unawaited(_refreshCompletedTrip(trip?.id));
         }
         if (status == TripStatus.accepted) {
@@ -524,6 +533,13 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
           // open in that case; release it for every other terminal outcome.
           if (state.needsCashCollection) {
             AppLogger.i('Holding socket open for cash confirmation');
+          } else if (status == TripStatus.completed &&
+              trip?.paymentMethod == null) {
+            // The payment method is not known yet (a trip accepted from a
+            // notification carries none): keep the stored id. Clearing it here
+            // lost the cash confirmation on a restart (Moto G, trip 1460).
+            // `_refreshCompletedTrip` settles it once the trip is read back.
+            AppLogger.i('Completed; waiting to learn the payment method');
           } else {
             _detachConsumer();
             unawaited(LocalStorageService.clearActiveTripId());
@@ -605,6 +621,15 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
           riderPayable: fresh.riderPayable,
         ),
       );
+      // Now the payment method is known: a trip that owes no cash is done
+      // (release the socket and the stored id); one that owes cash keeps both.
+      if (state.status == TripStatus.completed &&
+          state.trip?.paymentMethod != null &&
+          !state.needsCashCollection &&
+          _consumer != null) {
+        _detachConsumer();
+        unawaited(LocalStorageService.clearActiveTripId());
+      }
     } catch (error, stackTrace) {
       AppLogger.w('Could not read the finished trip back', error, stackTrace);
     }

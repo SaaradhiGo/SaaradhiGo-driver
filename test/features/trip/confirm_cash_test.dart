@@ -71,8 +71,11 @@ class _Trips implements TripRepository {
     if (failWith != null) throw failWith!;
   }
 
+  /// What `getActiveTrip` returns (the server's active trip, if any).
+  TripModel? active;
+
   @override
-  Future<TripModel?> getActiveTrip() async => null;
+  Future<TripModel?> getActiveTrip() async => active;
   /// What `getTrip` returns (the re-read after a 409).
   TripModel? fresh;
 
@@ -382,6 +385,77 @@ void main() {
         await c.read(tripSessionNotifierProvider.notifier).recoverPendingCash(),
         isFalse,
       );
+    });
+  });
+
+  group('Moto G trip 1460: cash confirmation survives a restart', () {
+    test('accepted from a notification: no payment method at completion, '
+        'the stored id is kept and the cash is still collectable', () async {
+      final notifier = c.read(tripSessionNotifierProvider.notifier);
+      // A push-only offer builds the trip with no payment details.
+      notifier.resumeActiveTrip(
+        const TripModel(id: 1460, status: TripStatus.inProgress),
+      );
+      expect(LocalStorageService.getActiveTripId(), '1460');
+      trips.fresh = const TripModel(
+        id: 1460,
+        status: TripStatus.completed,
+        paymentMethod: 'cash',
+        paymentStatus: 'pending',
+      );
+      consumer.events$.add(
+        const TripStatusChanged(
+          status: TripStatus.completed,
+          raw: {'status': 'complete'},
+        ),
+      );
+      await pumpEventQueue();
+
+      expect(c.read(tripSessionNotifierProvider).needsCashCollection, isTrue);
+      expect(LocalStorageService.getActiveTripId(), '1460',
+          reason: 'cleared too early, a restart lost the cash screen');
+    });
+
+    test('a completed non-cash trip is released once the method is known',
+        () async {
+      final notifier = c.read(tripSessionNotifierProvider.notifier);
+      notifier.resumeActiveTrip(
+        const TripModel(id: 1461, status: TripStatus.inProgress),
+      );
+      trips.fresh = const TripModel(
+        id: 1461,
+        status: TripStatus.completed,
+        paymentMethod: 'upi',
+        paymentStatus: 'completed',
+      );
+      consumer.events$.add(
+        const TripStatusChanged(
+          status: TripStatus.completed,
+          raw: {'status': 'complete'},
+        ),
+      );
+      await pumpEventQueue();
+      expect(LocalStorageService.getActiveTripId(), isNull);
+      expect(consumer.disconnected, isTrue);
+    });
+
+    test('no stored id, but /ride/active/ returns the unconfirmed trip: '
+        'the summary reopens', () async {
+      expect(LocalStorageService.getActiveTripId(), isNull);
+      const trip = TripModel(
+        id: 1460,
+        status: TripStatus.completed,
+        paymentMethod: 'cash',
+        paymentStatus: 'pending',
+      );
+      trips.active = trip;
+      trips.fresh = trip;
+      final ok = await c
+          .read(tripSessionNotifierProvider.notifier)
+          .recoverPendingCash();
+      expect(ok, isTrue);
+      expect(c.read(tripSessionNotifierProvider).trip?.id, 1460);
+      expect(c.read(tripSessionNotifierProvider).needsCashCollection, isTrue);
     });
   });
 }
