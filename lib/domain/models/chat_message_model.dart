@@ -22,6 +22,16 @@ abstract class ChatMessageModel with _$ChatMessageModel {
     @JsonKey(name: 'is_system', fromJson: boolFromJson)
     @Default(false)
     bool isSystem,
+
+    /// The sender's own id for this line, echoed back by the server so the
+    /// sender's pending bubble is replaced by the stored message instead of
+    /// being shown twice. Null on the peer's lines and on older servers.
+    @JsonKey(name: 'client_id') String? clientId,
+
+    /// Local only: the line was refused (the trip ended), so it was not sent.
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool failed,
   }) = _ChatMessageModel;
 
   factory ChatMessageModel.fromJson(Map<String, dynamic> json) =>

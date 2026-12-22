@@ -292,6 +292,8 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
           _remaining = 0;
           _expired = true;
         });
+        // The time is up: stop ringing now, not when the card closes.
+        if (widget.alert) unawaited(const OfferAlert().stop());
         _timer = Timer(const Duration(milliseconds: 1500), () {
           if (mounted) widget.onExpired();
         });
@@ -301,9 +303,16 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
     });
   }
 
+  /// Silences the call-style ring the moment the driver answers.
+  void _stopRinging() {
+    if (widget.alert) unawaited(const OfferAlert().stop());
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
+    // Accepted, declined, expired or dismissed: the ringing ends with the card.
+    if (widget.alert) unawaited(const OfferAlert().stop());
     super.dispose();
   }
 
@@ -616,7 +625,10 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
                   borderRadius: BorderRadius.circular(12),
                   child: InkWell(
                     key: const Key('offer_decline'),
-                    onTap: widget.onDecline,
+                    onTap: () {
+                      _stopRinging();
+                      widget.onDecline();
+                    },
                     borderRadius: BorderRadius.circular(12),
                     child: Container(
                       height: 64,
@@ -648,7 +660,10 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
                   borderRadius: BorderRadius.circular(12),
                   child: InkWell(
                     key: const Key('offer_accept'),
-                    onTap: widget.onAccept,
+                    onTap: () {
+                      _stopRinging();
+                      widget.onAccept();
+                    },
                     borderRadius: BorderRadius.circular(12),
                     child: ConstrainedBox(
                       constraints: BoxConstraints(

@@ -84,6 +84,8 @@ class VehiclesRepositoryImpl implements VehiclesRepository {
     final body = <String, dynamic>{
       'vehicle_number': dto.registrationNumber,
       'vehicle_type': dto.vehicleType,
+      // The server reads `brand`; `make` stays for older servers.
+      'brand': dto.make,
       'make': dto.make,
       'model': dto.model,
       'year': dto.year,

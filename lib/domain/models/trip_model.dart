@@ -244,6 +244,10 @@ abstract class TripModel with _$TripModel {
     // What an online fare was paid with ('card', 'upi', ...), once the server
     // says it is paid; null before (backend `paid_with`, 17 Dec).
     @JsonKey(name: 'paid_with') String? paidWith,
+
+    // The road route the trip was planned on (Google encoded polyline), from
+    // `GET /ride/trip/<id>/`. The Trips tab draws it instead of a straight line.
+    @JsonKey(name: 'planned_route_polyline') String? plannedRoutePolyline,
     @JsonKey(name: 'vehicle_type') String? vehicleType,
     String? otp,
     @JsonKey(readValue: _readDistanceKm) double? distanceKm,

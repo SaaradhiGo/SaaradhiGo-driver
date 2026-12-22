@@ -90,6 +90,44 @@ void main() {
     ]);
   });
 
+  test('a send carries the sender\'s client_id on the wire', () async {
+    final channel = TestWebSocketChannel();
+    final consumer = TripChatConsumer(
+      tripId: 101,
+      tokenReader: () async => 'jwt',
+      wsBaseUrlReader: () => 'wss://api.example/',
+      serviceFactory: (urlBuilder) => WebSocketService(
+        ticketExchanger: (u) async => u,
+        urlBuilder: urlBuilder,
+        channelFactory: (_) => channel,
+      ),
+    );
+    addTearDown(consumer.dispose);
+
+    consumer.connect();
+    await pumpEventQueue();
+    consumer.sendMessage('Hi', clientId: 'd1-0');
+
+    expect(jsonDecode(channel.sink.sent.single as String), {
+      'action': 'send',
+      'body': 'Hi',
+      'client_id': 'd1-0',
+    });
+  });
+
+  test('CHAT_CLOSED parses with the refused line\'s client_id', () {
+    final event =
+        TripChatConsumer.parseEvent(const {
+              'type': 'error',
+              'reason': 'CHAT_CLOSED',
+              'client_id': 'd1-0',
+            })
+            as TripChatErrorEvent;
+    expect(event.isChatClosed, isTrue);
+    expect(event.clientId, 'd1-0');
+    expect(event.message, isNotEmpty);
+  });
+
   test('ignores empty sends', () async {
     final channel = TestWebSocketChannel();
     final consumer = TripChatConsumer(

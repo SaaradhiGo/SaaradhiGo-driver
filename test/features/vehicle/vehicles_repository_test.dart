@@ -176,6 +176,16 @@ void main() {
 
     final created = await repository.addVehicle(dto);
 
+    // The server reads `brand` (it ignores `make`): the make must travel as it.
+    final sent =
+        verify(mockRemoteDataSource.addVehicleWithKeys(captureAny))
+                .captured
+                .single
+            as Map<String, dynamic>; // also proves it was called once
+    expect(sent['brand'], 'Toyota');
+    expect(sent['model'], 'Innova');
+    expect(sent['vehicle_number'], 'TS09CD5678');
+
     expect(created.id, equals(99));
     expect(created.vehicleNumber, equals('TS09CD5678'));
     expect(created.brand, equals('Toyota'));
@@ -199,7 +209,6 @@ void main() {
       ),
     ).called(1);
 
-    verify(mockRemoteDataSource.addVehicleWithKeys(any)).called(1);
     verify(mockRemoteDataSource.switchActiveVehicle(99)).called(1);
   });
 }

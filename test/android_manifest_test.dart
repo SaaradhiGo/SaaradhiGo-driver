@@ -125,6 +125,26 @@ void main() {
     expect(declared, contains('android.permission.ACCESS_BACKGROUND_LOCATION'));
   });
 
+  test('a ride request can show full screen and the app can keep tracking', () {
+    final permissions = _permissions(manifest);
+    expect(
+      permissions,
+      contains('android.permission.USE_FULL_SCREEN_INTENT'),
+      reason: 'without it the ride-request alert cannot take over a locked phone',
+    );
+    expect(permissions, contains('android.permission.POST_NOTIFICATIONS'));
+    expect(permissions, contains('android.permission.VIBRATE'));
+    // Location keeps updating with the screen off or the app in the
+    // background (item 7): the foreground service and its type, and the
+    // background permission the disclosure screen asks for.
+    expect(permissions, contains('android.permission.FOREGROUND_SERVICE'));
+    expect(
+      permissions,
+      contains('android.permission.FOREGROUND_SERVICE_LOCATION'),
+    );
+    expect(permissions, contains('android.permission.ACCESS_BACKGROUND_LOCATION'));
+  });
+
   test('no API key or password is committed in the manifest', () {
     final text = manifest.readAsStringSync();
     // The rider app shipped a literal AIza... Maps key in its manifest from

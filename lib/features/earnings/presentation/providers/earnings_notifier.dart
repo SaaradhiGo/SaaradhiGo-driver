@@ -1,3 +1,4 @@
+import '../../../../core/errors/user_error.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
@@ -325,7 +326,7 @@ class EarningsNotifier extends Notifier<EarningsState> {
         isSubmittingWithdrawal: false,
         errorMessage: apiErrorCode(e) == kPayoutOnHold
             ? kPayoutOnHoldMessage
-            : 'Withdrawal request failed: ${e.toString()}',
+            : userMessageOf(e),
       );
       return false;
     }

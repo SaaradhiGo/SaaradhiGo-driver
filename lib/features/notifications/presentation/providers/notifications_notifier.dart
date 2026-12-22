@@ -1,3 +1,4 @@
+import '../../../../core/errors/user_error.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../domain/models/notification_model.dart';
@@ -55,7 +56,7 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
     } catch (e) {
       state = state.copyWith(
         status: NotificationsStatus.error,
-        errorMessage: e.toString(),
+        errorMessage: userMessageOf(e),
       );
     }
   }

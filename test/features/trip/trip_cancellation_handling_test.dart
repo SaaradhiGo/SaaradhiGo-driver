@@ -86,6 +86,9 @@ class _FakeTripRepository implements TripRepository {
 
   @override
   Future<void> driverCancel(int tripId, {required String reason, String? note}) async {}
+
+  @override
+  Future<void> confirmCash(int tripId) async {}
 }
 
 void main() {

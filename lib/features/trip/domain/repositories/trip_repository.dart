@@ -10,4 +10,8 @@ abstract class TripRepository {
 
   /// Cancels an accepted/reached trip with a required [reason].
   Future<void> driverCancel(int tripId, {required String reason, String? note});
+
+  /// Confirms the cash for a completed cash trip. Idempotent; throws on a
+  /// refusal or a network failure.
+  Future<void> confirmCash(int tripId);
 }

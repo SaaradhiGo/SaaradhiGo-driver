@@ -1,3 +1,4 @@
+import '../../../../core/errors/user_error.dart';
 import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -53,7 +54,7 @@ class DocumentVaultNotifier extends Notifier<DocumentVaultState> {
     } catch (e) {
       state = state.copyWith(
         status: DocumentVaultStatus.error,
-        errorMessage: e.toString(),
+        errorMessage: userMessageOf(e),
       );
     }
   }
@@ -142,7 +143,7 @@ class DocumentVaultNotifier extends Notifier<DocumentVaultState> {
         isUploading: false,
         uploadProgress: 0.0,
         uploadingDocumentKey: null,
-        errorMessage: e.toString(),
+        errorMessage: userMessageOf(e),
       );
       return false;
     }

@@ -188,6 +188,7 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
           ),
       ],
       busy: session.actionInProgress,
+      cashError: session.cashError,
       onConfirmCash: _confirmCash,
       // Rating the passenger: the only record that a rider was abusive or
       // kept the driver waiting. An action, not a modal, so a driver with

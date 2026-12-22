@@ -10,6 +10,7 @@ import '../../../core/maps/sg_map.dart';
 import '../../../core/network/connectivity_provider.dart';
 import '../../../core/notifications/push_providers.dart';
 import '../../../core/notifications/ride_offer_coordinator.dart';
+import '../../../core/storage/local_storage_service.dart';
 import '../../../core/utils/app_logger.dart';
 import '../../../ui/driver_home_view.dart';
 import '../../../ui/incoming_offer_card.dart';
@@ -32,7 +33,9 @@ import '../data/data_sources/driver_location_consumer.dart';
 import 'providers/dashboard_providers.dart';
 import 'widgets/driver_map.dart';
 import 'widgets/payout_setup_banner.dart';
+import 'widgets/background_location_disclosure_screen.dart';
 import 'widgets/limited_background_banner.dart';
+import 'widgets/offer_permission_prompt.dart';
 
 /// `/` -- the driver home: a map, the online status, today's earnings and the
 /// one control that goes online or offline. An incoming offer opens as a
@@ -54,6 +57,10 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   StreamSubscription<PresentableOffer>? _offerSub;
   StreamSubscription<int>? _expiredOfferSub;
   bool _showingRideModal = false;
+
+  /// The trip whose offer card is up, for silencing its notification when the
+  /// app comes forward.
+  int? _offerOnScreen;
 
   /// When the offer sheet last closed. Accept on the sheet and "Go offline"
   /// on Home sit at the same spot, so a tap meant for Accept that lands just
@@ -101,6 +108,15 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       );
       _subscribeToRideRequests();
       _checkForActiveTrip();
+      // After sign-in: why ride requests need notifications and full-screen
+      // alerts, then ask (once, and only for what is missing).
+      unawaited(
+        askOfferPermissions(
+          context,
+          requestNotifications: () =>
+              ref.read(pushRegistrarProvider).askAfterSignIn(),
+        ),
+      );
     });
   }
 
@@ -180,8 +196,14 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
 
   void _showIncomingRideModal(PresentableOffer offer) {
     _showingRideModal = true;
+    _offerOnScreen = offer.tripId;
     final request = DriverLocationRideRequest(offer.payload);
     final coordinator = ref.read(rideOfferCoordinatorProvider);
+    // The offer screen rings by itself; with the app in front the
+    // notification's own ringing would double it.
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      coordinator.silenceNotification(offer.tripId);
+    }
 
     // The root navigator, so the card covers the tab bar as well.
     showModalBottomSheet<void>(
@@ -285,6 +307,31 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       ref.read(locationNotifierProvider.notifier).refreshPermissions();
     }
     _checkForActiveTrip();
+    // An offer that arrived while the app was away, opened from the launcher
+    // rather than from its notification, is still live: show it.
+    final coordinator = ref.read(rideOfferCoordinatorProvider);
+    unawaited(coordinator.restoreLiveOffers());
+    final onScreen = _offerOnScreen;
+    if (_showingRideModal && onScreen != null) {
+      coordinator.silenceNotification(onScreen);
+    }
+  }
+
+  /// Going online with location only while the app is open: once, say why the
+  /// app wants it in the background too (Play's prominent disclosure), so the
+  /// driver's position keeps updating on a trip with the screen locked. The
+  /// banner on Home stays for a driver who says "Not now".
+  void _explainBackgroundLocationOnFirstOnline(
+    AvailabilityState? previous,
+    AvailabilityState next,
+  ) {
+    if (next is! AvailabilityStateOnline || previous is AvailabilityStateOnline) {
+      return;
+    }
+    if (!mounted || LocalStorageService.bgLocationExplained()) return;
+    if (ref.read(locationNotifierProvider.notifier).hasBackgroundAccess) return;
+    unawaited(LocalStorageService.setBgLocationExplained());
+    BackgroundLocationDisclosureScreen.show(context);
   }
 
   void _recenter() {
@@ -615,6 +662,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       previous,
       next,
     ) {
+      _explainBackgroundLocationOnFirstOnline(previous, next);
       final message = next.messageOrNull;
       if (message == null || !mounted) return;
       final isNoVehicle =

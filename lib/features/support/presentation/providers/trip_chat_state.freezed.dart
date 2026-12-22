@@ -20,7 +20,8 @@ mixin _$TripChatState {
  bool get isLoadingHistory;/// The transport exhausted its reconnect budget.
  bool get socketError;/// Outbound send in flight (the backend does not echo driver sends).
  bool get sending;/// Recoverable banner/snackbar error (e.g. `{type:error}` frame).
- String? get errorMessage;
+ String? get errorMessage;/// The server refused a send because the trip has ended (`CHAT_CLOSED`).
+ bool get chatClosed;
 /// Create a copy of TripChatState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,16 +32,16 @@ $TripChatStateCopyWith<TripChatState> get copyWith => _$TripChatStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TripChatState&&const DeepCollectionEquality().equals(other.messages, messages)&&(identical(other.connecting, connecting) || other.connecting == connecting)&&(identical(other.isLoadingHistory, isLoadingHistory) || other.isLoadingHistory == isLoadingHistory)&&(identical(other.socketError, socketError) || other.socketError == socketError)&&(identical(other.sending, sending) || other.sending == sending)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TripChatState&&const DeepCollectionEquality().equals(other.messages, messages)&&(identical(other.connecting, connecting) || other.connecting == connecting)&&(identical(other.isLoadingHistory, isLoadingHistory) || other.isLoadingHistory == isLoadingHistory)&&(identical(other.socketError, socketError) || other.socketError == socketError)&&(identical(other.sending, sending) || other.sending == sending)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.chatClosed, chatClosed) || other.chatClosed == chatClosed));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(messages),connecting,isLoadingHistory,socketError,sending,errorMessage);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(messages),connecting,isLoadingHistory,socketError,sending,errorMessage,chatClosed);
 
 @override
 String toString() {
-  return 'TripChatState(messages: $messages, connecting: $connecting, isLoadingHistory: $isLoadingHistory, socketError: $socketError, sending: $sending, errorMessage: $errorMessage)';
+  return 'TripChatState(messages: $messages, connecting: $connecting, isLoadingHistory: $isLoadingHistory, socketError: $socketError, sending: $sending, errorMessage: $errorMessage, chatClosed: $chatClosed)';
 }
 
 
@@ -51,7 +52,7 @@ abstract mixin class $TripChatStateCopyWith<$Res>  {
   factory $TripChatStateCopyWith(TripChatState value, $Res Function(TripChatState) _then) = _$TripChatStateCopyWithImpl;
 @useResult
 $Res call({
- List<ChatMessageModel> messages, bool connecting, bool isLoadingHistory, bool socketError, bool sending, String? errorMessage
+ List<ChatMessageModel> messages, bool connecting, bool isLoadingHistory, bool socketError, bool sending, String? errorMessage, bool chatClosed
 });
 
 
@@ -68,7 +69,7 @@ class _$TripChatStateCopyWithImpl<$Res>
 
 /// Create a copy of TripChatState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? messages = null,Object? connecting = null,Object? isLoadingHistory = null,Object? socketError = null,Object? sending = null,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? messages = null,Object? connecting = null,Object? isLoadingHistory = null,Object? socketError = null,Object? sending = null,Object? errorMessage = freezed,Object? chatClosed = null,}) {
   return _then(TripChatState(
 messages: null == messages ? _self.messages : messages // ignore: cast_nullable_to_non_nullable
 as List<ChatMessageModel>,connecting: null == connecting ? _self.connecting : connecting // ignore: cast_nullable_to_non_nullable
@@ -76,7 +77,8 @@ as bool,isLoadingHistory: null == isLoadingHistory ? _self.isLoadingHistory : is
 as bool,socketError: null == socketError ? _self.socketError : socketError // ignore: cast_nullable_to_non_nullable
 as bool,sending: null == sending ? _self.sending : sending // ignore: cast_nullable_to_non_nullable
 as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,chatClosed: null == chatClosed ? _self.chatClosed : chatClosed // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -161,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<ChatMessageModel> messages,  bool connecting,  bool isLoadingHistory,  bool socketError,  bool sending,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<ChatMessageModel> messages,  bool connecting,  bool isLoadingHistory,  bool socketError,  bool sending,  String? errorMessage,  bool chatClosed)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TripChatState() when $default != null:
-return $default(_that.messages,_that.connecting,_that.isLoadingHistory,_that.socketError,_that.sending,_that.errorMessage);case _:
+return $default(_that.messages,_that.connecting,_that.isLoadingHistory,_that.socketError,_that.sending,_that.errorMessage,_that.chatClosed);case _:
   return orElse();
 
 }
@@ -182,10 +184,10 @@ return $default(_that.messages,_that.connecting,_that.isLoadingHistory,_that.soc
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<ChatMessageModel> messages,  bool connecting,  bool isLoadingHistory,  bool socketError,  bool sending,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<ChatMessageModel> messages,  bool connecting,  bool isLoadingHistory,  bool socketError,  bool sending,  String? errorMessage,  bool chatClosed)  $default,) {final _that = this;
 switch (_that) {
 case _TripChatState():
-return $default(_that.messages,_that.connecting,_that.isLoadingHistory,_that.socketError,_that.sending,_that.errorMessage);case _:
+return $default(_that.messages,_that.connecting,_that.isLoadingHistory,_that.socketError,_that.sending,_that.errorMessage,_that.chatClosed);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +204,10 @@ return $default(_that.messages,_that.connecting,_that.isLoadingHistory,_that.soc
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<ChatMessageModel> messages,  bool connecting,  bool isLoadingHistory,  bool socketError,  bool sending,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<ChatMessageModel> messages,  bool connecting,  bool isLoadingHistory,  bool socketError,  bool sending,  String? errorMessage,  bool chatClosed)?  $default,) {final _that = this;
 switch (_that) {
 case _TripChatState() when $default != null:
-return $default(_that.messages,_that.connecting,_that.isLoadingHistory,_that.socketError,_that.sending,_that.errorMessage);case _:
+return $default(_that.messages,_that.connecting,_that.isLoadingHistory,_that.socketError,_that.sending,_that.errorMessage,_that.chatClosed);case _:
   return null;
 
 }
@@ -217,7 +219,7 @@ return $default(_that.messages,_that.connecting,_that.isLoadingHistory,_that.soc
 
 
 class _TripChatState extends TripChatState {
-  const _TripChatState({ List<ChatMessageModel> messages = const [], this.connecting = false, this.isLoadingHistory = false, this.socketError = false, this.sending = false, this.errorMessage}): _messages = messages,super._();
+  const _TripChatState({ List<ChatMessageModel> messages = const [], this.connecting = false, this.isLoadingHistory = false, this.socketError = false, this.sending = false, this.errorMessage, this.chatClosed = false}): _messages = messages,super._();
   
 
  final  List<ChatMessageModel> _messages;
@@ -237,6 +239,8 @@ class _TripChatState extends TripChatState {
 @override@JsonKey() final  bool sending;
 /// Recoverable banner/snackbar error (e.g. `{type:error}` frame).
 @override final  String? errorMessage;
+/// The server refused a send because the trip has ended (`CHAT_CLOSED`).
+@override@JsonKey() final  bool chatClosed;
 
 /// Create a copy of TripChatState
 /// with the given fields replaced by the non-null parameter values.
@@ -248,16 +252,16 @@ _$TripChatStateCopyWith<_TripChatState> get copyWith => __$TripChatStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TripChatState&&const DeepCollectionEquality().equals(other._messages, _messages)&&(identical(other.connecting, connecting) || other.connecting == connecting)&&(identical(other.isLoadingHistory, isLoadingHistory) || other.isLoadingHistory == isLoadingHistory)&&(identical(other.socketError, socketError) || other.socketError == socketError)&&(identical(other.sending, sending) || other.sending == sending)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TripChatState&&const DeepCollectionEquality().equals(other._messages, _messages)&&(identical(other.connecting, connecting) || other.connecting == connecting)&&(identical(other.isLoadingHistory, isLoadingHistory) || other.isLoadingHistory == isLoadingHistory)&&(identical(other.socketError, socketError) || other.socketError == socketError)&&(identical(other.sending, sending) || other.sending == sending)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.chatClosed, chatClosed) || other.chatClosed == chatClosed));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_messages),connecting,isLoadingHistory,socketError,sending,errorMessage);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_messages),connecting,isLoadingHistory,socketError,sending,errorMessage,chatClosed);
 
 @override
 String toString() {
-  return 'TripChatState(messages: $messages, connecting: $connecting, isLoadingHistory: $isLoadingHistory, socketError: $socketError, sending: $sending, errorMessage: $errorMessage)';
+  return 'TripChatState(messages: $messages, connecting: $connecting, isLoadingHistory: $isLoadingHistory, socketError: $socketError, sending: $sending, errorMessage: $errorMessage, chatClosed: $chatClosed)';
 }
 
 
@@ -268,7 +272,7 @@ abstract mixin class _$TripChatStateCopyWith<$Res> implements $TripChatStateCopy
   factory _$TripChatStateCopyWith(_TripChatState value, $Res Function(_TripChatState) _then) = __$TripChatStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<ChatMessageModel> messages, bool connecting, bool isLoadingHistory, bool socketError, bool sending, String? errorMessage
+ List<ChatMessageModel> messages, bool connecting, bool isLoadingHistory, bool socketError, bool sending, String? errorMessage, bool chatClosed
 });
 
 
@@ -285,7 +289,7 @@ class __$TripChatStateCopyWithImpl<$Res>
 
 /// Create a copy of TripChatState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? messages = null,Object? connecting = null,Object? isLoadingHistory = null,Object? socketError = null,Object? sending = null,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? messages = null,Object? connecting = null,Object? isLoadingHistory = null,Object? socketError = null,Object? sending = null,Object? errorMessage = freezed,Object? chatClosed = null,}) {
   return _then(_TripChatState(
 messages: null == messages ? _self._messages : messages // ignore: cast_nullable_to_non_nullable
 as List<ChatMessageModel>,connecting: null == connecting ? _self.connecting : connecting // ignore: cast_nullable_to_non_nullable
@@ -293,7 +297,8 @@ as bool,isLoadingHistory: null == isLoadingHistory ? _self.isLoadingHistory : is
 as bool,socketError: null == socketError ? _self.socketError : socketError // ignore: cast_nullable_to_non_nullable
 as bool,sending: null == sending ? _self.sending : sending // ignore: cast_nullable_to_non_nullable
 as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,chatClosed: null == chatClosed ? _self.chatClosed : chatClosed // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

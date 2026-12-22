@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:ui' show Locale;
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/errors/user_error.dart';
 import '../../../../core/network/connectivity_provider.dart';
 import '../../../../core/network/websocket_service.dart';
 import '../../../../core/storage/local_storage_service.dart';
@@ -265,8 +267,57 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
   /// Cancel the ride over the socket: `{"action":"cancel","reason":…}`.
   void cancelTrip({String? reason}) => _sendAction('cancel', reason: reason);
 
-  /// Confirm cash collected (cash trips): `{"action":"confirm_cash"}`.
-  void confirmCash() => _sendAction('confirm_cash');
+  /// Confirm cash collected (cash trips).
+  ///
+  /// THE FAILURE THIS CLOSES (round 5, Moto G)
+  /// This used to write `{"action":"confirm_cash"}` to the trip socket and
+  /// wait. After the rating, or a pause, the socket was closed, so nothing
+  /// reached the server and the button stayed busy for ever. It is a REST call
+  /// now (`POST /ride/trip/<id>/confirm-cash/`, idempotent), which does not
+  /// depend on the socket, and it always ends: confirmed, the server's
+  /// refusal, or a translated "try again" with the button free to Retry.
+  Future<void> confirmCash() async {
+    final trip = state.trip;
+    if (trip == null || state.actionInProgress || state.cashConfirmed) return;
+    final generation = _generation;
+    state = state.copyWith(actionInProgress: true, cashError: null);
+    try {
+      await ref.read(tripRepositoryProvider).confirmCash(trip.id);
+      if (!ref.mounted || generation != _generation) return;
+      _applyCashConfirmed();
+    } catch (error, stackTrace) {
+      AppLogger.w('Cash confirmation failed', error, stackTrace);
+      if (!ref.mounted || generation != _generation) return;
+      state = state.copyWith(
+        actionInProgress: false,
+        cashError: _cashMessage(error),
+      );
+    }
+  }
+
+  /// The server's own words for a refusal (409: not a cash trip, already paid
+  /// another way; 404), a plain "try again" for everything else (no network,
+  /// 5xx, a timeout).
+  String _cashMessage(Object error) {
+    if (error is DioException) {
+      final status = error.response?.statusCode;
+      if (status != null && status >= 400 && status < 500) {
+        final problem = userErrorOf(error, l: _l);
+        if (error.response?.data is Map) return problem.message;
+      }
+    }
+    return _l.tripCashFailed;
+  }
+
+  void _applyCashConfirmed() {
+    state = state.copyWith(
+      cashConfirmed: true,
+      actionInProgress: false,
+      cashError: null,
+    );
+    _detachConsumer();
+    unawaited(LocalStorageService.clearActiveTripId());
+  }
 
   /// Clears a settled/aborted session so the driver returns to idle.
   void clear() {
@@ -398,10 +449,10 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
         }
 
       case TripCashConfirmed():
+        // The socket's own acknowledgement, if the REST call has not already
+        // settled it.
         AppLogger.i('Cash collection confirmed for trip ${_consumer?.tripId}');
-        state = state.copyWith(cashConfirmed: true, actionInProgress: false);
-        _detachConsumer();
-        unawaited(LocalStorageService.clearActiveTripId());
+        _applyCashConfirmed();
 
       case TripTakenEvent():
         AppLogger.i(sgStrings().txTripTakenByAnother);

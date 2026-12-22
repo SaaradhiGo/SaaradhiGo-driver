@@ -15,6 +15,7 @@ _ChatMessageModel _$ChatMessageModelFromJson(Map<String, dynamic> json) =>
       isSystem: json['is_system'] == null
           ? false
           : boolFromJson(json['is_system']),
+      clientId: json['client_id'] as String?,
     );
 
 Map<String, dynamic> _$ChatMessageModelToJson(_ChatMessageModel instance) =>
@@ -24,4 +25,5 @@ Map<String, dynamic> _$ChatMessageModelToJson(_ChatMessageModel instance) =>
       'body': instance.body,
       'created_at': instance.createdAt,
       'is_system': instance.isSystem,
+      'client_id': instance.clientId,
     };

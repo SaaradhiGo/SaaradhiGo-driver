@@ -1,3 +1,4 @@
+import '../../../../core/errors/user_error.dart';
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -127,7 +128,7 @@ class AuthNotifier extends Notifier<AuthState> {
         _setState(previousState);
       });
     } catch (e) {
-      _setState(AuthError(message: e.toString().replaceAll('Exception: ', '')));
+      _setState(AuthError(message: userMessageOf(e)));
       Future.delayed(const Duration(seconds: 3), () {
         _setState(previousState);
       });
@@ -178,7 +179,7 @@ class AuthNotifier extends Notifier<AuthState> {
         _setState(previousState);
       });
     } catch (e) {
-      _setState(AuthError(message: e.toString().replaceAll('Exception: ', '')));
+      _setState(AuthError(message: userMessageOf(e)));
       Future.delayed(const Duration(seconds: 3), () {
         _setState(previousState);
       });
@@ -237,7 +238,7 @@ class AuthNotifier extends Notifier<AuthState> {
         _setState(pending);
       });
     } catch (e) {
-      _setState(AuthError(message: e.toString().replaceAll('Exception: ', '')));
+      _setState(AuthError(message: userMessageOf(e)));
       Future.delayed(const Duration(seconds: 3), () {
         _setState(pending);
       });
@@ -277,7 +278,7 @@ class AuthNotifier extends Notifier<AuthState> {
         _setState(previousState);
       });
     } catch (e) {
-      _setState(AuthError(message: e.toString().replaceAll('Exception: ', '')));
+      _setState(AuthError(message: userMessageOf(e)));
       Future.delayed(const Duration(seconds: 3), () {
         _setState(previousState);
       });

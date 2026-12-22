@@ -67,9 +67,22 @@ abstract class PushTransport {
   /// Consumed once.
   Future<PushOffer?> takeInitialOffer();
 
-  /// Show a heads-up notification for an offer that arrived in the
+  /// Show the ride-request notification for an offer that arrived in the
   /// foreground. Android does not display those automatically.
   Future<void> showOfferNotification(PushOffer offer);
+
+  /// Offers that arrived while the app was in the background or closed and are
+  /// still live. The background handler stores them; this is how an app opened
+  /// from the launcher (not from the notification) still finds them.
+  Future<List<PushOffer>> liveStoredOffers();
+
+  /// The in-app offer screen has taken over: stop the notification ringing.
+  /// The stored copy stays until the offer is answered.
+  Future<void> silenceOffer(int tripId);
+
+  /// The offer was accepted, declined or ran out: remove its notification and
+  /// its stored copy.
+  Future<void> dismissOffer(int tripId);
 
   /// Invalidate the device token at logout, so a push for the next driver to
   /// use this phone cannot be delivered against the previous session.

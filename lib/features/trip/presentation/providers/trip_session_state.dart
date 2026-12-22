@@ -42,6 +42,10 @@ abstract class TripSessionState with _$TripSessionState {
     /// A cash trip's `confirm_cash` has been acknowledged by the backend.
     @Default(false) bool cashConfirmed,
 
+    /// Why the last "Cash collected" did not go through, in the driver's
+    /// language, shown beside a Retry. Null when there is nothing to retry.
+    String? cashError,
+
     /// The offer we accepted was gone by the time the backend answered, or
     /// never confirmed. The driver is NOT on a trip and should be back on the
     /// duty screen. Distinct from `takenByOther` (a known race with another

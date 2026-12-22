@@ -21,6 +21,11 @@ abstract class TripRemoteDataSource {
   /// Cancels an accepted/reached trip. `reason` is required by the backend;
   /// this endpoint does NOT emit a WebSocket broadcast.
   Future<void> driverCancel(int tripId, {required String reason, String? note});
+
+  /// `POST /ride/trip/<id>/confirm-cash/`: the driver has the cash in hand.
+  /// Idempotent (a second call is 200). Throws the [DioException] on a 409
+  /// (not a cash trip, already paid another way), 404 or 503 (retry).
+  Future<void> confirmCash(int tripId);
 }
 
 class TripRemoteDataSourceImpl implements TripRemoteDataSource {
@@ -89,5 +94,10 @@ class TripRemoteDataSourceImpl implements TripRemoteDataSource {
         if (note != null && note.isNotEmpty) 'note': note,
       },
     );
+  }
+
+  @override
+  Future<void> confirmCash(int tripId) async {
+    await dio.post(ApiEndpoints.confirmCash('$tripId'), data: <String, dynamic>{});
   }
 }

@@ -494,4 +494,173 @@ void main() {
       expect(coordinator.lastDecision, isNull);
     });
   });
+
+  group('round 5: an offer that arrived while the app was away is not lost', () {
+    PushOffer live(
+      int tripId, {
+      PushOfferSource source = PushOfferSource.openedFromBackground,
+      int secondsLeft = 60,
+    }) => PushOffer(
+      tripId: tripId,
+      source: source,
+      vehicleType: 'sedan',
+      expiresAt: clock.add(Duration(seconds: secondsLeft)),
+    );
+
+    RideOfferCoordinator coordinatorFor() => RideOfferCoordinator(
+      transport: transport,
+      hasActiveTrip: () => busy,
+      now: () => clock,
+      socketGrace: const Duration(seconds: 12),
+      tappedGrace: const Duration(seconds: 3),
+    );
+
+    test('opened from the launcher: the stored offer is announced', () async {
+      transport.stored = [live(42)];
+      final coordinator = coordinatorFor();
+      addTearDown(coordinator.dispose);
+
+      await coordinator.start();
+
+      expect(coordinator.isAwaitingDetails(42), isTrue);
+    });
+
+    test('the socket never describes it: it is presented from the push', () {
+      fakeAsync((async) {
+        final coordinator = coordinatorFor();
+        final shown = <PresentableOffer>[];
+        coordinator.offers.listen(shown.add);
+        final expired = <int>[];
+        coordinator.expiredOffers.listen(expired.add);
+
+        coordinator.onPushOffer(live(42));
+        async.elapse(const Duration(seconds: 4));
+
+        expect(shown, hasLength(1));
+        expect(shown.single.tripId, 42);
+        expect(shown.single.payload['vehicle_type'], 'sedan');
+        expect(shown.single.payload['expires_at'], isNotNull);
+        expect(shown.single.cameFromPush, isTrue);
+        expect(expired, isEmpty, reason: 'it is live, not gone');
+        expect(coordinator.pendingOffer?.tripId, 42);
+      });
+    });
+
+    test('a push that was not tapped waits the longer grace', () {
+      fakeAsync((async) {
+        final coordinator = coordinatorFor();
+        final shown = <PresentableOffer>[];
+        coordinator.offers.listen(shown.add);
+
+        coordinator.onPushOffer(
+          live(42, source: PushOfferSource.foreground),
+        );
+        async.elapse(const Duration(seconds: 4));
+        expect(shown, isEmpty);
+        async.elapse(const Duration(seconds: 9));
+        expect(shown, hasLength(1));
+      });
+    });
+
+    test('the socket describing it first means one offer, with its details', () {
+      fakeAsync((async) {
+        final coordinator = coordinatorFor();
+        final shown = <PresentableOffer>[];
+        coordinator.offers.listen(shown.add);
+
+        coordinator.onPushOffer(live(42));
+        coordinator.onSocketOffer(42, socketPayload(42));
+        async.elapse(const Duration(seconds: 30));
+
+        expect(shown, hasLength(1));
+        expect(shown.single.payload['rider_name'], 'Test Rider');
+      });
+    });
+
+    test('a push with no server expiry still expires as before', () {
+      fakeAsync((async) {
+        final coordinator = coordinatorFor();
+        final shown = <PresentableOffer>[];
+        coordinator.offers.listen(shown.add);
+        final expired = <int>[];
+        coordinator.expiredOffers.listen(expired.add);
+
+        coordinator.onPushOffer(
+          pushOffer(42, source: PushOfferSource.openedFromBackground),
+        );
+        async.elapse(const Duration(seconds: 30));
+
+        expect(shown, isEmpty, reason: 'it may be hours old: not shown');
+        expect(expired, [42]);
+      });
+    });
+
+    test('an offer whose time ran out while waiting is not shown', () {
+      fakeAsync((async) {
+        final coordinator = RideOfferCoordinator(
+          transport: transport,
+          hasActiveTrip: () => busy,
+          now: () => clock.add(const Duration(seconds: 100)),
+          tappedGrace: const Duration(seconds: 3),
+        );
+        final shown = <PresentableOffer>[];
+        coordinator.offers.listen(shown.add);
+
+        // Announced 100 s into the future of its expiry: the server said it
+        // ended at +60 s.
+        coordinator.onPushOffer(live(42));
+        async.elapse(const Duration(seconds: 30));
+        expect(shown, isEmpty);
+      });
+    });
+
+    test('answering it removes its notification and stored copy', () async {
+      transport.stored = [live(42)];
+      final coordinator = coordinatorFor();
+      addTearDown(coordinator.dispose);
+      await coordinator.start();
+
+      coordinator.markSettled(42);
+      await pumpEventQueue();
+
+      expect(transport.dismissed, [42]);
+      expect(transport.stored, isEmpty);
+    });
+
+    test('with the offer screen up, the notification is silenced', () async {
+      final coordinator = coordinatorFor();
+      addTearDown(coordinator.dispose);
+
+      coordinator.silenceNotification(42);
+      await pumpEventQueue();
+
+      expect(transport.silenced, [42]);
+    });
+
+    test('a broken transport never stops an offer being answered', () async {
+      final coordinator = RideOfferCoordinator(
+        transport: HostilePushTransport(),
+        hasActiveTrip: () => busy,
+        now: () => clock,
+      );
+      addTearDown(coordinator.dispose);
+
+      await expectLater(coordinator.restoreLiveOffers(), completes);
+      expect(() => coordinator.markSettled(42), returnsNormally);
+      coordinator.silenceNotification(42);
+      await pumpEventQueue();
+    });
+
+    test('the driver is on a trip: nothing is shown', () {
+      fakeAsync((async) {
+        busy = true;
+        final coordinator = coordinatorFor();
+        final shown = <PresentableOffer>[];
+        coordinator.offers.listen(shown.add);
+        coordinator.onPushOffer(live(42));
+        async.elapse(const Duration(seconds: 30));
+        expect(shown, isEmpty);
+      });
+    });
+  });
 }

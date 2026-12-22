@@ -19,4 +19,7 @@ class TripRepositoryImpl implements TripRepository {
     required String reason,
     String? note,
   }) => _remote.driverCancel(tripId, reason: reason, note: note);
+
+  @override
+  Future<void> confirmCash(int tripId) => _remote.confirmCash(tripId);
 }
