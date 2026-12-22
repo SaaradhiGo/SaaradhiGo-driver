@@ -4961,5 +4961,7 @@
   "offerPermLater": "Ahora no",
   "@offerPermLater": {"description": "needs native review"},
   "offerPermFullScreenHelp": "En la siguiente pantalla, activa las notificaciones a pantalla completa para SaaradhiGo Driver.",
-  "@offerPermFullScreenHelp": {"description": "needs native review"}
+  "@offerPermFullScreenHelp": {"description": "needs native review"},
+  "goOnlineCashPending": "Confirma el efectivo de tu último viaje antes de conectarte.",
+  "@goOnlineCashPending": {"description": "needs native review"}
 }

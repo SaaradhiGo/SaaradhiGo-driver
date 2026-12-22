@@ -10,6 +10,9 @@ import 'package:saaradhigo_driver/domain/models/driver_profile_model.dart';
 import 'package:saaradhigo_driver/features/dashboard/data/data_sources/driver_location_consumer.dart';
 import 'package:saaradhigo_driver/features/dashboard/presentation/providers/dashboard_providers.dart';
 import 'package:saaradhigo_driver/features/profile/presentation/providers/profile_providers.dart';
+import 'package:saaradhigo_driver/domain/models/trip_model.dart';
+import 'package:saaradhigo_driver/features/trip/presentation/providers/trip_providers.dart';
+import 'package:saaradhigo_driver/features/trip/presentation/providers/trip_session_state.dart';
 
 import '../../core/network/test_websocket_channel.dart';
 
@@ -157,5 +160,46 @@ void main() {
       container.read(availabilityNotifierProvider),
       isA<AvailabilityStateReconnecting>(),
     );
+  });
+
+  test('refuses to go online while cash is unconfirmed, and says why', () async {
+    var consumerCreated = false;
+    final container = ProviderContainer(
+      overrides: [
+        isOnlineNetworkProvider.overrideWithValue(true),
+        driverProfileNotifierProvider.overrideWithBuild(
+          (ref, notifier) => ProfileState.loaded(_profile()),
+        ),
+        locationNotifierProvider.overrideWithBuild(
+          (ref, notifier) => _freshLocation(),
+        ),
+        driverLocationConsumerFactoryProvider.overrideWithValue(() {
+          consumerCreated = true;
+          throw StateError('must not create a socket');
+        }),
+        tripSessionNotifierProvider.overrideWithBuild(
+          (ref, notifier) => const TripSessionState(
+            trip: TripModel(
+              id: 1455,
+              status: TripStatus.completed,
+              paymentMethod: 'cash',
+              paymentStatus: 'pending',
+            ),
+            status: TripStatus.completed,
+          ),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(availabilityNotifierProvider.notifier).goOnline();
+
+    final state = container.read(availabilityNotifierProvider);
+    expect(state, isA<AvailabilityStateError>());
+    expect(
+      (state as AvailabilityStateError).message,
+      'Confirm the cash from your last trip before going online.',
+    );
+    expect(consumerCreated, isFalse);
   });
 }

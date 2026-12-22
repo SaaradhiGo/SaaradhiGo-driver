@@ -78,6 +78,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
     // it is (the summary, not Home, is where the driver is sent).
     if (ref.read(tripSessionNotifierProvider).needsCashCollection) {
       AppLogger.i('Not going online: cash from the last trip is unconfirmed');
+      state = AvailabilityState.error(sgStrings().goOnlineCashPending);
       return;
     }
     _runningOnlinePreflight = true;

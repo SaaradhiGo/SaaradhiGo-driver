@@ -3135,5 +3135,7 @@
   "offerPermLater": "Not now",
   "@offerPermLater": {"description": "Round 5 (22 Dec)"},
   "offerPermFullScreenHelp": "On the next screen, switch on full-screen notifications for SaaradhiGo Driver.",
-  "@offerPermFullScreenHelp": {"description": "Round 5 (22 Dec)"}
+  "@offerPermFullScreenHelp": {"description": "Round 5 (22 Dec)"},
+  "goOnlineCashPending": "Confirm the cash from your last trip before going online.",
+  "@goOnlineCashPending": {"description": "Round 5 (22 Dec)"}
 }

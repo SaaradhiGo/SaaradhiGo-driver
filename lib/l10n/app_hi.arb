@@ -2906,5 +2906,7 @@
   "offerPermLater": "अभी नहीं",
   "@offerPermLater": {"description": "needs native review"},
   "offerPermFullScreenHelp": "अगली स्क्रीन पर SaaradhiGo Driver के लिए फ़ुल-स्क्रीन नोटिफ़िकेशन चालू करें।",
-  "@offerPermFullScreenHelp": {"description": "needs native review"}
+  "@offerPermFullScreenHelp": {"description": "needs native review"},
+  "goOnlineCashPending": "ऑनलाइन होने से पहले अपनी पिछली ट्रिप का नकद कन्फ़र्म करें।",
+  "@goOnlineCashPending": {"description": "needs native review"}
 }

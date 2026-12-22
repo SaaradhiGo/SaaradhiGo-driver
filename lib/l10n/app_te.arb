@@ -2906,5 +2906,7 @@
   "offerPermLater": "ఇప్పుడు కాదు",
   "@offerPermLater": {"description": "needs native review"},
   "offerPermFullScreenHelp": "తదుపరి స్క్రీన్‌లో SaaradhiGo Driver కోసం ఫుల్-స్క్రీన్ నోటిఫికేషన్‌లను ఆన్ చేయండి.",
-  "@offerPermFullScreenHelp": {"description": "needs native review"}
+  "@offerPermFullScreenHelp": {"description": "needs native review"},
+  "goOnlineCashPending": "ఆన్‌లైన్ అయ్యే ముందు మీ చివరి ట్రిప్ నగదును నిర్ధారించండి.",
+  "@goOnlineCashPending": {"description": "needs native review"}
 }
