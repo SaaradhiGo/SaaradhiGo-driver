@@ -522,10 +522,10 @@ void main() {
       final notifier = container.read(earningsNotifierProvider.notifier);
       await notifier.loadInitialData();
       await notifier.requestWithdrawal(600.0);
-      expect(
-        container.read(earningsNotifierProvider).errorMessage,
-        startsWith('Withdrawal request failed'),
-      );
+      // The server's own words, never the exception text.
+      final message = container.read(earningsNotifierProvider).errorMessage;
+      expect(message, 'nope');
+      expect(message, isNot(contains('DioException')));
     });
 
     testWidgets('the withdrawal sheet shows the neutral message', (tester) async {

@@ -97,6 +97,9 @@ class _Trips implements TripRepository {
     required String reason,
     String? note,
   }) async {}
+
+  @override
+  Future<void> confirmCash(int tripId) async {}
 }
 
 class _Earnings implements EarningsRepository {

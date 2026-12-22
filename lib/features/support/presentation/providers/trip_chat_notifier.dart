@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:math' show Random;
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/network/connectivity_provider.dart';
@@ -14,15 +16,21 @@ import 'support_providers.dart';
 /// the `TripChatConsumer` socket for live messages.
 ///
 /// Lifecycle: [open] loads history and connects the socket; [close] tears the
-/// consumer down. Sends are optimistically queued only while connected — the
-/// backend does NOT echo a driver's own outbound message back over the socket,
-/// so a sent line is appended locally and marked with an [AppLogger] note (no
-/// delivery receipt exists in the documented protocol).
+/// consumer down.
+///
+/// A sent line is shown at once as a pending bubble carrying a `client_id`.
+/// The server stores it and broadcasts it back with the same `client_id`, and
+/// that broadcast REPLACES the pending bubble (it used to be added beside it,
+/// so every line showed twice). A server that does not echo a `client_id`
+/// still matches by the sender and text; one that echoes nothing leaves the
+/// pending bubble as the line.
 class TripChatNotifier extends Notifier<TripChatState> {
   TripChatConsumer? _consumer;
   StreamSubscription<TripChatEvent>? _eventSub;
   StreamSubscription<WebSocketState>? _connSub;
   bool _disposed = false;
+  int _sentCount = 0;
+  final _random = Random();
 
   @override
   TripChatState build() {
@@ -86,17 +94,32 @@ class TripChatNotifier extends Notifier<TripChatState> {
         _consumer?.markAllRead();
 
       case TripChatMessageReceived(:final message):
-        // Guard against duplicate echo frames: dedupe by id when present.
-        if (message.id > 0 &&
-            state.messages.any((existing) => existing.id == message.id)) {
-          return;
-        }
         state = state.copyWith(
-          messages: [...state.messages, message],
+          messages: mergeIncoming(state.messages, message),
           errorMessage: null,
         );
 
-      case TripChatErrorEvent(:final message):
+      case TripChatErrorEvent(
+        :final message,
+        :final isChatClosed,
+        :final clientId,
+      ):
+        if (isChatClosed) {
+          // The trip is over: the line was not sent. Mark it, say why, and
+          // keep the conversation on screen (a banner would replace it).
+          state = state.copyWith(
+            sending: false,
+            chatClosed: true,
+            messages: [
+              for (final m in state.messages)
+                if (clientId != null && m.clientId == clientId)
+                  m.copyWith(failed: true)
+                else
+                  m,
+            ],
+          );
+          return;
+        }
         state = state.copyWith(sending: false, errorMessage: message);
 
       case TripChatUnknownEvent(:final type):
@@ -119,27 +142,65 @@ class TripChatNotifier extends Notifier<TripChatState> {
     }
   }
 
-  /// Sends a line over the socket and optimistically appends it (no echo).
+  /// The list after [incoming] arrives: it replaces the sender's pending
+  /// bubble (matched by `client_id`, else by the sender's own text), is
+  /// dropped when its server id is already shown, and is otherwise appended.
+  @visibleForTesting
+  static List<ChatMessageModel> mergeIncoming(
+    List<ChatMessageModel> current,
+    ChatMessageModel incoming,
+  ) {
+    final clientId = incoming.clientId;
+    // Only the driver's own broadcast can replace the driver's pending line:
+    // the server sends client_id to both sides, so a rider's line carrying a
+    // colliding id must be added, not swallowed.
+    var pending =
+        clientId == null || clientId.isEmpty || incoming.senderRole != 'driver'
+        ? -1
+        : current.indexWhere((m) => m.id == 0 && m.clientId == clientId);
+    if (pending < 0 && incoming.senderRole == 'driver' && incoming.id > 0) {
+      // An older server echoes without the client_id.
+      pending = current.indexWhere(
+        (m) =>
+            m.id == 0 &&
+            !m.failed &&
+            m.senderRole == 'driver' &&
+            m.body == incoming.body,
+      );
+    }
+    if (pending >= 0) {
+      return [
+        for (var i = 0; i < current.length; i++)
+          if (i == pending) incoming else current[i],
+      ];
+    }
+    if (incoming.id > 0 && current.any((m) => m.id == incoming.id)) {
+      return current;
+    }
+    return [...current, incoming];
+  }
+
+  /// Sends a line over the socket and shows it as a pending bubble.
   Future<void> send(String body) async {
     final consumer = _consumer;
     final text = body.trim();
     if (consumer == null || text.isEmpty) {
       if (consumer == null) {
-        state = state.copyWith(
-          errorMessage: sgStrings().txChatIsNotConnected,
-        );
+        state = state.copyWith(errorMessage: sgStrings().txChatIsNotConnected);
       }
       return;
     }
     state = state.copyWith(sending: true, errorMessage: null);
-    consumer.sendMessage(text);
-    // The documented protocol does not echo the sender's own message, so add
-    // it locally for a responsive UI.
+    final clientId =
+        'd-${DateTime.now().millisecondsSinceEpoch}-'
+        '${_random.nextInt(1 << 32).toRadixString(36)}-${_sentCount++}';
+    consumer.sendMessage(text, clientId: clientId);
     final optimistic = ChatMessageModel(
       id: 0,
       senderRole: 'driver',
       body: text,
       createdAt: DateTime.now().toUtc().toIso8601String(),
+      clientId: clientId,
     );
     state = state.copyWith(
       sending: false,

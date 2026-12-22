@@ -44,12 +44,21 @@ class TripChatMessageReceived extends TripChatEvent {
   final bool isSystem;
 }
 
-/// `{"type": "error", "message": <str>}` — the backend rejected an action
-/// (e.g. attempting to message after the trip settled).
+/// `{"type": "error", "reason": "CHAT_CLOSED", "client_id": <str>}` — the
+/// backend rejected an action (e.g. a message after the trip ended). When it
+/// answers a send it names the line by its [clientId].
 class TripChatErrorEvent extends TripChatEvent {
-  const TripChatErrorEvent(this.message);
+  const TripChatErrorEvent(this.message, {this.reason, this.clientId});
 
   final String message;
+
+  /// The server's code, e.g. `CHAT_CLOSED`.
+  final String? reason;
+
+  /// The id the sender gave the refused line.
+  final String? clientId;
+
+  bool get isChatClosed => reason == 'CHAT_CLOSED';
 }
 
 /// Any frame whose `type` is absent or undocumented.
@@ -174,8 +183,14 @@ class TripChatConsumer {
           isSystem: model.isSystem,
         );
       case 'error':
+        final reason = payload['reason']?.toString();
         return TripChatErrorEvent(
-          payload['message']?.toString() ?? sgStrings().txChatActionFailed,
+          payload['message']?.toString() ??
+              (reason == 'CHAT_CLOSED'
+                  ? sgStrings().chatClosedNote
+                  : sgStrings().txChatActionFailed),
+          reason: reason,
+          clientId: payload['client_id']?.toString(),
         );
       default:
         return TripChatUnknownEvent(typeName, payload);
@@ -196,11 +211,18 @@ class TripChatConsumer {
   void updateNetworkStatus(bool isOnline) =>
       _service.updateNetworkStatus(isOnline);
 
-  /// Sends a chat line. Wire format: `{"action": "send", "body": …}`.
-  void sendMessage(String body) {
+  /// Sends a chat line. Wire format:
+  /// `{"action": "send", "body": …, "client_id": …}`. The server echoes
+  /// [clientId] on the broadcast, which is how the sender's pending bubble is
+  /// matched to the stored message.
+  void sendMessage(String body, {String? clientId}) {
     final trimmed = body.trim();
     if (trimmed.isEmpty) return;
-    _service.sendMessage(<String, dynamic>{'action': 'send', 'body': trimmed});
+    _service.sendMessage(<String, dynamic>{
+      'action': 'send',
+      'body': trimmed,
+      'client_id': ?clientId,
+    });
   }
 
   /// Marks all peer messages as read. Wire format: `{"action": "read_all"}`.

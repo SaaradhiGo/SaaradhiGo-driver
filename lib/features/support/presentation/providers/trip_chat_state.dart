@@ -29,6 +29,9 @@ abstract class TripChatState with _$TripChatState {
 
     /// Recoverable banner/snackbar error (e.g. `{type:error}` frame).
     String? errorMessage,
+
+    /// The server refused a send because the trip has ended (`CHAT_CLOSED`).
+    @Default(false) bool chatClosed,
   }) = _TripChatState;
 
   /// True while the chat has no lines to display and isn't busy.

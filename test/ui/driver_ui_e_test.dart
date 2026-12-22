@@ -187,6 +187,42 @@ void main() {
     expect(find.text('Rate Raja'), findsOneWidget);
   });
 
+  testWidgets('a cash confirmation that failed says why and offers Retry',
+      (tester) async {
+    setPhoneSurface(tester);
+    addTearDown(tester.view.reset);
+    var confirmed = 0;
+    await tester.pumpWidget(sgApp(completeFrame(
+        cashError: 'Could not confirm the cash. Check your connection and '
+            'tap Retry.',
+        onConfirmCash: () => confirmed++)));
+    expect(find.byKey(const Key('trip_cash_error')), findsOneWidget);
+    expect(find.text('Cash collected'), findsNothing);
+    await tester.tap(find.text('Retry'));
+    expect(confirmed, 1, reason: 'the button is live again');
+  });
+
+  testWidgets('a refused confirmation offers Retry and Done', (tester) async {
+    setPhoneSurface(tester);
+    addTearDown(tester.view.reset);
+    var left = 0;
+    await tester.pumpWidget(sgApp(completeFrame(
+        cashError: 'Not confirmed', onCashDone: () => left++)));
+    expect(find.text('Retry'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('trip_cash_done')));
+    expect(left, 1);
+  });
+
+  testWidgets('while the confirmation is in flight the button is busy, no error',
+      (tester) async {
+    setPhoneSurface(tester);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(sgApp(completeFrame(
+        cashError: 'old error', busy: true)));
+    expect(find.byKey(const Key('trip_cash_error')), findsNothing);
+    expect(find.text('Please wait'), findsOneWidget);
+  });
+
   testWidgets('complete and paid online: the fare and who paid',
       (tester) async {
     setPhoneSurface(tester);

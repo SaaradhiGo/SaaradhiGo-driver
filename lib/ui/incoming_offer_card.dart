@@ -267,23 +267,44 @@ class IncomingOfferCard extends StatefulWidget {
   State<IncomingOfferCard> createState() => _IncomingOfferCardState();
 }
 
-class _IncomingOfferCardState extends State<IncomingOfferCard> {
+class _IncomingOfferCardState extends State<IncomingOfferCard>
+    with WidgetsBindingObserver {
   late final OfferData _offer = OfferData.fromPayload(widget.payload);
   late final int _total;
   late int _remaining;
   Timer? _timer;
   bool _expired = false;
+  bool _ringing = false;
+
+  /// One ring source per offer. With the app in front this card rings; with
+  /// the app away (screen off, another app on top) the push's own call-style
+  /// notification rings, and this card takes over when the app comes forward
+  /// (the dashboard silences the notification then).
+  bool get _inFront {
+    final state = WidgetsBinding.instance.lifecycleState;
+    return state == null || state == AppLifecycleState.resumed;
+  }
+
+  void _startRinging() {
+    if (!widget.alert || _ringing || _expired) return;
+    _ringing = true;
+    // Sound and vibration as the phone's ringer and silent mode allow.
+    unawaited(const OfferAlert().play());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _startRinging();
+  }
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     final until = _offer.expiresAt?.difference(DateTime.now()).inSeconds;
     _total = math.max(1, until ?? widget.timeoutSeconds);
     _remaining = _total;
-    if (widget.alert) {
-      // Sound and vibration as the phone's ringer and silent mode allow.
-      unawaited(const OfferAlert().play());
-    }
+    if (_inFront) _startRinging();
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) return;
       if (_remaining <= 1) {
@@ -292,6 +313,8 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
           _remaining = 0;
           _expired = true;
         });
+        // The time is up: stop ringing now, not when the card closes.
+        _stopRinging();
         _timer = Timer(const Duration(milliseconds: 1500), () {
           if (mounted) widget.onExpired();
         });
@@ -301,9 +324,18 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
     });
   }
 
+  /// Silences the call-style ring the moment the driver answers.
+  void _stopRinging() {
+    _ringing = false;
+    if (widget.alert) unawaited(const OfferAlert().stop());
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
+    // Accepted, declined, expired or dismissed: the ringing ends with the card.
+    if (widget.alert) unawaited(const OfferAlert().stop());
     super.dispose();
   }
 
@@ -616,7 +648,10 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
                   borderRadius: BorderRadius.circular(12),
                   child: InkWell(
                     key: const Key('offer_decline'),
-                    onTap: widget.onDecline,
+                    onTap: () {
+                      _stopRinging();
+                      widget.onDecline();
+                    },
                     borderRadius: BorderRadius.circular(12),
                     child: Container(
                       height: 64,
@@ -648,7 +683,10 @@ class _IncomingOfferCardState extends State<IncomingOfferCard> {
                   borderRadius: BorderRadius.circular(12),
                   child: InkWell(
                     key: const Key('offer_accept'),
-                    onTap: widget.onAccept,
+                    onTap: () {
+                      _stopRinging();
+                      widget.onAccept();
+                    },
                     borderRadius: BorderRadius.circular(12),
                     child: ConstrainedBox(
                       constraints: BoxConstraints(

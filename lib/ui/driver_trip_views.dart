@@ -1229,6 +1229,8 @@ class TripCompleteView extends StatelessWidget {
     this.facts = const [],
     this.notes = const [],
     this.busy = false,
+    this.cashError,
+    this.onCashDone,
     this.onConfirmCash,
     this.onDone,
     this.onRate,
@@ -1236,6 +1238,12 @@ class TripCompleteView extends StatelessWidget {
 
   final String title;
   final String? riderName;
+
+  /// Why "Cash collected" did not go through; the button then reads Retry.
+  final String? cashError;
+
+  /// Set when Retry cannot succeed (the server refused): leave without it.
+  final VoidCallback? onCashDone;
 
   /// The big figure; null when it would mislead (a platform-paid end).
   final String? amount;
@@ -1334,11 +1342,22 @@ class TripCompleteView extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: SgSpace.s3),
+              if (collecting && cashError != null && !busy) ...[
+                Text(
+                  cashError!,
+                  key: const Key('trip_cash_error'),
+                  textAlign: TextAlign.center,
+                  style: SgText.body.copyWith(color: SgColors.danger),
+                ),
+                const SizedBox(height: SgSpace.s3),
+              ],
               if (collecting)
                 SgPrimaryButton(
                   key: const Key('trip_cash_collected'),
                   label: busy
                       ? sgL10n(context).commonPleaseWait
+                      : cashError != null
+                      ? sgL10n(context).cmRetry
                       : sgL10n(context).tripCashCollected,
                   onPressed: busy ? null : onConfirmCash,
                 )
@@ -1347,6 +1366,15 @@ class TripCompleteView extends StatelessWidget {
                   key: const Key('trip_done'),
                   label: sgL10n(context).tripDone,
                   onPressed: onDone,
+                ),
+              if (collecting &&
+                  cashError != null &&
+                  onCashDone != null &&
+                  !busy)
+                _QuietLink(
+                  key: const Key('trip_cash_done'),
+                  label: sgL10n(context).tripDone,
+                  onTap: onCashDone,
                 ),
               if (onRate != null)
                 _QuietLink(

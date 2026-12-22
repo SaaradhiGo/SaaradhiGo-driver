@@ -30,6 +30,12 @@ class FakePushTransport implements PushTransport {
 
   PushOffer? initialOffer;
 
+  /// Offers the background handler stored while the app was away.
+  List<PushOffer> stored = [];
+  final List<int> silenced = [];
+  final List<int> dismissed = [];
+  final List<int> answeredTrips = [];
+
   final foreground = StreamController<PushOffer>.broadcast();
   final opened = StreamController<PushOffer>.broadcast();
   final refresh = StreamController<String>.broadcast();
@@ -81,6 +87,19 @@ class FakePushTransport implements PushTransport {
   }
 
   @override
+  Future<List<PushOffer>> liveStoredOffers() async => List.of(stored);
+
+  @override
+  Future<void> silenceOffer(int tripId) async => silenced.add(tripId);
+
+  @override
+  Future<void> dismissOffer(int tripId, {bool answered = false}) async {
+    dismissed.add(tripId);
+    if (answered) answeredTrips.add(tripId);
+    stored.removeWhere((o) => o.tripId == tripId);
+  }
+
+  @override
   Future<void> deleteToken() async {
     deleteTokenCalls++;
     token = null;
@@ -124,6 +143,18 @@ class HostilePushTransport implements PushTransport {
 
   @override
   Future<void> showOfferNotification(PushOffer offer) async =>
+      throw StateError('play services missing');
+
+  @override
+  Future<List<PushOffer>> liveStoredOffers() async =>
+      throw StateError('play services missing');
+
+  @override
+  Future<void> silenceOffer(int tripId) async =>
+      throw StateError('play services missing');
+
+  @override
+  Future<void> dismissOffer(int tripId, {bool answered = false}) async =>
       throw StateError('play services missing');
 
   @override

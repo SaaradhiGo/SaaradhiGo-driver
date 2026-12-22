@@ -2,13 +2,18 @@
 ///
 /// THE PAYLOAD IS NOT NEGOTIABLE
 /// -----------------------------
-/// `servers/ride/dispatch.py::_enqueue_offer_pushes` sends exactly:
+/// `servers/ride/dispatch.py::_enqueue_offer_pushes` sends a DATA-ONLY
+/// message (round 5; no notification block, so the app shows it itself, as a
+/// full-screen alert that rings):
 ///
-///     title: 'New Ride Request'
-///     body:  'New ride request from <rider name>'
-///     data:  {'trip_id': '<id>', 'type': 'ride_request'}
+///     data: {'type': 'ride_request', 'trip_id': '<id>',
+///            'expires_at': '<ISO>', 'vehicle_type': '<class>',
+///            'title': ..., 'body': ...}
 ///
-/// and `send_push_notification_task` stringifies every value
+/// An older server still sends `title`/`body` as a notification block and only
+/// `trip_id` and `type` as data; both shapes parse here.
+///
+/// `send_push_notification_task` stringifies every value
 /// (`{str(k): str(v) for ...}`), so `trip_id` arrives as a **String** even
 /// though the WebSocket frame carries it as an int. Parsing has to accept
 /// both, which is the kind of difference that is invisible until a driver
@@ -37,12 +42,16 @@ class PushOffer {
     this.body,
     this.sentAt,
     this.expiresAt,
+    this.vehicleType,
   });
 
   final int tripId;
   final PushOfferSource source;
   final String? title;
   final String? body;
+
+  /// The vehicle class the offer is for (`vehicle_type`), when sent.
+  final String? vehicleType;
 
   /// When FCM says the server sent this, when it says anything.
   ///
@@ -87,10 +96,69 @@ class PushOffer {
     return PushOffer(
       tripId: tripId,
       source: source,
-      title: title,
-      body: body,
+      title: title ?? _asText(data['title']),
+      body: body ?? _asText(data['body']),
       sentAt: sentAt,
       expiresAt: _asUtcDate(data['expires_at']),
+      vehicleType: _asText(data['vehicle_type']),
+    );
+  }
+
+  /// This offer as the plain map the store and a notification payload keep.
+  Map<String, String> toJson() => {
+    'type': 'ride_request',
+    'trip_id': '$tripId',
+    'expires_at': ?expiresAt?.toUtc().toIso8601String(),
+    'vehicle_type': ?vehicleType,
+    'title': ?title,
+    'body': ?body,
+    'sent_at': ?sentAt?.toUtc().toIso8601String(),
+  };
+
+  /// Reads back what [toJson] wrote.
+  static PushOffer? fromJson(
+    Map<String, dynamic> json, {
+    required PushOfferSource source,
+  }) {
+    final offer = tryParse(json, source: source);
+    if (offer == null) return null;
+    final sent = _asUtcDate(json['sent_at']);
+    if (sent == null) return offer;
+    return PushOffer(
+      tripId: offer.tripId,
+      source: source,
+      title: offer.title,
+      body: offer.body,
+      sentAt: sent,
+      expiresAt: offer.expiresAt,
+      vehicleType: offer.vehicleType,
+    );
+  }
+
+  static String? _asText(Object? raw) {
+    final text = raw?.toString().trim();
+    return text == null || text.isEmpty ? null : text;
+  }
+
+  /// This offer with its expiry measured from [receivedAt] on this phone's own
+  /// clock: the time left when it was sent (`expires_at` minus FCM's send
+  /// time, both from the servers' clocks) applied from receipt. A phone clock
+  /// that is fast or slow then cannot drop a live offer or keep a dead one.
+  /// Unchanged when either time is missing or the gap is implausible.
+  PushOffer rebasedAt(DateTime receivedAt) {
+    final sent = sentAt;
+    final expiry = expiresAt;
+    if (sent == null || expiry == null) return this;
+    final left = expiry.difference(sent);
+    if (left.isNegative || left > const Duration(minutes: 10)) return this;
+    return PushOffer(
+      tripId: tripId,
+      source: source,
+      title: title,
+      body: body,
+      sentAt: receivedAt.toUtc(),
+      expiresAt: receivedAt.toUtc().add(left),
+      vehicleType: vehicleType,
     );
   }
 

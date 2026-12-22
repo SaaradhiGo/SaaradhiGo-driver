@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../core/errors/user_error.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -16,6 +17,9 @@ import '../../../../shared/widgets/upload_progress_bar.dart';
 import '../../../onboarding/data/models/picked_document.dart';
 import '../../../onboarding/data/models/vehicle_request_dto.dart';
 import '../../../profile/presentation/providers/profile_providers.dart';
+import '../../../../core/utils/app_logger.dart';
+import '../../domain/vehicle_form_rules.dart';
+import '../providers/add_vehicle_options.dart';
 import '../providers/vehicle_info_providers.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
@@ -35,14 +39,12 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
   final _yearController = TextEditingController();
   final _colorController = TextEditingController();
 
-  String _selectedVehicleType = 'sedan';
-  final List<String> _vehicleTypes = [
-    'sedan',
-    'suv',
-    'hatchback',
-    'auto',
-    'bike',
-  ];
+  /// The class the driver picked; the server's first class until they do.
+  String? _selectedVehicleType;
+
+  /// Server refusals pinned to the field they are about, cleared when that
+  /// field is edited.
+  final Map<VehicleField, String> _fieldErrors = {};
 
   PickedDocument? _rcDocument;
   PickedDocument? _vehiclePicDocument;
@@ -162,7 +164,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(sgStrings().vehPickRcFailed('$e')),
+            content: Text(sgStrings().vehPickRcFailed(userMessageOf(e))),
             backgroundColor: AppColors.error,
           ),
         );
@@ -193,7 +195,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(sgStrings().vehPickPhotoFailed('$e')),
+            content: Text(sgStrings().vehPickPhotoFailed(userMessageOf(e))),
             backgroundColor: AppColors.error,
           ),
         );
@@ -204,6 +206,16 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
   Future<void> _submit() async {
     if (_isSubmitting) return;
 
+    final options = ref.read(addVehicleOptionsProvider).asData?.value;
+    final vehicleType = _selectedVehicleType ??
+        (options != null && options.types.isNotEmpty
+            ? options.types.first
+            : null);
+    if (options == null || vehicleType == null) {
+      setState(() => _errorMessage = sgStrings().vehTypesLoadFailed);
+      return;
+    }
+    _fieldErrors.clear();
     if (!_formKey.currentState!.validate()) return;
 
     if (_rcDocument == null) {
@@ -223,10 +235,10 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
     try {
       final dto = VehicleRequestDto(
         registrationNumber: _plateController.text.trim().toUpperCase(),
-        vehicleType: _selectedVehicleType,
+        vehicleType: vehicleType,
         make: _makeController.text.trim(),
         model: _modelController.text.trim(),
-        year: int.tryParse(_yearController.text.trim()) ?? DateTime.now().year,
+        year: int.parse(_yearController.text.trim()),
         color: _colorController.text.trim(),
         rcDocument: _rcDocument,
         vehiclePicDocument: _vehiclePicDocument,
@@ -298,17 +310,39 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
       context.pop();
     } catch (e) {
       if (!mounted) return;
+      final problem = userErrorOf(e);
+      // Only the inputs can carry a message; a class or document problem
+      // shows in the banner.
+      var field = vehicleFieldFor(problem.field);
+      if (field == VehicleField.type || field == VehicleField.document) {
+        field = null;
+      }
+      AppLogger.w(
+        'Add vehicle refused (field: ${problem.field}): ${problem.message}',
+      );
       setState(() {
         _isSubmitting = false;
         _uploadProgress = 0.0;
         _uploadStageMessage = null;
-        _errorMessage = e.toString().replaceFirst(RegExp(r'^Exception: '), '');
+        if (field != null) {
+          // The server named the field: show it there, under the input.
+          _fieldErrors[field] = problem.message;
+          _errorMessage = null;
+        } else {
+          _errorMessage = problem.message;
+        }
       });
+      if (field != null) _formKey.currentState?.validate();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final options = ref.watch(addVehicleOptionsProvider);
+    final o = options.asData?.value;
+    final selectedType =
+        _selectedVehicleType ??
+        (o != null && o.types.isNotEmpty ? o.types.first : null);
     return PopScope(
       canPop: !_isDirty && !_isSubmitting,
       onPopInvokedWithResult: (didPop, result) async {
@@ -393,7 +427,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                     const SizedBox(height: AppSpacing.lg),
                   ],
 
-                  // Vehicle Type Selector
+                  // Vehicle Type Selector: the server's classes for this market.
                   Text(
                     sgStrings().txCategoryType,
                     style: AppTypography.labelCaps.copyWith(
@@ -401,47 +435,72 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
-                    children: _vehicleTypes.map((type) {
-                      final isSelected = _selectedVehicleType == type;
-                      return ChoiceChip(
-                        label: Text(
-                          type.toUpperCase(),
-                          style: SgText.eyebrow.copyWith(
+                  options.when(
+                    loading: () => const Padding(
+                      padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                      child: LinearProgressIndicator(),
+                    ),
+                    error: (e, _) => Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            sgStrings().vehTypesLoadFailed,
+                            style: AppTypography.bodyMd.copyWith(
+                              color: AppColors.error,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () =>
+                              ref.invalidate(addVehicleOptionsProvider),
+                          child: Text(sgStrings().cmRetry),
+                        ),
+                      ],
+                    ),
+                    data: (o) => Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.sm,
+                      children: o.types.map((type) {
+                        final isSelected = selectedType == type;
+                        return ChoiceChip(
+                          label: Text(
+                            type.toUpperCase(),
+                            style: SgText.eyebrow.copyWith(
+                              color: isSelected
+                                  ? AppColors.primaryText
+                                  : AppColors.onSurfaceVariant,
+                              fontWeight: isSelected
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
+                            ),
+                          ),
+                          selected: isSelected,
+                          selectedColor: AppColors.primaryContainer.withValues(
+                            alpha: 0.2,
+                          ),
+                          backgroundColor: AppColors.surfaceContainerHigh,
+                          side: BorderSide(
                             color: isSelected
                                 ? AppColors.primaryText
-                                : AppColors.onSurfaceVariant,
-                            fontWeight: isSelected
-                                ? FontWeight.w600
-                                : FontWeight.w400,
+                                : AppColors.outlineVariant.withValues(
+                                    alpha: 0.2,
+                                  ),
                           ),
-                        ),
-                        selected: isSelected,
-                        selectedColor: AppColors.primaryContainer.withValues(
-                          alpha: 0.2,
-                        ),
-                        backgroundColor: AppColors.surfaceContainerHigh,
-                        side: BorderSide(
-                          color: isSelected
-                              ? AppColors.primaryText
-                              : AppColors.outlineVariant.withValues(alpha: 0.2),
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            AppSpacing.radiusPill,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radiusPill,
+                            ),
                           ),
-                        ),
-                        onSelected: _isSubmitting
-                            ? null
-                            : (selected) {
-                                if (selected) {
-                                  setState(() => _selectedVehicleType = type);
-                                }
-                              },
-                      );
-                    }).toList(),
+                          onSelected: _isSubmitting
+                              ? null
+                              : (selected) {
+                                  if (selected) {
+                                    setState(() => _selectedVehicleType = type);
+                                  }
+                                },
+                        );
+                      }).toList(),
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.lg),
 
@@ -450,6 +509,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                     label: sgStrings().vehBrand,
                     hint: 'e.g. Maruti Suzuki, Hyundai',
                     controller: _makeController,
+                    field: VehicleField.brand,
                     validator: (v) => (v == null || v.trim().isEmpty)
                         ? sgStrings().txBrandIsRequired
                         : null,
@@ -460,6 +520,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                     label: sgStrings().vehModelName,
                     hint: 'e.g. Dzire, WagonR, Creta',
                     controller: _modelController,
+                    field: VehicleField.model,
                     validator: (v) => (v == null || v.trim().isEmpty)
                         ? sgStrings().txModelIsRequired
                         : null,
@@ -475,15 +536,8 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
                     ],
-                    validator: (v) {
-                      if (v == null || v.trim().isEmpty) {
-                        return sgStrings().txLicensePlateNumberIs;
-                      }
-                      if (v.trim().length < 6) {
-                        return sgStrings().txEnterAValidLicense;
-                      }
-                      return null;
-                    },
+                    field: VehicleField.plate,
+                    validator: (v) => plateProblem(v, sgStrings()),
                   ),
                   const SizedBox(height: AppSpacing.md),
 
@@ -499,18 +553,10 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                             FilteringTextInputFormatter.digitsOnly,
                             LengthLimitingTextInputFormatter(4),
                           ],
-                          validator: (v) {
-                            if (v == null || v.trim().isEmpty) {
-                              return 'Required';
-                            }
-                            final year = int.tryParse(v.trim());
-                            if (year == null ||
-                                year < 2000 ||
-                                year > DateTime.now().year + 1) {
-                              return sgStrings().txInvalidYear;
-                            }
-                            return null;
-                          },
+                          field: VehicleField.year,
+                          validator: (v) => o == null
+                              ? null
+                              : yearProblem(v, o.minYear, o.maxYear, sgStrings()),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.md),
@@ -519,6 +565,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                           label: sgStrings().vehColor,
                           hint: sgStrings().vehColorHint,
                           controller: _colorController,
+                          field: VehicleField.color,
                           validator: (v) => (v == null || v.trim().isEmpty)
                               ? 'Required'
                               : null,
@@ -593,6 +640,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
     required String label,
     required String hint,
     required TextEditingController controller,
+    required VehicleField field,
     String? Function(String?)? validator,
     bool isMono = false,
     TextInputType keyboardType = TextInputType.text,
@@ -613,7 +661,13 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
         TextFormField(
           controller: controller,
           enabled: !_isSubmitting,
-          validator: validator,
+          // The form's own check first, then the server's word for this field.
+          validator: (v) => validator?.call(v) ?? _fieldErrors[field],
+          onChanged: (_) {
+            if (_fieldErrors.remove(field) != null) {
+              _formKey.currentState?.validate();
+            }
+          },
           keyboardType: keyboardType,
           textCapitalization: textCapitalization,
           inputFormatters: inputFormatters,

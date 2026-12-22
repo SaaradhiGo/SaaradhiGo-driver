@@ -23,9 +23,20 @@
 /// gone — a wave moved on, or the trip was taken or cancelled — and the
 /// driver is told that rather than shown a sheet that cannot be accepted.
 ///
-/// (Recorded as a backend gap: dispatch could put the offer fields in the
-/// push `data`, or expose an offers endpoint. Either would let a tapped
-/// notification present the ride immediately.)
+/// ROUND 5: THE OFFER IS NOT LOST ANY MORE
+/// The dispatch socket frame is sent once. An app that was in the background
+/// or closed had no socket, so the frame went nowhere, and opening the app
+/// from the launcher found nothing. The push now carries `expires_at` and
+/// `vehicle_type`, and the background handler keeps a copy of every offer. So:
+///
+///   * the app reads those copies when it starts and each time it comes
+///     forward ([restoreLiveOffers]);
+///   * if the socket still has not described a live offer after a short wait,
+///     the offer is presented from the push alone (the vehicle class and the
+///     countdown), because Accept needs only the trip id -- the full trip
+///     arrives with the acceptance. The offer is then not "gone"; it is
+///     answerable until the server's own `expires_at`.
+///   * a push with no `expires_at` (an older server) behaves as before.
 ///
 /// STALENESS
 /// ---------
@@ -89,6 +100,7 @@ class RideOfferCoordinator {
     required bool Function() hasActiveTrip,
     this.offerLifetime = const Duration(seconds: 90),
     this.socketGrace = const Duration(seconds: 12),
+    this.tappedGrace = const Duration(seconds: 3),
     DateTime Function() now = DateTime.now,
   }) : _transport = transport,
        _hasActiveTrip = hasActiveTrip,
@@ -103,6 +115,10 @@ class RideOfferCoordinator {
 
   /// How long to wait for the socket to supply details after a push.
   final Duration socketGrace;
+
+  /// The same wait when the driver is already looking at the app (they tapped
+  /// the notification or opened the app): short, so the offer is not delayed.
+  final Duration tappedGrace;
 
   final _offers = StreamController<PresentableOffer>.broadcast();
   final _expired = StreamController<int>.broadcast();
@@ -149,7 +165,9 @@ class RideOfferCoordinator {
         // decision below says so -- but the notification is still correct,
         // because a driver with the app open but the screen off needs it.
         final decision = onPushOffer(offer);
-        if (decision != OfferDecision.stale) {
+        // Only an offer the driver can still answer rings. A duplicate (already
+        // shown or answered), a busy driver or a stale offer must not.
+        if (decision == OfferDecision.awaitingSocketDetails) {
           await _transport.showOfferNotification(offer);
         }
       }),
@@ -165,6 +183,40 @@ class RideOfferCoordinator {
       // background tap: the trip is expected, and the socket owes details.
       onPushOffer(initial);
     }
+    await restoreLiveOffers();
+  }
+
+  /// Announces every offer that arrived while the app was away and is still
+  /// live. Called at start and whenever the app comes forward, so opening the
+  /// app from the launcher shows the offer a notification would have.
+  Future<void> restoreLiveOffers() async {
+    final List<PushOffer> stored;
+    try {
+      stored = await _transport.liveStoredOffers();
+    } catch (_) {
+      return;
+    }
+    for (final offer in stored) {
+      onPushOffer(offer);
+    }
+  }
+
+  /// The in-app offer screen is up: stop the notification ringing.
+  void silenceNotification(int tripId) {
+    unawaited(_quietly(() => _transport.silenceOffer(tripId)));
+  }
+
+  /// Stops and forgets the notification of an offer that must not ring.
+  void _clearNotification(int tripId) {
+    unawaited(_quietly(() => _transport.dismissOffer(tripId)));
+  }
+
+  Future<void> _quietly(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (e) {
+      AppLogger.w('Offer notification call failed: $e');
+    }
   }
 
   /// A push announced an offer.
@@ -177,6 +229,7 @@ class RideOfferCoordinator {
         'Push offer for trip ${offer.tripId} ignored: the server said it '
         'expired at ${offer.expiresAt}',
       );
+      _clearNotification(offer.tripId);
       return lastDecision = OfferDecision.stale;
     }
 
@@ -186,33 +239,71 @@ class RideOfferCoordinator {
         'Push offer for trip ${offer.tripId} ignored: ${age.inSeconds}s old, '
         'past the ${offerLifetime.inSeconds}s accept timeout',
       );
+      _clearNotification(offer.tripId);
       return lastDecision = OfferDecision.stale;
     }
     if (_settled.contains(offer.tripId)) {
+      // Already shown or answered: any ringing notification for it stops.
+      _clearNotification(offer.tripId);
       return lastDecision = OfferDecision.duplicate;
     }
     if (_hasActiveTrip()) {
       AppLogger.i(
         'Push offer for trip ${offer.tripId} ignored: already on a trip',
       );
+      _clearNotification(offer.tripId);
       return lastDecision = OfferDecision.busy;
     }
     if (_awaitingDetails.containsKey(offer.tripId)) {
       return lastDecision = OfferDecision.duplicate;
     }
 
-    _awaitingDetails[offer.tripId] = Timer(socketGrace, () {
-      _awaitingDetails.remove(offer.tripId);
-      if (_settled.contains(offer.tripId)) return;
-      AppLogger.i(
-        'Push offer for trip ${offer.tripId} expired: the dispatch socket '
-        'never described it',
-      );
-      lastDecision = OfferDecision.expired;
-      if (!_expired.isClosed) _expired.add(offer.tripId);
-    });
+    _awaitingDetails[offer.tripId] = Timer(
+      offer.wasTapped ? tappedGrace : socketGrace,
+      () {
+        _awaitingDetails.remove(offer.tripId);
+        if (_settled.contains(offer.tripId)) return;
+        if (_presentFromPush(offer)) return;
+        AppLogger.i(
+          'Push offer for trip ${offer.tripId} expired: the dispatch socket '
+          'never described it',
+        );
+        lastDecision = OfferDecision.expired;
+        if (!_expired.isClosed) _expired.add(offer.tripId);
+      },
+    );
 
     return lastDecision = OfferDecision.awaitingSocketDetails;
+  }
+
+  /// The socket never described a push that the server says is still live:
+  /// present it from the push alone. Only an offer that carries the server's
+  /// `expires_at` qualifies, because that is what says it can still be
+  /// answered; without it the push may be hours old.
+  bool _presentFromPush(PushOffer offer) {
+    final expired = offer.hasExpiredAt(_now());
+    if (expired != false) return false;
+    if (_hasActiveTrip()) return false;
+    AppLogger.i(
+      'Offer for trip ${offer.tripId} presented from its push: the socket '
+      'did not describe it',
+    );
+    _settled.add(offer.tripId);
+    final presentable = PresentableOffer(
+      tripId: offer.tripId,
+      payload: {
+        'type': 'ride_request',
+        'trip_id': offer.tripId,
+        'vehicle_type': ?offer.vehicleType,
+        'expires_at': offer.expiresAt?.toUtc().toIso8601String(),
+        'from_push': true,
+      },
+      cameFromPush: true,
+    );
+    pendingOffer = presentable;
+    lastDecision = OfferDecision.presented;
+    if (!_offers.isClosed) _offers.add(presentable);
+    return true;
   }
 
   /// The dispatch socket delivered a `ride_request` frame.
@@ -221,9 +312,11 @@ class RideOfferCoordinator {
   /// one that carries the rider, the pickup and the fare.
   OfferDecision onSocketOffer(int tripId, Map<String, dynamic> payload) {
     if (_settled.contains(tripId)) {
+      _clearNotification(tripId);
       return lastDecision = OfferDecision.duplicate;
     }
     if (_hasActiveTrip()) {
+      _clearNotification(tripId);
       return lastDecision = OfferDecision.busy;
     }
 
@@ -250,6 +343,10 @@ class RideOfferCoordinator {
     _settled.add(tripId);
     _awaitingDetails.remove(tripId)?.cancel();
     if (pendingOffer?.tripId == tripId) pendingOffer = null;
+    // Its notification stops ringing and its stored copy goes.
+    unawaited(
+      _quietly(() => _transport.dismissOffer(tripId, answered: true)),
+    );
   }
 
   /// Has this trip already been presented, accepted or declined?

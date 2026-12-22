@@ -181,8 +181,17 @@ Widget inTripFrame({
   ),
 );
 
-Widget completeFrame({bool cash = true, VoidCallback? onConfirmCash}) =>
+Widget completeFrame({
+  bool cash = true,
+  VoidCallback? onConfirmCash,
+  String? cashError,
+  VoidCallback? onCashDone,
+  bool busy = false,
+}) =>
     TripCompleteView(
+      cashError: cashError,
+      onCashDone: onCashDone,
+      busy: busy,
       title: 'Trip complete',
       riderName: 'Raja Kumar',
       amount: '₹248',

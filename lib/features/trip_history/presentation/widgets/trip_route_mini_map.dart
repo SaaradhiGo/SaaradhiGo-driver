@@ -1,5 +1,6 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -9,26 +10,33 @@ import '../../../../core/maps/sg_map.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 import '../../../dashboard/presentation/widgets/driver_map.dart'
     show kFallbackMapCenter;
+import '../providers/trip_route_provider.dart';
 
-class TripRouteMiniMap extends StatefulWidget {
+class TripRouteMiniMap extends ConsumerStatefulWidget {
+  final int? tripId;
   final double? pickupLat;
   final double? pickupLng;
   final double? destinationLat;
   final double? destinationLng;
 
+  /// The trip's planned road route (encoded polyline), when the API sent one.
+  final String? plannedRoute;
+
   const TripRouteMiniMap({
     super.key,
+    this.tripId,
     this.pickupLat,
     this.pickupLng,
     this.destinationLat,
     this.destinationLng,
+    this.plannedRoute,
   });
 
   @override
-  State<TripRouteMiniMap> createState() => _TripRouteMiniMapState();
+  ConsumerState<TripRouteMiniMap> createState() => _TripRouteMiniMapState();
 }
 
-class _TripRouteMiniMapState extends State<TripRouteMiniMap> {
+class _TripRouteMiniMapState extends ConsumerState<TripRouteMiniMap> {
   SgMapController? _mapController;
 
   LatLng? get _pickupPoint {
@@ -80,6 +88,8 @@ class _TripRouteMiniMapState extends State<TripRouteMiniMap> {
             ),
           ),
           body: TripRouteMiniMap(
+            tripId: widget.tripId,
+            plannedRoute: widget.plannedRoute,
             pickupLat: widget.pickupLat,
             pickupLng: widget.pickupLng,
             destinationLat: widget.destinationLat,
@@ -129,6 +139,23 @@ class _TripRouteMiniMapState extends State<TripRouteMiniMap> {
       );
     }
 
+    // The road route: the trip's own, else pickup -> drop by road. While it
+    // loads (or when there is none) only the markers show, never a straight
+    // line that only looks like a route.
+    final route = ref
+        .watch(
+          tripRouteProvider(
+            TripRouteKey(
+              tripId: widget.tripId ?? 0,
+              planned: widget.plannedRoute,
+              pickup: pickup,
+              drop: dest,
+            ),
+          ),
+        )
+        .asData
+        ?.value;
+
     final markers = <SgMarker>[
       if (pickup != null)
         SgMarker(
@@ -160,10 +187,10 @@ class _TripRouteMiniMapState extends State<TripRouteMiniMap> {
             initialZoom: 14,
             markers: markers,
             polylines: [
-              if (pickup != null && dest != null)
+              if (route != null && route.length >= 2)
                 SgPolyline(
                   id: 'line',
-                  points: [pickup, dest],
+                  points: route,
                   color: AppColors.primary.withValues(alpha: 0.9),
                 ),
             ],

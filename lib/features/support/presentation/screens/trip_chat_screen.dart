@@ -213,6 +213,18 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (chat.chatClosed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: Text(
+                sgStrings().chatClosedNote,
+                key: const Key('chat_closed_note'),
+                textAlign: TextAlign.center,
+                style: AppTypography.bodyMd.copyWith(
+                  color: AppColors.error,
+                ),
+              ),
+            ),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -427,6 +439,18 @@ class _MessageBubble extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
+            if (message.failed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 2),
+                child: Text(
+                  sgStrings().chatNotSent,
+                  key: const Key('chat_not_sent'),
+                  style: AppTypography.bodyMd.copyWith(
+                    color: AppColors.error,
+                    fontSize: SgText.sizeSmall,
+                  ),
+                ),
+              ),
             Text(
               _formatTime(message.createdAt),
               style: AppTypography.dataMono.copyWith(

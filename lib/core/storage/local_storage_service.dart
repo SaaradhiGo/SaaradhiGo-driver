@@ -18,6 +18,26 @@ class LocalStorageService {
     return _prefs?.getBool(_keyIsOnboardingComplete) ?? false;
   }
 
+  static const _keyOfferPermissionsExplained = 'offer_permissions_explained';
+  static const _keyBgLocationExplained = 'bg_location_explained';
+
+  /// The driver has been told why ride requests need notifications and
+  /// full-screen alerts (once per sign-in: [clearAll] resets it).
+  static bool offerPermissionsExplained() =>
+      _prefs?.getBool(_keyOfferPermissionsExplained) ?? false;
+
+  static Future<void> setOfferPermissionsExplained() async {
+    await _prefs?.setBool(_keyOfferPermissionsExplained, true);
+  }
+
+  /// The background-location disclosure was offered on going online.
+  static bool bgLocationExplained() =>
+      _prefs?.getBool(_keyBgLocationExplained) ?? false;
+
+  static Future<void> setBgLocationExplained() async {
+    await _prefs?.setBool(_keyBgLocationExplained, true);
+  }
+
   static Future<void> setActiveTripId(String tripId) async {
     await _prefs?.setString(_keyActiveTripId, tripId);
   }

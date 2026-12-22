@@ -15,42 +15,59 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../utils/app_logger.dart';
+import 'offer_notification.dart';
+import 'pending_offer_store.dart';
 import 'push_offer.dart';
 import 'push_transport.dart';
+
+const _androidInit = InitializationSettings(
+  android: AndroidInitializationSettings('@drawable/ic_stat_notify'),
+);
 
 /// Handles a data message while the app is backgrounded or terminated.
 ///
 /// Must be a top-level function: Android runs it in a separate isolate with
-/// no access to anything this isolate has set up. It cannot touch the UI or
-/// the provider container, so it does nothing but initialise Firebase and
-/// let the system display the notification. The tap is what brings the offer
-/// into the app, through `onOpenedOffer` or `takeInitialOffer`.
+/// no access to anything the main isolate has set up, and it cannot touch the
+/// UI or the provider container.
+///
+/// A ride offer is now DATA-ONLY (round 5), so nothing shows it unless this
+/// does: it posts the full-screen, ringing ride-request notification and keeps
+/// a copy where the app finds it, so an app opened from the launcher (not from
+/// the notification) still shows the offer. An older server still sends a
+/// notification block; the system shows that one, and only the copy is kept.
 @pragma('vm:entry-point')
 Future<void> driverPushBackgroundHandler(RemoteMessage message) async {
   try {
     await Firebase.initializeApp();
   } catch (_) {
-    // Nothing useful to do from a background isolate. The notification is
-    // still shown by the system, because dispatch sends a notification block
-    // alongside the data.
+    // The offer can still be shown below: it needs no Firebase.
+  }
+  try {
+    final now = DateTime.now();
+    final parsed = PushOffer.tryParse(
+      message.data,
+      source: PushOfferSource.openedFromBackground,
+      title: message.notification?.title,
+      body: message.notification?.body,
+      sentAt: message.sentTime,
+    );
+    if (parsed == null) return;
+    // Time left is measured from receipt, not against this phone's clock.
+    final offer = parsed.rebasedAt(now);
+    if (offer.hasExpiredAt(now) == true) return;
+    // A trip the driver already answered, or any push while they are on a
+    // trip, must not ring: neither stored nor posted.
+    final store = const PendingOfferStore();
+    if (await store.shouldSkip(offer.tripId, now: now)) return;
+    await store.put(offer, now: now);
+    if (message.notification != null) return;
+    final plugin = FlutterLocalNotificationsPlugin();
+    await plugin.initialize(settings: _androidInit);
+    await postRideRequest(plugin, offer, now: now);
+  } on Object catch (e) {
+    AppLogger.w('Could not show the ride request from the background: $e');
   }
 }
-
-/// The Android channel ride offers are posted to.
-///
-/// A ride offer has seconds of value, so it needs `Importance.max` to appear
-/// as a heads-up notification over whatever is on screen. A channel's
-/// importance is fixed when the channel is created -- changing these values
-/// later has no effect on a phone that already has the channel, which is why
-/// the id carries a version.
-const AndroidNotificationChannel rideOfferChannel = AndroidNotificationChannel(
-  'ride_offers_v1',
-  'Ride offers',
-  description: 'A rider is requesting a trip. These are time-critical.',
-  importance: Importance.max,
-  playSound: true,
-  enableVibration: true,
-);
 
 class FirebasePushTransport implements PushTransport {
   FirebasePushTransport({
@@ -101,19 +118,25 @@ class FirebasePushTransport implements PushTransport {
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
           >()
-          ?.createNotificationChannel(rideOfferChannel);
+          ?.createNotificationChannel(rideRequestsChannel);
 
-      // v22 takes named parameters.
+      // v22 takes named parameters. A tap on the ride-request notification
+      // (app running) comes back here with the offer in its payload.
       await _local.initialize(
-        settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@drawable/ic_stat_notify'),
-        ),
+        settings: _androidInit,
+        onDidReceiveNotificationResponse: (response) {
+          final offer = offerFromNotificationPayload(
+            response.payload,
+            source: PushOfferSource.openedFromBackground,
+          );
+          if (offer != null) _opened.add(offer);
+        },
       );
-
       _subscriptions.add(
         FirebaseMessaging.onMessage.listen((message) {
           final offer = _parse(message, PushOfferSource.foreground);
-          if (offer != null) _foreground.add(offer);
+          // Received just now: measure the time left from now.
+          if (offer != null) _foreground.add(offer.rebasedAt(DateTime.now()));
         }),
       );
 
@@ -177,8 +200,19 @@ class FirebasePushTransport implements PushTransport {
     _initialOfferTaken = true;
     try {
       final message = await _messaging.getInitialMessage();
-      if (message == null) return null;
-      return _parse(message, PushOfferSource.openedFromTerminated);
+      if (message != null) {
+        return _parse(message, PushOfferSource.openedFromTerminated);
+      }
+      // A data-only offer has no FCM launch message: the app was opened by
+      // the notification this app posted itself.
+      final launch = await _local.getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp == true) {
+        return offerFromNotificationPayload(
+          launch?.notificationResponse?.payload,
+          source: PushOfferSource.openedFromTerminated,
+        );
+      }
+      return null;
     } on Object catch (e) {
       AppLogger.w('Could not read the launch notification: $e');
       return null;
@@ -188,34 +222,50 @@ class FirebasePushTransport implements PushTransport {
   @override
   Future<void> showOfferNotification(PushOffer offer) async {
     // Android does not display a notification for a message that arrives in
-    // the foreground, so without this a driver looking at the map would see
-    // nothing until the bottom sheet appeared.
+    // the foreground. With the app open the offer screen rings itself, so
+    // nothing is posted; with the screen off or another app on top, the same
+    // full-screen, ringing notification as in the background is.
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      return;
+    }
     try {
-      await _local.show(
-        // The trip id doubles as the notification id, so a second push for
-        // the same trip replaces the first rather than stacking.
-        id: offer.tripId,
-        title: offer.title ?? 'New ride request',
-        body: offer.body ?? 'A rider is requesting a trip',
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            rideOfferChannel.id,
-            rideOfferChannel.name,
-            channelDescription: rideOfferChannel.description,
-            importance: Importance.max,
-            priority: Priority.high,
-            category: AndroidNotificationCategory.call,
-            ticker: 'New ride request',
-            // With the app open the offer card chimes itself; one sound.
-            silent:
-                WidgetsBinding.instance.lifecycleState ==
-                AppLifecycleState.resumed,
-          ),
-        ),
-        payload: '${offer.tripId}',
-      );
+      await postRideRequest(_local, offer, now: DateTime.now());
     } on Object catch (e) {
       AppLogger.w('Could not show the offer notification: $e');
+    }
+  }
+
+  @override
+  Future<List<PushOffer>> liveStoredOffers() async {
+    try {
+      return await const PendingOfferStore().live();
+    } on Object catch (e) {
+      AppLogger.w('Could not read the stored offers: $e');
+      return const [];
+    }
+  }
+
+  @override
+  Future<void> silenceOffer(int tripId) async {
+    try {
+      await _local.cancel(id: tripId);
+    } on Object catch (e) {
+      AppLogger.w('Could not silence the offer notification: $e');
+    }
+  }
+
+  @override
+  Future<void> dismissOffer(int tripId, {bool answered = false}) async {
+    await silenceOffer(tripId);
+    try {
+      final store = const PendingOfferStore();
+      if (answered) {
+        await store.markAnswered(tripId);
+      } else {
+        await store.remove(tripId);
+      }
+    } on Object catch (e) {
+      AppLogger.w('Could not clear the stored offer: $e');
     }
   }
 

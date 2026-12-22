@@ -4,12 +4,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:saaradhigo_driver/domain/models/vehicle_model.dart';
 import 'package:saaradhigo_driver/features/onboarding/data/models/vehicle_request_dto.dart';
 import 'package:saaradhigo_driver/features/vehicle/domain/repositories/vehicles_repository.dart';
+import 'package:saaradhigo_driver/features/vehicle/presentation/providers/add_vehicle_options.dart';
 import 'package:saaradhigo_driver/features/vehicle/presentation/providers/vehicle_info_providers.dart';
 import 'package:saaradhigo_driver/features/vehicle/presentation/screens/add_vehicle_screen.dart';
 import 'package:saaradhigo_driver/shared/widgets/buttons.dart';
 
+/// What the server offers for a market (Hyderabad on QA).
+const _options = AddVehicleOptions(
+  types: ['auto', 'hatchback', 'sedan', 'suv'],
+  minYear: 2011,
+  maxYear: 2026,
+);
+
+final _optionsOverride = addVehicleOptionsProvider.overrideWith(
+  (ref) async => _options,
+);
+
 class FakeVehiclesRepository implements VehiclesRepository {
   VehicleRequestDto? lastAddedDto;
+  Object? throwOnAdd;
 
   @override
   Future<List<VehicleModel>> getVehicles() async => [];
@@ -33,6 +46,7 @@ class FakeVehiclesRepository implements VehiclesRepository {
     dynamic onProgress,
   }) async {
     lastAddedDto = dto;
+    if (throwOnAdd != null) throw throwOnAdd!;
     return VehicleModel(
       id: 101,
       vehicleNumber: dto.registrationNumber,
@@ -51,7 +65,10 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [vehiclesRepositoryProvider.overrideWithValue(fakeRepo)],
+          overrides: [
+            vehiclesRepositoryProvider.overrideWithValue(fakeRepo),
+            _optionsOverride,
+          ],
           child: const MaterialApp(home: AddVehicleScreen()),
         ),
       );
@@ -63,11 +80,12 @@ void main() {
       expect(find.text('Vehicle Details'), findsOneWidget);
 
       // Verify Category Chips
+      // The classes come from the server, not a built-in list: no BIKE here.
       expect(find.text('SEDAN'), findsOneWidget);
       expect(find.text('SUV'), findsOneWidget);
       expect(find.text('HATCHBACK'), findsOneWidget);
       expect(find.text('AUTO'), findsOneWidget);
-      expect(find.text('BIKE'), findsOneWidget);
+      expect(find.text('BIKE'), findsNothing);
 
       // Verify Form Inputs
       expect(find.text('Brand / Make'), findsOneWidget);
@@ -94,7 +112,10 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [vehiclesRepositoryProvider.overrideWithValue(fakeRepo)],
+        overrides: [
+            vehiclesRepositoryProvider.overrideWithValue(fakeRepo),
+            _optionsOverride,
+          ],
         child: const MaterialApp(home: AddVehicleScreen()),
       ),
     );
@@ -120,7 +141,10 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [vehiclesRepositoryProvider.overrideWithValue(fakeRepo)],
+          overrides: [
+            vehiclesRepositoryProvider.overrideWithValue(fakeRepo),
+            _optionsOverride,
+          ],
           child: const MaterialApp(home: AddVehicleScreen()),
         ),
       );
@@ -146,4 +170,52 @@ void main() {
       expect(find.text('Discard'), findsOneWidget);
     },
   );
+
+  testWidgets('a year older than the market allows is stopped before the server', (
+    tester,
+  ) async {
+    final fakeRepo = FakeVehiclesRepository();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vehiclesRepositoryProvider.overrideWithValue(fakeRepo),
+          _optionsOverride,
+        ],
+        child: const MaterialApp(home: AddVehicleScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextFormField, '2023'), '2005');
+    final submit = find.text('Register & Set Active Vehicle');
+    await tester.ensureVisible(submit);
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a year from 2011 to 2026'), findsOneWidget);
+    expect(fakeRepo.lastAddedDto, isNull);
+  });
+
+  testWidgets('a plate that cannot be a plate is stopped before the server', (
+    tester,
+  ) async {
+    final fakeRepo = FakeVehiclesRepository();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vehiclesRepositoryProvider.overrideWithValue(fakeRepo),
+          _optionsOverride,
+        ],
+        child: const MaterialApp(home: AddVehicleScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. TS09AB1234'),
+      'AAAAAAA',
+    );
+    final submit = find.text('Register & Set Active Vehicle');
+    await tester.ensureVisible(submit);
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a valid number plate'), findsOneWidget);
+  });
 }

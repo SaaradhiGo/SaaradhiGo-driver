@@ -1,3 +1,4 @@
+import '../../../../core/errors/user_error.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../domain/models/vehicle_model.dart';
@@ -69,7 +70,7 @@ class VehicleInfoNotifier extends Notifier<VehicleInfoState> {
     } catch (e) {
       state = state.copyWith(
         status: VehicleInfoStatus.error,
-        errorMessage: e.toString(),
+        errorMessage: userMessageOf(e),
       );
     }
   }
@@ -94,7 +95,7 @@ class VehicleInfoNotifier extends Notifier<VehicleInfoState> {
       );
       return true;
     } catch (e) {
-      state = state.copyWith(isSwitching: false, errorMessage: e.toString());
+      state = state.copyWith(isSwitching: false, errorMessage: userMessageOf(e));
       return false;
     }
   }

@@ -82,6 +82,9 @@ class ApiEndpoints {
   static const String rateTrip = '/ride/rate-trip/';
   static const String tripHistory = '/ride/driver-history/';
   static String tripDetails(String tripId) => '/ride/trip/$tripId/';
+  /// Driver confirms the cash for a completed cash trip (idempotent).
+  static String confirmCash(String tripId) =>
+      '/ride/trip/$tripId/confirm-cash/';
   static String driverCancelTrip(String tripId) =>
       '/ride/trip/$tripId/driver-cancel/';
 

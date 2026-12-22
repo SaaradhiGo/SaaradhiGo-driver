@@ -109,6 +109,8 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
               children: [
                 // Route Map Section
                 TripRouteMiniMap(
+                  tripId: trip.id,
+                  plannedRoute: trip.plannedRoutePolyline,
                   pickupLat: trip.pickupLat,
                   pickupLng: trip.pickupLng,
                   destinationLat: trip.destinationLat,
