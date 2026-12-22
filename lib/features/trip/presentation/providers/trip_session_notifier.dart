@@ -189,6 +189,56 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
     return trip;
   }
 
+  /// Launch recovery for a cash trip that was completed but not confirmed.
+  ///
+  /// `GET /ride/active/` 404s once a trip is completed, so a driver who closed
+  /// the app on the cash screen came back to an empty Home with no way to
+  /// confirm. The stored trip id is kept while cash is owed, so read that trip:
+  /// completed + cash + payment not completed reopens the summary (Cash
+  /// collected over REST, Rate). The id is cleared once the trip is settled or
+  /// no longer owes cash; a failed read keeps it for the next try.
+  /// True when the summary was reopened.
+  Future<bool> recoverPendingCash() async {
+    if (state.needsCashCollection) return true;
+    if (state.isActive || _pendingAccept) return false;
+    final stored = int.tryParse(LocalStorageService.getActiveTripId() ?? '');
+    if (stored == null) return false;
+    final generation = _generation;
+    try {
+      final trip = await ref.read(tripRepositoryProvider).getTrip(stored);
+      if (!ref.mounted || generation != _generation || state.isActive) {
+        return false;
+      }
+      final owed =
+          trip != null &&
+          trip.status == TripStatus.completed &&
+          trip.paymentMethod == 'cash' &&
+          trip.paymentStatus != 'completed' &&
+          trip.paymentStatus != 'waived';
+      if (!owed) {
+        // Settled, waived, not cash, or still running (the active-trip check
+        // owns that): nothing to confirm.
+        if (trip == null || trip.status.isTerminal) {
+          unawaited(LocalStorageService.clearActiveTripId());
+        }
+        return false;
+      }
+      AppLogger.i('Reopening the cash confirmation for trip $stored');
+      state = TripSessionState(trip: trip, status: TripStatus.completed);
+      return true;
+    } on DioException catch (error) {
+      // The trip is gone (404): nothing to confirm. Anything else (offline,
+      // 5xx): keep the id and try again next time.
+      if (error.response?.statusCode == 404) {
+        unawaited(LocalStorageService.clearActiveTripId());
+      }
+      return false;
+    } catch (error, stackTrace) {
+      AppLogger.w('Could not recover the cash confirmation', error, stackTrace);
+      return false;
+    }
+  }
+
   /// Checks active trip on app resume (e.g. returning from Google Maps).
   /// If the trip was cancelled while away or no longer active on the backend,
   /// transitions to cancelled state and alerts the driver.

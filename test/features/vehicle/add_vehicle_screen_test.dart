@@ -218,4 +218,78 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Enter a valid number plate'), findsOneWidget);
   });
+
+  testWidgets('no RC: the banner is scrolled into view, not left off screen', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final fakeRepo = FakeVehiclesRepository();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vehiclesRepositoryProvider.overrideWithValue(fakeRepo),
+          _optionsOverride,
+        ],
+        child: const MaterialApp(home: AddVehicleScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. Maruti Suzuki, Hyundai'),
+      'Maruti',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. Dzire, WagonR, Creta'),
+      'Dzire',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. TS09AB1234'),
+      'TS09AB1234',
+    );
+    await tester.enterText(find.widgetWithText(TextFormField, '2023'), '2020');
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.last, 'White');
+    final submit = find.text('Register & Set Active Vehicle');
+    await tester.ensureVisible(submit);
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+
+    final banner = find.text(
+      'Registration Certificate (RC) document is required.',
+    );
+    expect(banner, findsOneWidget);
+    expect(
+      tester.getTopLeft(banner).dy,
+      inInclusiveRange(0, 640),
+      reason: 'the message is on screen where the driver is looking',
+    );
+    expect(fakeRepo.lastAddedDto, isNull);
+  });
+
+  testWidgets('a long server error wraps instead of ending in an ellipsis', (
+    tester,
+  ) async {
+    final fakeRepo = FakeVehiclesRepository();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vehiclesRepositoryProvider.overrideWithValue(fakeRepo),
+          _optionsOverride,
+        ],
+        child: const MaterialApp(home: AddVehicleScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final field = tester.widget<TextField>(
+      find
+          .descendant(
+            of: find.widgetWithText(TextFormField, 'e.g. TS09AB1234'),
+            matching: find.byType(TextField),
+          )
+          .first,
+    );
+    expect(field.decoration!.errorMaxLines, 3);
+  });
 }

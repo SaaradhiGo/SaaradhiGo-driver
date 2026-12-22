@@ -32,6 +32,7 @@ class AddVehicleScreen extends ConsumerStatefulWidget {
 
 class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _scroll = ScrollController();
 
   final _makeController = TextEditingController();
   final _modelController = TextEditingController();
@@ -71,6 +72,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
     _plateController.dispose();
     _yearController.dispose();
     _colorController.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -203,6 +205,26 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
     }
   }
 
+  /// Shows [message] in the banner at the top and brings it into view: the
+  /// Register button is at the bottom, so an error set up there would
+  /// otherwise look like nothing happened.
+  void _showBannerError(String message) {
+    setState(() => _errorMessage = message);
+    _scrollToBanner();
+  }
+
+  void _scrollToBanner() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scroll.hasClients) {
+        _scroll.animateTo(
+          0,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
   Future<void> _submit() async {
     if (_isSubmitting) return;
 
@@ -212,16 +234,14 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
             ? options.types.first
             : null);
     if (options == null || vehicleType == null) {
-      setState(() => _errorMessage = sgStrings().vehTypesLoadFailed);
+      _showBannerError(sgStrings().vehTypesLoadFailed);
       return;
     }
     _fieldErrors.clear();
     if (!_formKey.currentState!.validate()) return;
 
     if (_rcDocument == null) {
-      setState(() {
-        _errorMessage = sgStrings().txRegistrationCertificateRcDocument;
-      });
+      _showBannerError(sgStrings().txRegistrationCertificateRcDocument);
       return;
     }
 
@@ -332,7 +352,11 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
           _errorMessage = problem.message;
         }
       });
-      if (field != null) _formKey.currentState?.validate();
+      if (field != null) {
+        _formKey.currentState?.validate();
+      } else {
+        _scrollToBanner();
+      }
     }
   }
 
@@ -370,6 +394,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
         ),
         body: SafeArea(
           child: SingleChildScrollView(
+            controller: _scroll,
             padding: const EdgeInsets.all(AppSpacing.margin),
             child: Form(
               key: _formKey,
@@ -675,6 +700,8 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
               ? AppTypography.dataMono.copyWith(color: AppColors.onBackground)
               : AppTypography.bodyLg.copyWith(color: AppColors.onBackground),
           decoration: InputDecoration(
+            // Server and form messages wrap instead of ending in an ellipsis.
+            errorMaxLines: 3,
             hintText: hint,
             hintStyle: AppTypography.bodyMd.copyWith(
               color: AppColors.onSurfaceVariant.withValues(alpha: 0.6),

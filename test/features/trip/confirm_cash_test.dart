@@ -76,8 +76,18 @@ class _Trips implements TripRepository {
   /// What `getTrip` returns (the re-read after a 409).
   TripModel? fresh;
 
+  bool readFails = false;
+
   @override
-  Future<TripModel?> getTrip(int tripId) async => fresh;
+  Future<TripModel?> getTrip(int tripId) async {
+    if (readFails) {
+      throw DioException(
+        requestOptions: RequestOptions(path: '/x'),
+        type: DioExceptionType.connectionError,
+      );
+    }
+    return fresh;
+  }
   @override
   Future<void> driverCancel(
     int tripId, {
@@ -304,6 +314,74 @@ void main() {
       );
       await c.read(tripSessionNotifierProvider.notifier).confirmCash();
       expect(c.read(tripSessionNotifierProvider).cashCanLeave, isFalse);
+    });
+  });
+
+  group('launch recovery: a completed cash trip is not lost on restart', () {
+    TripModel owed({String? payment = 'pending', String method = 'cash'}) =>
+        TripModel(
+          id: 1455,
+          status: TripStatus.completed,
+          paymentMethod: method,
+          paymentStatus: payment,
+        );
+
+    test('stored completed cash trip, payment pending: summary reopens',
+        () async {
+      await LocalStorageService.setActiveTripId('1455');
+      trips.fresh = owed();
+      final ok = await c
+          .read(tripSessionNotifierProvider.notifier)
+          .recoverPendingCash();
+      expect(ok, isTrue);
+      final s = c.read(tripSessionNotifierProvider);
+      expect(s.needsCashCollection, isTrue);
+      expect(s.trip?.id, 1455);
+      expect(LocalStorageService.getActiveTripId(), '1455',
+          reason: 'kept until the cash is confirmed');
+
+      // Cash collected goes over REST and settles it.
+      await c.read(tripSessionNotifierProvider.notifier).confirmCash();
+      expect(trips.calls, [1455]);
+      expect(c.read(tripSessionNotifierProvider).cashConfirmed, isTrue);
+      expect(LocalStorageService.getActiveTripId(), isNull);
+    });
+
+    test('already paid: nothing to recover, stored id cleared', () async {
+      await LocalStorageService.setActiveTripId('1455');
+      trips.fresh = owed(payment: 'completed');
+      expect(
+        await c.read(tripSessionNotifierProvider.notifier).recoverPendingCash(),
+        isFalse,
+      );
+      expect(LocalStorageService.getActiveTripId(), isNull);
+    });
+
+    test('no longer a cash trip: cleared', () async {
+      await LocalStorageService.setActiveTripId('1455');
+      trips.fresh = owed(method: 'upi');
+      expect(
+        await c.read(tripSessionNotifierProvider.notifier).recoverPendingCash(),
+        isFalse,
+      );
+      expect(LocalStorageService.getActiveTripId(), isNull);
+    });
+
+    test('a failed read keeps the stored id for the next launch', () async {
+      await LocalStorageService.setActiveTripId('1455');
+      trips.readFails = true;
+      expect(
+        await c.read(tripSessionNotifierProvider.notifier).recoverPendingCash(),
+        isFalse,
+      );
+      expect(LocalStorageService.getActiveTripId(), '1455');
+    });
+
+    test('nothing stored: nothing to do', () async {
+      expect(
+        await c.read(tripSessionNotifierProvider.notifier).recoverPendingCash(),
+        isFalse,
+      );
     });
   });
 }
