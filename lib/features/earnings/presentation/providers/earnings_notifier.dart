@@ -150,8 +150,7 @@ class EarningsNotifier extends Notifier<EarningsState> {
       nextSummary = value;
     } else if (!hadSummary) {
       // Nothing to fall back to: the dashboard needs a summary to render.
-      fatalError =
-          sgStrings().txUnableToLoadEarnings;
+      fatalError = sgStrings().txUnableToLoadEarnings;
     }
 
     if (sections.earningsList case _SectionOk(:final value)) {
@@ -273,8 +272,9 @@ class EarningsNotifier extends Notifier<EarningsState> {
 
     if (amount < balance.minimumWithdrawal) {
       state = state.copyWith(
-        errorMessage:
-            'Minimum withdrawal amount is ${formatMoney(balance.minimumWithdrawal, balance.currency)}',
+        errorMessage: sgStrings().ixMinWithdrawalAmount(
+          formatThreshold(balance.minimumWithdrawal, balance.currency),
+        ),
       );
       return false;
     }

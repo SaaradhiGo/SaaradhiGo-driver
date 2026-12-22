@@ -3056,3 +3056,88 @@ signupSaveFailed
   te: మీ వివరాలను సేవ్ చేయలేకపోయాము. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.
   hi: हम आपकी जानकारी सहेज नहीं सके। कनेक्शन जांचें और फिर कोशिश करें।
   es: No pudimos guardar tus datos. Revisa tu conexión e inténtalo de nuevo.
+wdTitle
+  en: Withdraw money
+  te: డబ్బు విత్‌డ్రా చేయండి
+  hi: पैसे निकालें
+  es: Retirar dinero
+wdAvailable
+  en: Available to withdraw
+  te: విత్‌డ్రా చేయగలిగేది
+  hi: निकालने के लिए उपलब्ध
+  es: Disponible para retirar
+wdQuickAmounts
+  en: Quick amounts
+  te: త్వరిత మొత్తాలు
+  hi: झटपट राशि
+  es: Montos rápidos
+wdMax
+  en: Max
+  te: గరిష్ఠం
+  hi: अधिकतम
+  es: Máximo
+wdConfirm
+  en: Confirm withdrawal
+  te: విత్‌డ్రాను నిర్ధారించండి
+  hi: निकासी की पुष्टि करें
+  es: Confirmar retiro
+wdSending
+  en: Sending…
+  te: పంపుతోంది…
+  hi: भेज रहे हैं…
+  es: Enviando…
+wdBlockMissing
+  en: Add your bank account or UPI to withdraw.
+  te: విత్‌డ్రా చేయడానికి మీ బ్యాంక్ ఖాతా లేదా UPI జోడించండి.
+  hi: पैसे निकालने के लिए अपना बैंक खाता या UPI जोड़ें।
+  es: Agrega tu cuenta bancaria o UPI para retirar.
+wdBlockMissingUs
+  en: Add your bank account to withdraw.
+  te: విత్‌డ్రా చేయడానికి మీ బ్యాంక్ ఖాతా జోడించండి.
+  hi: पैसे निकालने के लिए अपना बैंक खाता जोड़ें।
+  es: Agrega tu cuenta bancaria para retirar.
+wdAddPayout
+  en: Add payout details
+  te: పేఅవుట్ వివరాలు జోడించండి
+  hi: पेआउट विवरण जोड़ें
+  es: Agregar datos de pago
+wdBlockNotActive
+  en: Your payout account is being set up. You can withdraw once it's active.
+  te: మీ పేఅవుట్ ఖాతా సిద్ధమవుతోంది. అది యాక్టివ్ అయ్యాక విత్‌డ్రా చేయవచ్చు.
+  hi: आपका पेआउट खाता तैयार हो रहा है। सक्रिय होने के बाद आप पैसे निकाल सकते हैं।
+  es: Tu cuenta de pagos se está configurando. Podrás retirar cuando esté activa.
+wdBlockNotAvailable
+  en: Payouts aren't available yet in your area.
+  te: మీ ప్రాంతంలో పేఅవుట్‌లు ఇంకా అందుబాటులో లేవు.
+  hi: आपके क्षेत्र में पेआउट अभी उपलब्ध नहीं हैं।
+  es: Los pagos aún no están disponibles en tu zona.
+wdBlockOnHold
+  en: Your payout is being checked. We'll let you know when it's released.
+  te: మీ పేఅవుట్ పరిశీలనలో ఉంది. విడుదలైనప్పుడు మీకు తెలియజేస్తాం.
+  hi: आपके पेआउट की जांच हो रही है। जारी होने पर हम आपको बताएंगे।
+  es: Estamos revisando tu pago. Te avisaremos cuando se libere.
+wdBlockChanged
+  en: Your payout details changed recently. For your safety, you can withdraw from {time}.
+  te: మీ పేఅవుట్ వివరాలు ఇటీవల మారాయి. మీ భద్రత కోసం, {time} నుండి విత్‌డ్రా చేయవచ్చు.
+  hi: आपके पेआउट विवरण हाल ही में बदले हैं। आपकी सुरक्षा के लिए आप {time} से पैसे निकाल सकते हैं।
+  es: Tus datos de pago cambiaron hace poco. Por tu seguridad, podrás retirar desde el {time}.
+wdBlockWeekly
+  en: You can withdraw again on {date}.
+  te: మీరు {date} న మళ్లీ విత్‌డ్రా చేయవచ్చు.
+  hi: आप {date} को फिर से पैसे निकाल सकते हैं।
+  es: Podrás retirar de nuevo el {date}.
+wdBelowMin
+  en: You need at least {min} to withdraw. You have {balance}.
+  te: విత్‌డ్రా చేయడానికి కనీసం {min} కావాలి. మీ దగ్గర {balance} ఉంది.
+  hi: पैसे निकालने के लिए कम से कम {min} चाहिए। आपके पास {balance} है।
+  es: Necesitas al menos {min} para retirar. Tienes {balance}.
+wdNextPayout
+  en: Paid automatically on {date}.
+  te: {date} న ఆటోమేటిక్‌గా చెల్లిస్తాం.
+  hi: {date} को अपने आप भुगतान होगा।
+  es: Se paga automáticamente el {date}.
+wdEarlyFee
+  en: Withdrawing before then costs only the {provider} transfer fee. SaaradhiGo charges nothing.
+  te: అంతకు ముందే విత్‌డ్రా చేస్తే {provider} బదిలీ రుసుము మాత్రమే. SaaradhiGo ఏమీ వసూలు చేయదు.
+  hi: उससे पहले निकालने पर सिर्फ़ {provider} का ट्रांसफ़र शुल्क लगता है। SaaradhiGo कुछ नहीं लेता।
+  es: Retirar antes solo cuesta la comisión de transferencia de {provider}. SaaradhiGo no cobra nada.
