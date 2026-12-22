@@ -27,8 +27,48 @@ abstract class WithdrawalBalanceModel with _$WithdrawalBalanceModel {
     double minimumWithdrawal,
     // The currency of every amount here, named by the API.
     @JsonKey(name: 'currency') String? currency,
+    // Round 6: why a withdrawal would be refused, said before Confirm. The
+    // server's `block_code` (backend withdrawal_gate.py) is null when nothing
+    // stops it; `withdrawals_available` is absent then, so it defaults true.
+    @JsonKey(name: 'withdrawals_available', fromJson: _trueUnlessFalse)
+    @Default(true)
+    bool withdrawalsAvailable,
+    @JsonKey(name: 'block_code') String? blockCode,
+    @JsonKey(name: 'block_until') String? blockUntil,
+    @JsonKey(name: 'message') String? message,
+    // The next automatic payout (`next_payout.at`), null when payouts here
+    // are on request.
+    @JsonKey(name: 'next_payout', fromJson: _nextPayoutAt) String? nextPayoutAt,
+    // Withdraw early costs only the provider's fee (owner rule): the
+    // provider's name and SaaradhiGo's own fee, as the server says them.
+    @JsonKey(name: 'instant', fromJson: _instantProvider)
+    String? instantProvider,
+    @JsonKey(readValue: _readSaaradhigoFee) String? saaradhigoFee,
+    // Whether Withdraw now (instant, at the provider's fee) is on here.
+    @JsonKey(readValue: _readInstantAvailable, fromJson: boolFromJson)
+    @Default(false)
+    bool instantAvailable,
   }) = _WithdrawalBalanceModel;
 
   factory WithdrawalBalanceModel.fromJson(Map<String, dynamic> json) =>
       _$WithdrawalBalanceModelFromJson(json);
+}
+
+bool _trueUnlessFalse(dynamic v) => v != false;
+
+String? _nextPayoutAt(dynamic v) => v is Map ? v['at']?.toString() : null;
+
+String? _instantProvider(dynamic v) {
+  final p = v is Map ? v['provider']?.toString().trim() : null;
+  return (p == null || p.isEmpty) ? null : p;
+}
+
+Object? _readInstantAvailable(Map json, String _) {
+  final i = json['instant'];
+  return i is Map ? i['available'] : null;
+}
+
+Object? _readSaaradhigoFee(Map json, String _) {
+  final i = json['instant'];
+  return i is Map ? i['saaradhigo_fee']?.toString() : null;
 }
