@@ -259,23 +259,29 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
   Future<void> checkActiveTripOnResume() async {
     if (!state.isActive || acceptAwaitingServer) return;
 
+    // An answer to a question asked before the session moved on (a new
+    // session, or the socket reporting a status meanwhile) is stale and must
+    // not cancel what the socket has since confirmed.
+    final generation = _generation;
+    final askedAt = state.status;
+    bool stale() =>
+        !ref.mounted ||
+        _generation != generation ||
+        state.status != askedAt ||
+        acceptAwaitingServer;
+
     try {
       final repo = ref.read(tripRepositoryProvider);
       final id = state.trip?.id;
       final trip = await repo.getActiveTrip();
       if (trip != null && trip.isActiveOnServer) return;
-      if (acceptAwaitingServer) return;
+      if (stale()) return;
       // Not active any more: read what happened to OUR trip rather than
       // guess. A trip completed while the app was away goes to the summary
       // (and the cash confirmation); a cancel says who, when the server says.
       var ended = trip != null && trip.id == id ? trip : null;
       if (ended == null && id != null) ended = await repo.getTrip(id);
-      if (!ref.mounted ||
-          state.trip?.id != id ||
-          !state.isActive ||
-          acceptAwaitingServer) {
-        return;
-      }
+      if (stale() || state.trip?.id != id || !state.isActive) return;
       AppLogger.w(
         'Active trip check on resume: trip $id is ${ended?.status.name} '
         'on the backend',

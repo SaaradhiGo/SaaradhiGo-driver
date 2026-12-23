@@ -79,9 +79,11 @@ class _FakeTripStatusConsumer implements TripStatusConsumer {
 class _FakeTripRepository implements TripRepository {
   TripModel? mockActiveTrip;
   bool shouldThrowOnActiveTrip = false;
+  Completer<void>? gate;
 
   @override
   Future<TripModel?> getActiveTrip() async {
+    if (gate != null) await gate!.future;
     if (shouldThrowOnActiveTrip) {
       throw Exception('Network / 404 error');
     }
@@ -348,6 +350,40 @@ void main() {
         },
       );
     }
+
+    test('a stale resume answer does not cancel what the socket confirmed '
+        'meanwhile', () async {
+      late _FakeTripStatusConsumer consumer;
+      final fakeRepo = _FakeTripRepository()..gate = Completer<void>();
+      final container = ProviderContainer(
+        overrides: [
+          isOnlineNetworkProvider.overrideWithValue(true),
+          tripStatusConsumerFactoryProvider.overrideWithValue((id) {
+            consumer = _FakeTripStatusConsumer(id);
+            return consumer;
+          }),
+          tripRepositoryProvider.overrideWithValue(fakeRepo),
+        ],
+      );
+      addTearDown(container.dispose);
+      final notifier = container.read(tripSessionNotifierProvider.notifier);
+      notifier.resumeActiveTrip(
+        const TripModel(id: 808, status: TripStatus.accepted),
+      );
+
+      final check = notifier.checkActiveTripOnResume();
+      // The socket moves the trip on while /ride/active/ is in flight.
+      consumer.emitEvent(
+        const TripStatusChanged(status: TripStatus.reached, raw: {}),
+      );
+      await Future<void>.delayed(Duration.zero);
+      fakeRepo.gate!.complete(); // ...then the old 404 arrives.
+      await check;
+
+      final state = container.read(tripSessionNotifierProvider);
+      expect(state.status, TripStatus.reached);
+      expect(consumer.disposed, isFalse);
+    });
   });
 
   group('Phase 12.3: RideCancelledBottomSheet widget test', () {
