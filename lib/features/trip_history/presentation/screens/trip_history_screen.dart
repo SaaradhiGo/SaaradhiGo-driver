@@ -144,38 +144,42 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
                 horizontal: AppSpacing.margin,
                 vertical: AppSpacing.sm,
               ),
-              child: Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  // Date Range Chip
-                  _buildChip(
-                    label: _dateFilterLabel(state),
-                    icon: Icons.calendar_today_outlined,
-                    isActive: isDateFilterActive,
-                    onTap: () => _openDateFilter(context, state),
-                  ),
-                  // All Chip
-                  _buildChip(
-                    label: sgStrings().cmAll,
-                    isActive: state.filter == TripHistoryFilter.all,
-                    onTap: () => notifier.setFilter(TripHistoryFilter.all),
-                  ),
-                  // Completed Chip
-                  _buildChip(
-                    label: sgStrings().cmCompleted,
-                    isActive: state.filter == TripHistoryFilter.completed,
-                    onTap: () =>
-                        notifier.setFilter(TripHistoryFilter.completed),
-                  ),
-                  // Cancelled Chip
-                  _buildChip(
-                    label: sgStrings().cmCancelled,
-                    isActive: state.filter == TripHistoryFilter.cancelled,
-                    onTap: () =>
-                        notifier.setFilter(TripHistoryFilter.cancelled),
-                  ),
-                ],
+              // Full width, so the chips start at the left edge (a bare Wrap is centred).
+              child: SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    // Date Range Chip
+                    _buildChip(
+                      label: _dateFilterLabel(state),
+                      icon: Icons.calendar_today_outlined,
+                      isActive: isDateFilterActive,
+                      onTap: () => _openDateFilter(context, state),
+                    ),
+                    // All Chip
+                    _buildChip(
+                      label: sgStrings().cmAll,
+                      isActive: state.filter == TripHistoryFilter.all,
+                      onTap: () => notifier.setFilter(TripHistoryFilter.all),
+                    ),
+                    // Completed Chip
+                    _buildChip(
+                      label: sgStrings().cmCompleted,
+                      isActive: state.filter == TripHistoryFilter.completed,
+                      onTap: () =>
+                          notifier.setFilter(TripHistoryFilter.completed),
+                    ),
+                    // Cancelled Chip
+                    _buildChip(
+                      label: sgStrings().cmCancelled,
+                      isActive: state.filter == TripHistoryFilter.cancelled,
+                      onTap: () =>
+                          notifier.setFilter(TripHistoryFilter.cancelled),
+                    ),
+                  ],
+                ),
               ),
             ),
 
