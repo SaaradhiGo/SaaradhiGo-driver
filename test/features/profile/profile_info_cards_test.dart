@@ -1,4 +1,5 @@
 /// Profile's information cards: no overflow at 320dp with long values, the
+/// (US: $18.80 keeps its cents; the trip card shows the same text.)
 /// phone and date in the market's format, and sentence-case labels.
 library;
 
