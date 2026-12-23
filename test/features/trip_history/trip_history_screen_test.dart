@@ -78,6 +78,35 @@ void main() {
     expect(find.text('₹0'), findsOneWidget);
   });
 
+  // 23 Dec store screenshot: "Cancelled" was half off the right edge. Every chip must be whole on
+  // screen at phone widths, at the default and a large text size.
+  for (final (width, scale) in [(360.0, 1.0), (411.0, 1.0), (360.0, 1.3)]) {
+    testWidgets(
+      'filter chips are all fully on screen at ${width.toInt()} dp, text x$scale',
+      (tester) async {
+        tester.view.physicalSize = Size(width * 3, 800 * 3);
+        tester.view.devicePixelRatio = 3;
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await tester.pumpWidget(_buildHarness(FakeTripHistoryRepository()));
+        await tester.pumpAndSettle();
+
+        for (final label in ['Date range', 'All', 'Completed', 'Cancelled']) {
+          final rect = tester.getRect(
+            find.descendant(
+              of: find.byKey(const Key('trip_filter_bar')),
+              matching: find.text(label),
+            ),
+          );
+          expect(rect.left, greaterThanOrEqualTo(0), reason: label);
+          expect(rect.right, lessThanOrEqualTo(width), reason: label);
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets('filters list when tapping Completed chip', (tester) async {
     final repo = FakeTripHistoryRepository();
 
