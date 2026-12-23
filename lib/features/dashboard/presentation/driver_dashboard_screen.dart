@@ -58,6 +58,10 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   bool _mapReady = false;
   StreamSubscription<DriverLocationRideRequest>? _rideRequestSub;
   StreamSubscription<PresentableOffer>? _offerSub;
+  StreamSubscription<int>? _acceptRequestSub;
+
+  /// The card's own Accept for the offer on screen, while it is up.
+  VoidCallback? _acceptOnScreen;
   StreamSubscription<int>? _expiredOfferSub;
   bool _showingRideModal = false;
 
@@ -175,6 +179,19 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       coordinator.onSocketOffer(tripId, event.payload);
     });
 
+    _acceptRequestSub?.cancel();
+    _acceptRequestSub = coordinator.acceptRequests.listen((tripId) {
+      if (!mounted) return;
+      final onScreen = _acceptOnScreen;
+      if (_showingRideModal && _offerOnScreen == tripId && onScreen != null) {
+        onScreen();
+        return;
+      }
+      final pending = coordinator.pendingOffer;
+      if (pending != null && pending.tripId == tripId && !_showingRideModal) {
+        _acceptFromNotification(pending);
+      }
+    });
     _offerSub = coordinator.offers.listen((offer) {
       if (!mounted || _showingRideModal) return;
       if (offer.acceptNow) {
@@ -243,6 +260,14 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       constraints: const BoxConstraints(maxWidth: double.infinity),
       backgroundColor: SgColors.bg000,
       builder: (modalCtx) {
+        // Same steps as the card's Accept, for Accept on the notification.
+        _acceptOnScreen = () {
+          _acceptOnScreen = null;
+          Navigator.pop(modalCtx);
+          _showingRideModal = false;
+          coordinator.markSettled(offer.tripId);
+          _acceptRideRequest(request);
+        };
         return MapFirstStatusBar(
           child: SizedBox(
             height: MediaQuery.sizeOf(modalCtx).height,
@@ -257,6 +282,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
               ),
               topAction: const TripSosButton(size: 48),
               onAccept: () {
+                _acceptOnScreen = null;
                 Navigator.pop(modalCtx);
                 _showingRideModal = false;
                 // Settle BEFORE accepting. A second wave's push or socket frame
@@ -281,6 +307,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
         );
       },
     ).then((_) {
+      _acceptOnScreen = null;
       _showingRideModal = false;
       _offerSheetClosedAt = DateTime.now();
       // Home went away under the sheet (a redirect or rebuild during
@@ -311,6 +338,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   void dispose() {
     _clock?.cancel();
     _rideRequestSub?.cancel();
+    _acceptRequestSub?.cancel();
     _offerSub?.cancel();
     _expiredOfferSub?.cancel();
     WidgetsBinding.instance.removeObserver(this);

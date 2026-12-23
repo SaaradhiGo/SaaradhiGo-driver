@@ -126,6 +126,7 @@ class RideOfferCoordinator {
   final Duration tappedGrace;
 
   final _offers = StreamController<PresentableOffer>.broadcast();
+  final _acceptRequests = StreamController<int>.broadcast();
   final _expired = StreamController<int>.broadcast();
 
   /// Trips already presented, accepted or declined this session.
@@ -141,6 +142,10 @@ class RideOfferCoordinator {
 
   /// Offers ready to show.
   Stream<PresentableOffer> get offers => _offers.stream;
+
+  /// Accept was pressed on the notification of the offer already presented
+  /// (its card may be on screen): the dashboard answers it as the card would.
+  Stream<int> get acceptRequests => _acceptRequests.stream;
 
   /// Trip ids announced by push whose details never arrived. The UI tells the
   /// driver the ride is no longer available.
@@ -249,6 +254,13 @@ class RideOfferCoordinator {
       );
       _clearNotification(offer.tripId);
       return lastDecision = OfferDecision.stale;
+    }
+    if (offer.acceptRequested && pendingOffer?.tripId == offer.tripId) {
+      // The socket presented this offer first (the app was alive in the
+      // background) and the driver pressed Accept on its notification: answer
+      // the offer on screen instead of ignoring a "duplicate" (round 9, Moto).
+      if (!_acceptRequests.isClosed) _acceptRequests.add(offer.tripId);
+      return lastDecision = OfferDecision.duplicate;
     }
     if (_settled.contains(offer.tripId)) {
       // Already shown or answered: any ringing notification for it stops.
@@ -375,6 +387,7 @@ class RideOfferCoordinator {
     }
     _subscriptions.clear();
     await _offers.close();
+    await _acceptRequests.close();
     await _expired.close();
   }
 }

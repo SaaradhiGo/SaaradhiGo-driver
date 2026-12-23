@@ -150,4 +150,40 @@ void main() {
       expect(presented.single.acceptNow, isFalse);
     },
   );
+
+  test(
+    'Accept on the notification of an offer already on screen answers it',
+    () async {
+      // The app was alive in the background: the socket presented the offer
+      // first, then the driver pressed Accept on its notification.
+      final coordinator = RideOfferCoordinator(
+        transport: FakePushTransport(),
+        hasActiveTrip: () => false,
+      );
+      final accepts = <int>[];
+      coordinator.acceptRequests.listen(accepts.add);
+      coordinator.onSocketOffer(42, {'trip_id': 42});
+      expect(
+        coordinator.onPushOffer(offer.withAcceptRequested()),
+        OfferDecision.duplicate,
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(accepts, [42]);
+    },
+  );
+
+  test('a plain tap on an offer already on screen is not an accept', () async {
+    final coordinator = RideOfferCoordinator(
+      transport: FakePushTransport(),
+      hasActiveTrip: () => false,
+    );
+    final accepts = <int>[];
+    coordinator.acceptRequests.listen(accepts.add);
+    coordinator.onSocketOffer(42, {'trip_id': 42});
+    coordinator.onPushOffer(offer);
+    coordinator.markSettled(42);
+    coordinator.onPushOffer(offer.withAcceptRequested());
+    await Future<void>.delayed(Duration.zero);
+    expect(accepts, isEmpty, reason: 'answered offers are never re-accepted');
+  });
 }
