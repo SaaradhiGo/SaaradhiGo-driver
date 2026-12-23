@@ -252,70 +252,74 @@ class TripHistoryCard extends StatelessWidget {
 
             // Footer Row: Distance, Duration, Payment Type. Wraps at large text sizes (23 Dec: it
             // overflowed at 360 dp with text at 130%).
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              runSpacing: AppSpacing.unit,
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.route_outlined,
-                      size: 16,
-                      color: AppColors.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      trip.distanceKm != null
-                          ? sgDistance(
-                              trip.distanceKm!,
-                              currency: trip.currency,
-                            )
-                          : '-- ${sgDistanceUnit(currency: trip.currency)}',
-                      style: AppTypography.bodyMd.copyWith(
+            // Full width, so spaceBetween puts the payment type at the right edge.
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                runSpacing: AppSpacing.unit,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.route_outlined,
+                        size: 16,
                         color: AppColors.onSurfaceVariant,
-                        fontSize: SgText.sizeSmall,
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Icon(
-                      Icons.schedule_outlined,
-                      size: 16,
-                      color: AppColors.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      trip.durationMin != null
-                          ? '${trip.durationMin!.round()}m'
-                          : '--',
-                      style: AppTypography.bodyMd.copyWith(
+                      const SizedBox(width: 4),
+                      Text(
+                        trip.distanceKm != null
+                            ? sgDistance(
+                                trip.distanceKm!,
+                                currency: trip.currency,
+                              )
+                            : '-- ${sgDistanceUnit(currency: trip.currency)}',
+                        style: AppTypography.bodyMd.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                          fontSize: SgText.sizeSmall,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.md),
+                      Icon(
+                        Icons.schedule_outlined,
+                        size: 16,
                         color: AppColors.onSurfaceVariant,
-                        fontSize: SgText.sizeSmall,
                       ),
-                    ),
-                  ],
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      isCash
-                          ? Icons.account_balance_wallet_outlined
-                          : Icons.contactless_outlined,
-                      size: 16,
-                      color: AppColors.primaryText,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      sgPaymentLabel(trip.paymentMethod),
-                      style: AppTypography.bodyMd.copyWith(
-                        color: AppColors.onSurfaceVariant,
-                        fontSize: SgText.sizeSmall,
+                      const SizedBox(width: 4),
+                      Text(
+                        trip.durationMin != null
+                            ? '${trip.durationMin!.round()}m'
+                            : '--',
+                        style: AppTypography.bodyMd.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                          fontSize: SgText.sizeSmall,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        isCash
+                            ? Icons.account_balance_wallet_outlined
+                            : Icons.contactless_outlined,
+                        size: 16,
+                        color: AppColors.primaryText,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        sgPaymentLabel(trip.paymentMethod),
+                        style: AppTypography.bodyMd.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                          fontSize: SgText.sizeSmall,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),

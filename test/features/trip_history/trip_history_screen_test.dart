@@ -107,6 +107,39 @@ void main() {
     );
   }
 
+  // 23 Dec device check: a bare Wrap shrank to its content, so the chips sat centred and the
+  // payment type sat next to the duration instead of at the card's right edge.
+  testWidgets('chips start at the left; payment type sits at the card right', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800 * 3, 800 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_buildHarness(FakeTripHistoryRepository()));
+    await tester.pumpAndSettle();
+
+    // Wide, so the row has room to spare and a centred row would start far from the edge.
+    final bar = tester.getRect(find.byKey(const Key('trip_filter_bar')));
+    final firstChip = tester.getRect(
+      find.descendant(
+        of: find.byKey(const Key('trip_filter_bar')),
+        matching: find.text('Date range'),
+      ),
+    );
+    expect(firstChip.left - bar.left, lessThan(72));
+
+    final card = tester.getRect(find.byType(TripHistoryCard).first);
+    final payment = tester.getRect(
+      find
+          .descendant(
+            of: find.byType(TripHistoryCard).first,
+            matching: find.text('Digital'),
+          )
+          .first,
+    );
+    expect(card.right - payment.right, lessThan(72));
+  });
+
   testWidgets('filters list when tapping Completed chip', (tester) async {
     final repo = FakeTripHistoryRepository();
 
