@@ -2952,5 +2952,9 @@
   "txYourDocumentsAndBankUs": "మీ పత్రాలు మరియు బ్యాంక్ వివరాలు.",
   "@txYourDocumentsAndBankUs": {"description": "needs native review"},
   "obExpiryDate": "గడువు తేదీ",
-  "@obExpiryDate": {"description": "needs native review"}
+  "@obExpiryDate": {"description": "needs native review"},
+  "signOutConfirmTitle": "సైన్ అవుట్ చేయాలా?",
+  "signOutConfirmBody": "కొనసాగడానికి మీరు మళ్లీ సైన్ ఇన్ చేయాలి.",
+  "@signOutConfirmTitle": {"description": "needs native review"},
+  "@signOutConfirmBody": {"description": "needs native review"}
 }

@@ -3169,5 +3169,9 @@
   "txYourDocumentsAndBankUs": "Your documents and bank details.",
   "@txYourDocumentsAndBankUs": {"description": "Delete account list, US drivers (no UPI)"},
   "obExpiryDate": "Expiry date",
-  "@obExpiryDate": {"description": "Licence expiry field label (US, date picker)"}
+  "@obExpiryDate": {"description": "Licence expiry field label (US, date picker)"},
+  "signOutConfirmTitle": "Sign out?",
+  "signOutConfirmBody": "You will need to sign in again to carry on.",
+  "@signOutConfirmTitle": {"description": "Sign-out confirmation title (onboarding)"},
+  "@signOutConfirmBody": {"description": "Sign-out confirmation text (onboarding)"}
 }

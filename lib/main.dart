@@ -246,51 +246,72 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
     return withQaBadge(child);
   }
 
-  /// [child] with the QA tag drawn over it: a small red tab at the top-right,
-  /// just below the status bar (the rider app's placement). It is 16dp tall,
-  /// so it ends before the sign-in globe (which starts 16dp under the status
-  /// bar) and sits above every title and control; it never takes a touch.
+  /// [child] with the QA tag at the bottom-left, the rider app's placement. It
+  /// is 16dp tall and reserves its own strip: where the system bar is thinner
+  /// than that, the strip is added to the bottom safe area, so content sits
+  /// above it. It is never at the top, so it cannot cover an app-bar action
+  /// (Profile's sign-out, Trips' bell), and it never takes a touch.
   @visibleForTesting
   static Widget withQaBadge(Widget child) {
-    return Stack(
-      textDirection: TextDirection.ltr,
-      children: [
-        Positioned.fill(child: child),
-        Builder(
-          builder: (context) => Positioned(
-            top: MediaQuery.paddingOf(context).top,
-            right: 0,
-            child: IgnorePointer(
-              child: Container(
-                key: const Key('qa_badge'),
-                height: 16,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: SgColors.danger,
-                  borderRadius: const BorderRadius.only(
-                    bottomLeft: Radius.circular(SgRadius.sm),
+    return Builder(
+      builder: (context) {
+        final media = MediaQuery.of(context);
+        final bottomBar = media.padding.bottom > media.viewPadding.bottom
+            ? media.padding.bottom
+            : media.viewPadding.bottom;
+        final reserve = bottomBar >= kQaBadgeHeight ? 0.0 : kQaBadgeHeight;
+        final adjusted = media.copyWith(
+          padding: media.padding.copyWith(
+            bottom: media.padding.bottom + reserve,
+          ),
+          viewPadding: media.viewPadding.copyWith(
+            bottom: media.viewPadding.bottom + reserve,
+          ),
+        );
+        return Stack(
+          textDirection: TextDirection.ltr,
+          children: [
+            Positioned.fill(
+              child: MediaQuery(data: adjusted, child: child),
+            ),
+            Positioned(
+              bottom: bottomBar >= kQaBadgeHeight ? 0 : bottomBar,
+              left: 0,
+              child: IgnorePointer(
+                child: Container(
+                  key: const Key('qa_badge'),
+                  height: kQaBadgeHeight,
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: SgColors.danger,
+                    borderRadius: const BorderRadius.only(
+                      topRight: Radius.circular(SgRadius.sm),
+                    ),
                   ),
-                ),
-                child: Text(
-                  'QA',
-                  textDirection: TextDirection.ltr,
-                  maxLines: 1,
-                  textScaler: TextScaler.noScaling,
-                  style: SgText.label.copyWith(
-                    color: SgColors.onDanger,
-                    decoration: TextDecoration.none,
-                    height: 1.0,
+                  child: Text(
+                    'QA',
+                    textDirection: TextDirection.ltr,
+                    maxLines: 1,
+                    textScaler: TextScaler.noScaling,
+                    style: SgText.label.copyWith(
+                      color: SgColors.onDanger,
+                      decoration: TextDecoration.none,
+                      height: 1.0,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ),
-      ],
+          ],
+        );
+      },
     );
   }
 }
+
+/// Height of the QA tag, and of the strip it reserves.
+const double kQaBadgeHeight = 16;
 
 /// Shown instead of the app when a release build has no usable server.
 ///

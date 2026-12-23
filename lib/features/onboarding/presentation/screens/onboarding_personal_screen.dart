@@ -1,4 +1,5 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
+import '../../../requirements/sign_out_menu.dart';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -151,6 +152,7 @@ class _OnboardingPersonalScreenState
           icon: Icon(Icons.arrow_back, color: AppColors.onBackground),
           onPressed: () => context.pop(),
         ),
+        actions: const [SignOutMenu()],
       ),
       body: SafeArea(
         child: Column(

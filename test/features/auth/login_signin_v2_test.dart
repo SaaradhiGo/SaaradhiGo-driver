@@ -283,15 +283,15 @@ void main() {
   group('the QA tag', () {
     for (final size in const [Size(360, 640), Size(412, 915)]) {
       for (final keyboard in const [0.0, 310.0]) {
-        testWidgets('is top-right under the status bar, clear of everything at '
+        testWidgets('is bottom-left, clear of everything at '
             '${size.width.toInt()}x${size.height.toInt()} kb=$keyboard', (
           tester,
         ) async {
           await pump(tester, size: size, keyboard: keyboard, badge: true);
           final badge = tester.getRect(find.byKey(const Key('qa_badge')));
-          // Status bar inset is 28 logical px in this harness.
-          expect(badge.top, 28);
-          expect(badge.right, size.width);
+          // Bottom-left, never at the top where app-bar actions are.
+          expect(badge.left, 0);
+          expect(badge.bottom, size.height);
           expect(badge.height, lessThanOrEqualTo(16));
           final others = <Finder>[
             find.byKey(const Key('login_language_button')),
@@ -312,6 +312,48 @@ void main() {
           }
         });
       }
+    }
+  });
+
+  group('the QA tag and app-bar actions', () {
+    for (final width in const [320.0, 360.0]) {
+      testWidgets('never covers a top-right action at ${width.toInt()}dp, and '
+          'reserves its strip when there is no system bar', (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = Size(width, 640);
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          MaterialApp(
+            builder: (context, child) =>
+                SaaradhiGoDriverApp.withQaBadge(child!),
+            home: Scaffold(
+              appBar: AppBar(
+                title: const Text('Profile'),
+                actions: [
+                  IconButton(
+                    key: const Key('profile_signout_action'),
+                    icon: const Icon(Icons.logout_rounded),
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+              body: const SafeArea(child: Text('body', key: Key('body'))),
+              bottomNavigationBar: const SafeArea(
+                child: SizedBox(key: Key('bottom_bar'), height: 40),
+              ),
+            ),
+          ),
+        );
+        final badge = tester.getRect(find.byKey(const Key('qa_badge')));
+        final action = tester.getRect(
+          find.byKey(const Key('profile_signout_action')),
+        );
+        expect(badge.overlaps(action), isFalse);
+        // No system bar here, so the 16dp strip pushes safe-area content up.
+        final bar = tester.getRect(find.byKey(const Key('bottom_bar')));
+        expect(bar.bottom, lessThanOrEqualTo(640 - 16));
+        expect(badge.overlaps(bar), isFalse);
+      });
     }
   });
 }

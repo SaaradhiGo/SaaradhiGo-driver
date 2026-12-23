@@ -32,6 +32,7 @@ class MarketConfigStore extends ChangeNotifier {
 
   static const cacheKey = 'market_config_cache_v1';
   static const countryKey = 'market_config_country_v1';
+  static const chosenKey = 'market_country_chosen_v1';
 
   Dio? _dio;
   final Duration timeout;
@@ -45,21 +46,34 @@ class MarketConfigStore extends ChangeNotifier {
   /// Which layer the current value came from, for tests and diagnostics.
   String source = 'built-in';
 
-  Dio get _client => _dio ??= Dio(
-    BaseOptions(
-      baseUrl: ApiEndpoints.baseUrl,
-      connectTimeout: timeout,
-      receiveTimeout: timeout,
-      // 404 (unknown country) is an answer, not an exception.
-      validateStatus: (_) => true,
-    ),
-  )..interceptors.addAll([const ActiveHostInterceptor(), AppHeadersInterceptor()]);
+  /// True once the market was chosen on purpose (picker, device country applied
+  /// at sign-in, or a signed-in phone). The start-up fetch for the default
+  /// India config does NOT count: it used to win the race against the sign-in
+  /// screen's SIM lookup, so a US phone opened on +91.
+  bool countryChosen = false;
+  int _selectionEpoch = 0;
+
+  Dio get _client => _dio ??=
+      Dio(
+          BaseOptions(
+            baseUrl: ApiEndpoints.baseUrl,
+            connectTimeout: timeout,
+            receiveTimeout: timeout,
+            // 404 (unknown country) is an answer, not an exception.
+            validateStatus: (_) => true,
+          ),
+        )
+        ..interceptors.addAll([
+          const ActiveHostInterceptor(),
+          AppHeadersInterceptor(),
+        ]);
 
   /// Loads the cached response (cheap, local). Call before the first frame.
   Future<void> restoreCached() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       _lastCountry = prefs.getString(countryKey);
+      countryChosen = prefs.getBool(chosenKey) ?? false;
       final raw = prefs.getString(cacheKey);
       if (raw == null || raw.isEmpty) return;
       final decoded = jsonDecode(raw);
@@ -79,6 +93,7 @@ class MarketConfigStore extends ChangeNotifier {
   Future<MarketConfig> refresh({String? country}) async {
     final code = (country ?? _lastCountry ?? MarketConfig.builtIn.countryCode)
         .toUpperCase();
+    final epoch = _selectionEpoch;
     try {
       final response = await _client
           .get<dynamic>(
@@ -93,6 +108,9 @@ class MarketConfigStore extends ChangeNotifier {
         );
         return _current;
       }
+      // A country was picked while this request was in flight: its answer is
+      // for the old market and must not overwrite the new one.
+      if (epoch != _selectionEpoch) return _current;
       final body = _asMap(response.data);
       final data = body?['data'];
       if (data is! Map || data['country'] is! Map) return _current;
@@ -115,7 +133,10 @@ class MarketConfigStore extends ChangeNotifier {
   /// Does nothing when that market is already in force.
   Future<MarketConfig> selectCountry(String country) async {
     final code = country.toUpperCase();
+    _selectionEpoch++;
+    countryChosen = true;
     await MarketHosts.instance.select(code);
+    unawaited(_rememberChosen());
     if (code == _current.countryCode) return _current;
     _current = code == 'US' ? MarketConfig.usFallback : MarketConfig.builtIn;
     source = 'selected';
@@ -136,6 +157,8 @@ class MarketConfigStore extends ChangeNotifier {
   /// Same dialling code as the config in force -> refresh that country;
   /// otherwise ask the backend which live country owns that code.
   Future<MarketConfig> refreshForPhone(String? e164) async {
+    countryChosen = true;
+    unawaited(_rememberChosen());
     await MarketHosts.instance.selectForPhone(e164);
     final digits = (e164 ?? '').replaceAll(RegExp(r'[^0-9]'), '');
     if (digits.isEmpty || digits.startsWith(_current.callingCode)) {
@@ -178,6 +201,13 @@ class MarketConfigStore extends ChangeNotifier {
     return null;
   }
 
+  Future<void> _rememberChosen() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(chosenKey, true);
+    } catch (_) {}
+  }
+
   Future<void> _persist(Map<String, dynamic> data) async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -193,6 +223,7 @@ class MarketConfigStore extends ChangeNotifier {
   void debugSet(MarketConfig config, {String from = 'fresh'}) {
     _current = config;
     source = from;
+    countryChosen = from != 'built-in' && from != 'fresh';
     notifyListeners();
   }
 }

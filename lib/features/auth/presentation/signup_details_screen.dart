@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../requirements/sign_out_menu.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/failures.dart';
@@ -183,6 +184,8 @@ class _SignupDetailsScreenState extends ConsumerState<SignupDetailsScreen> {
                     isLoading: _busy,
                     onPressed: _busy ? () {} : _submit,
                   ),
+                  const SizedBox(height: SgSpace.s2),
+                  const SignOutButton(),
                 ],
               ),
             ),

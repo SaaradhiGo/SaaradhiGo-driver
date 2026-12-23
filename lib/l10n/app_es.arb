@@ -5007,5 +5007,9 @@
   "txYourDocumentsAndBankUs": "Tus documentos y datos bancarios.",
   "@txYourDocumentsAndBankUs": {"description": "needs native review"},
   "obExpiryDate": "Fecha de vencimiento",
-  "@obExpiryDate": {"description": "needs native review"}
+  "@obExpiryDate": {"description": "needs native review"},
+  "signOutConfirmTitle": "¿Cerrar sesión?",
+  "signOutConfirmBody": "Tendrás que iniciar sesión de nuevo para continuar.",
+  "@signOutConfirmTitle": {"description": "needs native review"},
+  "@signOutConfirmBody": {"description": "needs native review"}
 }

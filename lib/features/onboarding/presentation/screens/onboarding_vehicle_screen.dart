@@ -1,4 +1,5 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
+import '../../../requirements/sign_out_menu.dart';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -170,6 +171,7 @@ class _OnboardingVehicleScreenState
           ),
         ),
         centerTitle: true,
+        actions: const [SignOutMenu()],
       ),
       body: SafeArea(
         child: Column(

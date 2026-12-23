@@ -1,4 +1,5 @@
 import 'display_names.dart';
+import 'sign_out_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -58,7 +59,7 @@ class _Frame extends ConsumerWidget {
     if (embedded) return body;
     return Scaffold(
       backgroundColor: SgColors.bg000,
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: Text(title), actions: const [SignOutMenu()]),
       body: SafeArea(child: body),
     );
   }

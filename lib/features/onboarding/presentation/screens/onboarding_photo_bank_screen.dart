@@ -1,4 +1,5 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
+import '../../../requirements/sign_out_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -78,6 +79,7 @@ class _OnboardingPhotoBankScreenState
           ),
         ),
         centerTitle: true,
+        actions: const [SignOutMenu()],
       ),
       body: SafeArea(
         child: Column(

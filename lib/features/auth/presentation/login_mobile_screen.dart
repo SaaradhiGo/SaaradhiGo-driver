@@ -91,9 +91,9 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
   /// / locale country. A returning driver keeps the market they already had.
   Future<void> _startOnDeviceCountry() async {
     final store = ref.read(marketConfigStoreProvider);
-    if (store.source != 'built-in') return;
+    if (store.countryChosen) return;
     final country = await ref.read(deviceCountryProvider.future);
-    if (!mounted || store.source != 'built-in') return;
+    if (!mounted || store.countryChosen) return;
     await store.selectCountry(country.code);
   }
 
