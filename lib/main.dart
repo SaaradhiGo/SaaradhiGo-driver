@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/network/environment_config.dart';
 import 'core/market/market_config_store.dart';
 import 'core/market/market_hosts.dart';
+import 'core/market/market_providers.dart';
 import 'core/notifications/push_providers.dart';
 import 'core/notifications/push_registrar.dart';
 import 'core/utils/app_logger.dart';
@@ -171,7 +172,10 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
       title: 'SaaradhiGo Driver',
       theme: AppTheme.of(appearance.palette),
       themeAnimationDuration: Duration.zero,
-      locale: locale,
+      locale: withMarketRegion(
+        locale,
+        ref.watch(marketConfigProvider).countryCode,
+      ),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       debugShowCheckedModeBanner: false,

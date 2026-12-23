@@ -1,0 +1,15 @@
+{
+  "@@locale": "en_US",
+  "tripSupportReleasedBody": "SaaradhiGo support canceled this trip. You are free to take new trips.",
+  "tripCancelledTitle": "Ride canceled",
+  "tripCancelledBody": "This ride has been canceled by the passenger.",
+  "tripCancelledByPassenger": "Ride canceled by passenger",
+  "tripCancelledDefaultReason": "The passenger has canceled this ride request.",
+  "tripCancelledByYou": "Canceled by you",
+  "tripCancelledByRider": "Canceled by the rider",
+  "tripCancelledNeutral": "Trip canceled",
+  "tripSupportReleasedTitle": "Trip canceled by SaaradhiGo",
+  "cmCancelled": "Canceled",
+  "txTripCancelled": "Trip canceled",
+  "txThisTripWasCancelled": "This trip was canceled before completion."
+}

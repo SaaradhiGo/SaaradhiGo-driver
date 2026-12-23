@@ -14,6 +14,7 @@ import '../../../../shared/widgets/glass_panel.dart';
 import '../../../earnings/presentation/earnings_display.dart';
 import '../providers/referral_provider.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// What a driver shares. The API supplies the code and the offer, never a
 /// ready-made message, so this is a neutral line built from them.
@@ -41,9 +42,7 @@ class DriverReferralScreen extends ConsumerWidget {
     } catch (_) {
       await Clipboard.setData(ClipboardData(text: text));
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(sgStrings().refCopied)),
-      );
+      showSgBanner(context, sgStrings().refCopied);
     }
   }
 
@@ -60,7 +59,9 @@ class DriverReferralScreen extends ConsumerWidget {
         ),
         title: Text(
           sgStrings().txReferEarn,
-          style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
+          style: AppTypography.headlineSm.copyWith(
+            color: AppColors.primaryText,
+          ),
         ),
         centerTitle: true,
       ),
@@ -165,9 +166,7 @@ class DriverReferralScreen extends ConsumerWidget {
                       onPressed: () async {
                         await Clipboard.setData(ClipboardData(text: mine.code));
                         if (!context.mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(sgStrings().refCodeCopied)),
-                        );
+                        showSgBanner(context, sgStrings().refCodeCopied);
                       },
                     ),
                   ),

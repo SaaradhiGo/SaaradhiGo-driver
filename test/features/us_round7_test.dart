@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:saaradhigo_driver/core/market/market_config.dart';
 import 'package:saaradhigo_driver/core/market/market_config_store.dart';
+import 'package:saaradhigo_driver/core/theme/locale_controller.dart';
 import 'package:saaradhigo_driver/features/dashboard/presentation/widgets/driver_map.dart';
 import 'package:saaradhigo_driver/features/earnings/presentation/widgets/payout_step.dart';
 import 'package:saaradhigo_driver/features/notifications/presentation/screens/notifications_screen.dart';
@@ -126,23 +127,51 @@ void main() {
     });
   });
 
-  group('US English', () {
-    testWidgets('canceled, sentence case', (t) async {
-      late String title, byPassenger;
+  group('Two Englishes by account country', () {
+    Future<List<String>> read(WidgetTester t, String country) async {
+      late List<String> out;
       await t.pumpWidget(
         MaterialApp(
+          locale: withMarketRegion(const Locale('en'), country),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           home: Builder(
             builder: (c) {
               final l = sgL10n(c);
-              title = l.tripCancelledTitle;
-              byPassenger = l.tripCancelledByPassenger;
+              out = [
+                l.tripCancelledTitle,
+                l.tripCancelledByPassenger,
+                l.cmCancelled,
+              ];
               return const SizedBox();
             },
           ),
         ),
       );
-      expect(title, 'Ride canceled');
-      expect(byPassenger, 'Ride canceled by passenger');
+      return out;
+    }
+
+    testWidgets('US driver reads Canceled', (t) async {
+      expect(await read(t, 'US'), [
+        'Ride canceled',
+        'Ride canceled by passenger',
+        'Canceled',
+      ]);
+    });
+
+    testWidgets('India driver reads Cancelled', (t) async {
+      expect(await read(t, 'IN'), [
+        'Ride cancelled',
+        'Ride Cancelled by Passenger',
+        'Cancelled',
+      ]);
+    });
+
+    testWidgets('no-context strings follow the market too', (t) async {
+      _us();
+      expect(sgStrings().tripCancelledTitle, 'Ride canceled');
+      _india();
+      expect(sgStrings().tripCancelledTitle, 'Ride cancelled');
     });
   });
 }

@@ -10,6 +10,7 @@ import 'providers/auth_notifier.dart';
 import 'providers/auth_state.dart';
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
+import '../../../ui/sg_banner.dart';
 
 class OtpVerificationScreen extends ConsumerStatefulWidget {
   final String phoneNumber;
@@ -157,12 +158,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
         _askToSignUp();
       }
       if (next is AuthError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(next.message),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
-        );
+        showSgBanner(context, next.message, error: true);
       }
     });
 

@@ -15,6 +15,7 @@ import '../../../trip/presentation/providers/trip_providers.dart';
 import '../providers/support_providers.dart';
 import '../widgets/sos_widgets.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// Safety Center Hub (`/safety`).
 ///
@@ -217,9 +218,7 @@ class SafetyCenterScreen extends ConsumerWidget {
       mode: LaunchMode.externalApplication,
     );
     if (!ok && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(sgStrings().safeDial(number))),
-      );
+      showSgBanner(context, sgStrings().safeDial(number));
     }
   }
 

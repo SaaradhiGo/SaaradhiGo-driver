@@ -10,6 +10,7 @@ import '../providers/support_providers.dart';
 import '../../../../ui/sg_tokens.dart';
 import '../../../../ui/sg_widgets.dart';
 import 'hold_to_send.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// Raises an SOS alert at the driver's last known coordinates.
 ///
@@ -24,13 +25,7 @@ Future<void> triggerSos(
 }) async {
   final position = ref.read(driverPositionProvider);
   if (position == null) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          sgStrings().txYourLocationIsUnavailable,
-        ),
-      ),
-    );
+    showSgBanner(context, sgStrings().txYourLocationIsUnavailable);
     return;
   }
   await ref
@@ -53,10 +48,10 @@ class SosFeedbackListener extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(sosNotifierProvider, (previous, next) {
-      final messenger = ScaffoldMessenger.of(context);
+      final banner = sgBannerOf(context);
       final error = next.errorMessage;
       if (error != null && error != previous?.errorMessage) {
-        messenger.showSnackBar(SnackBar(content: Text(error)));
+        banner(error);
         ref.read(sosNotifierProvider.notifier).acknowledgeError();
         return;
       }
@@ -66,32 +61,33 @@ class SosFeedbackListener extends ConsumerWidget {
         // Just sent: offer the way back (D4). Long enough to read and act on.
         final canUndo =
             next.lastAlertId != null && !next.lastAlertMarkedMistake;
-        messenger.showSnackBar(
-          SnackBar(
-            content: Text(confirmation),
-            backgroundColor: AppColors.successContainer,
-            duration: Duration(seconds: canUndo ? 30 : 4),
-            action: canUndo
-                ? SnackBarAction(
-                    label: sgStrings().sosMistake,
-                    textColor: AppColors.onBackground,
-                    onPressed: () =>
-                        ref.read(sosNotifierProvider.notifier).reportMistake(),
-                  )
-                : null,
-          ),
-        );
+        if (canUndo) {
+          // Kept as a SnackBar on purpose: the 30 s "Mistake" undo action is a
+          // safety control, which a three-second one-line banner cannot be.
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(confirmation),
+                backgroundColor: AppColors.successContainer,
+                duration: const Duration(seconds: 30),
+                action: SnackBarAction(
+                  label: sgStrings().sosMistake,
+                  textColor: AppColors.onBackground,
+                  onPressed: () =>
+                      ref.read(sosNotifierProvider.notifier).reportMistake(),
+                ),
+              ),
+            );
+        } else {
+          banner(confirmation);
+        }
         ref.read(sosNotifierProvider.notifier).clearConfirmation();
         return;
       }
       final saved = next.contactSavedMessage;
       if (saved != null && saved != previous?.contactSavedMessage) {
-        messenger.showSnackBar(
-          SnackBar(
-            content: Text(saved),
-            backgroundColor: AppColors.successContainer,
-          ),
-        );
+        banner(saved);
         ref.read(sosNotifierProvider.notifier).clearConfirmation();
       }
     });
@@ -122,22 +118,22 @@ class TripSosButton extends ConsumerWidget {
           enabled: !state.isRaising,
           onConfirmed: () => triggerSos(context, ref, tripId: tripId),
           child: Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                // Flat danger fill: no gradients or glows on mobile.
-                color: AppColors.error,
-              ),
-              child: state.isRaising
-                  ? Padding(
-                      padding: EdgeInsets.all(12),
-                      child: CircularProgressIndicator(
-                        color: AppColors.onError,
-                        strokeWidth: 2,
-                      ),
-                    )
-                  : Icon(Icons.sos, color: AppColors.onError, size: 22),
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              // Flat danger fill: no gradients or glows on mobile.
+              color: AppColors.error,
+            ),
+            child: state.isRaising
+                ? Padding(
+                    padding: EdgeInsets.all(12),
+                    child: CircularProgressIndicator(
+                      color: AppColors.onError,
+                      strokeWidth: 2,
+                    ),
+                  )
+                : Icon(Icons.sos, color: AppColors.onError, size: 22),
           ),
         ),
         const SosFeedbackListener(),

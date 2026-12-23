@@ -36,6 +36,14 @@ String resolveLanguage({
   return 'en';
 }
 
+/// The locale the app is shown in: English is US English for a US account
+/// and Indian English ("Cancelled") for an India account; the other languages
+/// carry no region.
+Locale withMarketRegion(Locale language, String? country) =>
+    language.languageCode == 'en'
+    ? Locale('en', (country ?? '').trim().toUpperCase() == 'US' ? 'US' : 'IN')
+    : language;
+
 final localeControllerProvider = NotifierProvider<LocaleController, Locale>(
   LocaleController.new,
 );

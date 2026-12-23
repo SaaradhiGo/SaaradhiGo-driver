@@ -12,6 +12,7 @@ import '../../../../shared/widgets/glass_panel.dart';
 import '../providers/support_providers.dart';
 import '../widgets/sos_widgets.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// Emergency Contacts manager (`/emergency-contacts`).
 ///
@@ -94,7 +95,7 @@ class _EmergencyContactsScreenState
   }
 
   Future<void> _openEditSheet(BuildContext context, String current) async {
-    final messenger = ScaffoldMessenger.of(context);
+    final banner = sgBannerOf(context);
     final result = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
@@ -103,9 +104,7 @@ class _EmergencyContactsScreenState
     );
     if (result == null) return;
     if (result.trim().isEmpty) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(sgStrings().ecEnterPhone)),
-      );
+      banner(sgStrings().ecEnterPhone);
       return;
     }
     if (!mounted) return;
@@ -229,10 +228,7 @@ class _ContactCard extends StatelessWidget {
           ),
           IconButton(
             tooltip: sgStrings().ecEdit,
-            icon: Icon(
-              Icons.edit_rounded,
-              color: AppColors.primaryText,
-            ),
+            icon: Icon(Icons.edit_rounded, color: AppColors.primaryText),
             onPressed: onEdit,
           ),
         ],

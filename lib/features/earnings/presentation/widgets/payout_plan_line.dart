@@ -11,6 +11,7 @@ import '../../../requirements/requirements_api.dart';
 import '../providers/payout_plan.dart';
 import 'instant_withdraw_sheet.dart';
 import 'payout_step.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// "Next payout: {date} · estimated {amount}" and, only where instant
 /// cash-out is on for the driver's city, Withdraw now (owner ruling, 9 Nov).
@@ -104,9 +105,7 @@ class PayoutPlanLine extends ConsumerWidget {
                   available ?? 0,
                 );
                 if (sent == true && context.mounted) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text(l.instantSent)));
+                  showSgBanner(context, l.instantSent);
                 }
               },
               child: Text(l.instantTitle),

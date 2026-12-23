@@ -9,6 +9,7 @@ import '../../../ui/sg_layout.dart';
 import '../../../ui/sg_text.dart';
 import '../../../ui/sg_tokens.dart';
 import 'providers/auth_notifier.dart';
+import '../../../ui/sg_banner.dart';
 
 /// Whether [user] still owes the sign-up details (a usable name and an email).
 /// A driver who killed the app between the code and this screen owes them on
@@ -84,9 +85,7 @@ class _SignupDetailsScreenState extends ConsumerState<SignupDetailsScreen> {
     });
     if (emailError != null) _formKey.currentState!.validate();
     if (snack != null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(snack)));
+      showSgBanner(context, snack);
     }
   }
 

@@ -22,6 +22,7 @@ import '../../domain/vehicle_form_rules.dart';
 import '../providers/add_vehicle_options.dart';
 import '../providers/vehicle_info_providers.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
+import '../../../../ui/sg_banner.dart';
 
 class AddVehicleScreen extends ConsumerStatefulWidget {
   const AddVehicleScreen({super.key});
@@ -164,11 +165,10 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
       });
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(sgStrings().vehPickRcFailed(userMessageOf(e))),
-            backgroundColor: AppColors.error,
-          ),
+        showSgBanner(
+          context,
+          sgStrings().vehPickRcFailed(userMessageOf(e)),
+          error: true,
         );
       }
     }
@@ -195,11 +195,10 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(sgStrings().vehPickPhotoFailed(userMessageOf(e))),
-            backgroundColor: AppColors.error,
-          ),
+        showSgBanner(
+          context,
+          sgStrings().vehPickPhotoFailed(userMessageOf(e)),
+          error: true,
         );
       }
     }
@@ -229,7 +228,8 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
     if (_isSubmitting) return;
 
     final options = ref.read(addVehicleOptionsProvider).asData?.value;
-    final vehicleType = _selectedVehicleType ??
+    final vehicleType =
+        _selectedVehicleType ??
         (options != null && options.types.isNotEmpty
             ? options.types.first
             : null);
@@ -299,33 +299,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Row(
-            children: [
-              Icon(
-                Icons.check_circle_rounded,
-                color: AppColors.primaryText,
-                size: 20,
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  sgStrings().txVehicleSuccessfullyRegisteredAnd,
-                  style: TextStyle(color: AppColors.onBackground),
-                ),
-              ),
-            ],
-          ),
-          backgroundColor: AppColors.surfaceContainerHigh,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-            side: BorderSide(color: AppColors.primaryText),
-          ),
-          duration: const Duration(seconds: 4),
-        ),
-      );
+      showSgBanner(context, sgStrings().txVehicleSuccessfullyRegisteredAnd);
 
       context.pop();
     } catch (e) {
@@ -378,10 +352,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
         appBar: AppBar(
           elevation: 0,
           leading: IconButton(
-            icon: Icon(
-              Icons.arrow_back_rounded,
-              color: AppColors.onBackground,
-            ),
+            icon: Icon(Icons.arrow_back_rounded, color: AppColors.onBackground),
             onPressed: _handlePop,
           ),
           title: Text(
@@ -581,7 +552,12 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                           field: VehicleField.year,
                           validator: (v) => o == null
                               ? null
-                              : yearProblem(v, o.minYear, o.maxYear, sgStrings()),
+                              : yearProblem(
+                                  v,
+                                  o.minYear,
+                                  o.maxYear,
+                                  sgStrings(),
+                                ),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.md),
@@ -726,10 +702,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-              borderSide: BorderSide(
-                color: AppColors.primaryText,
-                width: 1.5,
-              ),
+              borderSide: BorderSide(color: AppColors.primaryText, width: 1.5),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
@@ -859,7 +832,11 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
           ] else ...[
             OutlinedButton.icon(
               icon: const Icon(Icons.upload_file_rounded, size: 18),
-              label: Text(isRequired ? sgStrings().txUploadDocument : sgStrings().txUploadPhoto),
+              label: Text(
+                isRequired
+                    ? sgStrings().txUploadDocument
+                    : sgStrings().txUploadPhoto,
+              ),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primaryText,
                 side: BorderSide(

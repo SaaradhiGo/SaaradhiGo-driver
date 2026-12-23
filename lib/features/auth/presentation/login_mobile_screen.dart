@@ -21,6 +21,7 @@ import 'providers/auth_state.dart';
 import 'package:saaradhigo_driver/ui/sg_brand.dart';
 
 import '../../../ui/sg_l10n.dart';
+import '../../../ui/sg_banner.dart';
 
 /// The login screen: one mobile-number field, with email + password a tap away.
 ///
@@ -155,12 +156,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
 
   void _show(String message, {bool isError = false}) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: isError ? Theme.of(context).colorScheme.error : null,
-      ),
-    );
+    showSgBanner(context, message, error: true);
   }
 
   /// A sheet closing hands focus back to the field it came from; choosing a

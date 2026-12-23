@@ -18,6 +18,7 @@ import '../providers/onboarding_notifier.dart';
 import '../providers/onboarding_providers.dart';
 import '../widgets/floating_text_field.dart';
 import '../widgets/onboarding_progress_indicator.dart';
+import '../../../../ui/sg_banner.dart';
 
 class OnboardingPersonalScreen extends ConsumerStatefulWidget {
   const OnboardingPersonalScreen({super.key});
@@ -124,9 +125,7 @@ class _OnboardingPersonalScreenState
   }
 
   void _showError(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: AppColors.error),
-    );
+    showSgBanner(context, message, error: true);
   }
 
   @override
@@ -135,12 +134,7 @@ class _OnboardingPersonalScreenState
       if (next is OnboardingStateSuccess) {
         context.push('/onboarding/vehicle');
       } else if (next is OnboardingStateError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(next.message),
-            backgroundColor: AppColors.error,
-          ),
-        );
+        showSgBanner(context, next.message, error: true);
       }
     });
 

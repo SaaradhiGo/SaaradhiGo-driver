@@ -281,7 +281,7 @@ void main() {
       );
 
       // No actor from the server: a neutral title, never a guess.
-      expect(find.text('Trip canceled'), findsOneWidget);
+      expect(find.text('Trip cancelled'), findsOneWidget);
       expect(find.text('Reason: Waited too long'), findsOneWidget);
       expect(find.text('Back to home'), findsOneWidget);
 

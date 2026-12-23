@@ -17,6 +17,7 @@ import '../../../../ui/sg_tokens.dart';
 import '../../../../ui/sg_widgets.dart';
 import '../../../earnings/presentation/providers/tier3_providers.dart';
 import '../providers/document_vault_providers.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// `/documents` (Tier 3, screen 6), from the onboarding checklist.
 class DocumentsScreen extends ConsumerWidget {
@@ -114,7 +115,7 @@ class DocumentsScreen extends ConsumerWidget {
     final key = uploadKeyFor(item.fileKey ?? item.key);
     if (key == null) return;
     final l = sgL10n(context);
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    final banner = sgBannerOf(context);
     final picked = await ImagePicker().pickImage(source: ImageSource.camera);
     if (picked == null) return;
     final bytes = await picked.readAsBytes();
@@ -139,11 +140,6 @@ class DocumentsScreen extends ConsumerWidget {
           vehicleId: vehicleId,
         );
     ref.invalidate(docsOverviewProvider);
-    messenger?.showSnackBar(
-      SnackBar(
-        content: Text(ok ? l.docsUploadedOk : l.docsUploadFailed),
-        backgroundColor: ok ? SgColors.bg200 : SgColors.danger,
-      ),
-    );
+    banner(ok ? l.docsUploadedOk : l.docsUploadFailed, error: !ok);
   }
 }

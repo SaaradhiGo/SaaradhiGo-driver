@@ -36,6 +36,7 @@ import 'widgets/payout_setup_banner.dart';
 import 'widgets/background_location_disclosure_screen.dart';
 import 'widgets/limited_background_banner.dart';
 import 'widgets/offer_permission_prompt.dart';
+import '../../../ui/sg_banner.dart';
 
 /// `/` -- the driver home: a map, the online status, today's earnings and the
 /// one control that goes online or offline. An incoming offer opens as a
@@ -194,9 +195,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   }
 
   void _snack(String text) {
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(content: Text(text), backgroundColor: SgColors.bg200),
-    );
+    showSgBanner(context, text);
   }
 
   void _showIncomingRideModal(PresentableOffer offer) {
@@ -330,7 +329,8 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
     AvailabilityState? previous,
     AvailabilityState next,
   ) {
-    if (next is! AvailabilityStateOnline || previous is AvailabilityStateOnline) {
+    if (next is! AvailabilityStateOnline ||
+        previous is AvailabilityStateOnline) {
       return;
     }
     if (!mounted || LocalStorageService.bgLocationExplained()) return;
@@ -574,11 +574,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   /// End shift needs the driver offline first; then the end form opens.
   void _endShift(bool online) {
     if (online) {
-      ScaffoldMessenger.maybeOf(context)
-        ?..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(sgL10n(context).shiftGoOfflineFirst)),
-        );
+      showSgBanner(context, sgL10n(context).shiftGoOfflineFirst);
       return;
     }
     context.push('/shift/end');
@@ -683,25 +679,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       _explainBackgroundLocationOnFirstOnline(previous, next);
       final message = next.messageOrNull;
       if (message == null || !mounted) return;
-      final isNoVehicle =
-          next is AvailabilityStateBlocked &&
-          next.reason == AvailabilityBlockReason.noActiveVehicle;
-      final messenger = ScaffoldMessenger.maybeOf(context);
-      messenger
-        ?..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(message),
-            backgroundColor: SgColors.bg200,
-            action: isNoVehicle
-                ? SnackBarAction(
-                    label: sgL10n(context).blockerVehicleAction,
-                    textColor: SgColors.goldText,
-                    onPressed: () => context.push('/vehicle/add'),
-                  )
-                : null,
-          ),
-        );
+      showSgBanner(context, message);
     });
   }
 }

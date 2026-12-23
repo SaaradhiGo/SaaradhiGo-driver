@@ -17,6 +17,7 @@ import '../widgets/floating_text_field.dart';
 import '../../../../core/market/market_config_store.dart';
 import '../../../../ui/sg_format.dart';
 import 'package:saaradhigo_driver/ui/sg_tokens.dart';
+import '../../../../ui/sg_banner.dart';
 
 class OnboardingLicenceScreen extends ConsumerStatefulWidget {
   const OnboardingLicenceScreen({super.key});
@@ -104,12 +105,7 @@ class _OnboardingLicenceScreenState
   void _submit() {
     if (_formKey.currentState!.validate()) {
       if (_frontDocument == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(sgStrings().obUploadLicenceFront),
-            backgroundColor: AppColors.error,
-          ),
-        );
+        showSgBanner(context, sgStrings().obUploadLicenceFront, error: true);
         return;
       }
 
@@ -140,12 +136,7 @@ class _OnboardingLicenceScreenState
         await ref.read(driverProfileNotifierProvider.notifier).fetchProfile();
         if (context.mounted) context.go('/verification-status');
       } else if (next is OnboardingStateError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(next.message),
-            backgroundColor: AppColors.error,
-          ),
-        );
+        showSgBanner(context, next.message, error: true);
       }
     });
 

@@ -6,6 +6,7 @@ import '../../../../core/utils/app_logger.dart';
 import '../../../../ui/sg_l10n.dart';
 import '../../../../ui/sg_text.dart';
 import '../../../../ui/sg_tokens.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// After sign-in: tells the driver, in a few words, why the app wants
 /// notifications and full-screen alerts, then asks.
@@ -59,12 +60,7 @@ Future<void> askOfferPermissions(
     }
     if (!state.fullScreen) {
       if (context.mounted) {
-        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          SnackBar(
-            content: Text(sgL10n(context).offerPermFullScreenHelp),
-            backgroundColor: SgColors.bg200,
-          ),
-        );
+        showSgBanner(context, sgL10n(context).offerPermFullScreenHelp);
       }
       await alert.openFullScreenSettings();
     }
