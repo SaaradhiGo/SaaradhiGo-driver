@@ -10,7 +10,6 @@ import 'package:saaradhigo_driver/core/market/market_config.dart';
 import 'package:saaradhigo_driver/core/market/market_config_store.dart';
 import 'package:saaradhigo_driver/domain/models/driver_profile_model.dart';
 import 'package:saaradhigo_driver/domain/models/user_model.dart';
-import 'package:saaradhigo_driver/features/profile/presentation/providers/profile_notifier.dart';
 import 'package:saaradhigo_driver/features/profile/presentation/providers/profile_providers.dart';
 import 'package:saaradhigo_driver/features/profile/presentation/screens/driver_profile_screen.dart';
 import 'package:saaradhigo_driver/features/vehicle/presentation/providers/vehicle_info_providers.dart';
