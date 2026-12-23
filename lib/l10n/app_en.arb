@@ -2616,7 +2616,7 @@
   "@delWhy": {"description": "Same string at every screen size"},
   "delTypeConfirm": "Type DELETE to confirm",
   "@delTypeConfirm": {"description": "Same string at every screen size"},
-  "profLogout": "Log Out",
+  "profLogout": "Sign out",
   "@profLogout": {"description": "Same string at every screen size"},
   "profSelectVehicle": "Select Active Vehicle",
   "@profSelectVehicle": {"description": "Same string at every screen size"},

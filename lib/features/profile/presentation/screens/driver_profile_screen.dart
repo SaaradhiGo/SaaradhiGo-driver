@@ -1,3 +1,4 @@
+import '../../../requirements/sign_out_menu.dart';
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import '../../../../core/phone_format.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +17,6 @@ import '../../../../shared/widgets/bottom_sheet_container.dart';
 import '../../../../shared/widgets/buttons.dart';
 import '../../../../shared/widgets/driver_avatar.dart';
 import '../../../../shared/widgets/glass_panel.dart';
-import '../../../auth/presentation/providers/auth_notifier.dart';
 import '../../../vehicle/presentation/providers/vehicle_info_providers.dart';
 import '../providers/profile_providers.dart';
 import '../widgets/display_settings_rows.dart';
@@ -831,43 +831,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
     }
   }
 
-  void _confirmLogout(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (dialogCtx) => AlertDialog(
-        backgroundColor: AppColors.surfaceContainerHigh,
-        title: Text(
-          sgStrings().profLogout,
-          style: AppTypography.headlineSm.copyWith(
-            color: AppColors.onBackground,
-          ),
-        ),
-        content: Text(
-          'Are you sure you want to log out of SaaradhiGo?',
-          style: AppTypography.bodyMd.copyWith(
-            color: AppColors.onSurfaceVariant,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogCtx),
-            child: Text(sgStrings().cmCancel),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(dialogCtx);
-              ref.read(authNotifierProvider.notifier).logout();
-            },
-            child: Text(
-              sgStrings().profLogout,
-              style: AppTypography.bodyMd.copyWith(
-                color: AppColors.error,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  // One sign-out confirm for the whole app (sign_out_menu.dart): same words,
+  // same dialog as onboarding (23 Dec: this one said "Log Out" in Title Case).
+  void _confirmLogout(BuildContext context) => confirmSignOut(context, ref);
 }

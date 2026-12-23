@@ -22,6 +22,7 @@ import 'l10n/app_localizations.dart';
 import 'ui/sg_text.dart';
 import 'features/auth/presentation/providers/auth_notifier.dart';
 import 'features/auth/presentation/providers/auth_state.dart';
+import 'core/session/session_root.dart';
 import 'routing/app_router.dart';
 import 'shared/widgets/app_connectivity_host.dart';
 import 'shared/widgets/market_overlays.dart';
@@ -82,12 +83,25 @@ void main() async {
   await _startPushStack(container);
 
   runApp(
-    UncontrolledProviderScope(
-      container: container,
+    SessionRoot<AuthState>(
+      initial: container,
+      create: () async {
+        final fresh = ProviderContainer();
+        await _startPushStack(fresh);
+        return fresh;
+      },
+      session: authNotifierProvider,
+      resetWhen: sessionEnded,
       child: const SaaradhiGoDriverApp(),
     ),
   );
 }
+
+/// A signed-in session ended (sign-out, or the server ended it): the next
+/// session must start from an empty provider container.
+@visibleForTesting
+bool sessionEnded(AuthState? previous, AuthState next) =>
+    previous is AuthAuthenticated && next is AuthUnauthenticated;
 
 /// Ask for the notification permission (and register the token) on the
 /// transition into a signed-in session, and at no other moment.
