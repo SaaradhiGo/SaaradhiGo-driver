@@ -2796,7 +2796,7 @@
   "txNotificationPreferences": "Notification preferences",
   "txMarkAllRead": "Mark All Read",
   "txFailedToLoadNotifications": "Failed to load notifications",
-  "txAllCaughtUp": "All Caught Up!",
+  "txAllCaughtUp": "All caught up",
   "txNoNewNotificationsRight": "No new notifications right now.",
   "txNewToday": "NEW TODAY",
   "txYesterday": "YESTERDAY",

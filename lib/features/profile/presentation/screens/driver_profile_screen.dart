@@ -555,33 +555,24 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 ),
               ),
       ),
-      // Label and value share the width: a long value wraps instead of
-      // overflowing at 320-360dp or large text.
-      child: Row(
+      // Label above value (23 Dec): side by side, labels wrapped onto two
+      // lines and emails broke mid-word at 360dp.
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Flexible(
-            child: Text(
-              label,
-              style: AppTypography.bodyMd.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
+          Text(
+            label,
+            style: AppTypography.bodyMd.copyWith(
+              color: AppColors.onSurfaceVariant,
+              fontSize: 13,
             ),
           ),
-          const SizedBox(width: AppSpacing.md),
-          Flexible(
-            flex: 2,
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: isMono
-                  ? AppTypography.dataMono.copyWith(
-                      color: AppColors.onBackground,
-                    )
-                  : AppTypography.bodyMd.copyWith(
-                      color: AppColors.onBackground,
-                    ),
-            ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: isMono
+                ? AppTypography.dataMono.copyWith(color: AppColors.onBackground)
+                : AppTypography.bodyMd.copyWith(color: AppColors.onBackground),
           ),
         ],
       ),
