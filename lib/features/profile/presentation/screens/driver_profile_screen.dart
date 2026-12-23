@@ -564,7 +564,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
             label,
             style: AppTypography.bodyMd.copyWith(
               color: AppColors.onSurfaceVariant,
-              fontSize: 13,
+              fontSize: SgText.sizeSmall,
             ),
           ),
           const SizedBox(height: 2),

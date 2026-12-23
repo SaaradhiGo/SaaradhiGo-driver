@@ -3,9 +3,15 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:saaradhigo_driver/core/location/background_permission.dart';
 import 'package:saaradhigo_driver/core/location/geolocator_adapter.dart';
 import 'package:saaradhigo_driver/core/location/location_providers.dart';
 import 'package:saaradhigo_driver/core/location/location_service.dart';
+
+class _GrantsBackground implements BackgroundPermissionAdapter {
+  @override
+  Future<BackgroundGrant> request() async => BackgroundGrant.granted;
+}
 
 class _FakeGeolocator implements GeolocatorAdapter {
   bool serviceEnabled = true;
@@ -121,7 +127,10 @@ void main() {
   setUp(() {
     geolocator = _FakeGeolocator();
     container = ProviderContainer(
-      overrides: [geolocatorAdapterProvider.overrideWithValue(geolocator)],
+      overrides: [
+        geolocatorAdapterProvider.overrideWithValue(geolocator),
+        backgroundPermissionProvider.overrideWithValue(_GrantsBackground()),
+      ],
     );
     addTearDown(() async {
       container.dispose();

@@ -18,15 +18,27 @@ const double kSgBannerTopGap = 8;
 
 /// The bottom margin that parks a floating SnackBar at the top of a screen
 /// that is [screenHeight] tall with [topInset] of status bar.
-double sgBannerBottomMargin(double screenHeight, double topInset) {
+double sgBannerBottomMargin(
+  double screenHeight,
+  double topInset, {
+  double belowAppBar = 0,
+}) {
   const bannerHeight = 48.0;
-  final m = screenHeight - topInset - kSgBannerTopGap - bannerHeight;
+  final m =
+      screenHeight - topInset - belowAppBar - kSgBannerTopGap - bannerHeight;
   return m < 0 ? 0 : m;
 }
 
 /// Shows [text] as the one banner on screen, replacing any other.
-void showSgBanner(BuildContext context, String text, {bool error = false}) =>
-    sgBannerOf(context)(text, error: error);
+///
+/// [belowAppBar] parks it under the app bar too, for screens whose app bar has
+/// a back arrow or actions that the banner must not cover.
+void showSgBanner(
+  BuildContext context,
+  String text, {
+  bool error = false,
+  bool belowAppBar = false,
+}) => sgBannerOf(context)(text, error: error, belowAppBar: belowAppBar);
 
 void _show(
   ScaffoldMessengerState messenger,
@@ -34,6 +46,7 @@ void _show(
   double topInset,
   String text,
   bool error,
+  bool belowAppBar,
 ) {
   messenger
     ..clearSnackBars()
@@ -48,7 +61,11 @@ void _show(
           16,
           0,
           16,
-          sgBannerBottomMargin(height, topInset),
+          sgBannerBottomMargin(
+            height,
+            topInset,
+            belowAppBar: belowAppBar ? kToolbarHeight : 0,
+          ),
         ),
         content: Text(
           text,
@@ -63,12 +80,12 @@ void _show(
 /// A banner function that captured its messenger and screen size now, so it
 /// stays safe to call after an await or after the caller's own widget has
 /// been popped.
-typedef SgBannerFn = void Function(String text, {bool error});
+typedef SgBannerFn = void Function(String text, {bool error, bool belowAppBar});
 
 SgBannerFn sgBannerOf(BuildContext context) {
   final messenger = ScaffoldMessenger.maybeOf(context);
   final media = MediaQuery.maybeOf(context);
-  return (String text, {bool error = false}) {
+  return (String text, {bool error = false, bool belowAppBar = false}) {
     if (messenger == null) return;
     _show(
       messenger,
@@ -76,6 +93,7 @@ SgBannerFn sgBannerOf(BuildContext context) {
       media?.padding.top ?? 0,
       text,
       error,
+      belowAppBar,
     );
   };
 }

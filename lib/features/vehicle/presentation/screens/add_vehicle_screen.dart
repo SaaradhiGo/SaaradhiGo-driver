@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/errors/user_error.dart';
+import '../../../../core/market/market_config_store.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -17,6 +18,8 @@ import '../../../../shared/widgets/upload_progress_bar.dart';
 import '../../../onboarding/data/models/picked_document.dart';
 import '../../../onboarding/data/models/vehicle_request_dto.dart';
 import '../../../profile/presentation/providers/profile_providers.dart';
+import '../../../requirements/display_names.dart';
+import '../../../requirements/requirements_api.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../domain/vehicle_form_rules.dart';
 import '../providers/add_vehicle_options.dart';
@@ -26,6 +29,10 @@ import '../../../../ui/sg_banner.dart';
 
 class AddVehicleScreen extends ConsumerStatefulWidget {
   const AddVehicleScreen({super.key});
+
+  /// "7ABC123" for a US driver, an Indian plate otherwise.
+  static String plateHint(String? country) =>
+      country == 'US' ? '7ABC123' : 'TS09AB1234';
 
   @override
   ConsumerState<AddVehicleScreen> createState() => _AddVehicleScreenState();
@@ -43,6 +50,36 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
   /// The class the driver picked; the server's first class until they do.
   String? _selectedVehicleType;
+
+  /// The make/model catalogue for the picked class (the same list onboarding's
+  /// "Your vehicle" step uses), and what is picked from it. "Other" opens a
+  /// free-text field, exactly as onboarding does.
+  static const _other = 'other';
+  Map<String, dynamic>? _catalogue;
+  String? _catalogueFor;
+  String? _make;
+  String? _model;
+
+  Future<void> _loadCatalogue(String type) async {
+    if (_catalogueFor == type) return;
+    _catalogueFor = type;
+    try {
+      final got = await ref.read(requirementsApiProvider).catalogue(type);
+      if (!mounted || _catalogueFor != type) return;
+      setState(() {
+        _catalogue = got;
+        _make = null;
+        _model = null;
+        _makeController.clear();
+        _modelController.clear();
+      });
+    } on Object {
+      // No catalogue: the driver can still pick Other and type the make.
+      if (mounted && _catalogueFor == type) {
+        setState(() => _catalogue = const {'makes': []});
+      }
+    }
+  }
 
   /// Server refusals pinned to the field they are about, cleared when that
   /// field is edited.
@@ -460,8 +497,8 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                         final isSelected = selectedType == type;
                         return ChoiceChip(
                           label: Text(
-                            type.toUpperCase(),
-                            style: SgText.eyebrow.copyWith(
+                            vehicleClassName(type),
+                            style: SgText.small.copyWith(
                               color: isSelected
                                   ? AppColors.primaryText
                                   : AppColors.onSurfaceVariant,
@@ -492,6 +529,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                               : (selected) {
                                   if (selected) {
                                     setState(() => _selectedVehicleType = type);
+                                    _loadCatalogue(type);
                                   }
                                 },
                         );
@@ -500,32 +538,15 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                   ),
                   const SizedBox(height: AppSpacing.lg),
 
-                  // Inputs Section
-                  _buildInputField(
-                    label: sgStrings().vehBrand,
-                    hint: 'e.g. Maruti Suzuki, Hyundai',
-                    controller: _makeController,
-                    field: VehicleField.brand,
-                    validator: (v) => (v == null || v.trim().isEmpty)
-                        ? sgStrings().txBrandIsRequired
-                        : null,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-
-                  _buildInputField(
-                    label: sgStrings().vehModelName,
-                    hint: 'e.g. Dzire, WagonR, Creta',
-                    controller: _modelController,
-                    field: VehicleField.model,
-                    validator: (v) => (v == null || v.trim().isEmpty)
-                        ? sgStrings().txModelIsRequired
-                        : null,
-                  ),
+                  // Inputs Section: make and model come from the catalogue.
+                  ..._makeModelPickers(selectedType),
                   const SizedBox(height: AppSpacing.md),
 
                   _buildInputField(
                     label: sgStrings().vehPlateReg,
-                    hint: 'e.g. TS09AB1234',
+                    hint: AddVehicleScreen.plateHint(
+                      MarketConfigStore.instance.current.countryCode,
+                    ),
                     controller: _plateController,
                     isMono: true,
                     textCapitalization: TextCapitalization.characters,
@@ -635,6 +656,110 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
         ),
       ),
     );
+  }
+
+  /// Make and model pickers over the class's catalogue, "Other" last with a
+  /// free-text field. They fill the same controllers the form already sends.
+  List<Widget> _makeModelPickers(String? type) {
+    if (type != null && _catalogueFor == null) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => mounted ? _loadCatalogue(type) : null,
+      );
+    }
+    final l = sgStrings();
+    final makes = [
+      for (final m in (_catalogue?['makes'] as List? ?? const []))
+        m as Map<String, dynamic>,
+    ];
+    final models = [
+      for (final m in makes.where((m) => m['make'] == _make))
+        for (final x in m['models'] as List) x as Map<String, dynamic>,
+    ];
+    Widget pick({
+      required Key key,
+      required String label,
+      required String? value,
+      required List<(String, String)> items,
+      required ValueChanged<String?> onChanged,
+      required String requiredMessage,
+    }) => DropdownButtonFormField<String>(
+      key: key,
+      initialValue: items.any((i) => i.$1 == value) ? value : null,
+      isExpanded: true,
+      decoration: InputDecoration(labelText: label),
+      items: [
+        for (final (v, t) in items) DropdownMenuItem(value: v, child: Text(t)),
+      ],
+      onChanged: _isSubmitting ? null : onChanged,
+      validator: (v) => v == null ? requiredMessage : null,
+    );
+    return [
+      pick(
+        key: const Key('add_make'),
+        requiredMessage: l.txBrandIsRequired,
+        label: l.vehBrand,
+        value: _make,
+        items: [
+          for (final m in makes) (m['make'] as String, m['make'] as String),
+          (_other, l.reqOther),
+        ],
+        onChanged: (v) => setState(() {
+          _make = v;
+          _model = null;
+          _modelController.clear();
+          _makeController.text = v == _other || v == null ? '' : v;
+        }),
+      ),
+      if (_make == _other) ...[
+        const SizedBox(height: AppSpacing.md),
+        _buildInputField(
+          label: l.vehBrand,
+          hint: '',
+          controller: _makeController,
+          field: VehicleField.brand,
+          validator: (v) =>
+              (v == null || v.trim().isEmpty) ? l.txBrandIsRequired : null,
+        ),
+      ],
+      const SizedBox(height: AppSpacing.md),
+      if (_make == _other)
+        _buildInputField(
+          label: l.vehModelName,
+          hint: '',
+          controller: _modelController,
+          field: VehicleField.model,
+          validator: (v) =>
+              (v == null || v.trim().isEmpty) ? l.txModelIsRequired : null,
+        )
+      else ...[
+        pick(
+          key: const Key('add_model'),
+          requiredMessage: l.txModelIsRequired,
+          label: l.vehModelName,
+          value: _model,
+          items: [
+            for (final m in models)
+              (m['model'] as String, m['model'] as String),
+            (_other, l.reqOther),
+          ],
+          onChanged: (v) => setState(() {
+            _model = v;
+            _modelController.text = v == _other || v == null ? '' : v;
+          }),
+        ),
+        if (_model == _other) ...[
+          const SizedBox(height: AppSpacing.md),
+          _buildInputField(
+            label: l.vehModelName,
+            hint: '',
+            controller: _modelController,
+            field: VehicleField.model,
+            validator: (v) =>
+                (v == null || v.trim().isEmpty) ? l.txModelIsRequired : null,
+          ),
+        ],
+      ],
+    ];
   }
 
   Widget _buildInputField({

@@ -1,5 +1,6 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import '../../../../ui/sg_format.dart';
+import '../../../requirements/display_names.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -120,8 +121,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                state.errorMessage ??
-                    sgStrings().txPleaseCheckYourConnection,
+                state.errorMessage ?? sgStrings().txPleaseCheckYourConnection,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
@@ -233,10 +233,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
         if (state.allVehicles.length > 1) ...[
           const SizedBox(height: AppSpacing.md),
           TextButton.icon(
-            icon: Icon(
-              Icons.swap_horiz_rounded,
-              color: AppColors.primaryText,
-            ),
+            icon: Icon(Icons.swap_horiz_rounded, color: AppColors.primaryText),
             label: Text(sgStrings().vehSwitch),
             onPressed: () => _showFleetSelectorSheet(context, state),
           ),
@@ -250,7 +247,9 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
     final brand = vehicle.brand ?? '';
     final model = vehicle.model ?? '';
     final nameStr = '$brand $model'.trim();
-    final displayName = nameStr.isNotEmpty ? nameStr : sgStrings().txRegisteredVehicle;
+    final displayName = nameStr.isNotEmpty
+        ? nameStr
+        : sgStrings().txRegisteredVehicle;
     final hasPhoto =
         vehicle.vehiclePic != null && vehicle.vehiclePic!.isNotEmpty;
 
@@ -354,10 +353,8 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  vehicle.vehicleType.toUpperCase(),
-                  style: SgText.eyebrow.copyWith(
-                    color: AppColors.primaryText,
-                  ),
+                  vehicleClassName(vehicle.vehicleType),
+                  style: SgText.eyebrow.copyWith(color: AppColors.primaryText),
                 ),
               ],
             ),
@@ -391,7 +388,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            category.toUpperCase(),
+            vehicleClassName(category),
             style: SgText.eyebrow.copyWith(
               color: AppColors.onSurfaceVariant.withValues(alpha: 0.6),
             ),
@@ -405,7 +402,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
     final insuranceExpiry = vehicle.insuranceExpiry;
     final insuranceText = insuranceExpiry != null
         ? sgStrings().ixValidTill(
-            '${insuranceExpiry.day}/${insuranceExpiry.month}/${insuranceExpiry.year}',
+            sgDocDateText(insuranceExpiry.toIso8601String()),
           )
         : sgStrings().txActiveCoverage;
 
@@ -508,7 +505,12 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
             label: sgStrings().vehModelYear,
             value: vehicle.year != null ? '${vehicle.year}' : sgStrings().vehNa,
           ),
-          _buildSpecRow(label: sgStrings().vehColor, value: sgColour(vehicle.color).isEmpty ? sgStrings().vehNa : sgColour(vehicle.color)),
+          _buildSpecRow(
+            label: sgStrings().vehColor,
+            value: sgColour(vehicle.color).isEmpty
+                ? sgStrings().vehNa
+                : sgColour(vehicle.color),
+          ),
           _buildSpecRow(
             label: sgStrings().vehSeats,
             value: vehicle.capacity != null
@@ -521,7 +523,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
           ),
           _buildSpecRow(
             label: sgStrings().vehCategory,
-            value: vehicle.vehicleType.toUpperCase(),
+            value: vehicleClassName(vehicle.vehicleType),
             isLast: true,
           ),
         ],
@@ -631,10 +633,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
                       ),
                     ),
                     trailing: v.id == state.activeVehicle?.id
-                        ? Icon(
-                            Icons.check_circle,
-                            color: AppColors.primaryText,
-                          )
+                        ? Icon(Icons.check_circle, color: AppColors.primaryText)
                         : TextButton(
                             child: Text(sgStrings().cmActivate),
                             onPressed: () async {
@@ -705,15 +704,31 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              _buildInspectionRow(sgStrings().txBrakingSafetySystem, sgStrings().txPassed, true),
-              _buildInspectionRow(sgStrings().txTyreTreadAlignment, sgStrings().txPassed, true),
-              _buildInspectionRow(sgStrings().txLightsSignalIndicators, sgStrings().txPassed, true),
+              _buildInspectionRow(
+                sgStrings().txBrakingSafetySystem,
+                sgStrings().txPassed,
+                true,
+              ),
+              _buildInspectionRow(
+                sgStrings().txTyreTreadAlignment,
+                sgStrings().txPassed,
+                true,
+              ),
+              _buildInspectionRow(
+                sgStrings().txLightsSignalIndicators,
+                sgStrings().txPassed,
+                true,
+              ),
               _buildInspectionRow(
                 sgStrings().txPollutionUnderControlPuc,
                 sgStrings().txValid,
                 true,
               ),
-              _buildInspectionRow(sgStrings().txCommercialPermitStatus, sgStrings().txApproved, true),
+              _buildInspectionRow(
+                sgStrings().txCommercialPermitStatus,
+                sgStrings().txApproved,
+                true,
+              ),
               const SizedBox(height: AppSpacing.lg),
               PrimaryButton(
                 text: sgStrings().tripDone,

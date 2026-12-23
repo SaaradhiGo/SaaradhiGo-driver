@@ -23,6 +23,27 @@ const SystemUiOverlayStyle kDriverBarOverlay = SystemUiOverlayStyle(
   statusBarBrightness: Brightness.dark,
 );
 
+/// Status-bar style over a map-first screen (offer, heading to pickup, trip):
+/// dark icons, because the map under them is light. Only the black Home header
+/// uses [kDriverBarOverlay].
+const SystemUiOverlayStyle kMapScreenOverlay = SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarIconBrightness: Brightness.dark,
+  statusBarBrightness: Brightness.light,
+);
+
+/// Gives [child] dark status-bar icons (see [kMapScreenOverlay]).
+class MapFirstStatusBar extends StatelessWidget {
+  const MapFirstStatusBar({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+    value: kMapScreenOverlay,
+    child: child,
+  );
+}
+
 /// 72px dark bar under the status bar. Home: logo, DRIVER, menu on the right.
 /// A tab: [title] (and a back chevron when [onBack] is set).
 class DriverTopBar extends StatelessWidget {

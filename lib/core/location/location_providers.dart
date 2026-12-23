@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
+import 'background_permission.dart';
 import 'geolocator_adapter.dart';
 import 'location_notifier.dart';
 import 'location_service.dart';
@@ -13,8 +14,17 @@ final geolocatorAdapterProvider = Provider<GeolocatorAdapter>((ref) {
   return const GeolocatorAdapterImpl();
 });
 
+final backgroundPermissionProvider = Provider<BackgroundPermissionAdapter>((
+  ref,
+) {
+  return const BackgroundPermissionAdapterImpl();
+});
+
 final locationServiceProvider = Provider<LocationService>((ref) {
-  return LocationService(ref.watch(geolocatorAdapterProvider));
+  return LocationService(
+    ref.watch(geolocatorAdapterProvider),
+    background: ref.watch(backgroundPermissionProvider),
+  );
 });
 
 final locationNotifierProvider =

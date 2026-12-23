@@ -14,6 +14,7 @@ import '../../../core/notifications/ride_offer_coordinator.dart';
 import '../../../core/storage/local_storage_service.dart';
 import '../../../core/utils/app_logger.dart';
 import '../../../ui/driver_home_view.dart';
+import '../../../ui/driver_shell.dart' show MapFirstStatusBar;
 import '../../../ui/incoming_offer_card.dart';
 import '../../../ui/sg_format.dart';
 import '../../../ui/sg_l10n.dart';
@@ -226,38 +227,40 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       constraints: const BoxConstraints(maxWidth: double.infinity),
       backgroundColor: SgColors.bg000,
       builder: (modalCtx) {
-        return SizedBox(
-          height: MediaQuery.sizeOf(modalCtx).height,
-          child: IncomingOfferCard(
-            payload: offer.payload,
-            commissionRate: commissionRateLabel(
-              ref.read(earningsNotifierProvider).summary?.commissionPercent,
-              mixed: ref
-                  .read(earningsNotifierProvider)
-                  .summary
-                  ?.commissionPercentMixed,
+        return MapFirstStatusBar(
+          child: SizedBox(
+            height: MediaQuery.sizeOf(modalCtx).height,
+            child: IncomingOfferCard(
+              payload: offer.payload,
+              commissionRate: commissionRateLabel(
+                ref.read(earningsNotifierProvider).summary?.commissionPercent,
+                mixed: ref
+                    .read(earningsNotifierProvider)
+                    .summary
+                    ?.commissionPercentMixed,
+              ),
+              topAction: const TripSosButton(size: 48),
+              onAccept: () {
+                Navigator.pop(modalCtx);
+                _showingRideModal = false;
+                // Settle BEFORE accepting. A second wave's push or socket frame
+                // for this trip can land while the accept is in flight, and
+                // without this the card could come back up over the ride screen.
+                coordinator.markSettled(offer.tripId);
+                _acceptRideRequest(request);
+              },
+              onDecline: () {
+                Navigator.pop(modalCtx);
+                _showingRideModal = false;
+                coordinator.markSettled(offer.tripId);
+                _snack(sgL10n(context).homeOfferDeclined);
+              },
+              onExpired: () {
+                Navigator.pop(modalCtx);
+                _showingRideModal = false;
+                coordinator.markSettled(offer.tripId);
+              },
             ),
-            topAction: const TripSosButton(size: 48),
-            onAccept: () {
-              Navigator.pop(modalCtx);
-              _showingRideModal = false;
-              // Settle BEFORE accepting. A second wave's push or socket frame
-              // for this trip can land while the accept is in flight, and
-              // without this the card could come back up over the ride screen.
-              coordinator.markSettled(offer.tripId);
-              _acceptRideRequest(request);
-            },
-            onDecline: () {
-              Navigator.pop(modalCtx);
-              _showingRideModal = false;
-              coordinator.markSettled(offer.tripId);
-              _snack(sgL10n(context).homeOfferDeclined);
-            },
-            onExpired: () {
-              Navigator.pop(modalCtx);
-              _showingRideModal = false;
-              coordinator.markSettled(offer.tripId);
-            },
           ),
         );
       },

@@ -60,7 +60,7 @@ class _ArrivedAtPickupScreenState extends ConsumerState<ArrivedAtPickupScreen> {
           ? null
           : '${klass[0].toUpperCase()}${klass.substring(1)}',
       // Trip detail's own `driver_earning`; nothing when the API sent none.
-      earning: sgMoney(trip.driverEarning),
+      earning: sgMoney2(trip.driverEarning, currency: trip.currency),
       map: pickup == null
           ? null
           : SgMap(

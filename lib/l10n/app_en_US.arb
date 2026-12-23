@@ -40,5 +40,8 @@
   "setupStepVehicleDocsDesc": "5 photos, registration, insurance…",
   "txLicensePlate": "License plate",
   "txColorYear": "Color and year",
-  "txNotificationsCenter": "Notifications center"
+  "txNotificationsCenter": "Notifications center",
+  "vehPlate": "License plate",
+  "vehPlateReg": "License plate",
+  "vehColor": "Color"
 }

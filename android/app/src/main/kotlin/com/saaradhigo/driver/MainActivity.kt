@@ -94,6 +94,7 @@ class MainActivity : FlutterActivity() {
                 when (call.method) {
                     "simCountryIso" -> result.success(simCountryIso())
                     "networkCountryIso" -> result.success(networkCountryIso())
+                    "sdkInt" -> result.success(Build.VERSION.SDK_INT)
                     else -> result.notImplemented()
                 }
             }
