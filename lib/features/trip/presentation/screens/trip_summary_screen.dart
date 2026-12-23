@@ -12,6 +12,7 @@ import '../../../../ui/driver_trip_views.dart';
 import '../../../../ui/sg_format.dart';
 import '../../../../ui/sg_l10n.dart';
 import '../../../earnings/presentation/earnings_display.dart';
+import '../../data/rated_trips_store.dart';
 import '../providers/support_end_provider.dart';
 import '../providers/trip_providers.dart';
 import '../widgets/rate_passenger_sheet.dart';
@@ -71,6 +72,8 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
   @override
   void initState() {
     super.initState();
+    // A trip rated before a restart or cash recovery must not offer Rate again.
+    unawaited(_loadRated());
     var polls = 0;
     _paymentPoll = Timer.periodic(kSummaryPaymentPoll, (t) {
       final current = ref.read(tripSessionNotifierProvider).trip ?? trip;
@@ -92,6 +95,16 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
     super.dispose();
   }
 
+  Future<void> _loadRated() async {
+    try {
+      final rated = await const RatedTripsStore().isRated(trip.id);
+      if (mounted && rated) setState(() => _rated = true);
+    } on Object {
+      // Unreadable storage: Rate stays available, the server still refuses a
+      // second rating.
+    }
+  }
+
   Future<void> _ratePassenger() async {
     final rated = await showRatePassengerSheet(
       context,
@@ -100,6 +113,8 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
     );
     if (!mounted) return;
     if (rated) {
+      // Submitted or already rated on the server: remembered either way.
+      unawaited(const RatedTripsStore().markRated(trip.id));
       setState(() => _rated = true);
       showSgBanner(context, sgL10n(context).summaryRatingSaved);
     }

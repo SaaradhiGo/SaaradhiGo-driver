@@ -258,6 +258,8 @@ void main() {
   group('when the secure store cannot be read at all', () {
     test('no session is assumed', () async {
       store.failRead = true;
+      // Launch reads once more after a throw (round 9); both throw here.
+      AuthNotifier.launchReadRetryDelay = Duration.zero;
 
       // getAccessToken rethrows the platform error; the caller
       // (AuthNotifier._checkAuthStatus) must fail closed, not open.

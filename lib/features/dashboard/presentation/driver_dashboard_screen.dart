@@ -177,6 +177,10 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
 
     _offerSub = coordinator.offers.listen((offer) {
       if (!mounted || _showingRideModal) return;
+      if (offer.acceptNow) {
+        _acceptFromNotification(offer);
+        return;
+      }
       _showIncomingRideModal(offer);
     });
 
@@ -192,8 +196,20 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
     // somewhere to show it.
     final pending = coordinator.pendingOffer;
     if (pending != null && !_showingRideModal) {
-      _showIncomingRideModal(pending);
+      if (pending.acceptNow) {
+        _acceptFromNotification(pending);
+      } else {
+        _showIncomingRideModal(pending);
+      }
     }
+  }
+
+  /// Accept was pressed on the notification: the same steps as the card's
+  /// Accept (settle first, then hand the offer to the trip session).
+  void _acceptFromNotification(PresentableOffer offer) {
+    final coordinator = ref.read(rideOfferCoordinatorProvider);
+    coordinator.markSettled(offer.tripId);
+    _acceptRideRequest(DriverLocationRideRequest(offer.payload));
   }
 
   void _snack(String text) {

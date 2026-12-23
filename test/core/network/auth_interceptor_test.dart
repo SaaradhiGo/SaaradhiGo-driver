@@ -320,6 +320,76 @@ void main() {
     },
   );
 
+  test(
+    'restart_during_refresh_keeps_the_session_and_the_next_launch_recovers',
+    () async {
+      // Round 9. Refresh tokens are single-use on the server; when the answer
+      // to a refresh is lost (app killed, or a timeout), the app must keep its
+      // tokens. The next launch presents the same refresh token, which the
+      // server accepts once more while its replacement is unused (backend
+      // servers/auth_user/refresh_replay.py).
+      var expired = 0;
+      final sub = AuthSessionEvents.sessionExpired.listen((_) => expired++);
+      addTearDown(sub.cancel);
+      final presented = <Object?>[];
+
+      adapter.handler = (options) async {
+        if (options.path == ApiEndpoints.refreshToken) {
+          presented.add(options.data);
+          throw DioException.receiveTimeout(
+            timeout: const Duration(seconds: 30),
+            requestOptions: options,
+          );
+        }
+        return _jsonResponse(401, body: {'detail': 'Token is expired'});
+      };
+      await expectLater(
+        dio.get<void>('/protected/'),
+        throwsA(isA<DioException>()),
+      );
+      expect(expired, 0, reason: 'a lost answer is not a refused session');
+      expect(await SecureStorageService.getRefreshToken(), refreshToken);
+
+      // Relaunch: a new client, a fresh process.
+      SecureStorageService.resetSessionRevocationCacheForTests();
+      final relaunched = Dio(BaseOptions(baseUrl: 'https://api.example.test/'));
+      addTearDown(() => relaunched.close(force: true));
+      final adapter2 = _StubHttpClientAdapter();
+      relaunched.httpClientAdapter = adapter2;
+      relaunched.interceptors.add(AuthInterceptor(relaunched));
+      adapter2.handler = (options) async {
+        if (options.path == ApiEndpoints.refreshToken) {
+          presented.add(options.data);
+          return _jsonResponse(
+            200,
+            body: {
+              'status': 'success',
+              'data': {
+                'token': refreshedAccessToken,
+                'refresh_token': rotatedRefreshToken,
+              },
+            },
+          );
+        }
+        if (options.headers['Authorization'] ==
+            'Bearer $refreshedAccessToken') {
+          return _jsonResponse(200, body: {'status': 'success'});
+        }
+        return _jsonResponse(401, body: {'detail': 'Token is expired'});
+      };
+      final response = await relaunched.get<Map<String, dynamic>>(
+        '/protected/',
+      );
+      expect(response.statusCode, 200);
+      expect(presented, [
+        {'refresh_token': refreshToken},
+        {'refresh_token': refreshToken},
+      ]);
+      expect(await SecureStorageService.getRefreshToken(), rotatedRefreshToken);
+      expect(expired, 0);
+    },
+  );
+
   test('should_redact_authentication_secrets_from_network_logs', () async {
     const accessSecret = 'secret-access-value';
     const refreshSecret = 'secret-refresh-value';

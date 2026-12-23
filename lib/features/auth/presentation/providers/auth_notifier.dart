@@ -1,6 +1,7 @@
 import '../../../../core/errors/user_error.dart';
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'dart:async';
@@ -68,7 +69,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
   Future<void> _checkAuthStatus() async {
     try {
-      final token = await SecureStorageService.getAccessToken();
+      final token = await _readAccessTokenAtLaunch();
       if (token != null && token.isNotEmpty) {
         final user = await SecureStorageService.getUser();
         _setState(AuthAuthenticated(user: user, created: _takeCreated()));
@@ -81,6 +82,25 @@ class AuthNotifier extends Notifier<AuthState> {
       _setState(const AuthUnauthenticated());
     }
   }
+
+  /// The stored access token, read once more if the keystore throws.
+  ///
+  /// Android's keystore can throw on the first read after a cold start (seen
+  /// on low-end phones while the device is still unlocking its keys). Failing
+  /// closed on that one throw showed a signed-in driver the login screen after
+  /// a plain restart (round 9). A second throw still fails closed.
+  Future<String?> _readAccessTokenAtLaunch() async {
+    try {
+      return await SecureStorageService.getAccessToken();
+    } catch (_) {
+      await Future<void>.delayed(launchReadRetryDelay);
+      return SecureStorageService.getAccessToken();
+    }
+  }
+
+  /// How long to wait before the second launch read. A test sets it to zero.
+  @visibleForTesting
+  static Duration launchReadRetryDelay = const Duration(milliseconds: 300);
 
   Future<bool> _checkRateLimit() async {
     final prefs = await SharedPreferences.getInstance();
