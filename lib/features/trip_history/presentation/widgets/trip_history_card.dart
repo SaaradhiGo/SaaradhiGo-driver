@@ -250,11 +250,14 @@ class TripHistoryCard extends StatelessWidget {
             Divider(color: AppColors.outlineVariant, height: 1),
             const SizedBox(height: AppSpacing.sm),
 
-            // Footer Row: Distance, Duration, Payment Type
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // Footer Row: Distance, Duration, Payment Type. Wraps at large text sizes (23 Dec: it
+            // overflowed at 360 dp with text at 130%).
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              runSpacing: AppSpacing.unit,
               children: [
                 Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
                       Icons.route_outlined,
@@ -293,6 +296,7 @@ class TripHistoryCard extends StatelessWidget {
                   ],
                 ),
                 Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
                       isCash

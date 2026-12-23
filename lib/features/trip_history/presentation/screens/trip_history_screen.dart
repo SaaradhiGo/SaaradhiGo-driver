@@ -12,6 +12,7 @@ import '../../../trip/presentation/providers/trip_providers.dart';
 import '../providers/trip_history_providers.dart';
 import '../widgets/date_range_picker_sheet.dart';
 import '../widgets/trip_history_card.dart';
+
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
 class TripHistoryScreen extends ConsumerStatefulWidget {
@@ -135,14 +136,17 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Filter Bar
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
+            // Filter Bar (23 Dec): wraps onto a second line on narrow screens, so no chip is ever
+            // cut off at the edge (store screenshot showed "Cancelled" half off the screen).
+            Padding(
+              key: const Key('trip_filter_bar'),
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.margin,
                 vertical: AppSpacing.sm,
               ),
-              child: Row(
+              child: Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
                 children: [
                   // Date Range Chip
                   _buildChip(
@@ -151,14 +155,12 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
                     isActive: isDateFilterActive,
                     onTap: () => _openDateFilter(context, state),
                   ),
-                  const SizedBox(width: AppSpacing.sm),
                   // All Chip
                   _buildChip(
                     label: sgStrings().cmAll,
                     isActive: state.filter == TripHistoryFilter.all,
                     onTap: () => notifier.setFilter(TripHistoryFilter.all),
                   ),
-                  const SizedBox(width: AppSpacing.sm),
                   // Completed Chip
                   _buildChip(
                     label: sgStrings().cmCompleted,
@@ -166,7 +168,6 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
                     onTap: () =>
                         notifier.setFilter(TripHistoryFilter.completed),
                   ),
-                  const SizedBox(width: AppSpacing.sm),
                   // Cancelled Chip
                   _buildChip(
                     label: sgStrings().cmCancelled,
@@ -373,11 +374,7 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.cloud_off_outlined,
-              size: 56,
-              color: AppColors.error,
-            ),
+            Icon(Icons.cloud_off_outlined, size: 56, color: AppColors.error),
             const SizedBox(height: AppSpacing.md),
             Text(
               sgStrings().txUnableToLoadTrips,
@@ -422,11 +419,7 @@ class _TripHistoryScreenState extends ConsumerState<TripHistoryScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.route_rounded,
-              size: 56,
-              color: AppColors.primaryText,
-            ),
+            Icon(Icons.route_rounded, size: 56, color: AppColors.primaryText),
             const SizedBox(height: AppSpacing.md),
             Text(
               isFiltered
