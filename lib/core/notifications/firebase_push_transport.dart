@@ -24,6 +24,23 @@ const _androidInit = InitializationSettings(
   android: AndroidInitializationSettings('@drawable/ic_stat_notify'),
 );
 
+/// Decline pressed on a ride-request notification while the app is not in
+/// front. Runs in a background isolate: it touches no session and no network
+/// (no token refresh: refresh tokens are single-use). Plain preferences only.
+@pragma('vm:entry-point')
+Future<void> driverNotificationBackgroundResponse(
+  NotificationResponse response,
+) async {
+  try {
+    if (offerResponseKind(response.actionId) != OfferResponseKind.decline) {
+      return;
+    }
+    await declineOfferFromNotification(response.payload);
+  } on Object catch (e) {
+    AppLogger.w('Could not decline the offer from its notification: $e');
+  }
+}
+
 /// Handles a data message while the app is backgrounded or terminated.
 ///
 /// Must be a top-level function: Android runs it in a separate isolate with
@@ -128,12 +145,20 @@ class FirebasePushTransport implements PushTransport {
       await _local.initialize(
         settings: _androidInit,
         onDidReceiveNotificationResponse: (response) {
-          final offer = offerFromNotificationPayload(
-            response.payload,
+          if (offerResponseKind(response.actionId) ==
+              OfferResponseKind.decline) {
+            unawaited(declineOfferFromNotification(response.payload));
+            return;
+          }
+          final offer = offerFromNotificationResponse(
+            actionId: response.actionId,
+            payload: response.payload,
             source: PushOfferSource.openedFromBackground,
           );
           if (offer != null) _opened.add(offer);
         },
+        onDidReceiveBackgroundNotificationResponse:
+            driverNotificationBackgroundResponse,
       );
       _subscriptions.add(
         FirebaseMessaging.onMessage.listen((message) {
@@ -210,8 +235,9 @@ class FirebasePushTransport implements PushTransport {
       // the notification this app posted itself.
       final launch = await _local.getNotificationAppLaunchDetails();
       if (launch?.didNotificationLaunchApp == true) {
-        return offerFromNotificationPayload(
-          launch?.notificationResponse?.payload,
+        return offerFromNotificationResponse(
+          actionId: launch?.notificationResponse?.actionId,
+          payload: launch?.notificationResponse?.payload,
           source: PushOfferSource.openedFromTerminated,
         );
       }

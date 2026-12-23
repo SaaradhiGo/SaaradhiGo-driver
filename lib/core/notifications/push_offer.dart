@@ -43,9 +43,27 @@ class PushOffer {
     this.sentAt,
     this.expiresAt,
     this.vehicleType,
+    this.acceptRequested = false,
   });
 
   final int tripId;
+
+  /// True when the driver pressed Accept on the notification itself. The app
+  /// then accepts the offer as soon as it is presented, through the same path
+  /// as the in-app Accept. Never stored or sent.
+  final bool acceptRequested;
+
+  /// This offer, marked as accepted from the notification.
+  PushOffer withAcceptRequested() => PushOffer(
+    tripId: tripId,
+    source: source,
+    title: title,
+    body: body,
+    sentAt: sentAt,
+    expiresAt: expiresAt,
+    vehicleType: vehicleType,
+    acceptRequested: true,
+  );
   final PushOfferSource source;
   final String? title;
   final String? body;

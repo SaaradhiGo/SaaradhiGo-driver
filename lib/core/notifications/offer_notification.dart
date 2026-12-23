@@ -7,9 +7,13 @@ library;
 
 import 'dart:convert';
 import 'dart:typed_data';
+import 'dart:ui' show Locale;
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../../l10n/app_localizations.dart' show lookupAppLocalizations;
+import '../../ui/sg_text.dart';
+import 'pending_offer_store.dart';
 import 'push_offer.dart';
 
 /// Android's FLAG_INSISTENT: repeat the sound until the notification is
@@ -65,6 +69,39 @@ Future<void> retireOldRideChannels(
   }
 }
 
+/// Action ids of the notification's buttons.
+const offerActionAccept = 'accept';
+const offerActionDecline = 'decline';
+
+/// What a notification response asks for.
+enum OfferResponseKind { open, accept, decline }
+
+/// A plain tap (no action id) opens the offer; the buttons carry their id.
+OfferResponseKind offerResponseKind(String? actionId) => switch (actionId) {
+  offerActionAccept => OfferResponseKind.accept,
+  offerActionDecline => OfferResponseKind.decline,
+  _ => OfferResponseKind.open,
+};
+
+/// The Accept and Decline buttons. Accept opens the app (the accept runs there,
+/// with the app's own session); Decline needs no screen and clears itself.
+List<AndroidNotificationAction> offerNotificationActions({
+  String acceptLabel = 'Accept',
+  String declineLabel = 'Decline',
+}) => [
+  AndroidNotificationAction(
+    offerActionAccept,
+    acceptLabel,
+    showsUserInterface: true,
+    cancelNotification: true,
+  ),
+  AndroidNotificationAction(
+    offerActionDecline,
+    declineLabel,
+    cancelNotification: true,
+  ),
+];
+
 /// What a notification says when the server sent no words of its own.
 const defaultOfferTitle = 'New ride request';
 const defaultOfferBody = 'A rider is requesting a trip';
@@ -88,6 +125,8 @@ AndroidNotificationDetails offerNotificationDetails(
   PushOffer offer, {
   required DateTime now,
   bool silent = false,
+  String acceptLabel = 'Accept',
+  String declineLabel = 'Decline',
 }) {
   return AndroidNotificationDetails(
     rideRequestsChannel.id,
@@ -108,8 +147,41 @@ AndroidNotificationDetails offerNotificationDetails(
     audioAttributesUsage: AudioAttributesUsage.notificationRingtone,
     additionalFlags: silent ? null : Int32List.fromList([_flagInsistent]),
     silent: silent,
+    actions: offerNotificationActions(
+      acceptLabel: acceptLabel,
+      declineLabel: declineLabel,
+    ),
     ticker: defaultOfferTitle,
   );
+}
+
+/// The offer a notification response stands for, with Accept marked. Null for
+/// Decline (nothing to present) or a payload that is not ours.
+PushOffer? offerFromNotificationResponse({
+  required String? actionId,
+  required String? payload,
+  required PushOfferSource source,
+}) {
+  final kind = offerResponseKind(actionId);
+  if (kind == OfferResponseKind.decline) return null;
+  final offer = offerFromNotificationPayload(payload, source: source);
+  if (offer == null) return null;
+  return kind == OfferResponseKind.accept ? offer.withAcceptRequested() : offer;
+}
+
+/// Decline pressed on the notification. In-app Decline makes no server call
+/// (the offer lapses server-side), so this does the same: the trip is
+/// remembered as answered, so a late push for it never rings. Needs no auth.
+Future<void> declineOfferFromNotification(
+  String? payload, {
+  PendingOfferStore store = const PendingOfferStore(),
+}) async {
+  final offer = offerFromNotificationPayload(
+    payload,
+    source: PushOfferSource.openedFromBackground,
+  );
+  if (offer == null) return;
+  await store.markAnswered(offer.tripId);
 }
 
 /// The payload a tap carries back: enough to rebuild the offer.
@@ -150,6 +222,7 @@ Future<void> postRideRequest(
       >();
   await retireOldRideChannels(android);
   await android?.createNotificationChannel(rideRequestsChannel);
+  final l = lookupAppLocalizations(Locale(SgText.languageCode));
   await plugin.show(
     // The trip id doubles as the notification id, so a second push for the
     // same trip replaces the first rather than stacking.
@@ -157,7 +230,13 @@ Future<void> postRideRequest(
     title: offer.title ?? defaultOfferTitle,
     body: offer.body ?? defaultOfferBody,
     notificationDetails: NotificationDetails(
-      android: offerNotificationDetails(offer, now: now, silent: silent),
+      android: offerNotificationDetails(
+        offer,
+        now: now,
+        silent: silent,
+        acceptLabel: l.offerAccept,
+        declineLabel: l.offerDecline,
+      ),
     ),
     payload: offerNotificationPayload(offer),
   );
