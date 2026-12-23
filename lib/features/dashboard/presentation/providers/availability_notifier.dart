@@ -229,7 +229,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
     final locationNotifier = ref.read(locationNotifierProvider.notifier);
 
     if (!ref.read(locationNotifierProvider).isTracking) {
-      await locationNotifier.start();
+      await locationNotifier.ensurePermission();
     }
 
     final locationState = ref.read(locationNotifierProvider);

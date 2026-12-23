@@ -162,6 +162,9 @@ class LocationService {
     }
   }
 
+  /// Shows the system permission prompt (when the OS will still show one).
+  Future<LocationPermission> requestPermission() => _requestPermissionSafely();
+
   /// Safely queries the current OS location permission tier.
   Future<LocationPermission> checkPermission() => _checkPermissionSafely();
 

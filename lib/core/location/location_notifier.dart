@@ -364,6 +364,47 @@ class LocationNotifier extends Notifier<LocationState> {
     }
   }
 
+  /// Makes sure the app has location permission, asking the driver when it
+  /// does not. Called when Home opens and when the locate button or Go online
+  /// is tapped: a phone that was never asked (fresh install) must get the
+  /// system prompt, and a refusal must turn into the "Allow location" message,
+  /// never "Finding your location" for ever.
+  ///
+  /// Returns the permission after the check (and prompt, when one was due).
+  /// Granted -> tracking is started if it is not already running. Denied ->
+  /// state is permission-denied (retry asks again). Denied for ever -> state is
+  /// permission-denied with `permanent`, so the screen offers app settings.
+  Future<LocationPermission> ensurePermission() async {
+    LocationPermission permission;
+    try {
+      permission = await _locationService.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await _locationService.requestPermission();
+      }
+    } catch (e, st) {
+      AppLogger.e('Location permission check failed', e, st);
+      return LocationPermission.unableToDetermine;
+    }
+    if (!ref.mounted) return permission;
+    switch (permission) {
+      case LocationPermission.denied:
+      case LocationPermission.deniedForever:
+        await _stopStream();
+        if (!ref.mounted) return permission;
+        state = LocationState.permissionDenied(
+          permanent: permission == LocationPermission.deniedForever,
+        );
+      case LocationPermission.always:
+      case LocationPermission.whileInUse:
+      case LocationPermission.unableToDetermine:
+        if (state is! LocationStateTracking &&
+            state is! LocationStateAcquiring) {
+          await start(mode: _mode, force: true);
+        }
+    }
+    return permission;
+  }
+
   /// Re-runs the pre-flight after the user returns from system settings.
   Future<void> retry() =>
       start(mode: _mode, requestPermission: true, force: true);

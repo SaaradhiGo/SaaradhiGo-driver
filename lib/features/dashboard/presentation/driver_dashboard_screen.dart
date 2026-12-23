@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart' show LocationPermission;
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -85,7 +86,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       if (!mounted) return;
       // Start GPS on entry so the map has a fix before the driver taps the
       // button. Permission prompts are driven from here, not from goOnline().
-      ref.read(locationNotifierProvider.notifier).start();
+      unawaited(ref.read(locationNotifierProvider.notifier).ensurePermission());
 
       final profileState = ref.read(driverProfileNotifierProvider);
       if (profileState is ProfileStateInitial ||
@@ -341,9 +342,24 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
 
   void _recenter() {
     final position = ref.read(driverPositionProvider);
-    if (position == null || !_mapReady) return;
+    if (position == null) {
+      // No fix yet: the usual reason is that location was never allowed.
+      unawaited(_askForLocation());
+      return;
+    }
+    if (!_mapReady) return;
     setState(() => _followDriver = true);
     _mapController?.moveTo(position, zoom: kDefaultMapZoom);
+  }
+
+  /// Asks for location permission; when it is blocked for good, opens the app's
+  /// settings page instead (the system will not show the prompt again).
+  Future<void> _askForLocation() async {
+    final notifier = ref.read(locationNotifierProvider.notifier);
+    final permission = await notifier.ensurePermission();
+    if (permission == LocationPermission.deniedForever) {
+      await notifier.openAppSettings();
+    }
   }
 
   @override
@@ -483,7 +499,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
         mapButton: SgMapButton(
           icon: SgIcons.pin,
           label: l.homeCentreOnMe,
-          onTap: position == null ? () {} : _recenter,
+          onTap: _recenter,
         ),
       ),
     );

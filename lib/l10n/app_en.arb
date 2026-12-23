@@ -550,7 +550,7 @@
   "@blockerLocationBlockedBody": {
     "description": "Home blocker body: permanently denied"
   },
-  "blockerLocationNeededBody": "SaaradhiGo needs your location to receive ride requests.",
+  "blockerLocationNeededBody": "Allow location to go online. SaaradhiGo needs it to send you ride requests.",
   "@blockerLocationNeededBody": {
     "description": "Home blocker body: not yet granted"
   },
