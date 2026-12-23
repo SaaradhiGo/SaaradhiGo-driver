@@ -138,6 +138,11 @@ class RideOfferCoordinator {
   /// Trips a push announced, waiting for the socket to describe them.
   final Map<int, Timer> _awaitingDetails = <int, Timer>{};
 
+  /// Per trip: clears the notification when the offer's own expiry passes, so
+  /// it never lingers after the countdown ran out (even with the app in the
+  /// background; the notification's `timeoutAfter` is the second safety net).
+  final Map<int, Timer> _expiryTimers = <int, Timer>{};
+
   final List<StreamSubscription<Object?>> _subscriptions = [];
 
   /// Offers ready to show.
@@ -224,6 +229,18 @@ class RideOfferCoordinator {
     unawaited(_quietly(() => _transport.dismissOffer(tripId)));
   }
 
+  /// Clears the notification when [expiresAt] passes. No-op without an expiry.
+  void _scheduleExpiry(int tripId, DateTime? expiresAt) {
+    if (expiresAt == null) return;
+    var left = expiresAt.difference(_now());
+    if (left < Duration.zero) left = Duration.zero;
+    _expiryTimers.remove(tripId)?.cancel();
+    _expiryTimers[tripId] = Timer(left, () {
+      _expiryTimers.remove(tripId);
+      _clearNotification(tripId);
+    });
+  }
+
   Future<void> _quietly(Future<void> Function() action) async {
     try {
       await action();
@@ -282,6 +299,7 @@ class RideOfferCoordinator {
       return lastDecision = OfferDecision.duplicate;
     }
 
+    _scheduleExpiry(offer.tripId, offer.expiresAt);
     _awaitingDetails[offer.tripId] = Timer(
       offer.wasTapped ? tappedGrace : socketGrace,
       () {
@@ -349,6 +367,10 @@ class RideOfferCoordinator {
     expected?.cancel();
 
     _settled.add(tripId);
+    final rawExpiry = payload['expires_at'];
+    if (rawExpiry is String) {
+      _scheduleExpiry(tripId, DateTime.tryParse(rawExpiry)?.toUtc());
+    }
     final offer = PresentableOffer(
       tripId: tripId,
       payload: payload,
@@ -369,6 +391,7 @@ class RideOfferCoordinator {
     _settled.add(tripId);
     _acceptRequested.remove(tripId);
     _awaitingDetails.remove(tripId)?.cancel();
+    _expiryTimers.remove(tripId)?.cancel();
     if (pendingOffer?.tripId == tripId) pendingOffer = null;
     // Its notification stops ringing and its stored copy goes.
     unawaited(_quietly(() => _transport.dismissOffer(tripId, answered: true)));
@@ -382,6 +405,10 @@ class RideOfferCoordinator {
       timer.cancel();
     }
     _awaitingDetails.clear();
+    for (final timer in _expiryTimers.values) {
+      timer.cancel();
+    }
+    _expiryTimers.clear();
     for (final subscription in _subscriptions) {
       await subscription.cancel();
     }

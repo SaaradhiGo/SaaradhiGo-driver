@@ -942,25 +942,37 @@ class _PinCheckViewState extends State<PinCheckView> {
               ? const Key('pin_tablet_card')
               : null,
           constraints: const BoxConstraints(maxWidth: 480),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: Stack(
+          // Scrolls when the keyboard (or a small screen) leaves less room
+          // than the sheet needs; otherwise the map fills what is left.
+          child: CustomScrollView(
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Positioned.fill(
-                      child: widget.map ?? ColoredBox(color: SgColors.bg200),
-                    ),
-                    if (widget.topActions != null)
-                      Positioned(
-                        top: MediaQuery.paddingOf(context).top + SgSpace.s4,
-                        right: SgSpace.s4,
-                        child: widget.topActions!,
+                    Expanded(
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child:
+                                widget.map ?? ColoredBox(color: SgColors.bg200),
+                          ),
+                          if (widget.topActions != null)
+                            Positioned(
+                              top:
+                                  MediaQuery.paddingOf(context).top +
+                                  SgSpace.s4,
+                              right: SgSpace.s4,
+                              child: widget.topActions!,
+                            ),
+                        ],
                       ),
+                    ),
+                    sheet,
                   ],
                 ),
               ),
-              sheet,
             ],
           ),
         ),
