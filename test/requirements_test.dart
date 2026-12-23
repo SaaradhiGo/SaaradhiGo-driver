@@ -228,6 +228,7 @@ Widget _app(
     if (api != null) requirementsApiProvider.overrideWithValue(api),
   ],
   child: MaterialApp(
+    locale: Locale('en', country == 'US' ? 'US' : 'IN'),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: child,
@@ -278,7 +279,7 @@ void main() {
   testWidgets('a US identity step has no Aadhaar or PAN', (t) async {
     await t.pumpWidget(_app(const SetupStepScreen(stepKey: 'identity'), 'US'));
     await t.pumpAndSettle();
-    expect(find.text('Licence, background check'), findsOneWidget);
+    expect(find.text('License, background check'), findsOneWidget);
     expect(find.byKey(const Key('setup_file_aadhaar')), findsNothing);
     expect(find.byKey(const Key('req_aadhaar')), findsNothing);
     expect(find.byKey(const Key('req_pan')), findsNothing);

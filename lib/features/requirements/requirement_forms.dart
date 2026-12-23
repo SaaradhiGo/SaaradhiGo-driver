@@ -1,3 +1,4 @@
+import 'display_names.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -740,7 +741,7 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
           _dropdown(
             l.reqVehicleType,
             _type,
-            [for (final t in r.vehicleTypes) (t, t)],
+            [for (final t in r.vehicleTypes) (t, vehicleClassName(t))],
             (v) {
               setState(() {
                 _type = v;
@@ -809,12 +810,25 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
             },
             key: const Key('req_year'),
           ),
-          _dropdown(l.reqColour, _colour, [for (final c in colours) (c, c)], (
-            v,
-          ) {
-            setState(() => _colour = v);
-            leave();
-          }, key: const Key('req_colour')),
+          _dropdown(
+            l.reqColour,
+            _colour,
+            [
+              for (final c in colours)
+                (
+                  c,
+                  colourLabel(
+                    c,
+                    us: Localizations.localeOf(context).countryCode == 'US',
+                  ),
+                ),
+            ],
+            (v) {
+              setState(() => _colour = v);
+              leave();
+            },
+            key: const Key('req_colour'),
+          ),
           _field(
             _plate,
             l.reqPlate,
