@@ -82,6 +82,7 @@ class PresentableOffer {
     required this.tripId,
     required this.payload,
     required this.cameFromPush,
+    this.acceptNow = false,
   });
 
   final int tripId;
@@ -92,6 +93,10 @@ class PresentableOffer {
   /// True when a push announced this trip first, so the driver is expecting
   /// it and the app should move straight to the offer.
   final bool cameFromPush;
+
+  /// The driver already pressed Accept on the notification: accept straight
+  /// away, through the same path as the in-app Accept, without the card.
+  final bool acceptNow;
 }
 
 class RideOfferCoordinator {
@@ -125,6 +130,9 @@ class RideOfferCoordinator {
 
   /// Trips already presented, accepted or declined this session.
   final Set<int> _settled = <int>{};
+
+  /// Trips whose notification Accept button was pressed, until presented.
+  final Set<int> _acceptRequested = <int>{};
 
   /// Trips a push announced, waiting for the socket to describe them.
   final Map<int, Timer> _awaitingDetails = <int, Timer>{};
@@ -221,6 +229,7 @@ class RideOfferCoordinator {
 
   /// A push announced an offer.
   OfferDecision onPushOffer(PushOffer offer) {
+    if (offer.acceptRequested) _acceptRequested.add(offer.tripId);
     // The server's own expiry wins when it sent one. The age heuristic below
     // stays as the fallback for an older server build that does not.
     final expired = offer.hasExpiredAt(_now());
@@ -299,6 +308,7 @@ class RideOfferCoordinator {
         'from_push': true,
       },
       cameFromPush: true,
+      acceptNow: _acceptRequested.remove(offer.tripId),
     );
     pendingOffer = presentable;
     lastDecision = OfferDecision.presented;
@@ -328,6 +338,7 @@ class RideOfferCoordinator {
       tripId: tripId,
       payload: payload,
       cameFromPush: expected != null,
+      acceptNow: _acceptRequested.remove(tripId),
     );
     pendingOffer = offer;
     if (!_offers.isClosed) _offers.add(offer);
@@ -341,12 +352,11 @@ class RideOfferCoordinator {
   /// with -- the case that would otherwise let them accept twice.
   void markSettled(int tripId) {
     _settled.add(tripId);
+    _acceptRequested.remove(tripId);
     _awaitingDetails.remove(tripId)?.cancel();
     if (pendingOffer?.tripId == tripId) pendingOffer = null;
     // Its notification stops ringing and its stored copy goes.
-    unawaited(
-      _quietly(() => _transport.dismissOffer(tripId, answered: true)),
-    );
+    unawaited(_quietly(() => _transport.dismissOffer(tripId, answered: true)));
   }
 
   /// Has this trip already been presented, accepted or declined?
