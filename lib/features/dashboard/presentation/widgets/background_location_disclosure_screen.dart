@@ -59,8 +59,10 @@ class BackgroundLocationDisclosureScreen extends ConsumerWidget {
     }
     final notifier = ref.read(locationNotifierProvider.notifier);
     final result = await notifier.requestBackgroundPermission();
-    if (!result.hasBackgroundAccess) {
-      // Android 11+ sends the driver to Settings to pick "Allow all the time".
+    // The system request opens the location permission page itself. Only a
+    // request the system will no longer show falls back to the app's settings.
+    if (!result.hasBackgroundAccess &&
+        result.availability == LocationAvailability.permissionDeniedForever) {
       await notifier.openAppSettings();
     }
     onGranted?.call();

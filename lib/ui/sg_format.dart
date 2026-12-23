@@ -237,7 +237,7 @@ String sgMarketDateText(String? iso, String? country) {
   return d == null ? raw : sgMarketDate(d, country);
 }
 
-/// A document's expiry or issue date, "31 Oct 2028", in every market; the month
+/// A document's expiry or issue date, "31 Oct 2028" (US: "Oct 31, 2028"); the month
 /// name follows the app language. The text unchanged when it is not a date;
 /// empty for null.
 String sgDocDateText(String? iso, {String? languageCode}) {
@@ -250,10 +250,24 @@ String sgDocDateText(String? iso, {String? languageCode}) {
       ? DateTime.tryParse(day)
       : DateTime.tryParse(raw);
   if (d == null) return raw;
+  // The US reads "Dec 18, 2029"; India keeps "18 Dec 2029".
+  final us = MarketConfigStore.instance.current.countryCode == 'US';
   return DateFormat(
-    'd MMM yyyy',
+    us ? 'MMM d, yyyy' : 'd MMM yyyy',
     languageCode ?? SgText.languageCode,
   ).format(d);
+}
+
+/// How a trip was paid: Cash, Card (every US trip, and a card trip anywhere),
+/// otherwise Digital (India's UPI and wallets keep that wording).
+String sgPaymentLabel(String? method) {
+  final m = (method ?? '').toUpperCase();
+  if (m.contains('CASH')) return 'Cash';
+  if (m.contains('CARD') ||
+      MarketConfigStore.instance.current.countryCode == 'US') {
+    return 'Card';
+  }
+  return 'Digital';
 }
 
 /// A vehicle colour as people read it: stored lower-case ("silver"), shown
@@ -264,6 +278,14 @@ String sgColour(String? raw) => (raw ?? '')
     .where((w) => w.isNotEmpty)
     .map((w) => w[0].toUpperCase() + w.substring(1).toLowerCase())
     .join(' ');
+
+/// A sample phone number in the market's own style, or null when the app keeps
+/// its existing hint (India).
+String? sgPhoneExample(String? country) =>
+    country == 'US' ? '+1 (208) 555-0123' : null;
+
+/// The sample ZIP code for the US market; null elsewhere (India keeps its PIN hint).
+String? sgPostalHint(String? country) => country == 'US' ? '83642' : null;
 
 /// The hint for a date input in the market's order.
 String sgDateHint(String? country) =>

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'sign_out_menu.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -35,7 +36,10 @@ class PausedScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: SgColors.bg000,
-      appBar: AppBar(automaticallyImplyLeading: false),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        actions: const [SignOutMenu()],
+      ),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () => ref.refresh(requirementsProvider.future),

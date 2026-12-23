@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../requirements/sign_out_menu.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/failures.dart';
@@ -9,6 +10,7 @@ import '../../../ui/sg_layout.dart';
 import '../../../ui/sg_text.dart';
 import '../../../ui/sg_tokens.dart';
 import 'providers/auth_notifier.dart';
+import '../../../ui/sg_banner.dart';
 
 /// Whether [user] still owes the sign-up details (a usable name and an email).
 /// A driver who killed the app between the code and this screen owes them on
@@ -84,9 +86,7 @@ class _SignupDetailsScreenState extends ConsumerState<SignupDetailsScreen> {
     });
     if (emailError != null) _formKey.currentState!.validate();
     if (snack != null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(snack)));
+      showSgBanner(context, snack);
     }
   }
 
@@ -184,6 +184,8 @@ class _SignupDetailsScreenState extends ConsumerState<SignupDetailsScreen> {
                     isLoading: _busy,
                     onPressed: _busy ? () {} : _submit,
                   ),
+                  const SizedBox(height: SgSpace.s2),
+                  const SignOutButton(),
                 ],
               ),
             ),

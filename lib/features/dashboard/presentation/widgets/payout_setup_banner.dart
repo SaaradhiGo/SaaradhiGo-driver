@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/network/environment_config.dart';
 import '../../../../ui/driver_home_view.dart';
+import '../../../../ui/sg_format.dart';
 import '../../../../ui/sg_l10n.dart';
 import '../../../earnings/presentation/widgets/payout_step.dart';
 import '../../../requirements/requirements_api.dart';
@@ -45,8 +46,9 @@ class PayoutSetupBanner extends ConsumerWidget {
       );
     }
     final text = setup == null
-        ? l.homePayoutSetupBanner
-        : (payoutStepLine(l, setup) ?? l.homePayoutSetupBanner);
+        ? (sgIsUsTrip(null) ? l.payStepAddUs : l.homePayoutSetupBanner)
+        : (payoutStepLine(l, setup) ??
+              (sgIsUsTrip(null) ? l.payStepAddUs : l.homePayoutSetupBanner));
     return Semantics(
       button: true,
       label: text,

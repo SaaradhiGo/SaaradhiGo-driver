@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'sign_out_menu.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -376,7 +377,7 @@ class _SetupStepScreenState extends ConsumerState<SetupStepScreen> {
     final req = ref.watch(requirementsProvider);
     return Scaffold(
       backgroundColor: SgColors.bg000,
-      appBar: AppBar(title: Text(l.reqTitle)),
+      appBar: AppBar(title: Text(l.reqTitle), actions: const [SignOutMenu()]),
       body: SafeArea(
         child: req.when(
           loading: () =>

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../domain/models/trip_model.dart';
+import '../../../../ui/driver_shell.dart' show MapFirstStatusBar;
 import '../../../../ui/sg_l10n.dart';
 import '../../../../ui/sg_text.dart';
 import '../../../../ui/sg_tokens.dart';
@@ -149,26 +150,23 @@ class _TripFlowScreenState extends ConsumerState<TripFlowScreen>
             message: l.tripSupportReleasedBody,
           );
         }
-        return _TripEndedView(
-          icon: SgIcons.close,
-          title: cancelledTitle(l, CancelActor.fromServer(trip.cancelledBy)),
-          message: l.tripCancelledNext,
-          reason: cancelReasonText(
-            l,
-            session.cancellationReason,
-            CancelActor.fromServer(trip.cancelledBy),
-          ),
+        // The bottom sheet says who cancelled, with the countdown and "Back
+        // to home". The screen behind it stays quiet: a second heading
+        // saying the same thing was the duplicate.
+        return Scaffold(
+          key: const Key('trip_cancelled_backdrop'),
+          backgroundColor: SgColors.bg000,
         );
       case TripStatus.reached:
-        return ArrivedAtPickupScreen(trip: trip);
+        return MapFirstStatusBar(child: ArrivedAtPickupScreen(trip: trip));
       case TripStatus.inProgress:
-        return ActiveTripNavigationScreen(trip: trip);
+        return MapFirstStatusBar(child: ActiveTripNavigationScreen(trip: trip));
       case TripStatus.accepted:
-        return AcceptedRideScreen(trip: trip);
+        return MapFirstStatusBar(child: AcceptedRideScreen(trip: trip));
       case TripStatus.requested:
       case null:
         if (trip.driverId != null) {
-          return AcceptedRideScreen(trip: trip);
+          return MapFirstStatusBar(child: AcceptedRideScreen(trip: trip));
         }
         return _TripLoadingView(
           message: session.connecting ? l.tripConnecting : l.tripPreparing,
@@ -215,19 +213,15 @@ class _TripEndedView extends ConsumerWidget {
     required this.icon,
     required this.title,
     required this.message,
-    this.reason,
   });
 
   final String icon;
   final String title;
   final String message;
-  final String? reason;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final effectiveMsg = (reason != null && reason!.trim().isNotEmpty)
-        ? '$message\n\n${sgL10n(context).tripCancelReason(reason!.trim())}'
-        : message;
+    final effectiveMsg = message;
 
     return Scaffold(
       backgroundColor: SgColors.bg000,

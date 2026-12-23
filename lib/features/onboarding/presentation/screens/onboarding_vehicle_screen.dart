@@ -1,4 +1,5 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
+import '../../../requirements/sign_out_menu.dart';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -17,6 +18,7 @@ import '../../data/models/vehicle_request_dto.dart';
 import '../providers/onboarding_providers.dart';
 import '../widgets/floating_text_field.dart';
 import '../widgets/onboarding_progress_indicator.dart';
+import '../../../../ui/sg_banner.dart';
 
 class OnboardingVehicleScreen extends ConsumerStatefulWidget {
   const OnboardingVehicleScreen({super.key});
@@ -117,12 +119,7 @@ class _OnboardingVehicleScreenState
   void _submit() {
     if (_formKey.currentState!.validate()) {
       if (!_hasRcDoc) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(sgStrings().obUploadRc),
-            backgroundColor: AppColors.error,
-          ),
-        );
+        showSgBanner(context, sgStrings().obUploadRc, error: true);
         return;
       }
 
@@ -148,12 +145,7 @@ class _OnboardingVehicleScreenState
       if (next is OnboardingStateSuccess) {
         context.push('/onboarding/photo-bank');
       } else if (next is OnboardingStateError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(next.message),
-            backgroundColor: AppColors.error,
-          ),
-        );
+        showSgBanner(context, next.message, error: true);
       }
     });
 
@@ -179,6 +171,7 @@ class _OnboardingVehicleScreenState
           ),
         ),
         centerTitle: true,
+        actions: const [SignOutMenu()],
       ),
       body: SafeArea(
         child: Column(
@@ -217,7 +210,9 @@ class _OnboardingVehicleScreenState
                         decoration: BoxDecoration(
                           color: AppColors.surfaceContainerHigh,
                           border: Border.all(
-                            color: AppColors.onBackground.withValues(alpha: 0.05),
+                            color: AppColors.onBackground.withValues(
+                              alpha: 0.05,
+                            ),
                           ),
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -392,7 +387,11 @@ class _OnboardingVehicleScreenState
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                   ),
-                                  child: Text(_hasRcDoc ? sgStrings().profEdit : sgStrings().reqUpload),
+                                  child: Text(
+                                    _hasRcDoc
+                                        ? sgStrings().profEdit
+                                        : sgStrings().reqUpload,
+                                  ),
                                 ),
                               ],
                             ),
@@ -510,7 +509,11 @@ class _OnboardingVehicleScreenState
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                               ),
-                              child: Text(_hasVehiclePic ? sgStrings().profEdit : sgStrings().reqUpload),
+                              child: Text(
+                                _hasVehiclePic
+                                    ? sgStrings().profEdit
+                                    : sgStrings().reqUpload,
+                              ),
                             ),
                           ],
                         ),
@@ -526,7 +529,9 @@ class _OnboardingVehicleScreenState
                         decoration: BoxDecoration(
                           color: AppColors.surfaceContainerHigh,
                           border: Border.all(
-                            color: AppColors.onBackground.withValues(alpha: 0.05),
+                            color: AppColors.onBackground.withValues(
+                              alpha: 0.05,
+                            ),
                           ),
                           borderRadius: BorderRadius.circular(12),
                         ),

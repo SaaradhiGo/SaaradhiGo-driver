@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../ui/sg_l10n.dart';
+import '../../../ui/sg_banner.dart';
 
 /// Calling the rider through the masked call bridge (backend `/calls/`,
 /// 9 Nov). The server answers with a temporary number valid for this trip;
@@ -14,7 +15,7 @@ import '../../../ui/sg_l10n.dart';
 /// a trip event.
 Future<void> callRider(BuildContext context, WidgetRef ref, int tripId) async {
   final l = sgL10n(context);
-  final messenger = ScaffoldMessenger.maybeOf(context);
+  final banner = sgBannerOf(context);
   final dio = ref.read(dioClientProvider).dio;
   try {
     final r = await dio.post(ApiEndpoints.startTripCall(tripId.toString()));
@@ -26,11 +27,11 @@ Future<void> callRider(BuildContext context, WidgetRef ref, int tripId) async {
     if (number == null || number.isEmpty) throw StateError('no bridge number');
     if (session is int) _CallCloser.watch(dio, session);
     final ok = await launchUrl(Uri(scheme: 'tel', path: number));
-    if (!ok) messenger?.showSnackBar(SnackBar(content: Text(l.callUnavailable)));
+    if (!ok) banner(l.callUnavailable);
   } on Exception {
-    messenger?.showSnackBar(SnackBar(content: Text(l.callUnavailable)));
+    banner(l.callUnavailable);
   } on StateError {
-    messenger?.showSnackBar(SnackBar(content: Text(l.callUnavailable)));
+    banner(l.callUnavailable);
   }
 }
 

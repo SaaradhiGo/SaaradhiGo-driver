@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
 import 'package:geolocator/geolocator.dart';
 
+import 'background_permission.dart';
 import 'geolocator_adapter.dart';
 import 'package:saaradhigo_driver/ui/sg_tokens.dart';
 
@@ -55,9 +56,14 @@ class LocationAvailabilityResult {
 /// [LocationThrottle] instead. Holds no state of its own —
 /// [LocationNotifier] is the stateful consumer.
 class LocationService {
-  LocationService(this._geolocator);
+  LocationService(
+    this._geolocator, {
+    BackgroundPermissionAdapter background =
+        const BackgroundPermissionAdapterImpl(),
+  }) : _background = background;
 
   final GeolocatorAdapter _geolocator;
+  final BackgroundPermissionAdapter _background;
 
   /// Minimum movement before the platform emits a new fix, per
   /// docs/10_LOCATION.md §2 (10 meters).
@@ -132,17 +138,16 @@ class LocationService {
       );
     }
 
-    final permission = await _requestPermissionSafely();
+    var permission = await _checkPermissionSafely();
+    if (permission == LocationPermission.denied) {
+      // Foreground first: Android 11+ asks for "all the time" separately.
+      permission = await _requestPermissionSafely();
+    }
     switch (permission) {
       case LocationPermission.always:
         return const LocationAvailabilityResult(
           LocationAvailability.ready,
           LocationPermission.always,
-        );
-      case LocationPermission.whileInUse:
-        return const LocationAvailabilityResult(
-          LocationAvailability.ready,
-          LocationPermission.whileInUse,
         );
       case LocationPermission.deniedForever:
         return const LocationAvailabilityResult(
@@ -154,13 +159,33 @@ class LocationService {
           LocationAvailability.permissionDenied,
           LocationPermission.denied,
         );
+      case LocationPermission.whileInUse:
       case LocationPermission.unableToDetermine:
+        break;
+    }
+    // Foreground is granted: ask for "Allow all the time" through the system
+    // flow that opens the location permission page directly.
+    switch (await _background.request()) {
+      case BackgroundGrant.granted:
         return const LocationAvailabilityResult(
           LocationAvailability.ready,
-          LocationPermission.unableToDetermine,
+          LocationPermission.always,
+        );
+      case BackgroundGrant.permanentlyDenied:
+        return const LocationAvailabilityResult(
+          LocationAvailability.permissionDeniedForever,
+          LocationPermission.whileInUse,
+        );
+      case BackgroundGrant.denied:
+        return const LocationAvailabilityResult(
+          LocationAvailability.ready,
+          LocationPermission.whileInUse,
         );
     }
   }
+
+  /// Shows the system permission prompt (when the OS will still show one).
+  Future<LocationPermission> requestPermission() => _requestPermissionSafely();
 
   /// Safely queries the current OS location permission tier.
   Future<LocationPermission> checkPermission() => _checkPermissionSafely();

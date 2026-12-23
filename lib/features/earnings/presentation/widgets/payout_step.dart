@@ -1,5 +1,6 @@
 import '../../../../core/network/environment_config.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../ui/sg_format.dart';
 
 /// Store-screenshot builds (HIDE_ENV_BADGE) leave out the "payouts start once we
 /// activate your payout account" note; normal builds always show it.
@@ -14,7 +15,7 @@ String? payoutStepLine(AppLocalizations l, Map<String, dynamic>? s) {
   if (s == null) return null;
   final m = (s['method'] ?? '').toString();
   return switch (s['step']) {
-    'add' => l.payStepAdd,
+    'add' => sgIsUsTrip(null) ? l.payStepAddUs : l.payStepAdd,
     'finish' => l.payStepFinish,
     'fix' => l.payStepFix(m),
     'verifying' => l.payStepVerifying(m),

@@ -385,7 +385,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
             icon: isCash
                 ? Icons.account_balance_wallet_outlined
                 : Icons.contactless_outlined,
-            value: isCash ? 'Cash' : 'Digital',
+            value: sgPaymentLabel(trip.paymentMethod),
             label: sgStrings().txPayment,
             isPrimaryIcon: true,
           ),
@@ -469,8 +469,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            trip.cancellationReason ??
-                sgStrings().txThisTripWasCancelled,
+            trip.cancellationReason ?? sgStrings().txThisTripWasCancelled,
             style: AppTypography.bodyMd.copyWith(
               color: AppColors.onBackground,
               fontSize: SgText.sizeSmall,
@@ -532,8 +531,8 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                   // 13 Nov: a multiplier is "1.25×", not money.
                   entry.key.contains('multiplier')
                       ? '${entry.value}×'
-                      : (sgMoney(entry.value, currency: trip.currency) ??
-                          '${entry.value}'),
+                      : (sgMoney2(entry.value, currency: trip.currency) ??
+                            '${entry.value}'),
                   isDeduction:
                       entry.key.contains('fee') ||
                       entry.key.contains('commission') ||
@@ -545,7 +544,10 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
             // No breakdown from the server: show the fare only. A "Platform
             // Service Fee -0" line used to be drawn here, a fee nobody read
             // from anywhere.
-            _buildBreakdownRow(sgStrings().txTripFare, sgMoney(fare, currency: trip.currency) ?? fare),
+            _buildBreakdownRow(
+              sgStrings().txTripFare,
+              sgMoney2(fare, currency: trip.currency) ?? fare,
+            ),
           ],
 
           // A rider promo SaaradhiGo paid on this trip. Its own lines; the
@@ -580,8 +582,12 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                 isCancelled
                     ? '${marketSymbol()}0'
                     : (trip.driverEarning == null
-                        ? '—'
-                        : (sgMoney(trip.driverEarning, currency: trip.currency) ?? '—')),
+                          ? '—'
+                          : (sgMoney2(
+                                  trip.driverEarning,
+                                  currency: trip.currency,
+                                ) ??
+                                '—')),
                 style: AppTypography.headlineMd.copyWith(
                   color: AppColors.primaryText,
                   fontWeight: FontWeight.w600,

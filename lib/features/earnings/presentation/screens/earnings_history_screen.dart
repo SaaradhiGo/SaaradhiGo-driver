@@ -14,6 +14,7 @@ import '../../../../ui/sg_tokens.dart';
 import '../../../requirements/requirements_api.dart' show requirementsProvider;
 import '../../../trip_history/presentation/providers/trip_history_providers.dart';
 import '../../data/earnings_history_api.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// The market the driver works in: the requirements' country, else read from the currency.
 String earningsCountry(String? requirementsCountry, String currency) =>
@@ -103,7 +104,7 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
 
   Future<void> _statement(String month) async {
     final l = sgL10n(context);
-    final messenger = ScaffoldMessenger.of(context);
+    final banner = sgBannerOf(context);
     setState(() => _downloading = month);
     try {
       final bytes = await ref
@@ -116,7 +117,7 @@ class _EarningsHistoryScreenState extends ConsumerState<EarningsHistoryScreen> {
         ShareParams(files: [XFile(file.path, mimeType: 'application/pdf')]),
       );
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l.earnStatementFailed)));
+      banner(l.earnStatementFailed);
     } finally {
       if (mounted) setState(() => _downloading = null);
     }

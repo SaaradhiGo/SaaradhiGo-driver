@@ -1,4 +1,5 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
+import '../../../requirements/sign_out_menu.dart';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -14,7 +15,10 @@ import '../../../profile/presentation/providers/profile_providers.dart';
 import '../../data/models/picked_document.dart';
 import '../providers/onboarding_providers.dart';
 import '../widgets/floating_text_field.dart';
+import '../../../../core/market/market_config_store.dart';
+import '../../../../ui/sg_format.dart';
 import 'package:saaradhigo_driver/ui/sg_tokens.dart';
+import '../../../../ui/sg_banner.dart';
 
 class OnboardingLicenceScreen extends ConsumerStatefulWidget {
   const OnboardingLicenceScreen({super.key});
@@ -78,15 +82,31 @@ class _OnboardingLicenceScreenState
     });
   }
 
+  /// US only: the expiry as the server wants it (YYYY-MM-DD) while the field
+  /// shows MM/DD/YYYY. Null in India, where the driver still types the date.
+  String? _expiryIso;
+
+  bool get _usMarket => MarketConfigStore.instance.current.countryCode == 'US';
+
+  Future<void> _pickExpiry() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: now,
+      firstDate: now,
+      lastDate: DateTime(now.year + 25),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _expiryIso = picked.toIso8601String().substring(0, 10);
+      _expiryController.text = sgMarketDate(picked, 'US');
+    });
+  }
+
   void _submit() {
     if (_formKey.currentState!.validate()) {
       if (_frontDocument == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(sgStrings().obUploadLicenceFront),
-            backgroundColor: AppColors.error,
-          ),
-        );
+        showSgBanner(context, sgStrings().obUploadLicenceFront, error: true);
         return;
       }
 
@@ -97,7 +117,7 @@ class _OnboardingLicenceScreenState
           .read(onboardingNotifierProvider.notifier)
           .submitLicence(
             _numberController.text.trim(),
-            _expiryController.text.trim(),
+            _expiryIso ?? _expiryController.text.trim(),
             _frontDocument!,
             backDocument: _backDocument,
           );
@@ -117,12 +137,7 @@ class _OnboardingLicenceScreenState
         await ref.read(driverProfileNotifierProvider.notifier).fetchProfile();
         if (context.mounted) context.go('/verification-status');
       } else if (next is OnboardingStateError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(next.message),
-            backgroundColor: AppColors.error,
-          ),
-        );
+        showSgBanner(context, next.message, error: true);
       }
     });
 
@@ -147,6 +162,7 @@ class _OnboardingLicenceScreenState
           ),
         ),
         centerTitle: true,
+        actions: const [SignOutMenu()],
       ),
       body: SafeArea(
         child: Column(
@@ -225,7 +241,12 @@ class _OnboardingLicenceScreenState
 
                       // NOTE: Expiry date was added because the backend requires it, but the UI template did not have it.
                       FloatingTextField(
-                        label: sgStrings().obExpiry,
+                        label: _usMarket
+                            ? sgStrings().obExpiryDate
+                            : sgStrings().obExpiry,
+                        hint: _usMarket ? sgDateHint('US') : null,
+                        readOnly: _usMarket,
+                        onTap: _usMarket ? _pickExpiry : null,
                         controller: _expiryController,
                         validator: (value) =>
                             value == null || value.isEmpty ? 'Required' : null,

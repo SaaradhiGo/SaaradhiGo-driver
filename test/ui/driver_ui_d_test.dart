@@ -38,7 +38,7 @@ void main() {
       expect(find.text("You're offline"), findsOneWidget);
       expect(find.text('Requests appear here when you go online.'),
           findsOneWidget);
-      expect(find.text('Offline'), findsOneWidget);
+      expect(find.text('Offline'), findsNothing); // heading only, no duplicate pill
       expect(find.text('DRIVER'), findsOneWidget);
       expect(find.text('Go online'), findsOneWidget);
       expect(find.text('Go offline'), findsNothing);
@@ -57,7 +57,8 @@ void main() {
           sgApp(homeFrame(online: true, onGoOffline: () => tapped++)));
       expect(find.text("You're online"), findsOneWidget);
       expect(find.text('Looking for rides near you · 1h 12m'), findsOneWidget);
-      expect(find.text('Online'), findsOneWidget);
+      // The heading says it; no second "Online" pill beside it.
+      expect(find.text('Online'), findsNothing);
       expect(find.text('Go offline'), findsOneWidget);
       expect(find.text('Go online'), findsNothing);
       await tester.tap(find.text('Go offline'));

@@ -10,6 +10,7 @@ import '../../ui/sg_tokens.dart';
 import '../../ui/sg_widgets.dart';
 import 'requirements_api.dart';
 import 'setup_steps.dart';
+import 'sign_out_menu.dart';
 
 /// `/onboarding/ready` (10 Nov v2): the six setup steps the server sends, each with its state,
 /// how many are done, and Continue setup to the next one. Any step opens in any order.
@@ -27,7 +28,7 @@ class GetReadyScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: SgColors.bg000,
-      appBar: AppBar(title: Text(l.reqTitle)),
+      appBar: AppBar(title: Text(l.reqTitle), actions: const [SignOutMenu()]),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () => ref.refresh(requirementsProvider.future),
@@ -110,6 +111,8 @@ class GetReadyScreen extends ConsumerWidget {
                       onPressed: () => open(r.nextStep!),
                     ),
                   ],
+                  const SizedBox(height: SgSpace.s3),
+                  const SignOutButton(),
                 ],
               );
             },
@@ -198,9 +201,7 @@ class StatusChip extends StatelessWidget {
       'approved' => (l.reqStatusApproved, SgColors.success),
       'done' => (l.reqStatusDone, SgColors.success),
       'expiring' => (
-        l.reqStatusExpiring(
-          sgDocDateText(item.expires),
-        ),
+        l.reqStatusExpiring(sgDocDateText(item.expires)),
         SgColors.gold500,
       ),
       'in_review' => (l.reqStatusInReview, SgColors.gold500),

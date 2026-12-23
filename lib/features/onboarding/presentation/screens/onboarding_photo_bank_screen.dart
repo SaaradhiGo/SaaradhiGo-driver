@@ -1,4 +1,5 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
+import '../../../requirements/sign_out_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../shared/widgets/buttons.dart';
 import '../providers/onboarding_providers.dart';
+import '../../../../ui/sg_banner.dart';
 
 class OnboardingPhotoBankScreen extends ConsumerStatefulWidget {
   const OnboardingPhotoBankScreen({super.key});
@@ -53,12 +55,7 @@ class _OnboardingPhotoBankScreenState
       if (next is OnboardingStateSuccess) {
         context.push('/onboarding/licence');
       } else if (next is OnboardingStateError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(next.message),
-            backgroundColor: AppColors.error,
-          ),
-        );
+        showSgBanner(context, next.message, error: true);
       }
     });
 
@@ -82,6 +79,7 @@ class _OnboardingPhotoBankScreenState
           ),
         ),
         centerTitle: true,
+        actions: const [SignOutMenu()],
       ),
       body: SafeArea(
         child: Column(
@@ -156,7 +154,9 @@ class _OnboardingPhotoBankScreenState
                         decoration: BoxDecoration(
                           color: AppColors.outlineVariant,
                           border: Border.all(
-                            color: AppColors.onBackground.withValues(alpha: 0.1),
+                            color: AppColors.onBackground.withValues(
+                              alpha: 0.1,
+                            ),
                           ),
                           borderRadius: BorderRadius.circular(12),
                         ),

@@ -21,8 +21,8 @@ void main() {
       'estimated_fare': '28.20',
       'earning': '26.70',
     });
-    expect(o.fare, r'$28');
-    expect(o.earning, r'$27');
+    expect(o.fare, r'$28.20');
+    expect(o.earning, r'$26.70');
     expect(o.fare, isNot(contains('₹')));
   });
 

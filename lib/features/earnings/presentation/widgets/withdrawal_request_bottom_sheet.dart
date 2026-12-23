@@ -14,6 +14,7 @@ import '../../../requirements/requirements_api.dart';
 import '../providers/earnings_providers.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 import 'withdraw_options.dart';
+import '../../../../ui/sg_banner.dart';
 
 class WithdrawalRequestBottomSheet extends ConsumerStatefulWidget {
   const WithdrawalRequestBottomSheet({super.key});
@@ -77,13 +78,7 @@ class _WithdrawalRequestBottomSheetState
     final amt = double.tryParse(_amountController.text) ?? 0.0;
     _validate(amt);
     if (_validationError != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(_validationError!),
-          backgroundColor: AppColors.error,
-          duration: const Duration(seconds: 2),
-        ),
-      );
+      showSgBanner(context, _validationError!, error: true);
       return;
     }
 
@@ -95,20 +90,14 @@ class _WithdrawalRequestBottomSheetState
       // Capture the messenger before popping: after `pop()` this sheet's own
       // context is deactivated, and using it for `ScaffoldMessenger.of` would
       // throw a "Looking up a deactivated widget's ancestor" error.
-      final messenger = ScaffoldMessenger.of(context);
+      final banner = sgBannerOf(context);
       Navigator.of(context).pop();
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            sgStrings().ixWithdrawalSubmitted(
-              formatMoney(
-                amt,
-                ref.read(earningsNotifierProvider).withdrawalBalance?.currency,
-              ),
-            ),
-            style: AppTypography.bodyMd.copyWith(color: AppColors.darkText),
+      banner(
+        sgStrings().ixWithdrawalSubmitted(
+          formatMoney(
+            amt,
+            ref.read(earningsNotifierProvider).withdrawalBalance?.currency,
           ),
-          backgroundColor: AppColors.primary,
         ),
       );
     }

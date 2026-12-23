@@ -2942,5 +2942,19 @@
   "wdNextPayout": "{date} న ఆటోమేటిక్‌గా చెల్లిస్తాం.",
   "@wdNextPayout": {"description": "needs native review"},
   "wdEarlyFee": "ముందే కావాలా? ఇప్పుడే విత్‌డ్రా చేస్తే {provider} బదిలీ రుసుము మాత్రమే. SaaradhiGo ఏమీ వసూలు చేయదు.",
-  "@wdEarlyFee": {"description": "needs native review"}
+  "@wdEarlyFee": {"description": "needs native review"},
+  "homeNoticeLocationUnavailable": "మీ స్థానాన్ని పొందలేకపోయాం.",
+  "@homeNoticeLocationUnavailable": {"description": "needs native review"},
+  "homeNoticeLocationRetry": "మళ్లీ ప్రయత్నించండి",
+  "@homeNoticeLocationRetry": {"description": "needs native review"},
+  "payStepAddUs": "డబ్బు అందుకోవడానికి బ్యాంక్ ఖాతాను జోడించండి",
+  "@payStepAddUs": {"description": "needs native review"},
+  "txYourDocumentsAndBankUs": "మీ పత్రాలు మరియు బ్యాంక్ వివరాలు.",
+  "@txYourDocumentsAndBankUs": {"description": "needs native review"},
+  "obExpiryDate": "గడువు తేదీ",
+  "@obExpiryDate": {"description": "needs native review"},
+  "signOutConfirmTitle": "సైన్ అవుట్ చేయాలా?",
+  "signOutConfirmBody": "కొనసాగడానికి మీరు మళ్లీ సైన్ ఇన్ చేయాలి.",
+  "@signOutConfirmTitle": {"description": "needs native review"},
+  "@signOutConfirmBody": {"description": "needs native review"}
 }

@@ -52,7 +52,13 @@ class LocalStorageService {
 
   /// Device choices that outlive a session (owner brief: the driver's
   /// appearance choice survives logout). Never removed by [clearAll].
-  static const keptAcrossSessions = {'driver_appearance_mode_v1'};
+  /// Language follows the device owner, and the OTP rate limit must not
+  /// reset by signing out.
+  static const keptAcrossSessions = {
+    'driver_appearance_mode_v1',
+    'driver_locale_v1',
+    'otp_rate_limit_timestamps',
+  };
 
   /// Clears this install's session data, keeping [keptAcrossSessions].
   static Future<void> clearAll() async {

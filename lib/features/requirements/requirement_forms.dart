@@ -1,3 +1,5 @@
+import 'display_names.dart';
+import 'sign_out_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -57,7 +59,7 @@ class _Frame extends ConsumerWidget {
     if (embedded) return body;
     return Scaffold(
       backgroundColor: SgColors.bg000,
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: Text(title), actions: const [SignOutMenu()]),
       body: SafeArea(child: body),
     );
   }
@@ -77,6 +79,7 @@ Widget _field(
   Key? key,
   TextInputType? type,
   int? max,
+  String? hint,
   VoidCallback? onLeave,
 }) => Padding(
   padding: const EdgeInsets.symmetric(vertical: SgSpace.s1),
@@ -91,7 +94,11 @@ Widget _field(
       controller: c,
       keyboardType: type,
       maxLength: max,
-      decoration: InputDecoration(labelText: label, counterText: ''),
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hint,
+        counterText: '',
+      ),
     ),
   ),
 );
@@ -372,6 +379,7 @@ class _PersonalState extends ConsumerState<PersonalReqScreen> with _Saver {
               key: const Key('req_pin'),
               type: TextInputType.number,
               max: r.country == 'US' ? 5 : 6,
+              hint: sgPostalHint(r.country),
               onLeave: leave,
             ),
             if (r.asks('permanent_address'))
@@ -734,7 +742,7 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
           _dropdown(
             l.reqVehicleType,
             _type,
-            [for (final t in r.vehicleTypes) (t, t)],
+            [for (final t in r.vehicleTypes) (t, vehicleClassName(t))],
             (v) {
               setState(() {
                 _type = v;
@@ -803,12 +811,25 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
             },
             key: const Key('req_year'),
           ),
-          _dropdown(l.reqColour, _colour, [for (final c in colours) (c, c)], (
-            v,
-          ) {
-            setState(() => _colour = v);
-            leave();
-          }, key: const Key('req_colour')),
+          _dropdown(
+            l.reqColour,
+            _colour,
+            [
+              for (final c in colours)
+                (
+                  c,
+                  colourLabel(
+                    c,
+                    us: Localizations.localeOf(context).countryCode == 'US',
+                  ),
+                ),
+            ],
+            (v) {
+              setState(() => _colour = v);
+              leave();
+            },
+            key: const Key('req_colour'),
+          ),
           _field(
             _plate,
             l.reqPlate,

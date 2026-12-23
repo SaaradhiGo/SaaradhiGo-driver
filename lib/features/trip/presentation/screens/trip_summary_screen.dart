@@ -15,6 +15,7 @@ import '../../../earnings/presentation/earnings_display.dart';
 import '../providers/support_end_provider.dart';
 import '../providers/trip_providers.dart';
 import '../widgets/rate_passenger_sheet.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// The summary's payment line and whether the rider has yet to pay, or null.
 ///
@@ -100,9 +101,7 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
     if (!mounted) return;
     if (rated) {
       setState(() => _rated = true);
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(content: Text(sgL10n(context).summaryRatingSaved)),
-      );
+      showSgBanner(context, sgL10n(context).summaryRatingSaved);
     }
   }
 

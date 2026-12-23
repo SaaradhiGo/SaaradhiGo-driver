@@ -9,6 +9,7 @@ import 'auth_state.dart';
 import '../../domain/auth_repository.dart';
 import '../../../../core/market/market_hosts.dart';
 import '../../../../core/network/auth_session_events.dart';
+import '../../../../core/storage/local_storage_service.dart';
 import '../../../../core/storage/secure_storage_service.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/utils/app_logger.dart';
@@ -57,6 +58,7 @@ class AuthNotifier extends Notifier<AuthState> {
   /// failure (refresh token rejected). The router redirects to /login.
   void sessionExpired() {
     if (state is AuthUnauthenticated) return;
+    unawaited(LocalStorageService.clearAll());
     _setState(
       const AuthUnauthenticated(
         reason: 'Your session has expired. Please log in again.',
@@ -335,6 +337,9 @@ class AuthNotifier extends Notifier<AuthState> {
       AppLogger.e('Clearing stored credentials failed during logout', e);
     } finally {
       await MarketHosts.instance.clear();
+      // The previous driver's active trip id, stored ride offers and
+      // one-time notices must not reach the next driver (23 Dec review).
+      await LocalStorageService.clearAll();
       _setState(const AuthUnauthenticated());
     }
   }

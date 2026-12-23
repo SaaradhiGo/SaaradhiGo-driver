@@ -167,6 +167,27 @@ void main() {
       expect(repo.otpRequests, ['+12125550123']);
     });
 
+    testWidgets(
+      'the start-up India config arriving first does not keep a US phone on +91',
+      (tester) async {
+        // main() fetches the default (India) config at launch; it can land
+        // before this screen looks the SIM up. That is not a choice.
+        store.debugSet(MarketConfig.builtIn, from: 'fresh');
+        await pump(tester, SignInCountry.usa);
+        expect(store.current.countryCode, 'US');
+        expect(prefix(tester), '+1');
+      },
+    );
+
+    testWidgets('a market chosen earlier is kept over the device country', (
+      tester,
+    ) async {
+      store.debugSet(MarketConfig.builtIn, from: 'selected');
+      await pump(tester, SignInCountry.usa);
+      expect(store.current.countryCode, 'IN');
+      expect(prefix(tester), '+91');
+    });
+
     testWidgets('an Indian device starts on India and sends +91 numbers', (
       tester,
     ) async {

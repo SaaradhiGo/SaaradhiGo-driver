@@ -66,7 +66,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Trips'), findsOneWidget);
-    expect(find.text('Date Range'), findsOneWidget);
+    expect(find.text('Date range'), findsOneWidget);
     expect(find.text('All'), findsOneWidget);
     expect(find.text('Completed'), findsNWidgets(2));
     expect(find.text('Cancelled'), findsNWidgets(2));

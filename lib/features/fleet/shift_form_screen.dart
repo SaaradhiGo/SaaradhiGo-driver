@@ -11,6 +11,7 @@ import '../../ui/sg_widgets.dart';
 import '../profile/presentation/providers/profile_providers.dart';
 import '../requirements/requirements_api.dart' show requirementsProvider;
 import 'fleet_api.dart';
+import '../../ui/sg_banner.dart';
 
 /// Takes one photo with the camera; null when the driver backs out.
 typedef PhotoPicker = Future<ShiftPhoto?> Function();
@@ -147,9 +148,7 @@ class _ShiftFormScreenState extends ConsumerState<ShiftFormScreen> {
     // Leave first, then refresh: the shift in the list changes state here.
     final container = ProviderScope.containerOf(context);
     final router = GoRouter.maybeOf(context);
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(content: Text(widget.end ? l.shiftEnded : l.shiftStarted)),
-    );
+    showSgBanner(context, widget.end ? l.shiftEnded : l.shiftStarted);
     if (router != null && router.canPop()) {
       router.pop(true);
     } else {

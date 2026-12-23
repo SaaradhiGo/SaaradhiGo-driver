@@ -3,9 +3,15 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:saaradhigo_driver/core/location/background_permission.dart';
 import 'package:saaradhigo_driver/core/location/geolocator_adapter.dart';
 import 'package:saaradhigo_driver/core/location/location_providers.dart';
 import 'package:saaradhigo_driver/core/location/location_service.dart';
+
+class _GrantsBackground implements BackgroundPermissionAdapter {
+  @override
+  Future<BackgroundGrant> request() async => BackgroundGrant.granted;
+}
 
 class _FakeGeolocator implements GeolocatorAdapter {
   bool serviceEnabled = true;
@@ -121,7 +127,10 @@ void main() {
   setUp(() {
     geolocator = _FakeGeolocator();
     container = ProviderContainer(
-      overrides: [geolocatorAdapterProvider.overrideWithValue(geolocator)],
+      overrides: [
+        geolocatorAdapterProvider.overrideWithValue(geolocator),
+        backgroundPermissionProvider.overrideWithValue(_GrantsBackground()),
+      ],
     );
     addTearDown(() async {
       container.dispose();
@@ -431,4 +440,70 @@ void main() {
       expect(notifier.hasBackgroundAccess, isFalse);
     },
   );
+
+  group('ensurePermission (Home open, locate button, Go online)', () {
+    test(
+      'never asked: prompts once, then starts tracking when allowed',
+      () async {
+        geolocator.checkedPermission = LocationPermission.denied;
+        geolocator.requestedPermission = LocationPermission.whileInUse;
+
+        final p = await container
+            .read(locationNotifierProvider.notifier)
+            .ensurePermission();
+
+        expect(p, LocationPermission.whileInUse);
+        expect(geolocator.permissionRequests, greaterThanOrEqualTo(1));
+        expect(
+          container.read(locationNotifierProvider),
+          isA<LocationStateAcquiring>(),
+        );
+        geolocator.positions.add(_position());
+        await pumpEventQueue();
+        expect(
+          container.read(locationNotifierProvider),
+          isA<LocationStateTracking>(),
+        );
+      },
+    );
+
+    test('already granted: no prompt', () async {
+      geolocator.checkedPermission = LocationPermission.always;
+      await container
+          .read(locationNotifierProvider.notifier)
+          .ensurePermission();
+      expect(geolocator.permissionRequests, 0);
+    });
+
+    test(
+      'refused: permission-denied (not permanent), asks again on retry',
+      () async {
+        geolocator.checkedPermission = LocationPermission.denied;
+        geolocator.requestedPermission = LocationPermission.denied;
+        final notifier = container.read(locationNotifierProvider.notifier);
+
+        await notifier.ensurePermission();
+        var state = container.read(locationNotifierProvider);
+        expect(state, isA<LocationStatePermissionDenied>());
+        expect((state as LocationStatePermissionDenied).permanent, isFalse);
+
+        await notifier.ensurePermission();
+        expect(geolocator.permissionRequests, 2);
+      },
+    );
+
+    test(
+      'blocked for good: permanent, no prompt, caller opens settings',
+      () async {
+        geolocator.checkedPermission = LocationPermission.deniedForever;
+        final p = await container
+            .read(locationNotifierProvider.notifier)
+            .ensurePermission();
+        expect(p, LocationPermission.deniedForever);
+        expect(geolocator.permissionRequests, 0);
+        final state = container.read(locationNotifierProvider);
+        expect((state as LocationStatePermissionDenied).permanent, isTrue);
+      },
+    );
+  });
 }

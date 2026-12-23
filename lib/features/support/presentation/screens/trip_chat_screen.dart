@@ -9,6 +9,7 @@ import '../../../../domain/models/chat_message_model.dart';
 import '../../../../shared/widgets/buttons.dart';
 import '../providers/support_providers.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// Live passenger chat for one active trip (`/trip-chat/:tripId`).
 ///
@@ -135,11 +136,7 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
             tooltip: sgStrings().chatCall,
             icon: Icon(Icons.call_rounded, color: AppColors.primaryText),
             onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(sgStrings().chatNoCall),
-                ),
-              );
+              showSgBanner(context, sgStrings().chatNoCall);
             },
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -220,9 +217,7 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
                 sgStrings().chatClosedNote,
                 key: const Key('chat_closed_note'),
                 textAlign: TextAlign.center,
-                style: AppTypography.bodyMd.copyWith(
-                  color: AppColors.error,
-                ),
+                style: AppTypography.bodyMd.copyWith(color: AppColors.error),
               ),
             ),
           SingleChildScrollView(
@@ -496,11 +491,7 @@ class _ChatErrorBanner extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.wifi_off_rounded,
-              color: AppColors.error,
-              size: 48,
-            ),
+            Icon(Icons.wifi_off_rounded, color: AppColors.error, size: 48),
             const SizedBox(height: AppSpacing.md),
             Text(
               message,

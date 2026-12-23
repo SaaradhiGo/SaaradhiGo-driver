@@ -141,7 +141,7 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      expect(find.text('Active Vehicle Information'), findsNWidgets(2));
+      expect(find.text('Active vehicle information'), findsNWidgets(2));
       expect(find.text('Maruti Suzuki Swift Dzire'), findsOneWidget);
       expect(find.text('TS09AB1234'), findsOneWidget);
       expect(find.text('Pearl White • 2023'), findsOneWidget);

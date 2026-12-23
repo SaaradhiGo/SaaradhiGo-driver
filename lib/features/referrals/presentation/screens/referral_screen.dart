@@ -14,6 +14,8 @@ import '../../../../shared/widgets/glass_panel.dart';
 import '../../../earnings/presentation/earnings_display.dart';
 import '../providers/referral_provider.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
+import '../../../../core/device/android_version.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// What a driver shares. The API supplies the code and the offer, never a
 /// ready-made message, so this is a neutral line built from them.
@@ -23,9 +25,24 @@ String driverReferralShareText(ReferralMine mine) {
   return base;
 }
 
-/// Refer & Earn for drivers (`/refer`): the code, the offer and progress.
+/// Refer and earn for drivers (`/refer`): the code, the offer and progress.
 class DriverReferralScreen extends ConsumerWidget {
-  const DriverReferralScreen({super.key, this.shareOverride});
+  const DriverReferralScreen({
+    super.key,
+    this.shareOverride,
+    this.sdkIntReader = readAndroidSdkInt,
+  });
+
+  /// Injected by tests; the app asks the platform for the Android version.
+  final Future<int?> Function() sdkIntReader;
+
+  /// Says "copied" with the app's banner only where the system does not.
+  Future<void> _confirmCopy(BuildContext context, String message) async {
+    final sdk = await sdkIntReader();
+    if (!context.mounted || !appShouldConfirmCopy(sdk)) return;
+    // Below the status bar AND the app bar, so the back arrow stays tappable.
+    showSgBanner(context, message, belowAppBar: true);
+  }
 
   /// Injected by tests; the app opens the system share sheet.
   final Future<void> Function(String text)? shareOverride;
@@ -41,9 +58,7 @@ class DriverReferralScreen extends ConsumerWidget {
     } catch (_) {
       await Clipboard.setData(ClipboardData(text: text));
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(sgStrings().refCopied)),
-      );
+      await _confirmCopy(context, sgStrings().refCopied);
     }
   }
 
@@ -60,9 +75,11 @@ class DriverReferralScreen extends ConsumerWidget {
         ),
         title: Text(
           sgStrings().txReferEarn,
-          style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
+          style: AppTypography.headlineSm.copyWith(
+            color: AppColors.onBackground,
+          ),
         ),
-        centerTitle: true,
+        centerTitle: false,
       ),
       body: SafeArea(
         child: async.when(
@@ -165,9 +182,7 @@ class DriverReferralScreen extends ConsumerWidget {
                       onPressed: () async {
                         await Clipboard.setData(ClipboardData(text: mine.code));
                         if (!context.mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(sgStrings().refCodeCopied)),
-                        );
+                        await _confirmCopy(context, sgStrings().refCodeCopied);
                       },
                     ),
                   ),

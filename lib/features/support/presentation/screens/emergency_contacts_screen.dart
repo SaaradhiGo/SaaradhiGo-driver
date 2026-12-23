@@ -1,4 +1,5 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
+import 'package:saaradhigo_driver/ui/sg_format.dart';
 import '../../../../core/market/market_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +12,7 @@ import '../../../../shared/widgets/glass_panel.dart';
 import '../providers/support_providers.dart';
 import '../widgets/sos_widgets.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
+import '../../../../ui/sg_banner.dart';
 
 /// Emergency Contacts manager (`/emergency-contacts`).
 ///
@@ -93,7 +95,7 @@ class _EmergencyContactsScreenState
   }
 
   Future<void> _openEditSheet(BuildContext context, String current) async {
-    final messenger = ScaffoldMessenger.of(context);
+    final banner = sgBannerOf(context);
     final result = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
@@ -102,9 +104,7 @@ class _EmergencyContactsScreenState
     );
     if (result == null) return;
     if (result.trim().isEmpty) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(sgStrings().ecEnterPhone)),
-      );
+      banner(sgStrings().ecEnterPhone);
       return;
     }
     if (!mounted) return;
@@ -228,10 +228,7 @@ class _ContactCard extends StatelessWidget {
           ),
           IconButton(
             tooltip: sgStrings().ecEdit,
-            icon: Icon(
-              Icons.edit_rounded,
-              color: AppColors.primaryText,
-            ),
+            icon: Icon(Icons.edit_rounded, color: AppColors.primaryText),
             onPressed: onEdit,
           ),
         ],
@@ -339,7 +336,10 @@ class _ContactSheetState extends ConsumerState<_ContactSheet> {
                   // India keeps its sample number; another market gets its own prefix.
                   hintText: ref.watch(marketConfigProvider).callingCode == '91'
                       ? '+91 98XXXXXXXX'
-                      : '${ref.watch(marketConfigProvider).dialPrefix} XXXXXXXXXX',
+                      : (sgPhoneExample(
+                              ref.watch(marketConfigProvider).countryCode,
+                            ) ??
+                            '${ref.watch(marketConfigProvider).dialPrefix} XXXXXXXXXX'),
                   hintStyle: AppTypography.bodyLg.copyWith(
                     color: AppColors.onSurfaceVariant.withValues(alpha: 0.5),
                   ),

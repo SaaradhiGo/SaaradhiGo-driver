@@ -161,16 +161,16 @@ class OfferData {
         lat == null || lng == null ? null : LatLng(lat, lng);
 
     return OfferData(
-      fare: wholeMoney(
+      fare: _cents(
         trip?.estimatedFare ?? text(['estimated_fare', 'fare']),
         currency: cur,
       ),
-      earning: wholeMoney(text(['earning']), currency: cur),
+      earning: _cents(text(['earning']), currency: cur),
       commissionPercent: percentText(p['commission_rate']),
-      commissionAmount: wholeMoney(text(['commission_amount']), currency: cur),
+      commissionAmount: _cents(text(['commission_amount']), currency: cur),
       feePlanType: text(['fee_plan_type']),
-      platformFeeToday: wholeMoney(text(['platform_fee_today']), currency: cur),
-      platformFeeCap: wholeMoney(text(['platform_fee_cap']), currency: cur),
+      platformFeeToday: _cents(text(['platform_fee_today']), currency: cur),
+      platformFeeCap: _cents(text(['platform_fee_cap']), currency: cur),
       riderRating: rating != null && rating > 0 ? rating : null,
       classCode: klass,
       className: klass == null || klass.isEmpty
@@ -201,12 +201,12 @@ class OfferData {
           if (x is Map)
             OfferExtra(
               label: '${x['label'] ?? ''}',
-              amount: wholeMoney('${x['amount'] ?? ''}', currency: cur) ?? '',
+              amount: _cents('${x['amount'] ?? ''}', currency: cur) ?? '',
               youPay: x['you_pay'] == true,
               words: '${x['words'] ?? ''}',
             ),
       ],
-      paidBack: wholeMoney(text(['paid_back']), currency: cur),
+      paidBack: _cents(text(['paid_back']), currency: cur),
     );
   }
 }
@@ -226,6 +226,12 @@ class OfferExtra {
   final bool youPay;
   final String words;
 }
+
+/// Offer money with its cents ("$18.80"), like the trip cards; India stays in
+/// whole rupees. Falls back to the whole-unit text when the amount carries a
+/// symbol or other text that is not a plain number.
+String? _cents(String? raw, {String? currency}) =>
+    sgMoney2(raw, currency: currency) ?? wholeMoney(raw, currency: currency);
 
 class IncomingOfferCard extends StatefulWidget {
   const IncomingOfferCard({

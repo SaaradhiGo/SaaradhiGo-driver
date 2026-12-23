@@ -21,6 +21,7 @@ import 'providers/auth_state.dart';
 import 'package:saaradhigo_driver/ui/sg_brand.dart';
 
 import '../../../ui/sg_l10n.dart';
+import '../../../ui/sg_banner.dart';
 
 /// The login screen: one mobile-number field, with email + password a tap away.
 ///
@@ -90,9 +91,9 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
   /// / locale country. A returning driver keeps the market they already had.
   Future<void> _startOnDeviceCountry() async {
     final store = ref.read(marketConfigStoreProvider);
-    if (store.source != 'built-in') return;
+    if (store.countryChosen) return;
     final country = await ref.read(deviceCountryProvider.future);
-    if (!mounted || store.source != 'built-in') return;
+    if (!mounted || store.countryChosen) return;
     await store.selectCountry(country.code);
   }
 
@@ -155,12 +156,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
 
   void _show(String message, {bool isError = false}) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: isError ? Theme.of(context).colorScheme.error : null,
-      ),
-    );
+    showSgBanner(context, message, error: true);
   }
 
   /// A sheet closing hands focus back to the field it came from; choosing a
@@ -458,7 +454,9 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
                       errorBorder: InputBorder.none,
                       focusedErrorBorder: InputBorder.none,
                       filled: false,
-                      hintText: l.loginMobileLabel,
+                      hintText: country.dialPrefix == '+1'
+                          ? '(208) 555-0123'
+                          : l.loginMobileLabel,
                       hintStyle: SgText.body.copyWith(
                         color: SgColors.inkSubtle,
                       ),

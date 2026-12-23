@@ -404,7 +404,12 @@ class DriverHomeView extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: SgSpace.s3),
-              _StatusPill(label: statusLabel, online: online),
+              // The heading already says "You're offline" / "You're online"; a
+              // second pill beside it only repeats it. Transitional states
+              // (Going online, Reconnecting...) still show.
+              if (statusLabel != l.statusOffline &&
+                  statusLabel != l.statusOnline)
+                _StatusPill(label: statusLabel, online: online),
             ],
           ),
           const SizedBox(height: SgSpace.s4),

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart' show LocationPermission;
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -13,6 +14,7 @@ import '../../../core/notifications/ride_offer_coordinator.dart';
 import '../../../core/storage/local_storage_service.dart';
 import '../../../core/utils/app_logger.dart';
 import '../../../ui/driver_home_view.dart';
+import '../../../ui/driver_shell.dart' show MapFirstStatusBar;
 import '../../../ui/incoming_offer_card.dart';
 import '../../../ui/sg_format.dart';
 import '../../../ui/sg_l10n.dart';
@@ -36,6 +38,7 @@ import 'widgets/payout_setup_banner.dart';
 import 'widgets/background_location_disclosure_screen.dart';
 import 'widgets/limited_background_banner.dart';
 import 'widgets/offer_permission_prompt.dart';
+import '../../../ui/sg_banner.dart';
 
 /// `/` -- the driver home: a map, the online status, today's earnings and the
 /// one control that goes online or offline. An incoming offer opens as a
@@ -84,7 +87,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       if (!mounted) return;
       // Start GPS on entry so the map has a fix before the driver taps the
       // button. Permission prompts are driven from here, not from goOnline().
-      ref.read(locationNotifierProvider.notifier).start();
+      unawaited(ref.read(locationNotifierProvider.notifier).ensurePermission());
 
       final profileState = ref.read(driverProfileNotifierProvider);
       if (profileState is ProfileStateInitial ||
@@ -194,9 +197,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   }
 
   void _snack(String text) {
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(content: Text(text), backgroundColor: SgColors.bg200),
-    );
+    showSgBanner(context, text);
   }
 
   void _showIncomingRideModal(PresentableOffer offer) {
@@ -226,38 +227,40 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       constraints: const BoxConstraints(maxWidth: double.infinity),
       backgroundColor: SgColors.bg000,
       builder: (modalCtx) {
-        return SizedBox(
-          height: MediaQuery.sizeOf(modalCtx).height,
-          child: IncomingOfferCard(
-            payload: offer.payload,
-            commissionRate: commissionRateLabel(
-              ref.read(earningsNotifierProvider).summary?.commissionPercent,
-              mixed: ref
-                  .read(earningsNotifierProvider)
-                  .summary
-                  ?.commissionPercentMixed,
+        return MapFirstStatusBar(
+          child: SizedBox(
+            height: MediaQuery.sizeOf(modalCtx).height,
+            child: IncomingOfferCard(
+              payload: offer.payload,
+              commissionRate: commissionRateLabel(
+                ref.read(earningsNotifierProvider).summary?.commissionPercent,
+                mixed: ref
+                    .read(earningsNotifierProvider)
+                    .summary
+                    ?.commissionPercentMixed,
+              ),
+              topAction: const TripSosButton(size: 48),
+              onAccept: () {
+                Navigator.pop(modalCtx);
+                _showingRideModal = false;
+                // Settle BEFORE accepting. A second wave's push or socket frame
+                // for this trip can land while the accept is in flight, and
+                // without this the card could come back up over the ride screen.
+                coordinator.markSettled(offer.tripId);
+                _acceptRideRequest(request);
+              },
+              onDecline: () {
+                Navigator.pop(modalCtx);
+                _showingRideModal = false;
+                coordinator.markSettled(offer.tripId);
+                _snack(sgL10n(context).homeOfferDeclined);
+              },
+              onExpired: () {
+                Navigator.pop(modalCtx);
+                _showingRideModal = false;
+                coordinator.markSettled(offer.tripId);
+              },
             ),
-            topAction: const TripSosButton(size: 48),
-            onAccept: () {
-              Navigator.pop(modalCtx);
-              _showingRideModal = false;
-              // Settle BEFORE accepting. A second wave's push or socket frame
-              // for this trip can land while the accept is in flight, and
-              // without this the card could come back up over the ride screen.
-              coordinator.markSettled(offer.tripId);
-              _acceptRideRequest(request);
-            },
-            onDecline: () {
-              Navigator.pop(modalCtx);
-              _showingRideModal = false;
-              coordinator.markSettled(offer.tripId);
-              _snack(sgL10n(context).homeOfferDeclined);
-            },
-            onExpired: () {
-              Navigator.pop(modalCtx);
-              _showingRideModal = false;
-              coordinator.markSettled(offer.tripId);
-            },
           ),
         );
       },
@@ -330,7 +333,8 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
     AvailabilityState? previous,
     AvailabilityState next,
   ) {
-    if (next is! AvailabilityStateOnline || previous is AvailabilityStateOnline) {
+    if (next is! AvailabilityStateOnline ||
+        previous is AvailabilityStateOnline) {
       return;
     }
     if (!mounted || LocalStorageService.bgLocationExplained()) return;
@@ -341,9 +345,24 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
 
   void _recenter() {
     final position = ref.read(driverPositionProvider);
-    if (position == null || !_mapReady) return;
+    if (position == null) {
+      // No fix yet: the usual reason is that location was never allowed.
+      unawaited(_askForLocation());
+      return;
+    }
+    if (!_mapReady) return;
     setState(() => _followDriver = true);
     _mapController?.moveTo(position, zoom: kDefaultMapZoom);
+  }
+
+  /// Asks for location permission; when it is blocked for good, opens the app's
+  /// settings page instead (the system will not show the prompt again).
+  Future<void> _askForLocation() async {
+    final notifier = ref.read(locationNotifierProvider.notifier);
+    final permission = await notifier.ensurePermission();
+    if (permission == LocationPermission.deniedForever) {
+      await notifier.openAppSettings();
+    }
   }
 
   @override
@@ -394,6 +413,10 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
           onMapCreated: (c) {
             _mapController = c;
             _mapReady = true;
+            // A fix that landed before the map was ready never moved the
+            // camera (the listener skips until ready): centre on it now.
+            final here = ref.read(driverPositionProvider);
+            if (here != null && _followDriver) c.moveTo(here);
           },
           onCameraMove: (camera) {
             if (camera.byGesture && _followDriver && mounted) {
@@ -458,7 +481,16 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
               !locationState.hasBackgroundAccess)
             const LimitedBackgroundBanner(),
           if (position == null && blocker == null && !engaged)
-            HomeNotice(l.homeNoticeFindingLocation),
+            // Once the platform gave up (25 s with no fix, or a stream error)
+            // say so and offer a retry instead of "Finding..." forever.
+            locationState is LocationStateError
+                ? HomeNotice(
+                    l.homeNoticeLocationUnavailable,
+                    actionLabel: l.homeNoticeLocationRetry,
+                    onAction: () =>
+                        ref.read(locationNotifierProvider.notifier).retry(),
+                  )
+                : HomeNotice(l.homeNoticeFindingLocation),
         ],
         onMenu: _showMenu,
         onSafety: () => context.push('/safety'),
@@ -470,7 +502,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
         mapButton: SgMapButton(
           icon: SgIcons.pin,
           label: l.homeCentreOnMe,
-          onTap: position == null ? () {} : _recenter,
+          onTap: _recenter,
         ),
       ),
     );
@@ -561,11 +593,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   /// End shift needs the driver offline first; then the end form opens.
   void _endShift(bool online) {
     if (online) {
-      ScaffoldMessenger.maybeOf(context)
-        ?..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(sgL10n(context).shiftGoOfflineFirst)),
-        );
+      showSgBanner(context, sgL10n(context).shiftGoOfflineFirst);
       return;
     }
     context.push('/shift/end');
@@ -670,25 +698,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       _explainBackgroundLocationOnFirstOnline(previous, next);
       final message = next.messageOrNull;
       if (message == null || !mounted) return;
-      final isNoVehicle =
-          next is AvailabilityStateBlocked &&
-          next.reason == AvailabilityBlockReason.noActiveVehicle;
-      final messenger = ScaffoldMessenger.maybeOf(context);
-      messenger
-        ?..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(message),
-            backgroundColor: SgColors.bg200,
-            action: isNoVehicle
-                ? SnackBarAction(
-                    label: sgL10n(context).blockerVehicleAction,
-                    textColor: SgColors.goldText,
-                    onPressed: () => context.push('/vehicle/add'),
-                  )
-                : null,
-          ),
-        );
+      showSgBanner(context, message);
     });
   }
 }
