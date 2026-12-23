@@ -20,11 +20,7 @@ class TripHistoryCard extends StatelessWidget {
   /// in the trip's own time zone (the website's format).
   String _formatDate(String? dateStr) {
     if (dateStr == null || dateStr.isEmpty) return sgStrings().txRecentTrip;
-    return sgStamp(
-          dateStr,
-          currency: trip.currency,
-          timezone: trip.timezone,
-        ) ??
+    return sgStamp(dateStr, currency: trip.currency, timezone: trip.timezone) ??
         dateStr;
   }
 
@@ -35,8 +31,11 @@ class TripHistoryCard extends StatelessWidget {
     final fareText = isCancelled
         ? '${marketSymbol()}0'
         // India in whole rupees (23 Nov); the trip's own currency, not the market's.
-        : (sgMoney(trip.finalFare ?? trip.estimatedFare ?? '0', currency: trip.currency) ??
-            '${marketSymbol()}${trip.finalFare ?? trip.estimatedFare ?? '0'}');
+        : (sgMoney2(
+                trip.finalFare ?? trip.estimatedFare ?? '0',
+                currency: trip.currency,
+              ) ??
+              '${marketSymbol()}${trip.finalFare ?? trip.estimatedFare ?? '0'}');
 
     final paymentMethod = (trip.paymentMethod ?? 'DIGITAL').toUpperCase();
     final isCash = paymentMethod.contains('CASH');
@@ -102,7 +101,9 @@ class TripHistoryCard extends StatelessWidget {
                     Text(
                       fareText,
                       style: AppTypography.dataMono.copyWith(
-                        color: isCompleted ? SgColors.ink : AppColors.onSurfaceVariant,
+                        color: isCompleted
+                            ? SgColors.ink
+                            : AppColors.onSurfaceVariant,
                         fontSize: SgText.sizeTitle,
                         fontWeight: FontWeight.w600,
                       ),
@@ -115,20 +116,28 @@ class TripHistoryCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         // 18 Nov: status colours for status (green for done), never a gold-cream pill.
-                        color: isCompleted ? SgStatus.okBg : AppColors.surfaceContainerHigh,
+                        color: isCompleted
+                            ? SgStatus.okBg
+                            : AppColors.surfaceContainerHigh,
                         borderRadius: BorderRadius.circular(
                           AppSpacing.radiusPill,
                         ),
                         border: Border.all(
-                          color: isCompleted ? SgStatus.okBg : AppColors.outlineVariant,
+                          color: isCompleted
+                              ? SgStatus.okBg
+                              : AppColors.outlineVariant,
                         ),
                       ),
                       child: Text(
                         isCompleted
                             ? sgStrings().cmCompleted
-                            : (isCancelled ? sgStrings().cmCancelled : sgStrings().txInProgress2),
+                            : (isCancelled
+                                  ? sgStrings().cmCancelled
+                                  : sgStrings().txInProgress2),
                         style: AppTypography.labelCaps.copyWith(
-                          color: isCompleted ? SgStatus.okInk : AppColors.onSurfaceVariant,
+                          color: isCompleted
+                              ? SgStatus.okInk
+                              : AppColors.onSurfaceVariant,
                           fontSize: SgText.sizeSmall,
                         ),
                       ),
@@ -222,7 +231,8 @@ class TripHistoryCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 18),
                       Text(
-                        trip.destinationAddress ?? sgStrings().txDestinationLocation,
+                        trip.destinationAddress ??
+                            sgStrings().txDestinationLocation,
                         style: AppTypography.bodyMd.copyWith(
                           color: AppColors.onSurfaceVariant,
                           fontSize: SgText.sizeSmall,
@@ -293,7 +303,7 @@ class TripHistoryCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      isCash ? 'Cash' : 'Digital',
+                      sgPaymentLabel(trip.paymentMethod),
                       style: AppTypography.bodyMd.copyWith(
                         color: AppColors.onSurfaceVariant,
                         fontSize: SgText.sizeSmall,

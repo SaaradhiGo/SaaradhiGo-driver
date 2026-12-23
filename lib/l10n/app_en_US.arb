@@ -34,8 +34,11 @@
   "txPleaseUploadClearPhotos": "Please upload clear photos of your valid commercial driving license.",
   "txFrontOfLicence": "Front of License",
   "txBackOfLicence": "Back of License",
-  "txLicenceDocument": "License Document",
-  "txLicenceExpiry": "License Expiry",
+  "txLicenceDocument": "License document",
+  "txLicenceExpiry": "License expiry",
   "vehPlateInvalid": "Enter a valid license plate",
-  "setupStepVehicleDocsDesc": "5 photos, registration, insurance…"
+  "setupStepVehicleDocsDesc": "5 photos, registration, insurance…",
+  "txLicensePlate": "License plate",
+  "txColorYear": "Color and year",
+  "txNotificationsCenter": "Notifications center"
 }

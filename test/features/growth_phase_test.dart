@@ -851,7 +851,7 @@ void main() {
     testWidgets('hidden when the flag is false or missing', (t) async {
       for (final m in [market(), market(referrals: false)]) {
         await pumpProfile(t, m);
-        expect(find.text('Elite Tier'), findsOneWidget);
+        expect(find.text('Elite tier'), findsOneWidget);
         expect(find.byKey(const Key('profile_refer_tile')), findsNothing);
         expect(find.text('Refer & Earn'), findsNothing);
       }

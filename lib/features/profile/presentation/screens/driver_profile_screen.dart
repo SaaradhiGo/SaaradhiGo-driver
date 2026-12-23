@@ -1,4 +1,5 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
+import '../../../../core/phone_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -296,7 +297,8 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
     final brand = vehicle['brand']?.toString() ?? '';
     final model = vehicle['model']?.toString() ?? '';
     final vehicleName = '$brand $model'.trim();
-    final vehicleNumber = vehicle['vehicle_number']?.toString() ?? sgStrings().vehNa;
+    final vehicleNumber =
+        vehicle['vehicle_number']?.toString() ?? sgStrings().vehNa;
     final vehicleTypeMap = vehicle['vehicle_type'];
     final vehicleType = vehicleTypeMap is Map
         ? (vehicleTypeMap['description']?.toString() ??
@@ -330,11 +332,13 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                   size: 20,
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  sgStrings().txActiveVehicleInformation,
-                  style: AppTypography.headlineSm.copyWith(
-                    color: AppColors.onBackground,
-                    fontSize: SgText.sizeSmall,
+                Expanded(
+                  child: Text(
+                    sgStrings().txActiveVehicleInformation,
+                    style: AppTypography.headlineSm.copyWith(
+                      color: AppColors.onBackground,
+                      fontSize: SgText.sizeSmall,
+                    ),
                   ),
                 ),
               ],
@@ -474,9 +478,14 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
   }
 
   Widget _buildPersonalDetails(DriverProfileModel profile) {
-    final phone = profile.user?.phoneNumber ?? sgStrings().vehNa;
+    final rawPhone = profile.user?.phoneNumber;
+    final phone = rawPhone == null || rawPhone.isEmpty
+        ? sgStrings().vehNa
+        : formatPhoneForDisplay(rawPhone);
     final email = profile.user?.email ?? sgStrings().vehNa;
-    final license = profile.licenseDoc != null ? sgStrings().ixUploaded : sgStrings().txNotUploaded2;
+    final license = profile.licenseDoc != null
+        ? sgStrings().ixUploaded
+        : sgStrings().txNotUploaded2;
     // Documents dates read "31 Oct 2028" everywhere, as Documents shows them.
     final expiry = profile.licenseExpiry != null
         ? sgDocDateText(profile.licenseExpiry!.toIso8601String())
@@ -505,11 +514,13 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                   size: 20,
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  sgStrings().txPersonalInformation,
-                  style: AppTypography.headlineSm.copyWith(
-                    color: AppColors.onBackground,
-                    fontSize: SgText.sizeSmall,
+                Expanded(
+                  child: Text(
+                    sgStrings().txPersonalInformation,
+                    style: AppTypography.headlineSm.copyWith(
+                      color: AppColors.onBackground,
+                      fontSize: SgText.sizeSmall,
+                    ),
                   ),
                 ),
               ],
@@ -544,20 +555,33 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 ),
               ),
       ),
+      // Label and value share the width: a long value wraps instead of
+      // overflowing at 320-360dp or large text.
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: AppTypography.bodyMd.copyWith(
-              color: AppColors.onSurfaceVariant,
+          Flexible(
+            child: Text(
+              label,
+              style: AppTypography.bodyMd.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
             ),
           ),
-          Text(
-            value,
-            style: isMono
-                ? AppTypography.dataMono.copyWith(color: AppColors.onBackground)
-                : AppTypography.bodyMd.copyWith(color: AppColors.onBackground),
+          const SizedBox(width: AppSpacing.md),
+          Flexible(
+            flex: 2,
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: isMono
+                  ? AppTypography.dataMono.copyWith(
+                      color: AppColors.onBackground,
+                    )
+                  : AppTypography.bodyMd.copyWith(
+                      color: AppColors.onBackground,
+                    ),
+            ),
           ),
         ],
       ),
