@@ -60,21 +60,29 @@ class _SessionRootState<T> extends State<SessionRoot<T>> {
 
   Future<void> _reset() async {
     _resetting = true;
-    final old = _container;
-    final fresh = await widget.create();
-    if (!mounted) {
-      fresh.dispose();
-      return;
+    try {
+      final old = _container;
+      final fresh = await widget.create();
+      if (!mounted) {
+        fresh.dispose();
+        return;
+      }
+      _subscription?.close();
+      setState(() {
+        _container = fresh;
+        _generation++;
+      });
+      _listen();
+      // The old tree unmounts in the next frame; dispose after it. A frame
+      // is requested so this also happens while the app is in the
+      // background (a session can expire there), never leaving two live
+      // containers with two sockets and two push listeners.
+      WidgetsBinding.instance.scheduleFrame();
+      await WidgetsBinding.instance.endOfFrame;
+      old.dispose();
+    } finally {
+      _resetting = false;
     }
-    _subscription?.close();
-    setState(() {
-      _container = fresh;
-      _generation++;
-    });
-    _listen();
-    _resetting = false;
-    // The old tree unmounts during the next frame; dispose after it.
-    WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
   }
 
   @override

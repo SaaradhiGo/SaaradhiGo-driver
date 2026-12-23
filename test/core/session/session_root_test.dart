@@ -25,6 +25,18 @@ class _Name extends Notifier<String> {
 
 final _profileName = NotifierProvider<_Name, String>(_Name.new);
 
+var _disposedNames = 0;
+
+class _Tracked extends Notifier<int> {
+  @override
+  int build() {
+    ref.onDispose(() => _disposedNames++);
+    return 0;
+  }
+}
+
+final _tracked = NotifierProvider<_Tracked, int>(_Tracked.new);
+
 class _Shows extends ConsumerWidget {
   const _Shows();
   @override
@@ -57,6 +69,34 @@ void main() {
     expect(created, 1);
     expect(find.text('Daniel Hayes'), findsNothing);
     expect(find.text('nobody'), findsOneWidget);
+  });
+
+  testWidgets('the old container is disposed and a second sign-out also '
+      'resets', (tester) async {
+    _disposedNames = 0;
+    final containers = <ProviderContainer>[ProviderContainer()];
+    await tester.pumpWidget(
+      SessionRoot<bool>(
+        initial: containers.first,
+        create: () async {
+          final c = ProviderContainer();
+          containers.add(c);
+          return c;
+        },
+        session: _signedIn,
+        resetWhen: (previous, next) => previous == true && next == false,
+        child: const _Shows(),
+      ),
+    );
+    containers.first.read(_tracked);
+    containers.first.read(_signedIn.notifier).signOut();
+    await tester.pumpAndSettle();
+    expect(containers, hasLength(2));
+    expect(_disposedNames, 1, reason: 'the first session was disposed');
+
+    containers[1].read(_signedIn.notifier).signOut();
+    await tester.pumpAndSettle();
+    expect(containers, hasLength(3), reason: 'the re-listen works');
   });
 
   test('only a signed-in session becoming signed-out ends it', () {

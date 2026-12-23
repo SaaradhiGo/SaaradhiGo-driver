@@ -87,7 +87,9 @@ class FirebasePushTransport implements PushTransport {
   final _tokenRefresh = StreamController<String>.broadcast();
 
   final List<StreamSubscription<Object?>> _subscriptions = [];
-  bool _initialOfferTaken = false;
+  // Per process, not per transport: a container rebuilt after sign-out must
+  // not replay the launch offer meant for the previous driver.
+  static bool _initialOfferTaken = false;
 
   @override
   Stream<PushOffer> get onForegroundOffer => _foreground.stream;
