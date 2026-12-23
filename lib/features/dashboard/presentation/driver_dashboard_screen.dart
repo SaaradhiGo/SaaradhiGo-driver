@@ -1,3 +1,4 @@
+import 'on_screen_offer_accept.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -60,8 +61,8 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   StreamSubscription<PresentableOffer>? _offerSub;
   StreamSubscription<int>? _acceptRequestSub;
 
-  /// The card's own Accept for the offer on screen, while it is up.
-  VoidCallback? _acceptOnScreen;
+  /// Accept pressed on the notification of the card that is up.
+  final _onScreenAccept = OnScreenOfferAccept();
   StreamSubscription<int>? _expiredOfferSub;
   bool _showingRideModal = false;
 
@@ -182,11 +183,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
     _acceptRequestSub?.cancel();
     _acceptRequestSub = coordinator.acceptRequests.listen((tripId) {
       if (!mounted) return;
-      final onScreen = _acceptOnScreen;
-      if (_showingRideModal && _offerOnScreen == tripId && onScreen != null) {
-        onScreen();
-        return;
-      }
+      if (_showingRideModal && _onScreenAccept.request(tripId)) return;
       final pending = coordinator.pendingOffer;
       if (pending != null && pending.tripId == tripId && !_showingRideModal) {
         _acceptFromNotification(pending);
@@ -236,6 +233,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   void _showIncomingRideModal(PresentableOffer offer) {
     _showingRideModal = true;
     _offerOnScreen = offer.tripId;
+    _onScreenAccept.cardShown(offer.tripId);
     final request = DriverLocationRideRequest(offer.payload);
     final coordinator = ref.read(rideOfferCoordinatorProvider);
     // The offer screen rings by itself; with the app in front the
@@ -260,14 +258,19 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       constraints: const BoxConstraints(maxWidth: double.infinity),
       backgroundColor: SgColors.bg000,
       builder: (modalCtx) {
-        // Same steps as the card's Accept, for Accept on the notification.
-        _acceptOnScreen = () {
-          _acceptOnScreen = null;
-          Navigator.pop(modalCtx);
-          _showingRideModal = false;
-          coordinator.markSettled(offer.tripId);
-          _acceptRideRequest(request);
-        };
+        // The card's Accept steps, for Accept pressed on the notification.
+        // Run after a frame: the sheet cannot be popped while it builds.
+        _onScreenAccept.cardBuilt(offer.tripId, () {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!modalCtx.mounted || !_showingRideModal) return;
+            _onScreenAccept.cardClosed();
+            Navigator.pop(modalCtx);
+            _showingRideModal = false;
+            coordinator.markSettled(offer.tripId);
+            _acceptRideRequest(request);
+          });
+          WidgetsBinding.instance.scheduleFrame();
+        });
         return MapFirstStatusBar(
           child: SizedBox(
             height: MediaQuery.sizeOf(modalCtx).height,
@@ -282,7 +285,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
               ),
               topAction: const TripSosButton(size: 48),
               onAccept: () {
-                _acceptOnScreen = null;
+                _onScreenAccept.cardClosed();
                 Navigator.pop(modalCtx);
                 _showingRideModal = false;
                 // Settle BEFORE accepting. A second wave's push or socket frame
@@ -307,7 +310,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
         );
       },
     ).then((_) {
-      _acceptOnScreen = null;
+      _onScreenAccept.cardClosed();
       _showingRideModal = false;
       _offerSheetClosedAt = DateTime.now();
       // Home went away under the sheet (a redirect or rebuild during
