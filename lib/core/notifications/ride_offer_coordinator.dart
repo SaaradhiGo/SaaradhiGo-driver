@@ -229,7 +229,6 @@ class RideOfferCoordinator {
 
   /// A push announced an offer.
   OfferDecision onPushOffer(PushOffer offer) {
-    if (offer.acceptRequested) _acceptRequested.add(offer.tripId);
     // The server's own expiry wins when it sent one. The age heuristic below
     // stays as the fallback for an older server build that does not.
     final expired = offer.hasExpiredAt(_now());
@@ -263,6 +262,10 @@ class RideOfferCoordinator {
       _clearNotification(offer.tripId);
       return lastDecision = OfferDecision.busy;
     }
+    // Only an offer that can still be answered carries an Accept forward: one
+    // pressed on a stale, answered or busy push must not auto-accept a later
+    // offer for the same trip (review, round 9).
+    if (offer.acceptRequested) _acceptRequested.add(offer.tripId);
     if (_awaitingDetails.containsKey(offer.tripId)) {
       return lastDecision = OfferDecision.duplicate;
     }

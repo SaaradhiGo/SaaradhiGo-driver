@@ -128,4 +128,26 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(presented.single.acceptNow, isFalse);
   });
+
+  test(
+    'Accept on an expired notification does not accept a later offer',
+    () async {
+      final coordinator = RideOfferCoordinator(
+        transport: FakePushTransport(),
+        hasActiveTrip: () => false,
+      );
+      final presented = <PresentableOffer>[];
+      coordinator.offers.listen(presented.add);
+
+      final expired = PushOffer(
+        tripId: 42,
+        source: PushOfferSource.openedFromBackground,
+        expiresAt: DateTime.now().toUtc().subtract(const Duration(minutes: 1)),
+      ).withAcceptRequested();
+      expect(coordinator.onPushOffer(expired), OfferDecision.stale);
+      coordinator.onSocketOffer(42, {'trip_id': 42});
+      await Future<void>.delayed(Duration.zero);
+      expect(presented.single.acceptNow, isFalse);
+    },
+  );
 }
