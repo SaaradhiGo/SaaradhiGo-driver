@@ -13,6 +13,7 @@ import 'package:latlong2/latlong.dart';
 import '../core/notifications/offer_alert.dart';
 import '../core/maps/sg_map.dart';
 import '../domain/models/trip_model.dart';
+import '../features/requirements/display_names.dart' show vehicleClassLabel;
 import 'driver_home_view.dart';
 import 'sg_format.dart';
 import 'sg_l10n.dart';
@@ -173,9 +174,7 @@ class OfferData {
       platformFeeCap: _cents(text(['platform_fee_cap']), currency: cur),
       riderRating: rating != null && rating > 0 ? rating : null,
       classCode: klass,
-      className: klass == null || klass.isEmpty
-          ? null
-          : '${klass[0].toUpperCase()}${klass.substring(1)}',
+      className: vehicleClassLabel(klass),
       cash: pay == null || pay.isEmpty ? null : pay == 'cash',
       pickupKm: number([
         'pickup_distance_km',
@@ -919,16 +918,6 @@ class _FareRow extends StatelessWidget {
 bool isZeroAmount(String text) =>
     RegExp(r'\d').hasMatch(text) && !RegExp(r'[1-9]').hasMatch(text);
 
-/// The ride class in the driver's language; an unknown class keeps the
-/// server's name.
-String? _className(OfferData o) {
-  final l = sgStrings();
-  return switch (o.classCode?.toLowerCase()) {
-    'auto' => l.classAuto,
-    'mini' => l.classMini,
-    'sedan' => l.classSedan,
-    'suv' => l.classSuv,
-    'bike' => l.classBike,
-    _ => o.className,
-  };
-}
+/// The ride class in the driver's language, named as the rider app names it.
+String? _className(OfferData o) =>
+    vehicleClassLabel(o.classCode ?? o.className);

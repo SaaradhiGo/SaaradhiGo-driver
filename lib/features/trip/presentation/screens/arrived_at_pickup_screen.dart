@@ -9,6 +9,7 @@ import '../../../../domain/models/trip_model.dart';
 import '../../../../ui/driver_trip_views.dart';
 import '../../../../ui/sg_format.dart';
 import '../../../../ui/sg_l10n.dart';
+import '../../../requirements/display_names.dart' show vehicleClassLabel;
 import '../../../support/presentation/widgets/sos_widgets.dart';
 import '../providers/trip_providers.dart';
 import '../trip_navigation.dart';
@@ -52,13 +53,10 @@ class _ArrivedAtPickupScreenState extends ConsumerState<ArrivedAtPickupScreen> {
     final pickup = trip.pickupLat == null || trip.pickupLng == null
         ? null
         : LatLng(trip.pickupLat!, trip.pickupLng!);
-    final klass = trip.vehicleType?.trim();
     return PinCheckView(
       controller: _otpController,
       riderName: widget.trip.riderName,
-      vehicleClass: klass == null || klass.isEmpty
-          ? null
-          : '${klass[0].toUpperCase()}${klass.substring(1)}',
+      vehicleClass: vehicleClassLabel(trip.vehicleType),
       // Trip detail's own `driver_earning`; nothing when the API sent none.
       earning: sgMoney2(trip.driverEarning, currency: trip.currency),
       map: pickup == null
