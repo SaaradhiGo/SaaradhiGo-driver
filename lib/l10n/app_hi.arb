@@ -1230,6 +1230,14 @@
   "@reqTakePhoto": {
     "description": "needs native review"
   },
+  "reqCameraNeededTitle": "कैमरा एक्सेस ज़रूरी है",
+  "@reqCameraNeededTitle": {
+    "description": "needs native review"
+  },
+  "reqCameraNeededBody": "यह फ़ोटो लेने के लिए SaaradhiGo को कैमरा चाहिए। सेटिंग्स में कैमरा की अनुमति दें, फिर दोबारा कोशिश करें।",
+  "@reqCameraNeededBody": {
+    "description": "needs native review"
+  },
   "reqChoose": "चुनें",
   "@reqChoose": {
     "description": "needs native review"

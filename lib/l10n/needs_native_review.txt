@@ -3166,3 +3166,15 @@ obExpiryDate
   te: గడువు తేదీ
   hi: समाप्ति तिथि
   es: Fecha de vencimiento
+
+reqCameraNeededTitle
+  en: Camera access needed
+  te: కెమెరా అనుమతి అవసరం
+  hi: कैमरा एक्सेस ज़रूरी है
+  es: Se necesita la cámara
+
+reqCameraNeededBody
+  en: SaaradhiGo needs the camera to take this photo. Allow camera access in Settings, then try again.
+  te: ఈ ఫోటో తీయడానికి SaaradhiGo కు కెమెరా కావాలి. సెట్టింగ్‌లలో కెమెరా అనుమతి ఇచ్చి, మళ్లీ ప్రయత్నించండి.
+  hi: यह फ़ोटो लेने के लिए SaaradhiGo को कैमरा चाहिए। सेटिंग्स में कैमरा की अनुमति दें, फिर दोबारा कोशिश करें।
+  es: SaaradhiGo necesita la cámara para tomar esta foto. Permite el acceso a la cámara en Configuración e inténtalo de nuevo.

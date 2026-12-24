@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'sign_out_menu.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -188,22 +187,14 @@ class _SetupFileTileState extends ConsumerState<SetupFileTile> {
     final target = _target!;
     final photo = widget.file.key == 'profile_photo';
     final side = widget.file.key.startsWith('vehicle_photo_');
-    if (photo || side) {
-      final go = await showModalBottomSheet<bool>(
-        context: context,
-        builder: (c) => GuideSheet(
-          text: photo ? l.reqPhotoGuide : l.reqSideGuide(widget.file.label),
-          oval: photo,
-          onGo: () => Navigator.pop(c, true),
-        ),
-      );
-      if (go != true) return;
-    }
-    final file = await ImagePicker().pickImage(
-      source: ImageSource.camera,
-      preferredCameraDevice: photo ? CameraDevice.front : CameraDevice.rear,
-      maxWidth: 1600,
-      imageQuality: 85,
+    final file = await pickGuidedPhoto(
+      context,
+      guide: photo || side
+          ? (photo ? l.reqPhotoGuide : l.reqSideGuide(widget.file.label))
+          : null,
+      oval: photo,
+      camera: true,
+      front: photo,
     );
     if (file == null) return;
     setState(() {

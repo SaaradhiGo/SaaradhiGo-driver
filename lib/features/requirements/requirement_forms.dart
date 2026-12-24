@@ -134,13 +134,20 @@ Widget _dateRow(
 }) {
   final d = iso == null ? null : DateTime.tryParse(iso);
   final shown = d == null ? sgDateHint(country) : sgMarketDate(d, country);
-  return ListTile(
-    key: key,
-    contentPadding: EdgeInsets.zero,
-    title: Text(label),
-    subtitle: Text(extra == null ? shown : '$shown · $extra'),
-    trailing: const Icon(Icons.calendar_today_rounded),
-    onTap: onTap,
+  return Padding(
+    padding: const EdgeInsets.only(bottom: SgSpace.s3),
+    child: InkWell(
+      key: key,
+      onTap: onTap,
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          suffixIcon: const Icon(Icons.calendar_today_rounded),
+        ),
+        isEmpty: false,
+        child: Text(extra == null ? shown : '$shown · $extra'),
+      ),
+    ),
   );
 }
 
@@ -742,7 +749,7 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
           _dropdown(
             l.reqVehicleType,
             _type,
-            [for (final t in r.vehicleTypes) (t, vehicleClassName(t))],
+            [for (final t in r.vehicleTypes) (t, vehicleClassLabel(t) ?? t)],
             (v) {
               setState(() {
                 _type = v;

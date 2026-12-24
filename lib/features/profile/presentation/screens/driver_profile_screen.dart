@@ -1,3 +1,4 @@
+import '../../../requirements/display_names.dart';
 import '../../../requirements/sign_out_menu.dart';
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import '../../../../core/phone_format.dart';
@@ -301,8 +302,8 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
         vehicle['vehicle_number']?.toString() ?? sgStrings().vehNa;
     final vehicleTypeMap = vehicle['vehicle_type'];
     final vehicleType = vehicleTypeMap is Map
-        ? (vehicleTypeMap['description']?.toString() ??
-              vehicleTypeMap['type']?.toString() ??
+        ? (vehicleClassLabel(vehicleTypeMap['type']?.toString()) ??
+              vehicleTypeMap['description']?.toString() ??
               sgStrings().vehNa)
         : sgStrings().vehNa;
     final color = sgColour(vehicle['color']?.toString());

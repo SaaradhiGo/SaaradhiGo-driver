@@ -353,7 +353,8 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  vehicleClassName(vehicle.vehicleType),
+                  (vehicleClassLabel(vehicle.vehicleType) ??
+                      vehicle.vehicleType),
                   style: SgText.eyebrow.copyWith(color: AppColors.primaryText),
                 ),
               ],
@@ -388,7 +389,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            vehicleClassName(category),
+            (vehicleClassLabel(category) ?? category),
             style: SgText.eyebrow.copyWith(
               color: AppColors.onSurfaceVariant.withValues(alpha: 0.6),
             ),
@@ -523,7 +524,8 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
           ),
           _buildSpecRow(
             label: sgStrings().vehCategory,
-            value: vehicleClassName(vehicle.vehicleType),
+            value:
+                (vehicleClassLabel(vehicle.vehicleType) ?? vehicle.vehicleType),
             isLast: true,
           ),
         ],

@@ -1364,6 +1364,14 @@
   "reqUpload": "Upload",
   "reqReplace": "Replace",
   "reqTakePhoto": "Take photo",
+  "reqCameraNeededTitle": "Camera access needed",
+  "@reqCameraNeededTitle": {
+    "description": "Camera permission refused"
+  },
+  "reqCameraNeededBody": "SaaradhiGo needs the camera to take this photo. Allow camera access in Settings, then try again.",
+  "@reqCameraNeededBody": {
+    "description": "Camera permission refused"
+  },
   "reqChoose": "Choose",
   "reqOther": "Other",
   "reqPersonalTitle": "Personal details",

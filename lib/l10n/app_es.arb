@@ -1430,6 +1430,14 @@
   "@reqTakePhoto": {
     "description": "needs native review"
   },
+  "reqCameraNeededTitle": "Se necesita la cámara",
+  "@reqCameraNeededTitle": {
+    "description": "needs native review"
+  },
+  "reqCameraNeededBody": "SaaradhiGo necesita la cámara para tomar esta foto. Permite el acceso a la cámara en Configuración e inténtalo de nuevo.",
+  "@reqCameraNeededBody": {
+    "description": "needs native review"
+  },
   "reqChoose": "Elegir",
   "@reqChoose": {
     "description": "needs native review"

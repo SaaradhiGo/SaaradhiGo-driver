@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../ui/sg_format.dart';
@@ -253,24 +255,12 @@ class _FileSlotState extends ConsumerState<FileSlot> {
 
   Future<void> _pick() async {
     final l = AppLocalizations.of(context);
-    if (widget.guide != null) {
-      final go = await showModalBottomSheet<bool>(
-        context: context,
-        builder: (c) => GuideSheet(
-          text: widget.guide!,
-          oval: widget.field == 'photo',
-          onGo: () => Navigator.pop(c, true),
-        ),
-      );
-      if (go != true) return;
-    }
-    final file = await ImagePicker().pickImage(
-      source: widget.camera ? ImageSource.camera : ImageSource.gallery,
-      preferredCameraDevice: widget.field == 'photo'
-          ? CameraDevice.front
-          : CameraDevice.rear,
-      maxWidth: 1600,
-      imageQuality: 85,
+    final file = await pickGuidedPhoto(
+      context,
+      guide: widget.guide,
+      oval: widget.field == 'photo',
+      camera: widget.camera,
+      front: widget.field == 'photo',
     );
     if (file == null) return;
     setState(() {
@@ -321,7 +311,72 @@ class _FileSlotState extends ConsumerState<FileSlot> {
   }
 }
 
+/// Shows the how-to-shoot guide (when [guide] is set), then opens the camera or gallery.
+/// Null when the driver backs out. A refused camera permission is explained with an
+/// "Open settings" button, never swallowed.
+Future<XFile?> pickGuidedPhoto(
+  BuildContext context, {
+  String? guide,
+  bool oval = false,
+  bool camera = true,
+  bool front = false,
+}) async {
+  if (guide != null) {
+    final go = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (c) => GuideSheet(
+        text: guide,
+        oval: oval,
+        onGo: () => Navigator.pop(c, true),
+      ),
+    );
+    if (go != true) return null;
+  }
+  try {
+    return await ImagePicker().pickImage(
+      source: camera ? ImageSource.camera : ImageSource.gallery,
+      preferredCameraDevice: front ? CameraDevice.front : CameraDevice.rear,
+      maxWidth: 1600,
+      imageQuality: 85,
+    );
+  } on PlatformException {
+    if (camera && context.mounted) await showCameraNeededDialog(context);
+    return null;
+  }
+}
+
+/// Camera access was refused: say why it is needed and offer the app's settings.
+Future<void> showCameraNeededDialog(BuildContext context) {
+  final l = AppLocalizations.of(context);
+  return showDialog<void>(
+    context: context,
+    builder: (c) => AlertDialog(
+      key: const Key('camera_needed_dialog'),
+      title: Text(l.reqCameraNeededTitle),
+      content: SingleChildScrollView(child: Text(l.reqCameraNeededBody)),
+      actions: [
+        TextButton(
+          key: const Key('camera_needed_cancel'),
+          onPressed: () => Navigator.pop(c),
+          child: Text(l.cmCancel),
+        ),
+        TextButton(
+          key: const Key('camera_needed_settings'),
+          onPressed: () {
+            Navigator.pop(c);
+            openAppSettings();
+          },
+          child: Text(l.blockerOpenSettings),
+        ),
+      ],
+    ),
+  );
+}
+
 /// Before the camera opens: how to take the shot. For the profile photo, the face-in-oval guide.
+/// Scrolls, so "Take photo" stays reachable at any text size on a small screen.
 class GuideSheet extends StatelessWidget {
   const GuideSheet({
     super.key,
@@ -336,8 +391,11 @@ class GuideSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final shortest = MediaQuery.sizeOf(context).shortestSide;
+    final w = (shortest * 0.38).clamp(96.0, 160.0);
+    final h = w * 1.3;
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(SgSpace.s5),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -345,17 +403,17 @@ class GuideSheet extends StatelessWidget {
             if (oval)
               Container(
                 key: const Key('face_oval_guide'),
-                width: 160,
-                height: 210,
+                width: w,
+                height: h,
                 decoration: BoxDecoration(
                   border: Border.all(color: SgColors.gold500, width: 3),
-                  borderRadius: const BorderRadius.all(
-                    Radius.elliptical(80, 105),
+                  borderRadius: BorderRadius.all(
+                    Radius.elliptical(w / 2, h / 2),
                   ),
                 ),
                 child: Icon(
                   Icons.face_rounded,
-                  size: 96,
+                  size: w * 0.6,
                   color: SgColors.inkMuted,
                 ),
               ),
