@@ -123,6 +123,23 @@ Widget _dropdown(
   ),
 );
 
+/// The catalogue id of [model] under [make] in [catalogue], matched by name, or null.
+/// A vehicle saved without a catalogue link still shows its model (round 14).
+@visibleForTesting
+String? modelIdByName(Json? catalogue, String? make, String? model) {
+  final want = model?.trim().toLowerCase();
+  if (want == null || want.isEmpty || make == null) return null;
+  for (final m in (catalogue?['makes'] as List? ?? const [])) {
+    if ((m as Json)['make'] != make) continue;
+    for (final x in m['models'] as List? ?? const []) {
+      if (((x as Json)['model'] as String?)?.trim().toLowerCase() == want) {
+        return x['id'].toString();
+      }
+    }
+  }
+  return null;
+}
+
 /// Where a date picker opens: the field's saved date (ISO), else [fallback], kept inside
 /// [first]..[last] so the picker never refuses its own start (round 14).
 @visibleForTesting
@@ -685,6 +702,8 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
       _otherMake = TextEditingController(),
       _otherModel = TextEditingController();
   String? _type, _make, _model, _colour;
+  // The saved model's name, for a vehicle with no catalogue link (QA seeds, older rows).
+  String? _savedModel;
   int? _year, _vehicleId;
   Json? _catalogue;
   bool _loaded = false;
@@ -715,6 +734,7 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
       } else {
         _make = c['brand'] as String?;
         _model = c['catalogue_entry']?.toString();
+        _savedModel = c['model'] as String?;
       }
     }
     _type ??= r.vehicleTypes.first;
@@ -723,7 +743,11 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
 
   Future<void> _loadCatalogue() async {
     final got = await ref.read(requirementsApiProvider).catalogue(_type!);
-    if (mounted) setState(() => _catalogue = got);
+    if (!mounted) return;
+    setState(() {
+      _catalogue = got;
+      _model ??= modelIdByName(got, _make, _savedModel);
+    });
   }
 
   @override

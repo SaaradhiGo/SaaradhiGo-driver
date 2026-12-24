@@ -239,4 +239,21 @@ void main() {
       expect(pickerStart('2020-01-01', last, last, DateTime(2051)), last);
     });
   });
+
+  test('a vehicle with no catalogue link shows its model by name', () {
+    final cat = {
+      'makes': [
+        {
+          'make': 'Toyota',
+          'models': [
+            {'id': 7, 'model': 'Corolla'},
+            {'id': 9, 'model': 'Camry'},
+          ],
+        },
+      ],
+    };
+    expect(modelIdByName(cat, 'Toyota', 'camry'), '9');
+    expect(modelIdByName(cat, 'Honda', 'Camry'), isNull);
+    expect(modelIdByName(cat, 'Toyota', null), isNull);
+  });
 }
