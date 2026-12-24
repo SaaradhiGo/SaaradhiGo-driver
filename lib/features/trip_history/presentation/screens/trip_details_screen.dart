@@ -12,6 +12,7 @@ import '../../../../domain/models/trip_model.dart';
 import '../providers/trip_history_providers.dart';
 import '../widgets/driver_trip_money.dart';
 import '../widgets/trip_route_mini_map.dart';
+import 'receipt_viewer_screen.dart';
 import 'package:saaradhigo_driver/ui/sg_format.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
@@ -154,6 +155,36 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                       // Rating Section (Hidden on Cancelled Rides)
                       if (!isCancelled) ...[
                         _buildRatingSection(trip),
+                        const SizedBox(height: AppSpacing.md),
+                      ],
+
+                      if (trip.status == TripStatus.completed) ...[
+                        OutlinedButton.icon(
+                          key: const Key('trip_receipt_action'),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.primaryText,
+                            side: BorderSide(color: AppColors.primaryText),
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppSpacing.md,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radiusMd,
+                              ),
+                            ),
+                          ),
+                          icon: const Icon(
+                            Icons.receipt_long_outlined,
+                            size: 20,
+                          ),
+                          label: Text(sgL10n(context).receiptAction),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  ReceiptViewerScreen(tripId: widget.tripId),
+                            ),
+                          ),
+                        ),
                         const SizedBox(height: AppSpacing.md),
                       ],
 

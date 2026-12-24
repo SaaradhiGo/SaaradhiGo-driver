@@ -2956,5 +2956,19 @@
   "signOutConfirmTitle": "సైన్ అవుట్ చేయాలా?",
   "signOutConfirmBody": "కొనసాగడానికి మీరు మళ్లీ సైన్ ఇన్ చేయాలి.",
   "@signOutConfirmTitle": {"description": "needs native review"},
-  "@signOutConfirmBody": {"description": "needs native review"}
+  "@signOutConfirmBody": {"description": "needs native review"},
+  "receiptAction": "రసీదు",
+  "@receiptAction": {"description": "needs native review"},
+  "receiptTitle": "రసీదు",
+  "@receiptTitle": {"description": "needs native review"},
+  "receiptShare": "షేర్ చేయండి",
+  "@receiptShare": {"description": "needs native review"},
+  "receiptDownload": "డౌన్‌లోడ్",
+  "@receiptDownload": {"description": "needs native review"},
+  "receiptSaved": "రసీదు సేవ్ అయింది.",
+  "@receiptSaved": {"description": "needs native review"},
+  "receiptFailed": "రసీదు తెరవలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+  "@receiptFailed": {"description": "needs native review"},
+  "receiptSaveFailed": "రసీదు సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.",
+  "@receiptSaveFailed": {"description": "needs native review"}
 }

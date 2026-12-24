@@ -3173,5 +3173,19 @@
   "signOutConfirmTitle": "Sign out?",
   "signOutConfirmBody": "You will need to sign in again to carry on.",
   "@signOutConfirmTitle": {"description": "Sign-out confirmation title (onboarding)"},
-  "@signOutConfirmBody": {"description": "Sign-out confirmation text (onboarding)"}
+  "@signOutConfirmBody": {"description": "Sign-out confirmation text (onboarding)"},
+  "receiptAction": "Receipt",
+  "@receiptAction": {"description": "Round 11 receipt viewer"},
+  "receiptTitle": "Receipt",
+  "@receiptTitle": {"description": "Round 11 receipt viewer"},
+  "receiptShare": "Share",
+  "@receiptShare": {"description": "Round 11 receipt viewer"},
+  "receiptDownload": "Download",
+  "@receiptDownload": {"description": "Round 11 receipt viewer"},
+  "receiptSaved": "Receipt saved.",
+  "@receiptSaved": {"description": "Round 11 receipt viewer"},
+  "receiptFailed": "Could not open the receipt. Try again.",
+  "@receiptFailed": {"description": "Round 11 receipt viewer"},
+  "receiptSaveFailed": "Could not save the receipt. Try again.",
+  "@receiptSaveFailed": {"description": "Round 11 receipt viewer"}
 }

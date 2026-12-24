@@ -163,7 +163,7 @@ class LocationNotifier extends Notifier<LocationState> {
     try {
       final cached = await _locationService.lastKnown();
       if (cached != null && state is! LocationStateTracking) {
-        _emitFix(cached, weakSignal: true);
+        _emitFix(cached, weakSignal: isWeakFix(cached));
       }
     } catch (e) {
       // A missing cached fix is not an error worth surfacing.
@@ -171,9 +171,61 @@ class LocationNotifier extends Notifier<LocationState> {
     }
   }
 
+  /// A fix is trustworthy when it is recent and reasonably accurate. Judging
+  /// by age and accuracy (not by "did the stream emit") keeps a parked driver
+  /// from seeing "weak GPS": a stationary phone never passes the stream's
+  /// distance filter, so its fix is old only because nothing moved.
+  static const Duration maxFixAge = Duration(minutes: 2);
+  static const double maxFixAccuracyMeters = 100;
+
+  /// How often a still-online driver's position is re-read when the stream is
+  /// quiet. One read a minute is cheap on battery.
+  static const Duration refreshInterval = Duration(seconds: 60);
+
+  static bool isWeakFix(Position p, {DateTime? now}) {
+    final age = (now ?? DateTime.now()).difference(p.timestamp);
+    if (age > maxFixAge) return true;
+    if (!p.hasAccuracy || p.accuracy > maxFixAccuracyMeters) return true;
+    return false;
+  }
+
+  Timer? _refreshTimer;
+
+  void _startRefresh() {
+    _refreshTimer?.cancel();
+    _refreshTimer = Timer.periodic(refreshInterval, (_) {
+      unawaited(_refreshFix());
+    });
+  }
+
+  Future<void> _refreshFix() async {
+    if (!ref.mounted || state is! LocationStateTracking) return;
+    final cur = state as LocationStateTracking;
+    // The stream is alive and fresh: nothing to do.
+    if (!cur.weakSignal &&
+        DateTime.now().difference(cur.timestamp) < refreshInterval) {
+      return;
+    }
+    try {
+      final p = await _locationService.current(_mode);
+      if (!ref.mounted) return;
+      _emitFix(p, weakSignal: isWeakFix(p));
+    } catch (e) {
+      AppLogger.d('Periodic location refresh failed: $e');
+      if (!ref.mounted) return;
+      final now = state;
+      if (now is LocationStateTracking &&
+          DateTime.now().difference(now.timestamp) > maxFixAge &&
+          !now.weakSignal) {
+        state = now.copyWith(weakSignal: true);
+      }
+    }
+  }
+
   Future<void> _restartStream() async {
     await _stopStream();
     if (!ref.mounted) return;
+    _startRefresh();
 
     try {
       _subscription = _locationService
@@ -429,6 +481,8 @@ class LocationNotifier extends Notifier<LocationState> {
     // NB: the acquisition timeout is deliberately NOT cancelled here.
     // `_restartStream()` calls this immediately after the timeout is armed,
     // so cancelling here disarmed it every time and the bound never fired.
+    _refreshTimer?.cancel();
+    _refreshTimer = null;
     final sub = _subscription;
     _subscription = null;
     final serviceStatusSub = _serviceStatusSubscription;
@@ -438,6 +492,8 @@ class LocationNotifier extends Notifier<LocationState> {
   }
 
   void _teardown() {
+    _refreshTimer?.cancel();
+    _refreshTimer = null;
     _subscription?.cancel();
     _subscription = null;
     _serviceStatusSubscription?.cancel();

@@ -2956,5 +2956,19 @@
   "signOutConfirmTitle": "साइन आउट करें?",
   "signOutConfirmBody": "जारी रखने के लिए आपको फिर से साइन इन करना होगा।",
   "@signOutConfirmTitle": {"description": "needs native review"},
-  "@signOutConfirmBody": {"description": "needs native review"}
+  "@signOutConfirmBody": {"description": "needs native review"},
+  "receiptAction": "रसीद",
+  "@receiptAction": {"description": "needs native review"},
+  "receiptTitle": "रसीद",
+  "@receiptTitle": {"description": "needs native review"},
+  "receiptShare": "शेयर करें",
+  "@receiptShare": {"description": "needs native review"},
+  "receiptDownload": "डाउनलोड",
+  "@receiptDownload": {"description": "needs native review"},
+  "receiptSaved": "रसीद सेव हो गई।",
+  "@receiptSaved": {"description": "needs native review"},
+  "receiptFailed": "रसीद नहीं खुली। फिर से कोशिश करें।",
+  "@receiptFailed": {"description": "needs native review"},
+  "receiptSaveFailed": "रसीद सेव नहीं हुई। फिर से कोशिश करें।",
+  "@receiptSaveFailed": {"description": "needs native review"}
 }

@@ -5011,5 +5011,19 @@
   "signOutConfirmTitle": "¿Cerrar sesión?",
   "signOutConfirmBody": "Tendrás que iniciar sesión de nuevo para continuar.",
   "@signOutConfirmTitle": {"description": "needs native review"},
-  "@signOutConfirmBody": {"description": "needs native review"}
+  "@signOutConfirmBody": {"description": "needs native review"},
+  "receiptAction": "Recibo",
+  "@receiptAction": {"description": "needs native review"},
+  "receiptTitle": "Recibo",
+  "@receiptTitle": {"description": "needs native review"},
+  "receiptShare": "Compartir",
+  "@receiptShare": {"description": "needs native review"},
+  "receiptDownload": "Descargar",
+  "@receiptDownload": {"description": "needs native review"},
+  "receiptSaved": "Recibo guardado.",
+  "@receiptSaved": {"description": "needs native review"},
+  "receiptFailed": "No se pudo abrir el recibo. Inténtalo de nuevo.",
+  "@receiptFailed": {"description": "needs native review"},
+  "receiptSaveFailed": "No se pudo guardar el recibo. Inténtalo de nuevo.",
+  "@receiptSaveFailed": {"description": "needs native review"}
 }
