@@ -130,7 +130,7 @@ void main() {
       // The classes come from the server, not a built-in list: no BIKE here.
       expect(find.text('Sedan'), findsOneWidget);
       expect(find.text('SUV'), findsOneWidget);
-      expect(find.text('Hatchback'), findsOneWidget);
+      expect(find.text('Mini'), findsOneWidget);
       expect(find.text('Auto'), findsOneWidget);
       expect(find.text('BIKE'), findsNothing);
 
