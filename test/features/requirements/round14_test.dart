@@ -223,4 +223,37 @@ void main() {
       expect(find.text(shown), findsOneWidget);
     });
   }
+
+  group('date picker start (round 14)', () {
+    final first = DateTime(1946), last = DateTime(2026, 12, 24);
+    test('opens on the saved date', () {
+      expect(
+        pickerStart('1988-06-14', DateTime(2001), first, last),
+        DateTime(1988, 6, 14),
+      );
+    });
+    test('opens on the fallback with no date', () {
+      expect(pickerStart(null, DateTime(2001), first, last), DateTime(2001));
+    });
+    test('a saved date outside the range is clamped', () {
+      expect(pickerStart('2020-01-01', last, last, DateTime(2051)), last);
+    });
+  });
+
+  test('a vehicle with no catalogue link shows its model by name', () {
+    final cat = {
+      'makes': [
+        {
+          'make': 'Toyota',
+          'models': [
+            {'id': 7, 'model': 'Corolla'},
+            {'id': 9, 'model': 'Camry'},
+          ],
+        },
+      ],
+    };
+    expect(modelIdByName(cat, 'Toyota', 'camry'), '9');
+    expect(modelIdByName(cat, 'Honda', 'Camry'), isNull);
+    expect(modelIdByName(cat, 'Toyota', null), isNull);
+  });
 }
