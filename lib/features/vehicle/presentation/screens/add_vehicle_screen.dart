@@ -497,7 +497,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                         final isSelected = selectedType == type;
                         return ChoiceChip(
                           label: Text(
-                            vehicleClassName(type),
+                            (vehicleClassLabel(type) ?? type),
                             style: SgText.small.copyWith(
                               color: isSelected
                                   ? AppColors.primaryText

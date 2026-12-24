@@ -14,7 +14,7 @@ import 'package:saaradhigo_driver/l10n/app_localizations.dart';
 /// fields; the checklist shows progress and what blocks going online; make and model come from
 /// the catalogue, and "Other" is sent for review.
 
-Json _market(String country) {
+Json marketJson(String country) {
   final india = country == 'IN';
   final keys = india
       ? [
@@ -223,7 +223,7 @@ Widget _app(
   key: ValueKey(country),
   overrides: [
     requirementsProvider.overrideWith(
-      (ref) async => Requirements.fromJson({..._market(country), ...extra}),
+      (ref) async => Requirements.fromJson({...marketJson(country), ...extra}),
     ),
     if (api != null) requirementsApiProvider.overrideWithValue(api),
   ],
@@ -395,9 +395,9 @@ void main() {
   });
 
   test('no paused object means not paused', () {
-    expect(Requirements.fromJson(_market('US')).paused, isNull);
+    expect(Requirements.fromJson(marketJson('US')).paused, isNull);
     final p = Requirements.fromJson({
-      ..._market('US'),
+      ...marketJson('US'),
       'paused': {'reason_code': 'fraud', 'reason': 'x', 'permanent': false},
     }).paused!;
     expect(p.reasonCode, 'fraud');

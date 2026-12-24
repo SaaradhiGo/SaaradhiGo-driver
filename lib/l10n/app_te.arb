@@ -1230,6 +1230,14 @@
   "@reqTakePhoto": {
     "description": "needs native review"
   },
+  "reqCameraNeededTitle": "కెమెరా అనుమతి అవసరం",
+  "@reqCameraNeededTitle": {
+    "description": "needs native review"
+  },
+  "reqCameraNeededBody": "ఈ ఫోటో తీయడానికి SaaradhiGo కు కెమెరా కావాలి. సెట్టింగ్‌లలో కెమెరా అనుమతి ఇచ్చి, మళ్లీ ప్రయత్నించండి.",
+  "@reqCameraNeededBody": {
+    "description": "needs native review"
+  },
   "reqChoose": "ఎంచుకోండి",
   "@reqChoose": {
     "description": "needs native review"
