@@ -123,6 +123,22 @@ Widget _dropdown(
   ),
 );
 
+/// Where a date picker opens: the field's saved date (ISO), else [fallback], kept inside
+/// [first]..[last] so the picker never refuses its own start (round 14).
+@visibleForTesting
+DateTime pickerStart(
+  String? iso,
+  DateTime fallback,
+  DateTime first,
+  DateTime last,
+) {
+  final saved = iso == null ? null : DateTime.tryParse(iso);
+  final d = saved ?? fallback;
+  if (d.isBefore(first)) return first;
+  if (d.isAfter(last)) return last;
+  return d;
+}
+
 /// A date row in the market's format, with the matching hint while empty.
 Widget _dateRow(
   String label,
@@ -340,7 +356,12 @@ class _PersonalState extends ConsumerState<PersonalReqScreen> with _Saver {
                 final now = DateTime.now();
                 final picked = await showDatePicker(
                   context: context,
-                  initialDate: DateTime(now.year - 25),
+                  initialDate: pickerStart(
+                    _dob,
+                    DateTime(now.year - 25),
+                    DateTime(now.year - 80),
+                    now,
+                  ),
                   firstDate: DateTime(now.year - 80),
                   lastDate: now,
                 );
@@ -537,7 +558,12 @@ class _IdentityState extends ConsumerState<IdentityReqScreen> with _Saver {
               final now = DateTime.now();
               final picked = await showDatePicker(
                 context: context,
-                initialDate: now,
+                initialDate: pickerStart(
+                  _expiry,
+                  now,
+                  now,
+                  DateTime(now.year + 25),
+                ),
                 firstDate: now,
                 lastDate: DateTime(now.year + 25),
               );
