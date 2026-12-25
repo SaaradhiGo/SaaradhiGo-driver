@@ -64,7 +64,11 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
   /// Accept pressed on the notification of the card that is up.
   final _onScreenAccept = OnScreenOfferAccept();
   StreamSubscription<int>? _expiredOfferSub;
+  StreamSubscription<int>? _offerGoneSub;
   bool _showingRideModal = false;
+
+  /// The open offer sheet, to close it when its offer is gone.
+  BuildContext? _offerSheetCtx;
 
   /// The trip whose offer card is up, for silencing its notification when the
   /// app comes forward.
@@ -180,6 +184,19 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       coordinator.onSocketOffer(tripId, event.payload);
     });
 
+    // Round 16: another driver took it, or the rider cancelled: the card
+    // closes and the notification stops ringing.
+    _offerGoneSub?.cancel();
+    _offerGoneSub = notifier.offersGone.listen((tripId) {
+      coordinator.markSettled(tripId);
+      final sheet = _offerSheetCtx;
+      if (!mounted || !_showingRideModal || _offerOnScreen != tripId) return;
+      _onScreenAccept.cardClosed();
+      _showingRideModal = false;
+      if (sheet != null && sheet.mounted) Navigator.pop(sheet);
+      _snack(sgL10n(context).homeOfferGone);
+    });
+
     _acceptRequestSub?.cancel();
     _acceptRequestSub = coordinator.acceptRequests.listen((tripId) {
       if (!mounted) return;
@@ -258,6 +275,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       constraints: const BoxConstraints(maxWidth: double.infinity),
       backgroundColor: SgColors.bg000,
       builder: (modalCtx) {
+        _offerSheetCtx = modalCtx;
         // The card's Accept steps, for Accept pressed on the notification.
         // Run after a frame: the sheet cannot be popped while it builds.
         _onScreenAccept.cardBuilt(offer.tripId, () {
@@ -310,6 +328,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
         );
       },
     ).then((_) {
+      _offerSheetCtx = null;
       _onScreenAccept.cardClosed();
       _showingRideModal = false;
       _offerSheetClosedAt = DateTime.now();
@@ -344,6 +363,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
     _acceptRequestSub?.cancel();
     _offerSub?.cancel();
     _expiredOfferSub?.cancel();
+    _offerGoneSub?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

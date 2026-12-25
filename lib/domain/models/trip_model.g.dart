@@ -36,6 +36,7 @@ _TripModel _$TripModelFromJson(Map<String, dynamic> json) => _TripModel(
   durationMin: (_readDurationMin(json, 'durationMin') as num?)?.toDouble(),
   createdAt: _readCreatedAt(json, 'createdAt') as String?,
   riderRating: (_readRiderRating(json, 'riderRating') as num?)?.toDouble(),
+  riderPhoto: json['rider_photo'] as String?,
   driverRating: (_readDriverRating(json, 'driverRating') as num?)?.toDouble(),
   fareBreakdown:
       _readFareBreakdown(json, 'fare_breakdown') as Map<String, dynamic>?,
@@ -79,6 +80,7 @@ Map<String, dynamic> _$TripModelToJson(_TripModel instance) =>
       'durationMin': instance.durationMin,
       'createdAt': instance.createdAt,
       'riderRating': instance.riderRating,
+      'rider_photo': instance.riderPhoto,
       'driverRating': instance.driverRating,
       'fare_breakdown': instance.fareBreakdown,
       'cancellationReason': instance.cancellationReason,

@@ -59,6 +59,19 @@ Future<void> driverPushBackgroundHandler(RemoteMessage message) async {
   } catch (_) {
     // The offer can still be shown below: it needs no Firebase.
   }
+  final closed = offerClosedTripId(message.data);
+  if (closed != null) {
+    // Round 16: the offer is gone; stop its ringing and never ring for it again.
+    try {
+      final plugin = FlutterLocalNotificationsPlugin();
+      await plugin.initialize(settings: _androidInit);
+      await plugin.cancel(id: closed);
+      await const PendingOfferStore().markAnswered(closed);
+    } on Object catch (e) {
+      AppLogger.w('Could not clear a closed offer: $e');
+    }
+    return;
+  }
   try {
     final now = DateTime.now();
     final parsed = PushOffer.tryParse(
@@ -162,6 +175,11 @@ class FirebasePushTransport implements PushTransport {
       );
       _subscriptions.add(
         FirebaseMessaging.onMessage.listen((message) {
+          final closed = offerClosedTripId(message.data);
+          if (closed != null) {
+            unawaited(dismissOffer(closed, answered: true));
+            return;
+          }
           final offer = _parse(message, PushOfferSource.foreground);
           // Received just now: measure the time left from now.
           if (offer != null) _foreground.add(offer.rebasedAt(DateTime.now()));

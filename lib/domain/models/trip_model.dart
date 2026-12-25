@@ -254,6 +254,8 @@ abstract class TripModel with _$TripModel {
     @JsonKey(readValue: _readDurationMin) double? durationMin,
     @JsonKey(readValue: _readCreatedAt) String? createdAt,
     @JsonKey(readValue: _readRiderRating) double? riderRating,
+    // Round 16: `/api/v1/ride/trips/<id>/rider-photo/?v=` for the trip's driver, or null.
+    @JsonKey(name: 'rider_photo') String? riderPhoto,
     @JsonKey(readValue: _readDriverRating) double? driverRating,
     @JsonKey(name: 'fare_breakdown', readValue: _readFareBreakdown)
     Map<String, dynamic>? fareBreakdown,
