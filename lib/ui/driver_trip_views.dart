@@ -4,6 +4,7 @@
 library;
 
 import 'sg_layout.dart';
+import '../shared/widgets/app_server_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -202,6 +203,7 @@ class RiderRow extends StatelessWidget {
     required this.name,
     this.rating,
     this.subtitle,
+    this.photoUrl,
     this.onMessage,
     this.onCall,
   });
@@ -209,10 +211,31 @@ class RiderRow extends StatelessWidget {
   final String? name;
   final double? rating;
   final String? subtitle;
+
+  /// The rider's photo through the signed-in API (round 16); initials without one.
+  final String? photoUrl;
   final VoidCallback? onMessage;
 
   /// Calls the rider through the masked bridge; their number is never shown.
   final VoidCallback? onCall;
+
+  Widget _face(String initials) {
+    final fallback = initials.isEmpty
+        ? SgIcon(SgIcons.user, color: SgColors.ink)
+        : Text(initials, style: SgText.title);
+    final url = photoUrl?.trim() ?? '';
+    if (url.isEmpty) return fallback;
+    return ClipOval(
+      child: SizedBox.expand(
+        child: AppServerImage(
+          key: const Key('rider_photo'),
+          url: url,
+          placeholder: (_, _) => Center(child: fallback),
+          errorWidget: (_, _, _) => Center(child: fallback),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -231,9 +254,7 @@ class RiderRow extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: SgColors.line),
           ),
-          child: initials.isEmpty
-              ? SgIcon(SgIcons.user, color: SgColors.ink)
-              : Text(initials, style: SgText.title),
+          child: _face(initials),
         ),
         const SizedBox(width: SgSpace.s3),
         Expanded(
@@ -393,6 +414,7 @@ class ToPickupSheet extends StatelessWidget {
     required this.riderName,
     required this.pickupAddress,
     this.riderRating,
+    this.riderPhoto,
     this.awayLine,
     this.busy = false,
     this.onArrived,
@@ -403,6 +425,7 @@ class ToPickupSheet extends StatelessWidget {
 
   final String? riderName;
   final double? riderRating;
+  final String? riderPhoto;
   final String pickupAddress;
   final VoidCallback? onCall;
 
@@ -432,6 +455,7 @@ class ToPickupSheet extends StatelessWidget {
       RiderRow(
         name: riderName,
         rating: riderRating,
+        photoUrl: riderPhoto,
         onMessage: onMessage,
         onCall: onCall,
       ),

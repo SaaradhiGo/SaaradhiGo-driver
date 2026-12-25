@@ -34,6 +34,15 @@ enum PushOfferSource {
   openedFromTerminated,
 }
 
+/// The trip of a silent `{"type": "offer_closed", "trip_id": "<id>"}` push
+/// (round 16): another driver took the offer or the rider cancelled, so its
+/// notification must stop ringing. Null for any other message.
+int? offerClosedTripId(Map<String, dynamic> data) {
+  if (data['type'] != 'offer_closed') return null;
+  final raw = data['trip_id'];
+  return raw is num ? raw.toInt() : int.tryParse('$raw');
+}
+
 class PushOffer {
   const PushOffer({
     required this.tripId,

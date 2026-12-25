@@ -48,6 +48,10 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
   Stream<DriverLocationRideRequest> get rideRequests =>
       _rideRequestController.stream;
 
+  /// Trips whose offer is gone: taken by another driver or cancelled.
+  final _offerGoneController = StreamController<int>.broadcast();
+  Stream<int> get offersGone => _offerGoneController.stream;
+
   @override
   AvailabilityState build() {
     ref.listen<LocationState>(
@@ -118,9 +122,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
               .setForegroundNotification(enabled: false),
         );
         await _detachConsumer();
-        state = AvailabilityState.error(
-          sgStrings().txUnableToConnectTo,
-        );
+        state = AvailabilityState.error(sgStrings().txUnableToConnectTo);
       }
     } finally {
       _runningOnlinePreflight = false;
@@ -208,8 +210,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
     if (!profile.approved && !profile.dispatchEligible) {
       return AvailabilityState.blocked(
         reason: AvailabilityBlockReason.notApproved,
-        message:
-            sgStrings().txDocsPendingVerification,
+        message: sgStrings().txDocsPendingVerification,
       );
     }
 
@@ -315,6 +316,10 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
           _rideRequestController.add(event);
         }
 
+      case DriverLocationOfferGone(:final tripId):
+        AppLogger.i('Offer gone (trip $tripId)');
+        if (!_offerGoneController.isClosed) _offerGoneController.add(tripId);
+
       case DriverLocationTripEta(:final tripId, :final dropEtaMin):
         if (tripId != null) {
           ref.read(liveDropEtaProvider.notifier).set(tripId, dropEtaMin);
@@ -339,9 +344,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
         unawaited(
           ref
               .read(locationNotifierProvider.notifier)
-              .updateNotificationText(
-                subtitle: sgStrings().availNotifSubtitle,
-              ),
+              .updateNotificationText(subtitle: sgStrings().availNotifSubtitle),
         );
 
       case WebSocketState.disconnected:
@@ -350,7 +353,9 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
         unawaited(
           ref
               .read(locationNotifierProvider.notifier)
-              .updateNotificationText(subtitle: sgStrings().availNotifReconnecting),
+              .updateNotificationText(
+                subtitle: sgStrings().availNotifReconnecting,
+              ),
         );
 
       case WebSocketState.error:
@@ -502,5 +507,6 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
     consumer?.disconnect();
     consumer?.dispose();
     _rideRequestController.close();
+    _offerGoneController.close();
   }
 }

@@ -102,4 +102,18 @@ void main() {
     final payload = jsonDecode(channel.sink.sent.single as String);
     expect(payload, {'lat': 17.4, 'lng': 78.5});
   });
+
+  test('trip_taken closes the offer for that trip (round 16)', () {
+    final gone = DriverLocationConsumer.parseEvent(const {
+      'type': 'trip_taken',
+      'trip_id': 42,
+      'message': 'This ride was accepted by another driver.',
+    });
+    expect(gone, isA<DriverLocationOfferGone>());
+    expect((gone as DriverLocationOfferGone).tripId, 42);
+    expect(
+      DriverLocationConsumer.parseEvent(const {'type': 'trip_taken'}),
+      isA<DriverLocationUnknownEvent>(),
+    );
+  });
 }

@@ -51,6 +51,7 @@ class AcceptedRideScreen extends ConsumerWidget {
       sheet: ToPickupSheet(
         riderName: trip.riderName,
         riderRating: trip.riderRating,
+        riderPhoto: trip.riderPhoto,
         pickupAddress: trip.pickupAddress ?? sgL10n(context).tripPickupOnMap,
         awayLine: away,
         busy: session.isBusy,

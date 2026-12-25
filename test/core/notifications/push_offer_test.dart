@@ -143,4 +143,13 @@ void main() {
       );
     });
   });
+
+  test('offer_closed names its trip; nothing else does (round 16)', () {
+    expect(offerClosedTripId({'type': 'offer_closed', 'trip_id': '55'}), 55);
+    expect(
+      offerClosedTripId({'type': 'ride_request', 'trip_id': '55'}),
+      isNull,
+    );
+    expect(offerClosedTripId({'type': 'offer_closed'}), isNull);
+  });
 }

@@ -55,6 +55,15 @@ class DriverLocationRideRequest extends DriverLocationEvent {
   }
 }
 
+/// `{"type": "trip_taken", "trip_id": <int>}` (round 16): the offer for this
+/// trip is gone -- another driver took it or the rider cancelled. Its card
+/// closes and its notification stops ringing.
+class DriverLocationOfferGone extends DriverLocationEvent {
+  const DriverLocationOfferGone(this.tripId);
+
+  final int tripId;
+}
+
 /// `{"type": "trip_eta_update", "trip_id": <int>, "eta": {...} | null}`
 /// (1 Dec): the server's arrival estimate for the driver's active trip, sent
 /// back on this socket after a ping. The same payload the rider reads.
@@ -200,6 +209,12 @@ class DriverLocationConsumer {
         return DriverLocationUpdated(lat: lat, lng: lng);
       case 'ride_request':
         return DriverLocationRideRequest(payload);
+      case 'trip_taken':
+        final rawId = payload['trip_id'];
+        final tripId = rawId is num ? rawId.toInt() : int.tryParse('$rawId');
+        if (tripId == null)
+          return DriverLocationUnknownEvent(typeName, payload);
+        return DriverLocationOfferGone(tripId);
       case 'trip_eta_update':
         final eta = payload['eta'];
         final rawId = payload['trip_id'];
