@@ -28,6 +28,11 @@
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="location" />
+        <!-- Round 16: notification actions (the offer's Decline) are delivered to this
+             receiver; without it Decline did nothing and the offer kept ringing. -->
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
