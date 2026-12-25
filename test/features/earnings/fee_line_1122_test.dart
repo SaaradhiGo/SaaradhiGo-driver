@@ -17,11 +17,8 @@ Widget _scoped(Map<String, dynamic> body) => ProviderScope(
 
 Map<String, dynamic> _daily({String? notice}) => {
   'plan': {
-    'plan_type': 'daily_pass',
-    'currency': 'INR',
-    'earnings_floor_minor': 0,
-    'daily_cap_minor': null,
-    'waiver_first_days': 60,
+    'plan_type': 'daily_pass', 'currency': 'INR', 'earnings_floor_minor': 0,
+    'daily_cap_minor': null, 'waiver_first_days': 60,
   },
   'applies_to_my_class': true,
   'my_amounts': {'daily_pass_minor': 4900},
@@ -37,41 +34,23 @@ void main() {
   testWidgets('shows the daily fee line', (tester) async {
     await tester.pumpWidget(_scoped(_daily()));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Daily plan: ₹49 a day, only on days you complete a trip'),
-      findsOneWidget,
-    );
+    expect(find.text('Daily plan: ₹49 a day, only on days you complete a trip'), findsOneWidget);
     expect(find.byKey(const Key('earn_fee_notice')), findsNothing);
   });
 
   testWidgets('shows an approved change that has not started', (tester) async {
-    await tester.pumpWidget(
-      _scoped(
-        _daily(
-          notice:
-              'From 30 Nov: ₹49 daily fee, charged only if you complete a trip',
-        ),
-      ),
-    );
+    await tester.pumpWidget(_scoped(_daily(notice: 'From 30 Nov: ₹49 daily fee, charged only if you complete a trip')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('earn_fee_notice')), findsOneWidget);
   });
 
-  testWidgets('a commission plan with its own percentage is shown', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      _scoped({
-        'plan': {
-          'plan_type': 'percent_commission',
-          'currency': 'INR',
-          'earnings_floor_minor': 0,
-        },
-        'applies_to_my_class': true,
-        'my_amounts': {'commission_percent': 10},
-        'fee_words': 'Commission plan: 10% of each fare',
-      }),
-    );
+  testWidgets('a commission plan with its own percentage is shown', (tester) async {
+    await tester.pumpWidget(_scoped({
+      'plan': {'plan_type': 'percent_commission', 'currency': 'INR', 'earnings_floor_minor': 0},
+      'applies_to_my_class': true,
+      'my_amounts': {'commission_percent': 10},
+      'fee_words': 'Commission plan: 10% of each fare',
+    }));
     await tester.pumpAndSettle();
     expect(find.text('Commission plan: 10% of each fare'), findsOneWidget);
   });

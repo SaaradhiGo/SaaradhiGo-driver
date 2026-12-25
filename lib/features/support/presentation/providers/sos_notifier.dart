@@ -112,14 +112,14 @@ class SosNotifier extends Notifier<SosState> {
       state = state.copyWith(
         isReportingMistake: false,
         lastAlertMarkedMistake: true,
-        confirmationMessage: sgStrings().txMarkedAsAMistake,
+        confirmationMessage:
+            sgStrings().txMarkedAsAMistake,
       );
     } catch (e) {
       AppLogger.w('SOS mistake report failed', e);
       state = state.copyWith(
         isReportingMistake: false,
-        errorMessage:
-            'That did not go through. Please try again, or call '
+        errorMessage: 'That did not go through. Please try again, or call '
             'our safety team.',
       );
     }

@@ -22,9 +22,7 @@ class PrefKey {
 
   @override
   bool operator ==(Object other) =>
-      other is PrefKey &&
-      other.channel == channel &&
-      other.category == category;
+      other is PrefKey && other.channel == channel && other.category == category;
 
   @override
   int get hashCode => Object.hash(channel, category);
@@ -79,9 +77,7 @@ class NotificationPrefs {
     final raw = data['locked'];
     if (raw is List) {
       for (final item in raw) {
-        if (item is Map &&
-            item['channel'] != null &&
-            item['category'] != null) {
+        if (item is Map && item['channel'] != null && item['category'] != null) {
           locked.add(PrefKey('${item['channel']}', '${item['category']}'));
         }
       }

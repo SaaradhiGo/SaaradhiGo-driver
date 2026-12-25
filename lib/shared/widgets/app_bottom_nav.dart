@@ -41,8 +41,7 @@ class AppBottomNav extends StatelessWidget {
     ),
     AppBottomNavItemData(
       route: '/earnings',
-      icon:
-          '<rect x="3" y="6" width="18" height="14" rx="2"/>'
+      icon: '<rect x="3" y="6" width="18" height="14" rx="2"/>'
           '<path d="M3 10h18M16 15h2"/>',
       label: 'Earnings',
     ),
@@ -53,8 +52,7 @@ class AppBottomNav extends StatelessWidget {
     ),
     AppBottomNavItemData(
       route: '/documents',
-      icon:
-          '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 '
+      icon: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 '
           '2-2V9z"/><path d="M14 3v6h6"/>',
       label: 'Documents',
     ),

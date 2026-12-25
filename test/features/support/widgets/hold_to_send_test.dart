@@ -15,36 +15,27 @@ void main() {
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       SystemChannels.platform,
       (call) async {
-        if (call.method == 'HapticFeedback.vibrate')
-          haptics.add('${call.arguments}');
+        if (call.method == 'HapticFeedback.vibrate') haptics.add('${call.arguments}');
         return null;
       },
     );
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: Center(
-            child: HoldToSend(
-              key: const Key('h'),
-              semanticLabel: 'SOS. Alert the safety team',
-              circular: true,
-              onConfirmed: () => sent++,
-              child: const SizedBox(
-                width: 56,
-                height: 56,
-                child: Icon(Icons.sos),
-              ),
-            ),
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: HoldToSend(
+            key: const Key('h'),
+            semanticLabel: 'SOS. Alert the safety team',
+            circular: true,
+            onConfirmed: () => sent++,
+            child: const SizedBox(width: 56, height: 56, child: Icon(Icons.sos)),
           ),
         ),
       ),
-    );
+    ));
   }
 
   Future<void> hold(WidgetTester tester, Duration d) async {
-    final g = await tester.startGesture(
-      tester.getCenter(find.byKey(const Key('h'))),
-    );
+    final g = await tester.startGesture(tester.getCenter(find.byKey(const Key('h'))));
     for (var t = Duration.zero; t < d; t += const Duration(milliseconds: 100)) {
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -65,9 +56,7 @@ void main() {
     expect(sent, 0);
   });
 
-  testWidgets('a full 2 s hold sends once, with a heavy haptic', (
-    tester,
-  ) async {
+  testWidgets('a full 2 s hold sends once, with a heavy haptic', (tester) async {
     await pump(tester);
     await hold(tester, const Duration(milliseconds: 2200));
     expect(sent, 1);

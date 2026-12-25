@@ -73,7 +73,10 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
       if (mounted) setState(() => _sent = c);
     } catch (e) {
       if (mounted) {
-        setState(() => _error = claimError(e) ?? sgStrings().txWeCouldNotSend);
+        setState(
+          () => _error =
+              claimError(e) ?? sgStrings().txWeCouldNotSend,
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -129,7 +132,9 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
                 key: const Key('toll_claim_plaza'),
                 controller: _plaza,
                 onChanged: (_) => setState(() {}),
-                decoration: InputDecoration(labelText: sgStrings().tollWhere),
+                decoration: InputDecoration(
+                  labelText: sgStrings().tollWhere,
+                ),
               ),
               const SizedBox(height: SgSpace.s3),
               TextField(
@@ -139,7 +144,9 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                decoration: InputDecoration(labelText: sgStrings().tollAmount),
+                decoration: InputDecoration(
+                  labelText: sgStrings().tollAmount,
+                ),
               ),
               const SizedBox(height: SgSpace.s3),
               TextField(
@@ -221,5 +228,4 @@ class _TollClaimScreenState extends ConsumerState<TollClaimScreen> {
 /// A claim's amount as money ("₹30"), in the claim's currency when the API
 /// names one, else the market's; the API's text when it does not parse.
 String _claimMoney(TollClaim c) =>
-    sgMoney(c.amount, currency: c.currency.isEmpty ? null : c.currency) ??
-    c.amount;
+    sgMoney(c.amount, currency: c.currency.isEmpty ? null : c.currency) ?? c.amount;

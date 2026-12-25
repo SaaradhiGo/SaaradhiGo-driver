@@ -94,10 +94,7 @@ class AboutScreen extends ConsumerWidget {
             future: (versionLoader ?? _version)(),
             builder: (c, snap) => (snap.data ?? '').isEmpty
                 ? const SizedBox.shrink()
-                : Text(
-                    sgStrings().aboutVersion('${snap.data}'),
-                    style: SgText.small,
-                  ),
+                : Text(sgStrings().aboutVersion('${snap.data}'), style: SgText.small),
           ),
           const SizedBox(height: SgSpace.s4),
           Text(

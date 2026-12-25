@@ -74,7 +74,6 @@ abstract class EarningModel with _$EarningModel {
       readValue: _readTripId,
     )
     int? tripId,
-
     /// The trip's reference as people see it (HYD-261116-K7Q4); the id is never shown (24 Nov).
     @JsonKey(name: 'trip_ref') String? tripRef,
     @JsonKey(
@@ -105,7 +104,6 @@ abstract class EarningModel with _$EarningModel {
     String? method,
     @JsonKey(name: 'cash_in_hand', fromJson: nullableBoolFromJson)
     bool? cashInHand,
-
     /// What a cash driver collects from the rider (the fare less a promo, plus
     /// a US trip's tax and fee). Null on an online trip.
     @JsonKey(name: 'cash_to_collect', fromJson: nullableMoneyFromJson)
@@ -115,13 +113,11 @@ abstract class EarningModel with _$EarningModel {
     @JsonKey(name: 'promo_paid_label') String? promoPaidLabel,
     @JsonKey(name: 'promo_credited_to_wallet', fromJson: nullableBoolFromJson)
     bool? promoCreditedToWallet,
-
     /// US only: collected for remittance, never earnings.
     @JsonKey(name: 'tax_collected', fromJson: nullableMoneyFromJson)
     String? taxCollected,
     @JsonKey(name: 'regulatory_fee_collected', fromJson: nullableMoneyFromJson)
     String? regulatoryFeeCollected,
-
     /// Step 3 (29 Nov): tolls and gate fees the driver paid, paid back in full.
     /// Never earnings; null when the trip had none.
     @JsonKey(name: 'tolls_fees_paid_back', fromJson: nullableMoneyFromJson)

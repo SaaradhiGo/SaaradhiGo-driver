@@ -64,7 +64,10 @@ class LoggingInterceptor extends Interceptor {
   static String sanitizeUri(Uri uri) {
     if (uri.queryParameters.isEmpty) return uri.toString();
     final sanitized = uri.queryParameters.map(
-      (key, value) => MapEntry(key, isSensitiveKey(key) ? '[REDACTED]' : value),
+      (key, value) => MapEntry(
+        key,
+        isSensitiveKey(key) ? '[REDACTED]' : value,
+      ),
     );
     return uri.replace(queryParameters: sanitized).toString();
   }

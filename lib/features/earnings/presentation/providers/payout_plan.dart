@@ -93,8 +93,7 @@ InstantQuote? parseInstantQuote(Object? body) {
   return InstantQuote(
     amount: d['amount'].toString(),
     providerFee: d['provider_fee'].toString(),
-    providerFeeLabel: (d['provider_fee_label'] ?? sgStrings().txProviderFee)
-        .toString(),
+    providerFeeLabel: (d['provider_fee_label'] ?? sgStrings().txProviderFee).toString(),
     saaradhigoFee: (d['saaradhigo_fee'] ?? '0').toString(),
     youReceive: d['you_receive'].toString(),
     currency: (d['currency'] ?? '').toString(),

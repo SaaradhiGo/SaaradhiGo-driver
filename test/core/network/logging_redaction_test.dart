@@ -38,11 +38,8 @@ void main() {
         'session_token',
         'reset_token',
       ]) {
-        expect(
-          LoggingInterceptor.isSensitiveKey(key),
-          isTrue,
-          reason: '"$key" would be written to the log',
-        );
+        expect(LoggingInterceptor.isSensitiveKey(key), isTrue,
+            reason: '"$key" would be written to the log');
       }
     });
 
@@ -61,11 +58,8 @@ void main() {
         'credential',
         'cvv',
       ]) {
-        expect(
-          LoggingInterceptor.isSensitiveKey(key),
-          isTrue,
-          reason: '"$key" would be written to the log',
-        );
+        expect(LoggingInterceptor.isSensitiveKey(key), isTrue,
+            reason: '"$key" would be written to the log');
       }
     });
 
@@ -91,11 +85,8 @@ void main() {
         'score',
         'issue_type',
       ]) {
-        expect(
-          LoggingInterceptor.isSensitiveKey(key),
-          isFalse,
-          reason: '"$key" carries no credential and a fare audit needs it',
-        );
+        expect(LoggingInterceptor.isSensitiveKey(key), isFalse,
+            reason: '"$key" carries no credential and a fare audit needs it');
       }
     });
 

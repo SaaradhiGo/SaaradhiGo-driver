@@ -54,39 +54,32 @@ void main() {
     container.dispose();
   });
 
-  test(
-    'Today preset keeps only trips from today (client-side fallback)',
-    () async {
-      final now = sgMarketNow(); // 2 Dec review: the market's today
-      stubRepository.tripsToReturn = [
-        _trip(1, now.toIso8601String()),
-        _trip(2, now.subtract(const Duration(days: 3)).toIso8601String()),
-      ];
+  test('Today preset keeps only trips from today (client-side fallback)', () async {
+    final now = sgMarketNow(); // 2 Dec review: the market's today
+    stubRepository.tripsToReturn = [
+      _trip(1, now.toIso8601String()),
+      _trip(2, now.subtract(const Duration(days: 3)).toIso8601String()),
+    ];
 
-      final notifier = container.read(tripHistoryNotifierProvider.notifier);
-      notifier.setDatePreset(DateFilterPreset.today);
-      await _settle();
+    final notifier = container.read(tripHistoryNotifierProvider.notifier);
+    notifier.setDatePreset(DateFilterPreset.today);
+    await _settle();
 
-      final state = container.read(tripHistoryNotifierProvider);
-      expect(state.datePreset, equals(DateFilterPreset.today));
-      expect(state.trips.map((t) => t.id).toList(), equals([1]));
-      // Normalized today range reaches the repository.
-      final range = stubRepository.lastDateRange!;
-      expect(range.start, equals(DateTime(now.year, now.month, now.day)));
-      expect(
-        range.end,
-        equals(DateTime(now.year, now.month, now.day, 23, 59, 59, 999)),
-      );
-    },
-  );
+    final state = container.read(tripHistoryNotifierProvider);
+    expect(state.datePreset, equals(DateFilterPreset.today));
+    expect(state.trips.map((t) => t.id).toList(), equals([1]));
+    // Normalized today range reaches the repository.
+    final range = stubRepository.lastDateRange!;
+    expect(range.start, equals(DateTime(now.year, now.month, now.day)));
+    expect(
+      range.end,
+      equals(DateTime(now.year, now.month, now.day, 23, 59, 59, 999)),
+    );
+  });
 
   test('This Week preset drops trips before the week start', () async {
     final now = sgMarketNow(); // 2 Dec review: the market's today
-    final weekStart = DateTime(
-      now.year,
-      now.month,
-      now.day - (now.weekday - 1),
-    );
+    final weekStart = DateTime(now.year, now.month, now.day - (now.weekday - 1));
     stubRepository.tripsToReturn = [
       _trip(1, weekStart.add(const Duration(hours: 1)).toIso8601String()),
       _trip(
@@ -152,37 +145,32 @@ void main() {
     expect(state.trips.map((t) => t.id).toList(), equals([1]));
   });
 
-  test(
-    'loadMore keeps the active date filter and raw-length hasMore',
-    () async {
-      final now = sgMarketNow(); // 2 Dec review: the market's today
-      final oldDay = now.subtract(const Duration(days: 10)).toIso8601String();
-      stubRepository.tripsToReturn = [
-        ...List.generate(6, (i) => _trip(i + 1, oldDay)),
-        ...List.generate(4, (i) => _trip(i + 7, now.toIso8601String())),
-      ];
+  test('loadMore keeps the active date filter and raw-length hasMore', () async {
+    final now = sgMarketNow(); // 2 Dec review: the market's today
+    final oldDay = now.subtract(const Duration(days: 10)).toIso8601String();
+    stubRepository.tripsToReturn = [
+      ...List.generate(6, (i) => _trip(i + 1, oldDay)),
+      ...List.generate(4, (i) => _trip(i + 7, now.toIso8601String())),
+    ];
 
-      final notifier = container.read(tripHistoryNotifierProvider.notifier);
-      notifier.setDatePreset(DateFilterPreset.today);
-      await _settle();
+    final notifier = container.read(tripHistoryNotifierProvider.notifier);
+    notifier.setDatePreset(DateFilterPreset.today);
+    await _settle();
 
-      var state = container.read(tripHistoryNotifierProvider);
-      expect(state.trips.length, equals(4));
-      expect(state.hasMore, isTrue); // raw page was full (10)
+    var state = container.read(tripHistoryNotifierProvider);
+    expect(state.trips.length, equals(4));
+    expect(state.hasMore, isTrue); // raw page was full (10)
 
-      // Page 2 returns a full page of out-of-range trips.
-      stubRepository.tripsToReturn = List.generate(
-        10,
-        (i) => _trip(i + 11, oldDay),
-      );
-      await notifier.loadMore();
+    // Page 2 returns a full page of out-of-range trips.
+    stubRepository.tripsToReturn =
+        List.generate(10, (i) => _trip(i + 11, oldDay));
+    await notifier.loadMore();
 
-      state = container.read(tripHistoryNotifierProvider);
-      expect(state.currentPage, equals(2));
-      expect(state.trips.length, equals(4)); // nothing in-range appended
-      expect(state.hasMore, isTrue); // raw page 2 was full — keep streaming
-    },
-  );
+    state = container.read(tripHistoryNotifierProvider);
+    expect(state.currentPage, equals(2));
+    expect(state.trips.length, equals(4)); // nothing in-range appended
+    expect(state.hasMore, isTrue); // raw page 2 was full — keep streaming
+  });
 
   test('filtered-empty transitions to empty; clearFilters resets', () async {
     final now = sgMarketNow(); // 2 Dec review: the market's today
@@ -210,27 +198,24 @@ void main() {
     expect(state.trips.length, equals(2)); // All Time keeps everything
   });
 
-  test(
-    'unparseable createdAt dropped when filtered, kept under All Time',
-    () async {
-      final now = sgMarketNow(); // 2 Dec review: the market's today
-      stubRepository.tripsToReturn = [
-        _trip(1, now.toIso8601String()),
-        _trip(2, 'garbage-timestamp'),
-      ];
+  test('unparseable createdAt dropped when filtered, kept under All Time', () async {
+    final now = sgMarketNow(); // 2 Dec review: the market's today
+    stubRepository.tripsToReturn = [
+      _trip(1, now.toIso8601String()),
+      _trip(2, 'garbage-timestamp'),
+    ];
 
-      final notifier = container.read(tripHistoryNotifierProvider.notifier);
-      notifier.setDatePreset(DateFilterPreset.today);
-      await _settle();
+    final notifier = container.read(tripHistoryNotifierProvider.notifier);
+    notifier.setDatePreset(DateFilterPreset.today);
+    await _settle();
 
-      var state = container.read(tripHistoryNotifierProvider);
-      expect(state.trips.map((t) => t.id).toList(), equals([1]));
+    var state = container.read(tripHistoryNotifierProvider);
+    expect(state.trips.map((t) => t.id).toList(), equals([1]));
 
-      notifier.clearFilters();
-      await _settle();
+    notifier.clearFilters();
+    await _settle();
 
-      state = container.read(tripHistoryNotifierProvider);
-      expect(state.trips.map((t) => t.id).toList(), equals([1, 2]));
-    },
-  );
+    state = container.read(tripHistoryNotifierProvider);
+    expect(state.trips.map((t) => t.id).toList(), equals([1, 2]));
+  });
 }

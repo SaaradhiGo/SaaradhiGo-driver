@@ -59,9 +59,7 @@ class _IncentivesRewardsScreenState
         ),
         title: Text(
           'Incentives',
-          style: AppTypography.headlineSm.copyWith(
-            color: AppColors.primaryText,
-          ),
+          style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
         ),
         centerTitle: true,
       ),
@@ -101,7 +99,8 @@ class _IncentivesRewardsScreenState
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                state.errorMessage ?? sgStrings().txPleaseCheckYourConnection,
+                state.errorMessage ??
+                    sgStrings().txPleaseCheckYourConnection,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
@@ -162,10 +161,7 @@ class _IncentivesRewardsScreenState
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
-            SecondaryButton(
-              text: sgStrings().cmRefresh,
-              onPressed: () => _refresh(),
-            ),
+            SecondaryButton(text: sgStrings().cmRefresh, onPressed: () => _refresh()),
           ],
         ),
       );

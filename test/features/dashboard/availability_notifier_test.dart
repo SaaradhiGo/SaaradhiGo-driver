@@ -162,47 +162,44 @@ void main() {
     );
   });
 
-  test(
-    'refuses to go online while cash is unconfirmed, and says why',
-    () async {
-      var consumerCreated = false;
-      final container = ProviderContainer(
-        overrides: [
-          isOnlineNetworkProvider.overrideWithValue(true),
-          driverProfileNotifierProvider.overrideWithBuild(
-            (ref, notifier) => ProfileState.loaded(_profile()),
-          ),
-          locationNotifierProvider.overrideWithBuild(
-            (ref, notifier) => _freshLocation(),
-          ),
-          driverLocationConsumerFactoryProvider.overrideWithValue(() {
-            consumerCreated = true;
-            throw StateError('must not create a socket');
-          }),
-          tripSessionNotifierProvider.overrideWithBuild(
-            (ref, notifier) => const TripSessionState(
-              trip: TripModel(
-                id: 1455,
-                status: TripStatus.completed,
-                paymentMethod: 'cash',
-                paymentStatus: 'pending',
-              ),
+  test('refuses to go online while cash is unconfirmed, and says why', () async {
+    var consumerCreated = false;
+    final container = ProviderContainer(
+      overrides: [
+        isOnlineNetworkProvider.overrideWithValue(true),
+        driverProfileNotifierProvider.overrideWithBuild(
+          (ref, notifier) => ProfileState.loaded(_profile()),
+        ),
+        locationNotifierProvider.overrideWithBuild(
+          (ref, notifier) => _freshLocation(),
+        ),
+        driverLocationConsumerFactoryProvider.overrideWithValue(() {
+          consumerCreated = true;
+          throw StateError('must not create a socket');
+        }),
+        tripSessionNotifierProvider.overrideWithBuild(
+          (ref, notifier) => const TripSessionState(
+            trip: TripModel(
+              id: 1455,
               status: TripStatus.completed,
+              paymentMethod: 'cash',
+              paymentStatus: 'pending',
             ),
+            status: TripStatus.completed,
           ),
-        ],
-      );
-      addTearDown(container.dispose);
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
 
-      await container.read(availabilityNotifierProvider.notifier).goOnline();
+    await container.read(availabilityNotifierProvider.notifier).goOnline();
 
-      final state = container.read(availabilityNotifierProvider);
-      expect(state, isA<AvailabilityStateError>());
-      expect(
-        (state as AvailabilityStateError).message,
-        'Confirm the cash from your last trip before going online.',
-      );
-      expect(consumerCreated, isFalse);
-    },
-  );
+    final state = container.read(availabilityNotifierProvider);
+    expect(state, isA<AvailabilityStateError>());
+    expect(
+      (state as AvailabilityStateError).message,
+      'Confirm the cash from your last trip before going online.',
+    );
+    expect(consumerCreated, isFalse);
+  });
 }

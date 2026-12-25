@@ -4,9 +4,7 @@ import 'package:latlong2/latlong.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../data/data_sources/directions_remote_data_source.dart';
 
-final directionsDataSourceProvider = Provider<DirectionsRemoteDataSource>((
-  ref,
-) {
+final directionsDataSourceProvider = Provider<DirectionsRemoteDataSource>((ref) {
   return DirectionsRemoteDataSourceImpl(ref.watch(dioClientProvider).dio);
 });
 
@@ -19,10 +17,10 @@ final directionsDataSourceProvider = Provider<DirectionsRemoteDataSource>((
 /// worth doing, and the server's five-minute cache absorbs the rest.
 class RouteLeg {
   RouteLeg(LatLng origin, LatLng destination)
-    : originLat = _round(origin.latitude),
-      originLng = _round(origin.longitude),
-      destLat = _round(destination.latitude),
-      destLng = _round(destination.longitude);
+      : originLat = _round(origin.latitude),
+        originLng = _round(origin.longitude),
+        destLat = _round(destination.latitude),
+        destLng = _round(destination.longitude);
 
   final double originLat;
   final double originLng;
@@ -55,10 +53,8 @@ class RouteLeg {
 /// rebuild with an unchanged leg reuses the answer instead of asking again.
 /// An empty list means "no route to draw" — the caller shows markers only
 /// rather than inventing a line between the points.
-final routeForLegProvider = FutureProvider.family<List<LatLng>, RouteLeg>((
-  ref,
-  leg,
-) async {
+final routeForLegProvider =
+    FutureProvider.family<List<LatLng>, RouteLeg>((ref, leg) async {
   // Hold the result so a brief rebuild does not re-request; the server cache
   // is five minutes, and a leg that stops being watched can be dropped.
   final link = ref.keepAlive();

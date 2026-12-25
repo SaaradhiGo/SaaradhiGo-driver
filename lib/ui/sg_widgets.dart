@@ -130,9 +130,7 @@ class SgPrimaryButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(SgRadius.md),
         onTap: onPressed,
         child: Container(
-          constraints: BoxConstraints(
-            minHeight: height ?? SgLayout.current.touch,
-          ),
+          constraints: BoxConstraints(minHeight: height ?? SgLayout.current.touch),
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(
             horizontal: SgSpace.s5,

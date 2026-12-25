@@ -76,7 +76,9 @@ class SupportTicketDetailNotifier extends Notifier<SupportTicketDetailState> {
       await _reloadSilently(ticketId);
     } catch (e) {
       AppLogger.w('Support reply send failed', e);
-      state = state.copyWith(errorMessage: sgStrings().txYourReplyCouldNot);
+      state = state.copyWith(
+        errorMessage: sgStrings().txYourReplyCouldNot,
+      );
     }
   }
 

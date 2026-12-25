@@ -76,7 +76,6 @@ class _Trips implements TripRepository {
 
   @override
   Future<TripModel?> getActiveTrip() async => active;
-
   /// What `getTrip` returns (the re-read after a 409).
   TripModel? fresh;
 
@@ -92,7 +91,6 @@ class _Trips implements TripRepository {
     }
     return fresh;
   }
-
   @override
   Future<void> driverCancel(
     int tripId, {
@@ -266,66 +264,60 @@ void main() {
   });
 
   group('a 409 CASH_NOT_CONFIRMED is never a dead end', () {
-    test(
-      'the trip no longer needs cash: settles to Done, active trip cleared',
-      () async {
-        await completedCashTrip();
-        await LocalStorageService.setActiveTripId('9');
-        trips.failWith = _response(409, {
-          'status': 'error',
-          'error': {'code': 'CASH_NOT_CONFIRMED', 'message': 'Not confirmed'},
-        });
-        trips.fresh = const TripModel(
-          id: 9,
-          status: TripStatus.completed,
-          paymentMethod: 'cash',
-          paymentStatus: 'completed',
-        );
-        await c.read(tripSessionNotifierProvider.notifier).confirmCash();
+    test('the trip no longer needs cash: settles to Done, active trip cleared',
+        () async {
+      await completedCashTrip();
+      await LocalStorageService.setActiveTripId('9');
+      trips.failWith = _response(409, {
+        'status': 'error',
+        'error': {'code': 'CASH_NOT_CONFIRMED', 'message': 'Not confirmed'},
+      });
+      trips.fresh = const TripModel(
+        id: 9,
+        status: TripStatus.completed,
+        paymentMethod: 'cash',
+        paymentStatus: 'completed',
+      );
+      await c.read(tripSessionNotifierProvider.notifier).confirmCash();
 
-        final s = c.read(tripSessionNotifierProvider);
-        expect(s.cashConfirmed, isTrue);
-        expect(s.needsCashCollection, isFalse);
-        expect(s.cashError, isNull);
-        expect(LocalStorageService.getActiveTripId(), isNull);
-      },
-    );
+      final s = c.read(tripSessionNotifierProvider);
+      expect(s.cashConfirmed, isTrue);
+      expect(s.needsCashCollection, isFalse);
+      expect(s.cashError, isNull);
+      expect(LocalStorageService.getActiveTripId(), isNull);
+    });
 
-    test(
-      'still owed: the message shows with Retry and a way to leave',
-      () async {
-        await completedCashTrip();
-        trips.failWith = _response(409, {
-          'status': 'error',
-          'error': {'code': 'CASH_NOT_CONFIRMED', 'message': 'Not confirmed'},
-        });
-        trips.fresh = const TripModel(
-          id: 9,
-          status: TripStatus.completed,
-          paymentMethod: 'cash',
-          paymentStatus: 'pending',
-        );
-        await c.read(tripSessionNotifierProvider.notifier).confirmCash();
+    test('still owed: the message shows with Retry and a way to leave',
+        () async {
+      await completedCashTrip();
+      trips.failWith = _response(409, {
+        'status': 'error',
+        'error': {'code': 'CASH_NOT_CONFIRMED', 'message': 'Not confirmed'},
+      });
+      trips.fresh = const TripModel(
+        id: 9,
+        status: TripStatus.completed,
+        paymentMethod: 'cash',
+        paymentStatus: 'pending',
+      );
+      await c.read(tripSessionNotifierProvider.notifier).confirmCash();
 
-        final s = c.read(tripSessionNotifierProvider);
-        expect(s.cashConfirmed, isFalse);
-        expect(s.cashError, 'Not confirmed');
-        expect(s.cashCanLeave, isTrue);
-      },
-    );
+      final s = c.read(tripSessionNotifierProvider);
+      expect(s.cashConfirmed, isFalse);
+      expect(s.cashError, 'Not confirmed');
+      expect(s.cashCanLeave, isTrue);
+    });
 
-    test(
-      'a network failure keeps Retry only (no way to skip the cash)',
-      () async {
-        await completedCashTrip();
-        trips.failWith = DioException(
-          requestOptions: RequestOptions(path: '/x'),
-          type: DioExceptionType.connectionError,
-        );
-        await c.read(tripSessionNotifierProvider.notifier).confirmCash();
-        expect(c.read(tripSessionNotifierProvider).cashCanLeave, isFalse);
-      },
-    );
+    test('a network failure keeps Retry only (no way to skip the cash)',
+        () async {
+      await completedCashTrip();
+      trips.failWith = DioException(
+        requestOptions: RequestOptions(path: '/x'),
+        type: DioExceptionType.connectionError,
+      );
+      await c.read(tripSessionNotifierProvider.notifier).confirmCash();
+      expect(c.read(tripSessionNotifierProvider).cashCanLeave, isFalse);
+    });
   });
 
   group('launch recovery: a completed cash trip is not lost on restart', () {
@@ -337,31 +329,26 @@ void main() {
           paymentStatus: payment,
         );
 
-    test(
-      'stored completed cash trip, payment pending: summary reopens',
-      () async {
-        await LocalStorageService.setActiveTripId('1455');
-        trips.fresh = owed();
-        final ok = await c
-            .read(tripSessionNotifierProvider.notifier)
-            .recoverPendingCash();
-        expect(ok, isTrue);
-        final s = c.read(tripSessionNotifierProvider);
-        expect(s.needsCashCollection, isTrue);
-        expect(s.trip?.id, 1455);
-        expect(
-          LocalStorageService.getActiveTripId(),
-          '1455',
-          reason: 'kept until the cash is confirmed',
-        );
+    test('stored completed cash trip, payment pending: summary reopens',
+        () async {
+      await LocalStorageService.setActiveTripId('1455');
+      trips.fresh = owed();
+      final ok = await c
+          .read(tripSessionNotifierProvider.notifier)
+          .recoverPendingCash();
+      expect(ok, isTrue);
+      final s = c.read(tripSessionNotifierProvider);
+      expect(s.needsCashCollection, isTrue);
+      expect(s.trip?.id, 1455);
+      expect(LocalStorageService.getActiveTripId(), '1455',
+          reason: 'kept until the cash is confirmed');
 
-        // Cash collected goes over REST and settles it.
-        await c.read(tripSessionNotifierProvider.notifier).confirmCash();
-        expect(trips.calls, [1455]);
-        expect(c.read(tripSessionNotifierProvider).cashConfirmed, isTrue);
-        expect(LocalStorageService.getActiveTripId(), isNull);
-      },
-    );
+      // Cash collected goes over REST and settles it.
+      await c.read(tripSessionNotifierProvider.notifier).confirmCash();
+      expect(trips.calls, [1455]);
+      expect(c.read(tripSessionNotifierProvider).cashConfirmed, isTrue);
+      expect(LocalStorageService.getActiveTripId(), isNull);
+    });
 
     test('already paid: nothing to recover, stored id cleared', () async {
       await LocalStorageService.setActiveTripId('1455');
@@ -425,37 +412,32 @@ void main() {
       await pumpEventQueue();
 
       expect(c.read(tripSessionNotifierProvider).needsCashCollection, isTrue);
-      expect(
-        LocalStorageService.getActiveTripId(),
-        '1460',
-        reason: 'cleared too early, a restart lost the cash screen',
-      );
+      expect(LocalStorageService.getActiveTripId(), '1460',
+          reason: 'cleared too early, a restart lost the cash screen');
     });
 
-    test(
-      'a completed non-cash trip is released once the method is known',
-      () async {
-        final notifier = c.read(tripSessionNotifierProvider.notifier);
-        notifier.resumeActiveTrip(
-          const TripModel(id: 1461, status: TripStatus.inProgress),
-        );
-        trips.fresh = const TripModel(
-          id: 1461,
+    test('a completed non-cash trip is released once the method is known',
+        () async {
+      final notifier = c.read(tripSessionNotifierProvider.notifier);
+      notifier.resumeActiveTrip(
+        const TripModel(id: 1461, status: TripStatus.inProgress),
+      );
+      trips.fresh = const TripModel(
+        id: 1461,
+        status: TripStatus.completed,
+        paymentMethod: 'upi',
+        paymentStatus: 'completed',
+      );
+      consumer.events$.add(
+        const TripStatusChanged(
           status: TripStatus.completed,
-          paymentMethod: 'upi',
-          paymentStatus: 'completed',
-        );
-        consumer.events$.add(
-          const TripStatusChanged(
-            status: TripStatus.completed,
-            raw: {'status': 'complete'},
-          ),
-        );
-        await pumpEventQueue();
-        expect(LocalStorageService.getActiveTripId(), isNull);
-        expect(consumer.disconnected, isTrue);
-      },
-    );
+          raw: {'status': 'complete'},
+        ),
+      );
+      await pumpEventQueue();
+      expect(LocalStorageService.getActiveTripId(), isNull);
+      expect(consumer.disconnected, isTrue);
+    });
 
     test('no stored id, but /ride/active/ returns the unconfirmed trip: '
         'the summary reopens', () async {
