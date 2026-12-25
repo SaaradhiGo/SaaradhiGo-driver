@@ -78,8 +78,14 @@ void main() {
         ),
         isNull,
       );
-      // It is remembered as answered, with no network and no session.
-      await declineOfferFromNotification(payload);
+      // It is remembered as answered, with no network and no session, and
+      // the ringing notification is taken down (round 16).
+      final cancelled = <int>[];
+      await declineOfferFromNotification(
+        payload,
+        cancel: (id) async => cancelled.add(id),
+      );
+      expect(cancelled, [42]);
       expect(
         await const PendingOfferStore().shouldSkip(42, now: DateTime.now()),
         isTrue,
@@ -95,7 +101,23 @@ void main() {
         ),
         isNull,
       );
-      await declineOfferFromNotification('nonsense');
+      final cancelled = <int>[];
+      await declineOfferFromNotification(
+        'nonsense',
+        cancel: (id) async => cancelled.add(id),
+      );
+      expect(cancelled, isEmpty);
+    });
+
+    test('a failed cancel still remembers the decline', () async {
+      await declineOfferFromNotification(
+        payload,
+        cancel: (id) async => throw StateError('no plugin'),
+      );
+      expect(
+        await const PendingOfferStore().shouldSkip(42, now: DateTime.now()),
+        isTrue,
+      );
     });
   });
 

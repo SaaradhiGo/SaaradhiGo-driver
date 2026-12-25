@@ -172,17 +172,30 @@ PushOffer? offerFromNotificationResponse({
 /// Decline pressed on the notification. In-app Decline makes no server call
 /// (the offer lapses server-side), so this does the same: the trip is
 /// remembered as answered, so a late push for it never rings. Needs no auth.
+///
+/// Round 16: the notification is also cancelled here, by its id (the trip id).
+/// The action's own `cancelNotification` did not take it down on the Moto, so
+/// the insistent ring went on after Decline until the offer expired.
 Future<void> declineOfferFromNotification(
   String? payload, {
   PendingOfferStore store = const PendingOfferStore(),
+  Future<void> Function(int id)? cancel,
 }) async {
   final offer = offerFromNotificationPayload(
     payload,
     source: PushOfferSource.openedFromBackground,
   );
   if (offer == null) return;
+  try {
+    await (cancel ?? _cancelNotification)(offer.tripId);
+  } on Object {
+    // Still remembered as answered below; the notification times out by itself.
+  }
   await store.markAnswered(offer.tripId);
 }
+
+Future<void> _cancelNotification(int id) =>
+    FlutterLocalNotificationsPlugin().cancel(id: id);
 
 /// The payload a tap carries back: enough to rebuild the offer.
 String offerNotificationPayload(PushOffer offer) => jsonEncode(offer.toJson());
