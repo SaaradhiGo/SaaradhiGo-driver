@@ -40,6 +40,7 @@ import 'widgets/background_location_disclosure_screen.dart';
 import 'widgets/limited_background_banner.dart';
 import 'widgets/offer_permission_prompt.dart';
 import '../../../ui/sg_banner.dart';
+import '../../../ui/close_own_route.dart';
 
 /// `/` -- the driver home: a map, the online status, today's earnings and the
 /// one control that goes online or offline. An incoming offer opens as a
@@ -193,7 +194,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       if (!mounted || !_showingRideModal || _offerOnScreen != tripId) return;
       _onScreenAccept.cardClosed();
       _showingRideModal = false;
-      if (sheet != null && sheet.mounted) Navigator.pop(sheet);
+      if (sheet != null && sheet.mounted) closeOwnRoute(sheet);
       _snack(sgL10n(context).homeOfferGone);
     });
 
@@ -282,7 +283,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!modalCtx.mounted || !_showingRideModal) return;
             _onScreenAccept.cardClosed();
-            Navigator.pop(modalCtx);
+            closeOwnRoute(modalCtx);
             _showingRideModal = false;
             coordinator.markSettled(offer.tripId);
             _acceptRideRequest(request);
@@ -304,7 +305,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
               topAction: const TripSosButton(size: 48),
               onAccept: () {
                 _onScreenAccept.cardClosed();
-                Navigator.pop(modalCtx);
+                closeOwnRoute(modalCtx);
                 _showingRideModal = false;
                 // Settle BEFORE accepting. A second wave's push or socket frame
                 // for this trip can land while the accept is in flight, and
@@ -313,13 +314,13 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
                 _acceptRideRequest(request);
               },
               onDecline: () {
-                Navigator.pop(modalCtx);
+                closeOwnRoute(modalCtx);
                 _showingRideModal = false;
                 coordinator.markSettled(offer.tripId);
                 _snack(sgL10n(context).homeOfferDeclined);
               },
               onExpired: () {
-                Navigator.pop(modalCtx);
+                closeOwnRoute(modalCtx);
                 _showingRideModal = false;
                 coordinator.markSettled(offer.tripId);
               },
@@ -364,6 +365,14 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
     _offerSub?.cancel();
     _expiredOfferSub?.cancel();
     _offerGoneSub?.cancel();
+    // Home is going while its offer sheet is up (a rebuild on resume). The
+    // sheet goes with it; the offer stays pending, and the Home that replaces
+    // this one presents it again. Left up, it was a second sheet for the same
+    // offer, stranded on "Offer expired" (round 16).
+    final sheet = _offerSheetCtx;
+    if (sheet != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => closeOwnRoute(sheet));
+    }
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
