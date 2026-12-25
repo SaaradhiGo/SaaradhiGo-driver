@@ -98,6 +98,9 @@ class TripRemoteDataSourceImpl implements TripRemoteDataSource {
 
   @override
   Future<void> confirmCash(int tripId) async {
-    await dio.post(ApiEndpoints.confirmCash('$tripId'), data: <String, dynamic>{});
+    await dio.post(
+      ApiEndpoints.confirmCash('$tripId'),
+      data: <String, dynamic>{},
+    );
   }
 }

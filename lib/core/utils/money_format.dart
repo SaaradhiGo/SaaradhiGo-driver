@@ -6,10 +6,7 @@
 /// \u20B9500" beside a dollar balance.
 library;
 
-const Map<String, String> _symbols = {
-  'INR': '\u20B9',
-  'USD': '\$',
-};
+const Map<String, String> _symbols = {'INR': '\u20B9', 'USD': '\$'};
 
 /// The symbol for an ISO code: `INR` -> rupee sign, `USD` -> `$`. Another code
 /// is shown as the code and a space (`EUR 5.00`); no code gives no symbol.
@@ -32,5 +29,8 @@ String formatMoney(double amount, String? currency, {int decimals = 2}) {
 }
 
 /// A threshold such as a minimum: no decimals when it is a whole number.
-String formatThreshold(double amount, String? currency) =>
-    formatMoney(amount, currency, decimals: amount == amount.roundToDouble() ? 0 : 2);
+String formatThreshold(double amount, String? currency) => formatMoney(
+  amount,
+  currency,
+  decimals: amount == amount.roundToDouble() ? 0 : 2,
+);

@@ -218,7 +218,9 @@ void main() {
     });
 
     test('damaged storage reads as nothing, not a crash', () async {
-      SharedPreferences.setMockInitialValues({'pending_push_offer_v2_7': '{{{'});
+      SharedPreferences.setMockInitialValues({
+        'pending_push_offer_v2_7': '{{{',
+      });
       expect(await const PendingOfferStore().live(), isEmpty);
     });
 

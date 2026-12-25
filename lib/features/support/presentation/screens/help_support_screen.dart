@@ -118,11 +118,7 @@ class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
         borderColor: AppColors.error.withValues(alpha: 0.4),
         child: Column(
           children: [
-            Icon(
-              Icons.cloud_off_rounded,
-              color: AppColors.error,
-              size: 40,
-            ),
+            Icon(Icons.cloud_off_rounded, color: AppColors.error, size: 40),
             const SizedBox(height: AppSpacing.sm),
             Text(
               error,
@@ -257,7 +253,9 @@ class _TicketCard extends ConsumerWidget {
     final subject = ticket.subject?.trim();
     final category = ticket.category?.trim();
     final label = (subject == null || subject.isEmpty)
-        ? (category == null || category.isEmpty ? sgStrings().txSupportRequest : category)
+        ? (category == null || category.isEmpty
+              ? sgStrings().txSupportRequest
+              : category)
         : subject;
 
     return Padding(
@@ -351,7 +349,9 @@ class _TicketCard extends ConsumerWidget {
     final parsed = DateTime.tryParse(raw);
     if (parsed == null) return raw;
     final local = parsed.toLocal();
-    return sgStrings().ixCreated(DateFormat.yMMMd(SgText.languageCode).format(local));
+    return sgStrings().ixCreated(
+      DateFormat.yMMMd(SgText.languageCode).format(local),
+    );
   }
 }
 

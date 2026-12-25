@@ -42,7 +42,9 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
         ),
         title: Text(
           'SaaradhiGo Elite',
-          style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
+          style: AppTypography.headlineSm.copyWith(
+            color: AppColors.primaryText,
+          ),
         ),
         centerTitle: true,
       ),
@@ -78,8 +80,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                state.errorMessage ??
-                    sgStrings().txPleaseCheckYourConnection,
+                state.errorMessage ?? sgStrings().txPleaseCheckYourConnection,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,

@@ -313,20 +313,25 @@ void main() {
       expect(state.confirmationMessage, contains('Reference #88'));
     });
 
-    test('after an alert, "this was a mistake" closes that alert (D4)', () async {
-      stub.alert = const SosAlertModel(id: 6, status: 'open');
-      final n = container.read(sosNotifierProvider.notifier);
-      await n.raiseSos(tripId: null, latitude: 17.385, longitude: 78.486);
-      expect(container.read(sosNotifierProvider).confirmationMessage,
-          startsWith('Alert sent.'));
+    test(
+      'after an alert, "this was a mistake" closes that alert (D4)',
+      () async {
+        stub.alert = const SosAlertModel(id: 6, status: 'open');
+        final n = container.read(sosNotifierProvider.notifier);
+        await n.raiseSos(tripId: null, latitude: 17.385, longitude: 78.486);
+        expect(
+          container.read(sosNotifierProvider).confirmationMessage,
+          startsWith('Alert sent.'),
+        );
 
-      await n.reportMistake();
+        await n.reportMistake();
 
-      final state = container.read(sosNotifierProvider);
-      expect(stub.lastMistakeId, 6);
-      expect(state.lastAlertMarkedMistake, isTrue);
-      expect(state.confirmationMessage, contains('Marked as a mistake'));
-    });
+        final state = container.read(sosNotifierProvider);
+        expect(stub.lastMistakeId, 6);
+        expect(state.lastAlertMarkedMistake, isTrue);
+        expect(state.confirmationMessage, contains('Marked as a mistake'));
+      },
+    );
 
     test('a mistake report that fails says so and can be retried', () async {
       stub.alert = const SosAlertModel(id: 7, status: 'open');

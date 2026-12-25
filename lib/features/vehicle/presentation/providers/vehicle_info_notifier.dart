@@ -95,7 +95,10 @@ class VehicleInfoNotifier extends Notifier<VehicleInfoState> {
       );
       return true;
     } catch (e) {
-      state = state.copyWith(isSwitching: false, errorMessage: userMessageOf(e));
+      state = state.copyWith(
+        isSwitching: false,
+        errorMessage: userMessageOf(e),
+      );
       return false;
     }
   }

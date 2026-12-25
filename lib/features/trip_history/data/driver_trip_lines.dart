@@ -68,9 +68,11 @@ class DriverTripLines {
   final bool notCollected;
 }
 
-final driverTripLinesProvider =
-    FutureProvider.autoDispose.family<DriverTripLines, int>((ref, id) async {
-  final body = (await ref.watch(dioClientProvider).dio.get('/driver/trips/$id/')).data;
-  final data = body is Map ? (body['data'] ?? body) : body;
-  return DriverTripLines.fromJson(Map<String, dynamic>.from(data as Map));
-});
+final driverTripLinesProvider = FutureProvider.autoDispose
+    .family<DriverTripLines, int>((ref, id) async {
+      final body =
+          (await ref.watch(dioClientProvider).dio.get('/driver/trips/$id/'))
+              .data;
+      final data = body is Map ? (body['data'] ?? body) : body;
+      return DriverTripLines.fromJson(Map<String, dynamic>.from(data as Map));
+    });

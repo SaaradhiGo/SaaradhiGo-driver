@@ -222,7 +222,9 @@ class _SupportTicketDetailScreenState
                 const SizedBox(height: AppSpacing.lg),
                 if (state.isClosing)
                   Center(
-                    child: CircularProgressIndicator(color: AppColors.primaryText),
+                    child: CircularProgressIndicator(
+                      color: AppColors.primaryText,
+                    ),
                   ),
                 const SizedBox(height: AppSpacing.lg),
               ],
@@ -286,7 +288,9 @@ class _StatusHeader extends StatelessWidget {
     final subject = ticket.subject?.trim();
     final category = ticket.category?.trim();
     final title = (subject == null || subject.isEmpty)
-        ? (category == null || category.isEmpty ? sgStrings().txSupportRequest : category)
+        ? (category == null || category.isEmpty
+              ? sgStrings().txSupportRequest
+              : category)
         : subject;
     final status = _normalize(ticket.status);
 
@@ -338,7 +342,9 @@ class _StatusHeader extends StatelessWidget {
     final parsed = DateTime.tryParse(raw);
     if (parsed == null) return raw;
     final local = parsed.toLocal();
-    return sgStrings().ixCreatedOn(DateFormat.yMMMd(SgText.languageCode).format(local));
+    return sgStrings().ixCreatedOn(
+      DateFormat.yMMMd(SgText.languageCode).format(local),
+    );
   }
 }
 

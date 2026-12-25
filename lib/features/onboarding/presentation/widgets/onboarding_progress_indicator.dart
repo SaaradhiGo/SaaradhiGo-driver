@@ -66,7 +66,9 @@ class OnboardingProgressIndicator extends StatelessWidget {
         Text(
           title,
           style: AppTypography.labelCaps.copyWith(
-            color: isActive ? AppColors.primaryText : AppColors.onSurfaceVariant,
+            color: isActive
+                ? AppColors.primaryText
+                : AppColors.onSurfaceVariant,
           ),
         ),
       ],

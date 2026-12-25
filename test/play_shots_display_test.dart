@@ -24,16 +24,24 @@ void main() {
 
   test('document dates read d MMM yyyy in every supported language', () {
     expect(sgDocDateText('2028-10-31', languageCode: 'en'), '31 Oct 2028');
-    expect(sgDocDateText('2028-10-31T10:00:00Z', languageCode: 'en'),
-        '31 Oct 2028');
-    expect(sgDocDateText('2028-10-31', languageCode: 'hi'),
-        isNot(contains('/')));
+    expect(
+      sgDocDateText('2028-10-31T10:00:00Z', languageCode: 'en'),
+      '31 Oct 2028',
+    );
+    expect(
+      sgDocDateText('2028-10-31', languageCode: 'hi'),
+      isNot(contains('/')),
+    );
     expect(sgDocDateText('2028-10-31', languageCode: 'te'), contains('2028'));
     // The day as written, never shifted through UTC.
-    expect(sgDocDateText('2028-10-31T00:00:00+05:30', languageCode: 'en'),
-        '31 Oct 2028');
-    expect(sgDocDateText('2028-10-31T23:30:00-08:00', languageCode: 'en'),
-        '31 Oct 2028');
+    expect(
+      sgDocDateText('2028-10-31T00:00:00+05:30', languageCode: 'en'),
+      '31 Oct 2028',
+    );
+    expect(
+      sgDocDateText('2028-10-31T23:30:00-08:00', languageCode: 'en'),
+      '31 Oct 2028',
+    );
     expect(sgDocDateText('soon'), 'soon');
     expect(sgDocDateText(null), '');
   });

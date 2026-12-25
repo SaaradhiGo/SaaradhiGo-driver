@@ -35,11 +35,7 @@ class CashCollectionBanner extends StatelessWidget {
               color: AppColors.primaryContainer,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              Icons.payments,
-              color: AppColors.darkText,
-              size: 20,
-            ),
+            child: Icon(Icons.payments, color: AppColors.darkText, size: 20),
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(

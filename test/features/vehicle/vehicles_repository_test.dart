@@ -178,9 +178,9 @@ void main() {
 
     // The server reads `brand` (it ignores `make`): the make must travel as it.
     final sent =
-        verify(mockRemoteDataSource.addVehicleWithKeys(captureAny))
-                .captured
-                .single
+        verify(
+              mockRemoteDataSource.addVehicleWithKeys(captureAny),
+            ).captured.single
             as Map<String, dynamic>; // also proves it was called once
     expect(sent['brand'], 'Toyota');
     expect(sent['model'], 'Innova');

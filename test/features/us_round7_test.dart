@@ -94,15 +94,16 @@ void main() {
       expect(find.text("You're offline"), findsOneWidget);
     });
 
-    testWidgets('online shows the heading once; transitional states keep the pill', (
-      t,
-    ) async {
-      await t.pumpWidget(_home(label: 'Online', online: true));
-      expect(find.byKey(const Key('home_status_pill')), findsNothing);
-      expect(find.text("You're online"), findsOneWidget);
-      await t.pumpWidget(_home(label: 'Going online'));
-      expect(find.byKey(const Key('home_status_pill')), findsOneWidget);
-    });
+    testWidgets(
+      'online shows the heading once; transitional states keep the pill',
+      (t) async {
+        await t.pumpWidget(_home(label: 'Online', online: true));
+        expect(find.byKey(const Key('home_status_pill')), findsNothing);
+        expect(find.text("You're online"), findsOneWidget);
+        await t.pumpWidget(_home(label: 'Going online'));
+        expect(find.byKey(const Key('home_status_pill')), findsOneWidget);
+      },
+    );
   });
 
   group('notification time', () {

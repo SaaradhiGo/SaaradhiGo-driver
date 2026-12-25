@@ -21,11 +21,7 @@ class PageNotFoundScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.error_outline,
-                size: 64,
-                color: SgColors.danger,
-              ),
+              Icon(Icons.error_outline, size: 64, color: SgColors.danger),
               const SizedBox(height: AppSpacing.md),
               Text(
                 errorMessage ?? sgStrings().txThePageYouAre,

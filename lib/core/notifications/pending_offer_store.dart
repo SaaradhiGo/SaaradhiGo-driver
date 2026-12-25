@@ -84,14 +84,13 @@ class PendingOfferStore {
   Future<void> markAnswered(int tripId, {DateTime? now}) async {
     final at = now ?? DateTime.now();
     final prefs = await _prefs();
-    await prefs.setInt(
-      '$_answeredPrefix$tripId',
-      at.millisecondsSinceEpoch,
-    );
+    await prefs.setInt('$_answeredPrefix$tripId', at.millisecondsSinceEpoch);
     await prefs.remove('$_offerPrefix$tripId');
-    for (final key in prefs.getKeys().where(
-      (k) => k.startsWith(_answeredPrefix),
-    ).toList()) {
+    for (final key
+        in prefs
+            .getKeys()
+            .where((k) => k.startsWith(_answeredPrefix))
+            .toList()) {
       final ms = prefs.getInt(key);
       if (ms == null ||
           at.difference(DateTime.fromMillisecondsSinceEpoch(ms)) >

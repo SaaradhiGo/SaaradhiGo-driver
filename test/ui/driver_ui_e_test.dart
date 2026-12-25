@@ -14,20 +14,27 @@ void main() {
   setUpAll(loadSgFonts);
 
   test('the tab bar is Home, Earnings, Trips, Documents', () {
-    expect(AppBottomNav.items.map((i) => i.label),
-        ['Home', 'Earnings', 'Trips', 'Documents']);
+    expect(AppBottomNav.items.map((i) => i.label), [
+      'Home',
+      'Earnings',
+      'Trips',
+      'Documents',
+    ]);
   });
 
-  testWidgets('the Home bell carries a dot only when something is unread',
-      (tester) async {
+  testWidgets('the Home bell carries a dot only when something is unread', (
+    tester,
+  ) async {
     var taps = 0;
     await tester.pumpWidget(
-        sgApp(Center(child: InboxBell(unread: 0, onTap: () => taps++))));
+      sgApp(Center(child: InboxBell(unread: 0, onTap: () => taps++))),
+    );
     expect(find.byKey(const Key('home_inbox_dot')), findsNothing);
     await tester.tap(find.byKey(const Key('home_inbox')));
     expect(taps, 1);
     await tester.pumpWidget(
-        sgApp(Center(child: InboxBell(unread: 3, onTap: () {}))));
+      sgApp(Center(child: InboxBell(unread: 3, onTap: () {}))),
+    );
     expect(find.byKey(const Key('home_inbox_dot')), findsOneWidget);
     expect(find.bySemanticsLabel('Messages, 3 unread'), findsOneWidget);
   });
@@ -37,12 +44,13 @@ void main() {
     final calls = <String>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (c) async {
-      calls.add(c.method);
-      return null;
-    });
-    addTearDown(() => TestDefaultBinaryMessengerBinding
-        .instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(channel, null));
+          calls.add(c.method);
+          return null;
+        });
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null),
+    );
     await const OfferAlert().play();
     expect(calls, ['offer']);
   });
@@ -58,22 +66,32 @@ void main() {
   });
 
   test('PIN refusals read calmly', () {
-    expect(pinErrorText('Invalid OTP provided', 'Raja Kumar'),
-        'That PIN does not match. Ask Raja again.');
     expect(
-        pinErrorText('Too many invalid OTP attempts. Ask the rider for the '
-            'OTP again.', null),
-        'Too many tries. Ask the rider to read the PIN again.');
+      pinErrorText('Invalid OTP provided', 'Raja Kumar'),
+      'That PIN does not match. Ask Raja again.',
+    );
+    expect(
+      pinErrorText(
+        'Too many invalid OTP attempts. Ask the rider for the '
+        'OTP again.',
+        null,
+      ),
+      'Too many tries. Ask the rider to read the PIN again.',
+    );
     expect(pinErrorText(null, 'Raja'), isNull);
   });
 
-  testWidgets('to pickup: first name, rating, distance, one gold action',
-      (tester) async {
+  testWidgets('to pickup: first name, rating, distance, one gold action', (
+    tester,
+  ) async {
     setPhoneSurface(tester);
     addTearDown(tester.view.reset);
     var arrived = 0, cancelled = 0;
-    await tester.pumpWidget(sgApp(toPickupFrame(
-        onArrived: () => arrived++, onCancel: () => cancelled++)));
+    await tester.pumpWidget(
+      sgApp(
+        toPickupFrame(onArrived: () => arrived++, onCancel: () => cancelled++),
+      ),
+    );
     expect(find.text('Raja'), findsOneWidget);
     expect(find.text('Raja Kumar'), findsNothing);
     expect(find.text('4.8'), findsOneWidget);
@@ -86,24 +104,32 @@ void main() {
 
   group('PIN check', () {
     late TextEditingController c;
-    Future<TextEditingController> pump(WidgetTester tester,
-        {String? error, VoidCallback? onStart, VoidCallback? onMessage}) async {
+    Future<TextEditingController> pump(
+      WidgetTester tester, {
+      String? error,
+      VoidCallback? onStart,
+      VoidCallback? onMessage,
+    }) async {
       setPhoneSurface(tester);
       addTearDown(tester.view.reset);
       c = TextEditingController();
       addTearDown(c.dispose);
-      await tester.pumpWidget(sgApp(StatefulBuilder(
-        builder: (context, setState) => PinCheckView(
-          controller: c,
-          riderName: 'Raja Kumar',
-          pickupAddress: 'Ameerpet Metro Station',
-          error: error,
-          onStart: onStart ?? () {},
-          onCancel: () {},
-          onMessage: onMessage,
-          onChanged: (_) => setState(() {}),
+      await tester.pumpWidget(
+        sgApp(
+          StatefulBuilder(
+            builder: (context, setState) => PinCheckView(
+              controller: c,
+              riderName: 'Raja Kumar',
+              pickupAddress: 'Ameerpet Metro Station',
+              error: error,
+              onStart: onStart ?? () {},
+              onCancel: () {},
+              onMessage: onMessage,
+              onChanged: (_) => setState(() {}),
+            ),
+          ),
         ),
-      )));
+      );
       return c;
     }
 
@@ -113,8 +139,10 @@ void main() {
       await pump(tester, onStart: () => started++);
       expect(find.text('Ask the rider for their ride code'), findsOneWidget);
       expect(find.text('AT PICKUP'), findsOneWidget);
-      expect(find.text('The trip starts only when the code matches.'),
-          findsOneWidget);
+      expect(
+        find.text('The trip starts only when the code matches.'),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('pin_box_5')), findsOneWidget);
       expect(find.byKey(const Key('pin_box_6')), findsNothing);
       expect(tester.getSize(find.byKey(const Key('pin_box_0'))).height, 56);
@@ -134,8 +162,10 @@ void main() {
     testWidgets('the header carries a message button', (tester) async {
       var messaged = 0;
       await pump(tester, onMessage: () => messaged++);
-      expect(tester.getSize(find.byKey(const Key('trip_message'))),
-          const Size(48, 48));
+      expect(
+        tester.getSize(find.byKey(const Key('trip_message'))),
+        const Size(48, 48),
+      );
       await tester.tap(find.byKey(const Key('trip_message')));
       expect(messaged, 1);
     });
@@ -146,8 +176,9 @@ void main() {
     });
   });
 
-  testWidgets('in trip: the drop, what is left, the fare, Complete',
-      (tester) async {
+  testWidgets('in trip: the drop, what is left, the fare, Complete', (
+    tester,
+  ) async {
     setPhoneSurface(tester);
     addTearDown(tester.view.reset);
     var done = 0;
@@ -161,7 +192,9 @@ void main() {
     expect(find.byKey(const Key('trip_night_chip')), findsNothing);
     expect(tester.getSize(find.byKey(const Key('trip_complete'))).height, 64);
     expect(
-        tester.getSize(find.byKey(const Key('trip_open_in_maps'))).height, 64);
+      tester.getSize(find.byKey(const Key('trip_open_in_maps'))).height,
+      64,
+    );
     await tester.tap(find.text('End trip at drop'));
     expect(done, 1);
   });
@@ -178,7 +211,8 @@ void main() {
     addTearDown(tester.view.reset);
     var confirmed = 0;
     await tester.pumpWidget(
-        sgApp(completeFrame(onConfirmCash: () => confirmed++)));
+      sgApp(completeFrame(onConfirmCash: () => confirmed++)),
+    );
     expect(find.text('Collect in cash'), findsOneWidget);
     expect(find.textContaining('Collect ₹248 cash from Raja'), findsOneWidget);
     expect(find.text('Done'), findsNothing);
@@ -187,15 +221,22 @@ void main() {
     expect(find.text('Rate Raja'), findsOneWidget);
   });
 
-  testWidgets('a cash confirmation that failed says why and offers Retry',
-      (tester) async {
+  testWidgets('a cash confirmation that failed says why and offers Retry', (
+    tester,
+  ) async {
     setPhoneSurface(tester);
     addTearDown(tester.view.reset);
     var confirmed = 0;
-    await tester.pumpWidget(sgApp(completeFrame(
-        cashError: 'Could not confirm the cash. Check your connection and '
-            'tap Retry.',
-        onConfirmCash: () => confirmed++)));
+    await tester.pumpWidget(
+      sgApp(
+        completeFrame(
+          cashError:
+              'Could not confirm the cash. Check your connection and '
+              'tap Retry.',
+          onConfirmCash: () => confirmed++,
+        ),
+      ),
+    );
     expect(find.byKey(const Key('trip_cash_error')), findsOneWidget);
     expect(find.text('Cash collected'), findsNothing);
     await tester.tap(find.text('Retry'));
@@ -206,25 +247,32 @@ void main() {
     setPhoneSurface(tester);
     addTearDown(tester.view.reset);
     var left = 0;
-    await tester.pumpWidget(sgApp(completeFrame(
-        cashError: 'Not confirmed', onCashDone: () => left++)));
+    await tester.pumpWidget(
+      sgApp(
+        completeFrame(cashError: 'Not confirmed', onCashDone: () => left++),
+      ),
+    );
     expect(find.text('Retry'), findsOneWidget);
     await tester.tap(find.byKey(const Key('trip_cash_done')));
     expect(left, 1);
   });
 
-  testWidgets('while the confirmation is in flight the button is busy, no error',
-      (tester) async {
-    setPhoneSurface(tester);
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(sgApp(completeFrame(
-        cashError: 'old error', busy: true)));
-    expect(find.byKey(const Key('trip_cash_error')), findsNothing);
-    expect(find.text('Please wait'), findsOneWidget);
-  });
+  testWidgets(
+    'while the confirmation is in flight the button is busy, no error',
+    (tester) async {
+      setPhoneSurface(tester);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        sgApp(completeFrame(cashError: 'old error', busy: true)),
+      );
+      expect(find.byKey(const Key('trip_cash_error')), findsNothing);
+      expect(find.text('Please wait'), findsOneWidget);
+    },
+  );
 
-  testWidgets('complete and paid online: the fare and who paid',
-      (tester) async {
+  testWidgets('complete and paid online: the fare and who paid', (
+    tester,
+  ) async {
     setPhoneSurface(tester);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(sgApp(completeFrame(cash: false)));

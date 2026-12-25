@@ -51,6 +51,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
       _ => l.cancelReasonOther,
     };
   }
+
   final TextEditingController _description = TextEditingController();
   String _errorText = '';
 
@@ -120,10 +121,7 @@ class _ReportIncidentScreenState extends ConsumerState<ReportIncidentScreen> {
                 borderColor: AppColors.error.withValues(alpha: 0.4),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.error_outline_rounded,
-                      color: AppColors.error,
-                    ),
+                    Icon(Icons.error_outline_rounded, color: AppColors.error),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(

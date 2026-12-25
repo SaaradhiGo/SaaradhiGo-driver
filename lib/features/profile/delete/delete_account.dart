@@ -332,9 +332,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
             key: const Key('delete_reason'),
             controller: _reason,
             maxLines: 2,
-            decoration: InputDecoration(
-              labelText: sgStrings().delWhy,
-            ),
+            decoration: InputDecoration(labelText: sgStrings().delWhy),
           ),
           const SizedBox(height: SgSpace.s3),
           TextField(
@@ -343,9 +341,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
             autocorrect: false,
             textCapitalization: TextCapitalization.characters,
             onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(
-              labelText: sgStrings().delTypeConfirm,
-            ),
+            decoration: InputDecoration(labelText: sgStrings().delTypeConfirm),
           ),
           if (_error != null) ...[
             const SizedBox(height: SgSpace.s2),
@@ -354,7 +350,9 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
           const SizedBox(height: SgSpace.s4),
           SgPrimaryButton(
             key: const Key('delete_submit'),
-            label: _busy ? sgStrings().commonPleaseWait : sgStrings().txDeleteMyAccount,
+            label: _busy
+                ? sgStrings().commonPleaseWait
+                : sgStrings().txDeleteMyAccount,
             onPressed: _typed && !_busy ? _submit : null,
           ),
         ],

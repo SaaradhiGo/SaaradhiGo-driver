@@ -54,14 +54,17 @@ void main() {
   group('isJwtExpired', () {
     test('a token that has already lapsed is expired', () {
       final token = _jwt({
-        'exp': now.subtract(const Duration(minutes: 1)).millisecondsSinceEpoch ~/ 1000,
+        'exp':
+            now.subtract(const Duration(minutes: 1)).millisecondsSinceEpoch ~/
+            1000,
       });
       expect(isJwtExpired(token, now: now), isTrue);
     });
 
     test('a comfortably valid token is not expired', () {
       final token = _jwt({
-        'exp': now.add(const Duration(minutes: 10)).millisecondsSinceEpoch ~/ 1000,
+        'exp':
+            now.add(const Duration(minutes: 10)).millisecondsSinceEpoch ~/ 1000,
       });
       expect(isJwtExpired(token, now: now), isFalse);
     });
@@ -70,14 +73,16 @@ void main() {
       // The alternative is a driver going offline for a round trip and a
       // backoff cycle because the token lapsed mid-handshake.
       final token = _jwt({
-        'exp': now.add(const Duration(seconds: 5)).millisecondsSinceEpoch ~/ 1000,
+        'exp':
+            now.add(const Duration(seconds: 5)).millisecondsSinceEpoch ~/ 1000,
       });
       expect(isJwtExpired(token, now: now), isTrue);
     });
 
     test('expiry exactly at the margin boundary counts as expired', () {
       final token = _jwt({
-        'exp': now.add(const Duration(seconds: 30)).millisecondsSinceEpoch ~/ 1000,
+        'exp':
+            now.add(const Duration(seconds: 30)).millisecondsSinceEpoch ~/ 1000,
       });
       expect(isJwtExpired(token, now: now), isTrue);
     });

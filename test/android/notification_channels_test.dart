@@ -16,10 +16,9 @@ void main() {
           .firstWhere((f) => f.path.endsWith('NotificationChannels.kt'))
           .path,
     ).readAsStringSync();
-    final ids = RegExp(r'NotificationChannel\(\s*"(\w+)"')
-        .allMatches(src)
-        .map((m) => m.group(1))
-        .toList();
+    final ids = RegExp(
+      r'NotificationChannel\(\s*"(\w+)"',
+    ).allMatches(src).map((m) => m.group(1)).toList();
     expect(ids, ['rides', 'safety', 'payments']);
   });
 
@@ -44,8 +43,9 @@ void main() {
 
   for (final dir in ['values', 'values-hi', 'values-te']) {
     test('$dir has a name for every channel', () {
-      final xml = File('$main/res/$dir/notification_channels.xml')
-          .readAsStringSync();
+      final xml = File(
+        '$main/res/$dir/notification_channels.xml',
+      ).readAsStringSync();
       for (final key in [
         'channel_rides',
         'channel_safety',

@@ -63,8 +63,7 @@ class TripHistoryNotifier extends Notifier<TripHistoryState> {
     } catch (e) {
       state = state.copyWith(
         status: TripHistoryStatus.error,
-        errorMessage:
-            sgStrings().txFailedToLoadTrip2,
+        errorMessage: sgStrings().txFailedToLoadTrip2,
       );
     }
   }

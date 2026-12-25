@@ -187,26 +187,25 @@ Widget completeFrame({
   String? cashError,
   VoidCallback? onCashDone,
   bool busy = false,
-}) =>
-    TripCompleteView(
-      cashError: cashError,
-      onCashDone: onCashDone,
-      busy: busy,
-      title: 'Trip complete',
-      riderName: 'Raja Kumar',
-      amount: '₹248',
-      amountCaption: 'Fare',
-      cashToCollect: cash ? '₹248' : null,
-      paidLine: cash ? null : 'Paid by UPI',
-      facts: [
-        ('Distance', '8.4 km'),
-        ('Time', '21 min'),
-        ('Payment', cash ? 'Cash' : 'UPI'),
-      ],
-      onConfirmCash: onConfirmCash ?? () {},
-      onDone: () {},
-      onRate: () {},
-    );
+}) => TripCompleteView(
+  cashError: cashError,
+  onCashDone: onCashDone,
+  busy: busy,
+  title: 'Trip complete',
+  riderName: 'Raja Kumar',
+  amount: '₹248',
+  amountCaption: 'Fare',
+  cashToCollect: cash ? '₹248' : null,
+  paidLine: cash ? null : 'Paid by UPI',
+  facts: [
+    ('Distance', '8.4 km'),
+    ('Time', '21 min'),
+    ('Payment', cash ? 'Cash' : 'UPI'),
+  ],
+  onConfirmCash: onConfirmCash ?? () {},
+  onDone: () {},
+  onRate: () {},
+);
 
 const sampleDocsBody = <String, dynamic>{
   'data': {

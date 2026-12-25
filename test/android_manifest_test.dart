@@ -130,7 +130,8 @@ void main() {
     expect(
       permissions,
       contains('android.permission.USE_FULL_SCREEN_INTENT'),
-      reason: 'without it the ride-request alert cannot take over a locked phone',
+      reason:
+          'without it the ride-request alert cannot take over a locked phone',
     );
     expect(permissions, contains('android.permission.POST_NOTIFICATIONS'));
     expect(permissions, contains('android.permission.VIBRATE'));
@@ -142,7 +143,10 @@ void main() {
       permissions,
       contains('android.permission.FOREGROUND_SERVICE_LOCATION'),
     );
-    expect(permissions, contains('android.permission.ACCESS_BACKGROUND_LOCATION'));
+    expect(
+      permissions,
+      contains('android.permission.ACCESS_BACKGROUND_LOCATION'),
+    );
   });
 
   test('no API key or password is committed in the manifest', () {

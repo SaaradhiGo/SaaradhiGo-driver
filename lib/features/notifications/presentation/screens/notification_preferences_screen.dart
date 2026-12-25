@@ -238,7 +238,9 @@ class _NotificationPreferencesScreenState
         ),
         title: Text(
           sgStrings().txNotificationPreferences,
-          style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
+          style: AppTypography.headlineSm.copyWith(
+            color: AppColors.primaryText,
+          ),
         ),
         centerTitle: true,
       ),

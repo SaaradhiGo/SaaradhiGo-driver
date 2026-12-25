@@ -120,8 +120,9 @@ void main() {
     },
   );
 
-  testWidgets('with the app away the card does not ring; it rings on resume',
-      (tester) async {
+  testWidgets('with the app away the card does not ring; it rings on resume', (
+    tester,
+  ) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     addTearDown(
       () => tester.binding.handleAppLifecycleStateChanged(
