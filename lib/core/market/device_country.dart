@@ -34,9 +34,9 @@ enum SignInCountry {
 
 const _deviceChannel = MethodChannel('saaradhigo/device');
 
-/// Reads one ISO country from Android's TelephonyManager through the
-/// `saaradhigo/device` channel. Null when unknown, no plugin (iOS, tests) or
-/// the call fails, so the caller can fall back.
+/// One ISO country from the `saaradhigo/device` channel (Android's TelephonyManager;
+/// on iOS, which cannot read the SIM, the device's Region). Null when unknown, no
+/// plugin (tests) or the call fails, so the caller can fall back.
 Future<String?> _readIso(String method, MethodChannel channel) async {
   try {
     return await channel.invokeMethod<String>(method);

@@ -102,6 +102,44 @@ List<AndroidNotificationAction> offerNotificationActions({
   ),
 ];
 
+/// iOS: the category that gives an offer notification its Accept and Decline
+/// buttons. Registered once, at plugin initialisation.
+const offerDarwinCategoryId = 'ride_offer';
+
+List<DarwinNotificationCategory> offerDarwinCategories({
+  String acceptLabel = 'Accept',
+  String declineLabel = 'Decline',
+}) => [
+  DarwinNotificationCategory(
+    offerDarwinCategoryId,
+    actions: [
+      DarwinNotificationAction.plain(
+        offerActionAccept,
+        acceptLabel,
+        options: {DarwinNotificationActionOption.foreground},
+      ),
+      DarwinNotificationAction.plain(
+        offerActionDecline,
+        declineLabel,
+        options: {DarwinNotificationActionOption.destructive},
+      ),
+    ],
+  ),
+];
+
+/// The iOS half. iOS has no full-screen intent; a time-sensitive alert is the
+/// closest: it breaks through Focus and the scheduled summary.
+DarwinNotificationDetails offerDarwinNotificationDetails({bool silent = false}) =>
+    DarwinNotificationDetails(
+      presentAlert: true,
+      presentBanner: true,
+      presentList: true,
+      presentSound: !silent,
+      interruptionLevel: InterruptionLevel.timeSensitive,
+      categoryIdentifier: offerDarwinCategoryId,
+      threadIdentifier: offerDarwinCategoryId,
+    );
+
 /// What a notification says when the server sent no words of its own.
 const defaultOfferTitle = 'New ride request';
 const defaultOfferBody = 'A rider is requesting a trip';
@@ -250,6 +288,7 @@ Future<void> postRideRequest(
         acceptLabel: l.offerAccept,
         declineLabel: l.offerDecline,
       ),
+      iOS: offerDarwinNotificationDetails(silent: silent),
     ),
     payload: offerNotificationPayload(offer),
   );
