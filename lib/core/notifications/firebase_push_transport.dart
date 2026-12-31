@@ -11,6 +11,8 @@ import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
@@ -20,8 +22,16 @@ import 'pending_offer_store.dart';
 import 'push_offer.dart';
 import 'push_transport.dart';
 
-const _androidInit = InitializationSettings(
-  android: AndroidInitializationSettings('@drawable/ic_stat_notify'),
+// iOS asks no permission here: requestPermissionAndToken() is the one prompt.
+// Without iOS settings, initialize() throws on iOS and push would be off.
+final _androidInit = InitializationSettings(
+  android: const AndroidInitializationSettings('@drawable/ic_stat_notify'),
+  iOS: DarwinInitializationSettings(
+    requestAlertPermission: false,
+    requestBadgePermission: false,
+    requestSoundPermission: false,
+    notificationCategories: offerDarwinCategories(),
+  ),
 );
 
 /// Decline pressed on a ride-request notification while the app is not in
@@ -223,6 +233,7 @@ class FirebasePushTransport implements PushTransport {
         AppLogger.w('Notification permission not granted; push is off');
         return null;
       }
+      await _waitForApnsToken();
       return await _messaging.getToken();
     } on Object catch (e) {
       AppLogger.w('Could not obtain an FCM token: $e');
@@ -230,9 +241,20 @@ class FirebasePushTransport implements PushTransport {
     }
   }
 
+  /// iOS: FCM has no token until APNs has given the app one, and getToken()
+  /// throws until then. Waits up to five seconds; a no-op elsewhere.
+  Future<void> _waitForApnsToken() async {
+    if (defaultTargetPlatform != TargetPlatform.iOS) return;
+    for (var i = 0; i < 20; i++) {
+      if (await _messaging.getAPNSToken() != null) return;
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+  }
+
   @override
   Future<String?> currentToken() async {
     try {
+      await _waitForApnsToken();
       return await _messaging.getToken();
     } on Object catch (e) {
       AppLogger.w('Could not read the FCM token: $e');

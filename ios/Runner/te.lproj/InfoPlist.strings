@@ -1,0 +1,6 @@
+/* Permission text shown by iOS. Keep in step with Info.plist (English). */
+"NSCameraUsageDescription" = "మీ డాక్యుమెంట్లు, వాహనం మరియు ప్రొఫైల్ ఫోటోలు తీయడానికి SaaradhiGo Driver కెమెరాను ఉపయోగిస్తుంది.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "మీరు ఆన్‌లైన్‌లో లేదా ట్రిప్‌లో ఉన్నప్పుడు, యాప్ మూసివేసినా కూడా, మీరు వస్తున్నట్లు మీ రైడర్ చూడగలిగేలా SaaradhiGo Driver మీ లొకేషన్‌ను వారితో పంచుకుంటుంది.";
+"NSLocationAlwaysUsageDescription" = "మీరు ఆన్‌లైన్‌లో లేదా ట్రిప్‌లో ఉన్నప్పుడు, యాప్ మూసివేసినా కూడా, మీరు వస్తున్నట్లు మీ రైడర్ చూడగలిగేలా SaaradhiGo Driver మీ లొకేషన్‌ను వారితో పంచుకుంటుంది.";
+"NSLocationWhenInUseUsageDescription" = "మీ దగ్గరలోని రైడ్ అభ్యర్థనలను కనుగొనడానికి మరియు ట్రిప్‌లలో దారి చూపించడానికి SaaradhiGo Driver మీ లొకేషన్‌ను ఉపయోగిస్తుంది.";
+"NSPhotoLibraryUsageDescription" = "డాక్యుమెంట్లు మరియు ప్రొఫైల్ ఫోటోను అప్‌లోడ్ చేయడానికి SaaradhiGo Driver మీ ఫోటోలను ఉపయోగిస్తుంది.";

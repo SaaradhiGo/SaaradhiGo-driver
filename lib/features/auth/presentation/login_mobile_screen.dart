@@ -228,6 +228,7 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authNotifierProvider);
+    final pinTerms = MediaQuery.textScalerOf(context).scale(16) / 16 <= 1.5;
     final isLoading = _emailMode
         ? authState is AuthSigningIn
         : authState is AuthRequestingOtp;
@@ -341,11 +342,17 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
                         _emailForm(isLoading, keyboardOpen)
                       else
                         _mobileForm(isLoading, keyboardOpen, market),
+                      // At very large text (iOS accessibility sizes reach ~3x) a
+                      // pinned terms line hides the form; it scrolls with it instead.
+                      if (!pinTerms) ...[
+                        const SizedBox(height: SgSpace.s4),
+                        const _TermsLine(),
+                      ],
                     ],
                   ),
                 ),
               ),
-              if (!keyboardOpen)
+              if (!keyboardOpen && pinTerms)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                     SgSpace.s5,

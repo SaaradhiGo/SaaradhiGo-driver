@@ -1,0 +1,6 @@
+/* Permission text shown by iOS. Keep in step with Info.plist (English). */
+"NSCameraUsageDescription" = "SaaradhiGo Driver usa la cámara para que puedas fotografiar tus documentos, tu vehículo y tu perfil.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Mientras estás en línea o en un viaje, SaaradhiGo Driver comparte tu ubicación con tu pasajero, incluso con la app cerrada, para que vea que estás llegando.";
+"NSLocationAlwaysUsageDescription" = "Mientras estás en línea o en un viaje, SaaradhiGo Driver comparte tu ubicación con tu pasajero, incluso con la app cerrada, para que vea que estás llegando.";
+"NSLocationWhenInUseUsageDescription" = "SaaradhiGo Driver usa tu ubicación para encontrar solicitudes de viaje cerca de ti y guiarte en los viajes.";
+"NSPhotoLibraryUsageDescription" = "SaaradhiGo Driver usa tus fotos para que puedas subir documentos y una foto de perfil.";

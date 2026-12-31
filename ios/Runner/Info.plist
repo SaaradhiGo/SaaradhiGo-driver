@@ -7,16 +7,12 @@
 	<string>$(MAPS_API_KEY)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
-	<key>CFBundleDisplayName</key>
-	<string>Saaradhigo Driver</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
-	<key>CFBundleName</key>
-	<string>SaaradhiGo Driver</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -31,32 +27,41 @@
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
-	<key>UISupportedInterfaceOrientations</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>This app requires access to the photo library to upload your profile picture.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>This app requires access to the camera to take a profile picture.</string>
+	<key>CFBundleDisplayName</key>
+	<string>SaaradhiGo Driver</string>
+	<key>CFBundleName</key>
+	<string>SaaradhiGo Driver</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>te</string>
+		<string>hi</string>
+		<string>es</string>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>remote-notification</string>
+	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>SaaradhiGo uses your location to find nearby ride requests and navigate active trips.</string>
+	<string>SaaradhiGo Driver uses your location to find ride requests near you and guide you on trips.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>SaaradhiGo needs background location access so ride dispatch remains available while you are online.</string>
+	<string>While you are online or on a trip, SaaradhiGo Driver shares your location with your rider, even when the app is closed, so they can see you arriving.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>SaaradhiGo needs background location access so ride dispatch remains available while you are online.</string>
+	<string>While you are online or on a trip, SaaradhiGo Driver shares your location with your rider, even when the app is closed, so they can see you arriving.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>SaaradhiGo Driver uses the camera so you can photograph your documents, vehicle and profile.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>SaaradhiGo Driver uses your photos so you can upload documents and a profile photo.</string>
 </dict>
 </plist>
