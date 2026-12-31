@@ -63,19 +63,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         centerTitle: false,
         actions: [
           if (state.unreadCount > 0)
-            TextButton.icon(
-              icon: Icon(
-                Icons.done_all_rounded,
-                color: AppColors.primaryText,
-                size: 18,
-              ),
-              label: Text(
-                sgStrings().txMarkAllRead,
-                style: AppTypography.labelCaps.copyWith(
-                  color: AppColors.primaryText,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+            // An icon, so the screen's own title is never cut to "Notifi...".
+            IconButton(
+              tooltip: sgStrings().txMarkAllRead,
+              icon: Icon(Icons.done_all_rounded, color: AppColors.primaryText),
               onPressed: () => ref
                   .read(notificationsNotifierProvider.notifier)
                   .markAllAsRead(),
@@ -489,7 +480,15 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     openFromNotification(
       GoRouter.of(context),
       event: item.event,
-      notifType: item.notifType ?? item.type,
+      // An older server sends no notif_type: go by what the card shows.
+      notifType:
+          item.notifType ??
+          switch (item.category) {
+            NotificationCategory.trips => 'ride_event',
+            NotificationCategory.earnings => 'earnings',
+            NotificationCategory.safety => 'document',
+            _ => item.type,
+          },
       tripId: item.relatedTripId,
     );
   }

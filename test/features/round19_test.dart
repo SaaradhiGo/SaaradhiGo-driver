@@ -24,6 +24,11 @@ import 'package:saaradhigo_driver/features/earnings/presentation/providers/tier3
 import 'package:saaradhigo_driver/features/requirements/requirements_api.dart';
 import 'package:saaradhigo_driver/ui/sg_banner.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:go_router/go_router.dart';
+import 'package:saaradhigo_driver/core/notifications/push_notice.dart';
+import 'package:saaradhigo_driver/features/notifications/presentation/notification_host.dart';
+import 'package:saaradhigo_driver/l10n/app_localizations.dart';
+import 'package:saaradhigo_driver/routing/app_router.dart';
 
 import '../support/driver_ui_fixtures.dart';
 
@@ -265,5 +270,50 @@ void main() {
       ((capture.sent! as Map)['preferences'] as List).single,
       containsPair('wording_version', 'sms-marketing-v1'),
     );
+  });
+
+  testWidgets('a chat message elsewhere shows a notice that opens the chat', (
+    tester,
+  ) async {
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const Scaffold()),
+        GoRoute(
+          path: '/trip-chat/:id',
+          builder: (_, state) =>
+              Scaffold(body: Text('chat ${state.pathParameters['id']}')),
+        ),
+      ],
+    );
+    final notices = PushNotices();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [appRouterProvider.overrideWithValue(router)],
+        child: MaterialApp.router(
+          routerConfig: router,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (_, child) =>
+              NotificationHost(notices: notices, child: child!),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    notices.received(
+      const PushNotice(event: 'trip.chat_message', tripId: 5, body: 'Hi'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Hi'), findsOneWidget);
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    expect(find.text('chat 5'), findsOneWidget);
+    // On that chat already: nothing to say.
+    ScaffoldMessenger.of(tester.element(find.text('chat 5'))).clearSnackBars();
+    await tester.pumpAndSettle();
+    notices.received(
+      const PushNotice(event: 'trip.chat_message', tripId: 5, body: 'Again'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Again'), findsNothing);
   });
 }
