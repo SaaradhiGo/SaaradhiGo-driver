@@ -128,14 +128,17 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
     // `rider_payable` is what the rider pays when a promo held on the trip (the
     // fare less the discount SaaradhiGo pays); otherwise the fare, as before.
     final raw = MarketConfigStore.instance.current.stripSymbol(
-      trip.riderPayable ?? trip.finalFare ?? trip.estimatedFare ?? '0',
+      trip.riderPayable ?? trip.finalFare ?? trip.estimatedFare ?? '',
     );
     return double.tryParse(raw) ?? 0;
   }
 
-  String get _fare {
-    final raw = trip.finalFare ?? trip.estimatedFare ?? '0';
-    return MarketConfigStore.instance.current.withSymbol(raw);
+  /// Null until the fare is known: an unknown fare is never shown as zero.
+  String? get _fare {
+    final raw = trip.finalFare ?? trip.estimatedFare;
+    return raw == null
+        ? null
+        : MarketConfigStore.instance.current.withSymbol(raw);
   }
 
   void _confirmCash() =>
@@ -148,6 +151,8 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
     final endedBySupport = session.endedBySupport;
     final platformPaid = trip.paymentStatus == 'waived';
     final l = sgL10n(context);
+    final fare = _fare;
+    final cashKnown = trip.riderPayable != null || fare != null;
     final payment = paymentLabel(trip.paymentMethod, l);
     final paid = summaryPaidLine(trip, l, needsCash: needsCash);
 
@@ -156,14 +161,16 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
       riderName: trip.riderName,
       // A platform-paid end: the rider's fare is zero and means nothing to
       // the driver, whose earning is in the panel below. Never show ₹0.
-      amount: endedBySupport && platformPaid
+      amount: fare == null || (endedBySupport && platformPaid)
           ? null
-          : exactMoney(_fare, currency: trip.currency),
-      amountCaption: endedBySupport
-          ? (platformPaid ? null : l.summaryFareDistance)
-          : l.summaryFare,
+          : exactMoney(fare, currency: trip.currency),
+      amountCaption: fare == null || (endedBySupport && platformPaid)
+          ? null
+          : (endedBySupport ? l.summaryFareDistance : l.summaryFare),
       cashToCollect: needsCash
-          ? exactMoney('$_cashAmount', currency: trip.currency)
+          ? (cashKnown
+                ? exactMoney('$_cashAmount', currency: trip.currency)
+                : '—')
           : null,
       paidLine: paid?.$1,
       paidLinePending: paid?.$2 ?? false,

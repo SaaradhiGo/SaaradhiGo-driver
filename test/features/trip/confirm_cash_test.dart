@@ -458,4 +458,24 @@ void main() {
       expect(c.read(tripSessionNotifierProvider).needsCashCollection, isTrue);
     });
   });
+
+  // Round 19: "Fare ₹0" after "Cash collected". The server leaves `final_fare`
+  // null on an ordinary trip, and a trip accepted from a notification starts
+  // with no fare at all.
+  test('the read-back fills the fare when final_fare is null', () async {
+    final notifier = c.read(tripSessionNotifierProvider.notifier);
+    notifier.resumeActiveTrip(
+      const TripModel(id: 9, status: TripStatus.inProgress),
+    );
+    trips.fresh = const TripModel(
+      id: 9,
+      status: TripStatus.completed,
+      paymentMethod: 'cash',
+      estimatedFare: '135.68',
+    );
+    await notifier.refreshCompletedTrip();
+    await notifier.confirmCash();
+    final trip = c.read(tripSessionNotifierProvider).trip!;
+    expect(trip.finalFare ?? trip.estimatedFare, '135.68');
+  });
 }

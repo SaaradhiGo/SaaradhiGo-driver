@@ -293,6 +293,7 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
           trip: state.trip?.copyWith(
             status: TripStatus.completed,
             finalFare: ended.finalFare ?? state.trip?.finalFare,
+            estimatedFare: ended.estimatedFare ?? state.trip?.estimatedFare,
             paymentMethod: ended.paymentMethod ?? state.trip?.paymentMethod,
             paymentStatus: ended.paymentStatus ?? state.trip?.paymentStatus,
             paidWith: ended.paidWith ?? state.trip?.paidWith,
@@ -630,6 +631,10 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
       state = state.copyWith(
         trip: current.copyWith(
           finalFare: fresh.finalFare ?? current.finalFare,
+          // The server writes `final_fare` only for a promo or a waiting
+          // charge: otherwise the fare is this one, and a trip accepted from a
+          // notification does not have it yet.
+          estimatedFare: fresh.estimatedFare ?? current.estimatedFare,
           paymentMethod: fresh.paymentMethod ?? current.paymentMethod,
           paymentStatus: fresh.paymentStatus ?? current.paymentStatus,
           paidWith: fresh.paidWith ?? current.paidWith,

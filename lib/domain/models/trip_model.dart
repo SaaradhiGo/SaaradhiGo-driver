@@ -160,7 +160,7 @@ Object? _readDriverEarning(Map json, String key) {
 }
 
 Object? _readEstimatedFare(Map json, String key) =>
-    json['estimated_fare']?.toString();
+    (json['estimated_fare'] ?? json['fare'])?.toString();
 Object? _readFinalFare(Map json, String key) => json['final_fare']?.toString();
 
 Object? _readRiderName(Map json, String key) {
