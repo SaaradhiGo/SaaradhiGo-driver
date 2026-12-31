@@ -278,18 +278,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) =>
                         const EarningsDashboardScreen(),
                   ),
-                  // Step 3 (29 Nov): a toll not in the fare, claimed within 48 h.
-                  GoRoute(
-                    path: 'toll-claim',
-                    builder: (context, state) => TollClaimScreen(
-                      tripId:
-                          int.tryParse(
-                            state.uri.queryParameters['trip'] ?? '',
-                          ) ??
-                          0,
-                      tripRef: state.uri.queryParameters['ref'],
-                    ),
-                  ),
                 ],
               ),
             ],
@@ -321,6 +309,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      // Step 3 (29 Nov): a toll not in the fare, claimed within 48 h. Outside
+      // the tab shell: Trips pushes it too, and a tab route pushed from
+      // another tab is a blank page.
+      GoRoute(
+        path: '/earnings/toll-claim',
+        builder: (context, state) => TollClaimScreen(
+          tripId: int.tryParse(state.uri.queryParameters['trip'] ?? '') ?? 0,
+          tripRef: state.uri.queryParameters['ref'],
+        ),
       ),
       GoRoute(
         path: '/onboarding/personal',
@@ -391,9 +389,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final tripId =
               int.tryParse(state.pathParameters['tripId'] ?? '') ?? 0;
-          return TripChatScreen(
-            tripId: tripId,
-            riderName: state.uri.queryParameters['riderName'],
+          // Read-only unless this is the trip being driven now.
+          return Consumer(
+            builder: (context, ref, _) {
+              final session = ref.watch(tripSessionNotifierProvider);
+              return TripChatScreen(
+                tripId: tripId,
+                riderName: state.uri.queryParameters['riderName'],
+                readOnly: !(session.isActive && session.trip?.id == tripId),
+              );
+            },
           );
         },
       ),

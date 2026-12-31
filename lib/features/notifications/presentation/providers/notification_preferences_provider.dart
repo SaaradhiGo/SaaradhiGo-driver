@@ -33,6 +33,7 @@ class NotificationPreferencesService {
     required String channel,
     required String category,
     required bool optedIn,
+    String? wordingVersion,
   }) async {
     try {
       return _read(
@@ -40,7 +41,12 @@ class NotificationPreferencesService {
           ApiEndpoints.notificationPreferences,
           data: {
             'preferences': [
-              {'channel': channel, 'category': category, 'opted_in': optedIn},
+              {
+                'channel': channel,
+                'category': category,
+                'opted_in': optedIn,
+                'wording_version': ?wordingVersion,
+              },
             ],
           },
         ),

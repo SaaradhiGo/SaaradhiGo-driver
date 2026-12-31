@@ -2978,5 +2978,19 @@
   "receiptFailed": "रसीद नहीं खुली। फिर से कोशिश करें।",
   "@receiptFailed": {"description": "needs native review"},
   "receiptSaveFailed": "रसीद सेव नहीं हुई। फिर से कोशिश करें।",
-  "@receiptSaveFailed": {"description": "needs native review"}
+  "@receiptSaveFailed": {"description": "needs native review"},
+  "chatNewMessage": "आपके राइडर का नया संदेश",
+  "@chatNewMessage": {"description": "Round 19 in-app chat notice (needs native review)"},
+  "chatOpen": "खोलें",
+  "@chatOpen": {"description": "Round 19 chat notice button (needs native review)"},
+  "chatReadOnly": "यह ट्रिप खत्म हो गई है। आप संदेश पढ़ सकते हैं, नए नहीं भेज सकते।",
+  "@chatReadOnly": {"description": "Round 19 chat after the trip (needs native review)"},
+  "chatNoMessages": "इस ट्रिप पर कोई संदेश नहीं है।",
+  "@chatNoMessages": {"description": "Round 19 empty read-only chat (needs native review)"},
+  "tripChatAction": "चैट",
+  "@tripChatAction": {"description": "Round 19 trip details button (needs native review)"},
+  "mapClose": "मैप बंद करें",
+  "@mapClose": {"description": "Round 19 full-screen map (needs native review)"},
+  "homePayoutCollapsed": "पेआउट सेटअप",
+  "@homePayoutCollapsed": {"description": "Round 19 folded payout notice on Home (needs native review)"}
 }

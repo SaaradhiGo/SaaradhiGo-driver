@@ -13,6 +13,9 @@ bool payoutActivationNoteHidden(
 /// from the server's `payout_method.setup` (backend payout_setup.py).
 String? payoutStepLine(AppLocalizations l, Map<String, dynamic>? s) {
   if (s == null) return null;
+  // Round 19: the server's own plain sentence, when it sends one.
+  final served = s['line']?.toString().trim() ?? '';
+  if (served.isNotEmpty) return served;
   final m = (s['method'] ?? '').toString();
   return switch (s['step']) {
     'add' => sgIsUsTrip(null) ? l.payStepAddUs : l.payStepAdd,
@@ -27,10 +30,16 @@ String? payoutStepLine(AppLocalizations l, Map<String, dynamic>? s) {
 
 /// The button's words, only when the driver has something to do (add, finish
 /// or fix); verifying, activation and held are ours to finish.
-String? payoutStepAction(AppLocalizations l, Map<String, dynamic>? s) =>
-    switch (s?['step']) {
-      'add' => l.reqStripeSetup,
-      'finish' => l.payActionFinish,
-      'fix' => l.payActionFix,
-      _ => null,
-    };
+String? payoutStepAction(AppLocalizations l, Map<String, dynamic>? s) {
+  // A state with a `line` also decides the button: no `action`, no button.
+  if (s != null && s.containsKey('line')) {
+    final served = s['action']?.toString().trim() ?? '';
+    return served.isEmpty ? null : served;
+  }
+  return switch (s?['step']) {
+    'add' => l.reqStripeSetup,
+    'finish' => l.payActionFinish,
+    'fix' => l.payActionFix,
+    _ => null,
+  };
+}

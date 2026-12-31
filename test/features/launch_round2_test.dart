@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/features/earnings/presentation/providers/tier3_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -47,7 +48,10 @@ class _Trip extends TripSessionNotifier {
 }
 
 Widget _scoped(List overrides, Widget child) => ProviderScope(
-  overrides: [...overrides],
+  overrides: [
+    balancePayoutSetupProvider.overrideWith((ref) async => null),
+    ...overrides,
+  ],
   child: sgApp(Scaffold(body: child)),
 );
 
@@ -111,6 +115,7 @@ void main() {
             overrides: [
               payoutReadyProvider.overrideWith((ref) => ready),
               payoutSetupProvider.overrideWith((ref) => null),
+              balancePayoutSetupProvider.overrideWith((ref) async => null),
               earningsNotifierProvider.overrideWith(_Earnings.new),
               driverEarningsPeriodProvider.overrideWith((ref, _) async => null),
               payoutPlanProvider.overrideWith((ref) async => null),

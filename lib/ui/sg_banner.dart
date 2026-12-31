@@ -1,13 +1,15 @@
-/// In-app banners: small, one line, gone in a few seconds, one at a time.
+/// In-app banners: small, gone in a few seconds, one at a time.
 ///
 /// Round 7 (US tester round): banners were full SnackBars that stacked up and
-/// sat on top of the booking sheet. A banner now replaces the one showing, is
-/// one line with an ellipsis, and floats at the top of the screen, so it never
-/// covers the bottom sheet.
+/// sat on top of the booking sheet. A banner now replaces the one showing and
+/// floats at the top of the screen, so it never covers the bottom sheet. It
+/// shows the whole message, however many lines (round 19: "Too many tries.
+/// Try again in an ...").
 library;
 
 import 'package:flutter/material.dart';
 
+import 'sg_text.dart';
 import 'sg_tokens.dart';
 
 /// How long a banner stays.
@@ -22,8 +24,8 @@ double sgBannerBottomMargin(
   double screenHeight,
   double topInset, {
   double belowAppBar = 0,
+  double bannerHeight = 48,
 }) {
-  const bannerHeight = 48.0;
   final m =
       screenHeight - topInset - belowAppBar - kSgBannerTopGap - bannerHeight;
   return m < 0 ? 0 : m;
@@ -47,13 +49,28 @@ void _show(
   String text,
   bool error,
   bool belowAppBar,
+  double width,
+  TextScaler scaler,
 ) {
+  // The banner is placed by its bottom edge, so a taller one needs a smaller
+  // margin or it would reach up past the top of the screen.
+  final painter = TextPainter(
+    text: TextSpan(
+      text: text,
+      style: TextStyle(fontSize: SgText.sizeBody),
+    ),
+    textDirection: TextDirection.ltr,
+    textScaler: scaler,
+  )..layout(maxWidth: (width - 64).clamp(100, double.infinity));
+  final bannerHeight = (painter.height + 28).clamp(48.0, height / 2);
+  painter.dispose();
   messenger
     ..clearSnackBars()
     ..showSnackBar(
       SnackBar(
         key: const Key('sg_banner'),
-        duration: kSgBannerDuration,
+        // Long enough to read a long message.
+        duration: text.length > 60 ? kSgBannerDuration * 2 : kSgBannerDuration,
         behavior: SnackBarBehavior.floating,
         dismissDirection: DismissDirection.up,
         backgroundColor: error ? SgColors.danger : null,
@@ -65,12 +82,11 @@ void _show(
             height,
             topInset,
             belowAppBar: belowAppBar ? kToolbarHeight : 0,
+            bannerHeight: bannerHeight,
           ),
         ),
         content: Text(
           text,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
           style: error ? TextStyle(color: SgColors.onDanger) : null,
         ),
       ),
@@ -94,6 +110,8 @@ SgBannerFn sgBannerOf(BuildContext context) {
       text,
       error,
       belowAppBar,
+      media?.size.width ?? 360,
+      media?.textScaler ?? TextScaler.noScaling,
     );
   };
 }

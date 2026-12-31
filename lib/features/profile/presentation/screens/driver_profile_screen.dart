@@ -657,7 +657,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                 Icons.chevron_right_rounded,
                 color: AppColors.onSurfaceVariant,
               ),
-              onTap: () => context.push('/documents'),
+              onTap: () => context.go('/documents'),
             ),
           ),
           Divider(

@@ -129,7 +129,7 @@ class QuestCelebrationSheet extends StatelessWidget {
               text: sgStrings().incViewEarnings,
               onPressed: () {
                 Navigator.pop(context);
-                context.push('/earnings');
+                context.go('/earnings');
               },
             ),
             const SizedBox(height: AppSpacing.sm),

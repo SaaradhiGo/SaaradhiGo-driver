@@ -18,7 +18,15 @@ import '../../../../ui/sg_banner.dart';
 /// on a raised surface. The floating SOS button stays available here so help is
 /// one tap away even while typing.
 class TripChatScreen extends ConsumerStatefulWidget {
-  const TripChatScreen({super.key, required this.tripId, this.riderName});
+  const TripChatScreen({
+    super.key,
+    required this.tripId,
+    this.riderName,
+    this.readOnly = false,
+  });
+
+  /// The trip is over: the history, with nothing to type into.
+  final bool readOnly;
 
   final int tripId;
 
@@ -42,10 +50,26 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
   @override
   void initState() {
     super.initState();
+    _open();
+  }
+
+  void _open() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ref.read(tripChatNotifierProvider.notifier).open(widget.tripId);
+      ref
+          .read(tripChatNotifierProvider.notifier)
+          .open(widget.tripId, readOnly: widget.readOnly);
     });
+  }
+
+  @override
+  void didUpdateWidget(TripChatScreen old) {
+    super.didUpdateWidget(old);
+    // The active trip can be restored after the screen opened.
+    if (old.readOnly != widget.readOnly || old.tripId != widget.tripId) {
+      ref.read(tripChatNotifierProvider.notifier).close();
+      _open();
+    }
   }
 
   @override
@@ -117,7 +141,7 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
                   ),
                 ),
                 Text(
-                  'In-trip chat',
+                  widget.readOnly ? sgStrings().tripChatAction : 'In-trip chat',
                   style: AppTypography.labelCaps.copyWith(
                     color: chat.connecting
                         ? AppColors.primaryText
@@ -132,13 +156,14 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
           ],
         ),
         actions: [
-          IconButton(
-            tooltip: sgStrings().chatCall,
-            icon: Icon(Icons.call_rounded, color: AppColors.primaryText),
-            onPressed: () {
-              showSgBanner(context, sgStrings().chatNoCall);
-            },
-          ),
+          if (!widget.readOnly)
+            IconButton(
+              tooltip: sgStrings().chatCall,
+              icon: Icon(Icons.call_rounded, color: AppColors.primaryText),
+              onPressed: () {
+                showSgBanner(context, sgStrings().chatNoCall);
+              },
+            ),
           const SizedBox(width: AppSpacing.sm),
         ],
       ),
@@ -146,7 +171,20 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
         child: Column(
           children: [
             Expanded(child: _buildBody(chat, riderName)),
-            _buildComposer(chat),
+            if (widget.readOnly)
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Text(
+                  sgStrings().chatReadOnly,
+                  key: const Key('chat_read_only'),
+                  textAlign: TextAlign.center,
+                  style: AppTypography.bodyMd.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+              )
+            else
+              _buildComposer(chat),
           ],
         ),
       ),
@@ -158,6 +196,7 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
     if (chat.errorMessage != null) {
       return _ChatErrorBanner(
         tripId: widget.tripId,
+        readOnly: widget.readOnly,
         message: chat.errorMessage!,
         onDismiss: () =>
             ref.read(tripChatNotifierProvider.notifier).acknowledgeError(),
@@ -171,6 +210,9 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
     }
 
     if (chat.isEmpty) {
+      if (widget.readOnly) {
+        return Center(child: Text(sgStrings().chatNoMessages));
+      }
       return _EmptyChat(riderName: riderName);
     }
 
@@ -180,6 +222,7 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
       itemCount: chat.messages.length + 1,
       itemBuilder: (context, index) {
         if (index == 0) {
+          if (widget.readOnly) return const SizedBox.shrink();
           return const Center(
             child: Padding(
               padding: EdgeInsets.only(bottom: AppSpacing.md),
@@ -477,8 +520,10 @@ class _ChatErrorBanner extends ConsumerWidget {
     required this.tripId,
     required this.message,
     required this.onDismiss,
+    this.readOnly = false,
   });
 
+  final bool readOnly;
   final int tripId;
   final String message;
   final VoidCallback onDismiss;
@@ -505,7 +550,9 @@ class _ChatErrorBanner extends ConsumerWidget {
               text: sgStrings().txReconnect,
               onPressed: () {
                 onDismiss();
-                ref.read(tripChatNotifierProvider.notifier).open(tripId);
+                ref
+                    .read(tripChatNotifierProvider.notifier)
+                    .open(tripId, readOnly: readOnly);
               },
             ),
           ],

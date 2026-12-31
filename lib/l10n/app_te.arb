@@ -2978,5 +2978,19 @@
   "receiptFailed": "రసీదు తెరవలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
   "@receiptFailed": {"description": "needs native review"},
   "receiptSaveFailed": "రసీదు సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.",
-  "@receiptSaveFailed": {"description": "needs native review"}
+  "@receiptSaveFailed": {"description": "needs native review"},
+  "chatNewMessage": "మీ రైడర్ నుండి కొత్త సందేశం",
+  "@chatNewMessage": {"description": "Round 19 in-app chat notice (needs native review)"},
+  "chatOpen": "తెరవండి",
+  "@chatOpen": {"description": "Round 19 chat notice button (needs native review)"},
+  "chatReadOnly": "ఈ ట్రిప్ ముగిసింది. సందేశాలు చదవవచ్చు, కొత్తవి పంపలేరు.",
+  "@chatReadOnly": {"description": "Round 19 chat after the trip (needs native review)"},
+  "chatNoMessages": "ఈ ట్రిప్‌లో సందేశాలు లేవు.",
+  "@chatNoMessages": {"description": "Round 19 empty read-only chat (needs native review)"},
+  "tripChatAction": "చాట్",
+  "@tripChatAction": {"description": "Round 19 trip details button (needs native review)"},
+  "mapClose": "మ్యాప్ మూసివేయండి",
+  "@mapClose": {"description": "Round 19 full-screen map (needs native review)"},
+  "homePayoutCollapsed": "చెల్లింపు సెటప్",
+  "@homePayoutCollapsed": {"description": "Round 19 folded payout notice on Home (needs native review)"}
 }

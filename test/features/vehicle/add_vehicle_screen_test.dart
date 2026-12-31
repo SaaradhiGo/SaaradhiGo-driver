@@ -338,7 +338,7 @@ void main() {
           )
           .first,
     );
-    expect(field.decoration!.errorMaxLines, 3);
+    expect(field.decoration!.errorMaxLines, 5);
   });
 
   testWidgets('make and model come from the class catalogue, Other last', (

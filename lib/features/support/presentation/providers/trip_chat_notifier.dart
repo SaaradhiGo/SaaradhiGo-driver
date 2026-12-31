@@ -49,12 +49,14 @@ class TripChatNotifier extends Notifier<TripChatState> {
   }
 
   /// Opens a chat for [tripId]: fetch REST history, then connect the socket.
-  Future<void> open(int tripId) async {
-    if (_consumer != null && _consumer!.tripId == tripId) return;
+  ///
+  /// With [readOnly] (the trip is over) only the history is read: no socket.
+  Future<void> open(int tripId, {bool readOnly = false}) async {
+    if (!readOnly && _consumer != null && _consumer!.tripId == tripId) return;
 
     _teardown();
     final repository = ref.read(supportRepositoryProvider);
-    state = const TripChatState(connecting: true, isLoadingHistory: true);
+    state = TripChatState(connecting: !readOnly, isLoadingHistory: true);
 
     // History first so the room has context before live frames arrive.
     try {
@@ -75,6 +77,7 @@ class TripChatNotifier extends Notifier<TripChatState> {
       );
     }
 
+    if (readOnly) return;
     _attachConsumer(tripId);
     _consumer!.connect();
   }

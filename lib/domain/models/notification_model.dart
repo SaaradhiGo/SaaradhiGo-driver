@@ -41,15 +41,23 @@ abstract class NotificationModel with _$NotificationModel {
     bool isRead,
     @JsonKey(name: 'created_at') DateTime? createdAt,
     String? type,
+    @JsonKey(name: 'notif_type') String? notifType,
+    @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? tripId,
     Map<String, dynamic>? data,
   }) = _NotificationModel;
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) =>
       _$NotificationModelFromJson(json);
 
+  /// `data.event`, the server's template key (e.g. `payout.missing_details`).
+  String? get event => data?['event']?.toString();
+
+  /// The trip this is about, from the item or its data block.
+  int? get relatedTripId => tripId ?? nullableIntFromJson(data?['trip_id']);
+
   /// Resolves the semantic category of this notification.
   NotificationCategory get category {
-    final t = (type ?? '').toLowerCase().trim();
+    final t = (notifType ?? type ?? '').toLowerCase().trim();
     if (t.contains('earning') || t.contains('wallet') || t.contains('payout')) {
       return NotificationCategory.earnings;
     }

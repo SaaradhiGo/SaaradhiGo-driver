@@ -223,7 +223,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
         // Action Buttons
         PrimaryButton(
           text: sgStrings().vehUpdateDocs,
-          onPressed: () => context.push('/documents'),
+          onPressed: () => context.go('/documents'),
         ),
         const SizedBox(height: AppSpacing.md),
         SecondaryButton(

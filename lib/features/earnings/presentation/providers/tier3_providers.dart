@@ -45,6 +45,38 @@ final payoutDetailsOnFileProvider = FutureProvider.autoDispose<bool?>((
   }
 });
 
+/// `payout_setup` on the same response: the one payout state every screen
+/// shows (`{step, method, line, action, held_until}`). Null on an older
+/// server or a failed call.
+final balancePayoutSetupProvider =
+    FutureProvider.autoDispose<Map<String, dynamic>?>((ref) async {
+      try {
+        final dio = ref.watch(dioClientProvider).dio;
+        final res = await dio.get(ApiEndpoints.driverWithdrawalBalance);
+        final body = res.data;
+        final data = body is Map && body['data'] is Map ? body['data'] : body;
+        final v = data is Map ? data['payout_setup'] : null;
+        return v is Map ? Map<String, dynamic>.from(v) : null;
+      } catch (_) {
+        return null;
+      }
+    });
+
+/// `payout_setup` from the balance, else the requirements' `setup`.
+final livePayoutSetupProvider = Provider.autoDispose<Map<String, dynamic>?>(
+  (ref) =>
+      ref.watch(balancePayoutSetupProvider).value ??
+      ref.watch(payoutSetupProvider),
+);
+
+/// Whether payouts can go out: the new state's `ready` step when the server
+/// sends it, else the requirements' flag. Null while unknown.
+final livePayoutReadyProvider = Provider.autoDispose<bool?>((ref) {
+  final state = ref.watch(balancePayoutSetupProvider).value;
+  if (state != null) return state['step'] == 'ready';
+  return ref.watch(payoutReadyProvider);
+});
+
 /// The Documents rows: the shared requirements checklist
 /// (`GET /driver/requirements/`, field `checklist`). The old onboarding call
 /// is kept for the upload action only.

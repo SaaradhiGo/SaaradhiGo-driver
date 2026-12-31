@@ -5033,5 +5033,19 @@
   "receiptFailed": "No se pudo abrir el recibo. Inténtalo de nuevo.",
   "@receiptFailed": {"description": "needs native review"},
   "receiptSaveFailed": "No se pudo guardar el recibo. Inténtalo de nuevo.",
-  "@receiptSaveFailed": {"description": "needs native review"}
+  "@receiptSaveFailed": {"description": "needs native review"},
+  "chatNewMessage": "Nuevo mensaje de tu pasajero",
+  "@chatNewMessage": {"description": "Round 19 in-app chat notice (needs native review)"},
+  "chatOpen": "Abrir",
+  "@chatOpen": {"description": "Round 19 chat notice button (needs native review)"},
+  "chatReadOnly": "Este viaje terminó. Puedes leer los mensajes, pero no enviar nuevos.",
+  "@chatReadOnly": {"description": "Round 19 chat after the trip (needs native review)"},
+  "chatNoMessages": "No hay mensajes en este viaje.",
+  "@chatNoMessages": {"description": "Round 19 empty read-only chat (needs native review)"},
+  "tripChatAction": "Chat",
+  "@tripChatAction": {"description": "Round 19 trip details button (needs native review)"},
+  "mapClose": "Cerrar mapa",
+  "@mapClose": {"description": "Round 19 full-screen map (needs native review)"},
+  "homePayoutCollapsed": "Configuración de pagos",
+  "@homePayoutCollapsed": {"description": "Round 19 folded payout notice on Home (needs native review)"}
 }

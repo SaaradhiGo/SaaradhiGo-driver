@@ -3178,3 +3178,38 @@ reqCameraNeededBody
   te: ఈ ఫోటో తీయడానికి SaaradhiGo కు కెమెరా కావాలి. సెట్టింగ్‌లలో కెమెరా అనుమతి ఇచ్చి, మళ్లీ ప్రయత్నించండి.
   hi: यह फ़ोटो लेने के लिए SaaradhiGo को कैमरा चाहिए। सेटिंग्स में कैमरा की अनुमति दें, फिर दोबारा कोशिश करें।
   es: SaaradhiGo necesita la cámara para tomar esta foto. Permite el acceso a la cámara en Configuración e inténtalo de nuevo.
+chatNewMessage
+  en: New message from your rider
+  te: మీ రైడర్ నుండి కొత్త సందేశం
+  hi: आपके राइडर का नया संदेश
+  es: Nuevo mensaje de tu pasajero
+chatOpen
+  en: Open
+  te: తెరవండి
+  hi: खोलें
+  es: Abrir
+chatReadOnly
+  en: This trip has ended. You can read the messages but not send new ones.
+  te: ఈ ట్రిప్ ముగిసింది. సందేశాలు చదవవచ్చు, కొత్తవి పంపలేరు.
+  hi: यह ट्रिप खत्म हो गई है। आप संदेश पढ़ सकते हैं, नए नहीं भेज सकते।
+  es: Este viaje terminó. Puedes leer los mensajes, pero no enviar nuevos.
+chatNoMessages
+  en: No messages on this trip.
+  te: ఈ ట్రిప్‌లో సందేశాలు లేవు.
+  hi: इस ट्रिप पर कोई संदेश नहीं है।
+  es: No hay mensajes en este viaje.
+tripChatAction
+  en: Chat
+  te: చాట్
+  hi: चैट
+  es: Chat
+mapClose
+  en: Close map
+  te: మ్యాప్ మూసివేయండి
+  hi: मैप बंद करें
+  es: Cerrar mapa
+homePayoutCollapsed
+  en: Payout setup
+  te: చెల్లింపు సెటప్
+  hi: पेआउट सेटअप
+  es: Configuración de pagos

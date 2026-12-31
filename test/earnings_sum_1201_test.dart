@@ -1,3 +1,4 @@
+import 'package:saaradhigo_driver/features/earnings/presentation/providers/tier3_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,6 +77,7 @@ Future<void> _pump(
     ProviderScope(
       overrides: [
         payoutReadyProvider.overrideWith((ref) => false),
+        balancePayoutSetupProvider.overrideWith((ref) async => null),
         payoutSetupProvider.overrideWith((ref) => setup),
         earningsNotifierProvider.overrideWith(_Earnings.new),
         driverEarningsPeriodProvider.overrideWith((ref, _) async => period),

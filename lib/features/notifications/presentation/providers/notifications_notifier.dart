@@ -2,6 +2,7 @@ import '../../../../core/errors/user_error.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../domain/models/notification_model.dart';
+import '../../domain/dedupe.dart';
 import '../../domain/repositories/notifications_repository.dart';
 import 'notifications_providers.dart';
 
@@ -28,11 +29,12 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
     }
 
     try {
-      final items = await _repository.getNotifications(
+      final raw = await _repository.getNotifications(
         page: 1,
         pageSize: 20,
         category: state.selectedCategory,
       );
+      final items = dedupeNotifications(raw);
 
       final unread = items.where((n) => !n.isRead).length;
 
@@ -50,7 +52,7 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
           notifications: items,
           unreadCount: unread,
           page: 1,
-          hasMore: items.length >= 20,
+          hasMore: raw.length >= 20,
         );
       }
     } catch (e) {
@@ -79,7 +81,10 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
         category: state.selectedCategory,
       );
 
-      final combined = [...state.notifications, ...newItems];
+      final combined = dedupeNotifications([
+        ...state.notifications,
+        ...newItems,
+      ]);
       final unread = combined.where((n) => !n.isRead).length;
 
       state = state.copyWith(

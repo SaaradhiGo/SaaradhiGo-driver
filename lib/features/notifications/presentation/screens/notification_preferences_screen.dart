@@ -84,6 +84,9 @@ class _NotificationPreferencesScreenState
       channel: channel,
       category: category,
       optedIn: value,
+      wordingVersion: channel == 'sms' && category == kPromotional
+          ? kSmsWordingVersion
+          : null,
     );
     if (!mounted) return;
     setState(() {
@@ -182,7 +185,10 @@ class _NotificationPreferencesScreenState
             channel: channel,
             category: kPromotional,
             title: _channelNames[channel]!,
-            subtitle: sgStrings().notifOffDefault,
+            // SMS offers show the consent wording being agreed to.
+            subtitle: channel == 'sms'
+                ? prefs.smsWording
+                : sgStrings().notifOffDefault,
             fixed: prefs.isLocked(channel, kPromotional),
           ),
     ];
@@ -238,7 +244,9 @@ class _NotificationPreferencesScreenState
         ),
         title: Text(
           sgStrings().txNotificationPreferences,
-          style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
+          style: AppTypography.headlineSm.copyWith(
+            color: AppColors.primaryText,
+          ),
         ),
         centerTitle: true,
       ),

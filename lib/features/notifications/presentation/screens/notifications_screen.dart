@@ -9,6 +9,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../domain/models/notification_model.dart';
 import '../../../../shared/widgets/buttons.dart';
 import '../../../../shared/widgets/glass_panel.dart';
+import '../open_notification.dart';
 import '../providers/notifications_providers.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
@@ -180,8 +181,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                state.errorMessage ??
-                    sgStrings().txPleaseCheckYourConnection,
+                state.errorMessage ?? sgStrings().txPleaseCheckYourConnection,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
@@ -486,18 +486,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       ref.read(notificationsNotifierProvider.notifier).markAsRead(item.id);
     }
 
-    // Deep-linking mapping
-    switch (item.category) {
-      case NotificationCategory.earnings:
-        context.push('/earnings');
-      case NotificationCategory.trips:
-        context.push('/history');
-      case NotificationCategory.safety:
-        context.push('/documents');
-      case NotificationCategory.system:
-      case NotificationCategory.all:
-        context.push('/profile');
-    }
+    openFromNotification(
+      GoRouter.of(context),
+      event: item.event,
+      notifType: item.notifType ?? item.type,
+      tripId: item.relatedTripId,
+    );
   }
 }
 

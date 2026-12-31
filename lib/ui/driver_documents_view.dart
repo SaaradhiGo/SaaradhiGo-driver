@@ -3,6 +3,7 @@
 /// the rest as a list with status words, then "Call driver support".
 library;
 
+import '../features/earnings/presentation/widgets/payout_step.dart';
 import 'sg_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -30,6 +31,7 @@ class DriverDocumentsView extends StatelessWidget {
     super.key,
     required this.overview,
     this.payoutMissing = false,
+    this.payoutSetup,
     this.uploadingKey,
     this.canOpenCamera,
     this.onOpenCamera,
@@ -47,6 +49,10 @@ class DriverDocumentsView extends StatelessWidget {
 
   /// `payout_details_on_file` is false.
   final bool payoutMissing;
+
+  /// The server's payout state (`payout_setup`); its `line` and `action` are
+  /// what the card says when present.
+  final Map<String, dynamic>? payoutSetup;
 
   /// The document being uploaded now, if any.
   final String? uploadingKey;
@@ -125,10 +131,14 @@ class DriverDocumentsView extends StatelessWidget {
           _NoticeCard(
             key: const Key('docs_payout_missing'),
             title: l.docsPayoutTitle,
-            body: sgIsUsTrip(null)
-                ? l.earnPayoutMissingUs
-                : l.earnPayoutMissing,
-            actionLabel: l.earnAddPayout,
+            body:
+                payoutStepLine(l, payoutSetup) ??
+                (sgIsUsTrip(null)
+                    ? l.earnPayoutMissingUs
+                    : l.earnPayoutMissing),
+            actionLabel: payoutSetup == null
+                ? l.earnAddPayout
+                : payoutStepAction(l, payoutSetup),
             onAction: onAddPayout,
           ),
           const SizedBox(height: SgSpace.s3),

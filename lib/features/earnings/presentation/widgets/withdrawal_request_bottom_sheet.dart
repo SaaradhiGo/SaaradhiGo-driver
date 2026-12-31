@@ -10,8 +10,8 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/money_format.dart';
 import '../../../../shared/widgets/bottom_sheet_container.dart';
 import '../../../../shared/widgets/buttons.dart';
-import '../../../requirements/requirements_api.dart';
 import '../providers/earnings_providers.dart';
+import '../providers/tier3_providers.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 import 'withdraw_options.dart';
 import '../../../../ui/sg_banner.dart';
@@ -121,7 +121,7 @@ class _WithdrawalRequestBottomSheetState
             balance,
             // Only the not-active reason needs the payout step.
             payoutSetup: balance.blockCode == 'PAYOUTS_NOT_ACTIVE'
-                ? ref.watch(payoutSetupProvider)
+                ? ref.watch(livePayoutSetupProvider)
                 : null,
           );
     final canEnter = balance != null && block == null;
@@ -279,7 +279,7 @@ class _WithdrawalRequestBottomSheetState
                       ),
                     ),
                     errorText: _validationError ?? state.errorMessage,
-                    errorMaxLines: 3,
+                    errorMaxLines: 5,
                     filled: true,
                     fillColor: AppColors.surfaceContainer,
                     border: OutlineInputBorder(
