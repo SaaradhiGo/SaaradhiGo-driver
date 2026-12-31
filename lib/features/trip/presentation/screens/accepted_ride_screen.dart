@@ -50,6 +50,7 @@ class AcceptedRideScreen extends ConsumerWidget {
           : NavigateButton(onTap: () => openNavigation(context, pickup)),
       sheet: ToPickupSheet(
         riderName: trip.riderName,
+        passengerName: trip.passengerName,
         riderRating: trip.riderRating,
         riderPhoto: trip.riderPhoto,
         pickupAddress: trip.pickupAddress ?? sgL10n(context).tripPickupOnMap,

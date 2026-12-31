@@ -30,6 +30,7 @@ class TripChatNotifier extends Notifier<TripChatState> {
   StreamSubscription<WebSocketState>? _connSub;
   bool _disposed = false;
   int _sentCount = 0;
+  bool _onScreen = true;
   final _random = Random();
 
   @override
@@ -55,6 +56,7 @@ class TripChatNotifier extends Notifier<TripChatState> {
     if (!readOnly && _consumer != null && _consumer!.tripId == tripId) return;
 
     _teardown();
+    _onScreen = true;
     final repository = ref.read(supportRepositoryProvider);
     state = TripChatState(connecting: !readOnly, isLoadingHistory: true);
 
@@ -93,8 +95,13 @@ class TripChatNotifier extends Notifier<TripChatState> {
     switch (event) {
       case TripChatConnectionEstablished():
         state = state.copyWith(connecting: false, socketError: false);
-        // Ask the backend to mark this driver's view as read.
-        _consumer?.markAllRead();
+        // Ask the backend to mark this driver's view as read. A reconnect in
+        // the background counts as present on the server, so say away.
+        if (_onScreen) {
+          _consumer?.markAllRead();
+        } else {
+          _consumer?.away();
+        }
 
       case TripChatMessageReceived(:final message):
         state = state.copyWith(
@@ -215,8 +222,23 @@ class TripChatNotifier extends Notifier<TripChatState> {
     state = state.copyWith(errorMessage: null);
   }
 
+  /// The screen's presence: called every few tens of seconds while it is
+  /// visible, and once when it stops being visible.
+  void setOnScreen(bool onScreen) {
+    final back = onScreen && !_onScreen;
+    final gone = !onScreen && _onScreen;
+    _onScreen = onScreen;
+    if (onScreen) {
+      _consumer?.ping();
+      if (back) _consumer?.markAllRead();
+    } else if (gone) {
+      _consumer?.away();
+    }
+  }
+
   /// Closes the chat (navigating away, trip settled).
   void close() {
+    _consumer?.away();
     _teardown();
   }
 

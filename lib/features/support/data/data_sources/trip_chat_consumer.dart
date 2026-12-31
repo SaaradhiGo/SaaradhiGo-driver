@@ -230,6 +230,12 @@ class TripChatConsumer {
     _service.sendMessage(<String, dynamic>{'action': 'read_all'});
   }
 
+  /// Round 19 presence: `ping` while the chat screen is visible, `away` when
+  /// it is not, so the server knows when to notify.
+  void ping() => _service.sendMessage(<String, dynamic>{'action': 'ping'});
+
+  void away() => _service.sendMessage(<String, dynamic>{'action': 'away'});
+
   void disconnect() => _service.disconnect();
 
   Future<void> dispose() async {

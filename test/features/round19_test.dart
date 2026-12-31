@@ -23,6 +23,11 @@ import 'package:saaradhigo_driver/features/notifications/presentation/providers/
 import 'package:saaradhigo_driver/features/earnings/presentation/providers/tier3_providers.dart';
 import 'package:saaradhigo_driver/features/requirements/requirements_api.dart';
 import 'package:saaradhigo_driver/ui/sg_banner.dart';
+import 'package:saaradhigo_driver/domain/models/trip_model.dart';
+import 'package:saaradhigo_driver/features/support/presentation/providers/support_providers.dart';
+import 'package:saaradhigo_driver/features/support/presentation/screens/trip_chat_screen.dart';
+import 'package:saaradhigo_driver/ui/driver_trip_views.dart';
+import 'package:saaradhigo_driver/ui/incoming_offer_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
 import 'package:saaradhigo_driver/core/notifications/push_notice.dart';
@@ -48,6 +53,23 @@ class _Elite extends EliteStatusNotifier {
 
   @override
   Future<void> fetchEliteStatus({bool refresh = false}) async {}
+}
+
+class _Presence extends TripChatNotifier {
+  final seen = <bool>[];
+  bool closed = false;
+
+  @override
+  TripChatState build() => const TripChatState();
+
+  @override
+  Future<void> open(int tripId, {bool readOnly = false}) async {}
+
+  @override
+  void setOnScreen(bool onScreen) => seen.add(onScreen);
+
+  @override
+  void close() => closed = true;
 }
 
 class _Capture implements HttpClientAdapter {
@@ -315,5 +337,59 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Again'), findsNothing);
+  });
+
+  test('who is riding is read from the trip and from an offer', () {
+    TripModel read(Map<String, dynamic> extra) =>
+        TripModel.fromJson({'trip_id': 1, 'status': 'accepted', ...extra});
+    expect(
+      read({
+        'passenger': {'name': 'Asha', 'has_phone': true},
+      }).passengerName,
+      'Asha',
+    );
+    expect(read({'passenger_name': 'Ravi'}).passengerName, 'Ravi');
+    expect(read({'passenger_name': ''}).passengerName, isNull);
+    expect(read({'passenger': null}).passengerName, isNull);
+    expect(
+      OfferData.fromPayload({'passenger_name': 'Ravi'}).passengerName,
+      'Ravi',
+    );
+  });
+
+  testWidgets('the pickup sheet says who is riding', (tester) async {
+    await tester.pumpWidget(
+      sgApp(
+        const SingleChildScrollView(
+          child: ToPickupSheet(
+            riderName: 'Meena',
+            pickupAddress: 'Depot',
+            passengerName: 'Asha',
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Riding: Asha'), findsOneWidget);
+  });
+
+  testWidgets('the chat pings while visible and says away', (tester) async {
+    final chat = _Presence();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [tripChatNotifierProvider.overrideWith(() => chat)],
+        child: sgApp(const TripChatScreen(tripId: 3)),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(kChatPingEvery);
+    expect(chat.seen, [true]);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    expect(chat.seen.last, isFalse);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    expect(chat.seen.last, isTrue);
+    await tester.pumpWidget(const SizedBox());
+    expect(chat.closed, isTrue);
   });
 }

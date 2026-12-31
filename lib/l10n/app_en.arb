@@ -3209,5 +3209,7 @@
   "mapClose": "Close map",
   "@mapClose": {"description": "Round 19 full-screen map"},
   "homePayoutCollapsed": "Payout setup",
-  "@homePayoutCollapsed": {"description": "Round 19 folded payout notice on Home"}
+  "@homePayoutCollapsed": {"description": "Round 19 folded payout notice on Home"},
+  "tripRiding": "Riding: {name}",
+  "@tripRiding": {"description": "Round 19: who is riding when the rider booked for someone else", "placeholders": {"name": {"type": "String"}}}
 }

@@ -56,6 +56,7 @@ class _ArrivedAtPickupScreenState extends ConsumerState<ArrivedAtPickupScreen> {
     return PinCheckView(
       controller: _otpController,
       riderName: widget.trip.riderName,
+      passengerName: trip.passengerName ?? widget.trip.passengerName,
       vehicleClass: vehicleClassLabel(trip.vehicleType),
       // Trip detail's own `driver_earning`; nothing when the API sent none.
       earning: sgMoney2(trip.driverEarning, currency: trip.currency),

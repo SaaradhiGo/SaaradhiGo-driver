@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -38,7 +40,15 @@ class TripChatScreen extends ConsumerStatefulWidget {
   ConsumerState<TripChatScreen> createState() => _TripChatScreenState();
 }
 
-class _TripChatScreenState extends ConsumerState<TripChatScreen> {
+/// How often the open chat tells the server it is on screen.
+const kChatPingEvery = Duration(seconds: 40);
+
+class _TripChatScreenState extends ConsumerState<TripChatScreen>
+    with WidgetsBindingObserver {
+  late final TripChatNotifier _chat;
+  Timer? _presence;
+  bool _foreground = true;
+
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
 
@@ -50,7 +60,25 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
   @override
   void initState() {
     super.initState();
+    _chat = ref.read(tripChatNotifierProvider.notifier);
+    WidgetsBinding.instance.addObserver(this);
+    _presence = Timer.periodic(kChatPingEvery, (_) => _reportPresence());
     _open();
+  }
+
+  /// Visible: the app is in front and nothing covers this screen.
+  void _reportPresence() {
+    if (!mounted || widget.readOnly) return;
+    final visible = _foreground && (ModalRoute.of(context)?.isCurrent ?? true);
+    _chat.setOnScreen(visible);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // `inactive` (the notification shade pulled down) is still on screen.
+    if (state == AppLifecycleState.inactive) return;
+    _foreground = state == AppLifecycleState.resumed;
+    _reportPresence();
   }
 
   void _open() {
@@ -67,15 +95,17 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen> {
     super.didUpdateWidget(old);
     // The active trip can be restored after the screen opened.
     if (old.readOnly != widget.readOnly || old.tripId != widget.tripId) {
-      ref.read(tripChatNotifierProvider.notifier).close();
+      _chat.close();
       _open();
     }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _presence?.cancel();
     // Tear the socket down for this room; the consumer is created per screen.
-    ref.read(tripChatNotifierProvider.notifier).close();
+    _chat.close();
     _messageController.dispose();
     _scrollController.dispose();
     super.dispose();

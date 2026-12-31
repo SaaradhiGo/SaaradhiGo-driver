@@ -3213,3 +3213,8 @@ homePayoutCollapsed
   te: చెల్లింపు సెటప్
   hi: पेआउट सेटअप
   es: Configuración de pagos
+tripRiding
+  en: Riding: {name}
+  te: ప్రయాణికుడు: {name}
+  hi: सवारी: {name}
+  es: Viaja: {name}

@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../domain/models/trip_model.dart';
 import '../providers/trip_history_providers.dart';
+import '../../../../ui/driver_trip_views.dart' show RidingLine;
 import '../widgets/driver_trip_money.dart';
 import '../widgets/trip_route_mini_map.dart';
 import 'receipt_viewer_screen.dart';
@@ -298,6 +299,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
+                RidingLine(trip.passengerName),
                 const SizedBox(height: AppSpacing.unit),
                 Row(
                   children: [
