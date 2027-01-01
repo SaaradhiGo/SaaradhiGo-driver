@@ -802,7 +802,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
               : AppTypography.bodyLg.copyWith(color: AppColors.onBackground),
           decoration: InputDecoration(
             // Server and form messages wrap instead of ending in an ellipsis.
-            errorMaxLines: 3,
+            errorMaxLines: 5,
             hintText: hint,
             hintStyle: AppTypography.bodyMd.copyWith(
               color: AppColors.onSurfaceVariant.withValues(alpha: 0.6),

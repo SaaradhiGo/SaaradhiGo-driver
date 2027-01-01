@@ -407,12 +407,34 @@ class _QuietLink extends StatelessWidget {
   );
 }
 
+/// "Riding: Asha", when the rider booked for someone else. Nothing otherwise.
+class RidingLine extends StatelessWidget {
+  const RidingLine(this.name, {super.key});
+
+  final String? name;
+
+  @override
+  Widget build(BuildContext context) {
+    final who = name?.trim() ?? '';
+    if (who.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: SgSpace.s2),
+      child: Text(
+        sgL10n(context).tripRiding(who),
+        key: const Key('trip_riding'),
+        style: SgText.body.copyWith(fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
 /// Accepted: heading to the rider.
 class ToPickupSheet extends StatelessWidget {
   const ToPickupSheet({
     super.key,
     required this.riderName,
     required this.pickupAddress,
+    this.passengerName,
     this.riderRating,
     this.riderPhoto,
     this.awayLine,
@@ -424,6 +446,7 @@ class ToPickupSheet extends StatelessWidget {
   });
 
   final String? riderName;
+  final String? passengerName;
   final double? riderRating;
   final String? riderPhoto;
   final String pickupAddress;
@@ -459,6 +482,7 @@ class ToPickupSheet extends StatelessWidget {
         onMessage: onMessage,
         onCall: onCall,
       ),
+      RidingLine(passengerName),
       const SizedBox(height: SgSpace.s4),
       SgPrimaryButton(
         key: const Key('trip_arrived'),
@@ -671,6 +695,7 @@ class PinCheckView extends StatefulWidget {
     super.key,
     required this.controller,
     required this.riderName,
+    this.passengerName,
     this.riderRating,
     this.pickupAddress,
     this.vehicleClass,
@@ -689,6 +714,7 @@ class PinCheckView extends StatefulWidget {
 
   final TextEditingController controller;
   final String? riderName;
+  final String? passengerName;
   final double? riderRating;
   final String? pickupAddress;
 
@@ -848,6 +874,7 @@ class _PinCheckViewState extends State<PinCheckView> {
                   ),
               ],
             ),
+            RidingLine(widget.passengerName),
             const SizedBox(height: 16),
             Text(
               l.codeAsk,
@@ -1115,6 +1142,7 @@ class InTripSheet extends StatelessWidget {
     super.key,
     required this.destination,
     required this.riderName,
+    this.passengerName,
     this.leftLine,
     this.fare,
     this.earning,
@@ -1126,6 +1154,7 @@ class InTripSheet extends StatelessWidget {
 
   final String destination;
   final String? riderName;
+  final String? passengerName;
 
   /// Calls the rider through the masked bridge during the trip.
   final VoidCallback? onCall;
@@ -1170,6 +1199,7 @@ class InTripSheet extends StatelessWidget {
               ),
           ],
         ),
+        RidingLine(passengerName),
         const SizedBox(height: SgSpace.s2),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,

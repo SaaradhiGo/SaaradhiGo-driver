@@ -32,14 +32,14 @@ class _Session extends TripSessionNotifier {
   }
 }
 
-Future<void> _pump(WidgetTester t) async {
+Future<void> _pump(WidgetTester t, {TripModel trip = _cash}) async {
   await t.pumpWidget(
     ProviderScope(
       overrides: [tripSessionNotifierProvider.overrideWith(_Session.new)],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const TripSummaryScreen(trip: _cash),
+        home: TripSummaryScreen(trip: trip),
       ),
     ),
   );
@@ -69,6 +69,20 @@ void main() {
     await t.runAsync(() => const RatedTripsStore().markRated(1500));
     await _pump(t);
     expect(rate, findsNothing);
+  });
+
+  testWidgets('an unknown fare is not shown as zero', (t) async {
+    await _pump(
+      t,
+      trip: const TripModel(
+        id: 1500,
+        status: TripStatus.completed,
+        paymentMethod: 'cash',
+        currency: 'INR',
+      ),
+    );
+    expect(find.text('—'), findsOneWidget);
+    expect(find.textContaining('₹0'), findsNothing);
   });
 
   group('RatedTripsStore', () {

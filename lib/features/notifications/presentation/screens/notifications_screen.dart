@@ -9,6 +9,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../domain/models/notification_model.dart';
 import '../../../../shared/widgets/buttons.dart';
 import '../../../../shared/widgets/glass_panel.dart';
+import '../open_notification.dart';
 import '../providers/notifications_providers.dart';
 import 'package:saaradhigo_driver/ui/sg_text.dart';
 
@@ -62,19 +63,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         centerTitle: false,
         actions: [
           if (state.unreadCount > 0)
-            TextButton.icon(
-              icon: Icon(
-                Icons.done_all_rounded,
-                color: AppColors.primaryText,
-                size: 18,
-              ),
-              label: Text(
-                sgStrings().txMarkAllRead,
-                style: AppTypography.labelCaps.copyWith(
-                  color: AppColors.primaryText,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+            // An icon, so the screen's own title is never cut to "Notifi...".
+            IconButton(
+              tooltip: sgStrings().txMarkAllRead,
+              icon: Icon(Icons.done_all_rounded, color: AppColors.primaryText),
               onPressed: () => ref
                   .read(notificationsNotifierProvider.notifier)
                   .markAllAsRead(),
@@ -180,8 +172,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                state.errorMessage ??
-                    sgStrings().txPleaseCheckYourConnection,
+                state.errorMessage ?? sgStrings().txPleaseCheckYourConnection,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
@@ -486,18 +477,20 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       ref.read(notificationsNotifierProvider.notifier).markAsRead(item.id);
     }
 
-    // Deep-linking mapping
-    switch (item.category) {
-      case NotificationCategory.earnings:
-        context.push('/earnings');
-      case NotificationCategory.trips:
-        context.push('/history');
-      case NotificationCategory.safety:
-        context.push('/documents');
-      case NotificationCategory.system:
-      case NotificationCategory.all:
-        context.push('/profile');
-    }
+    openFromNotification(
+      GoRouter.of(context),
+      event: item.event,
+      // An older server sends no notif_type: go by what the card shows.
+      notifType:
+          item.notifType ??
+          switch (item.category) {
+            NotificationCategory.trips => 'ride_event',
+            NotificationCategory.earnings => 'earnings',
+            NotificationCategory.safety => 'document',
+            _ => item.type,
+          },
+      tripId: item.relatedTripId,
+    );
   }
 }
 

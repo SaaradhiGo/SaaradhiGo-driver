@@ -40,9 +40,14 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
           icon: Icon(Icons.arrow_back, color: AppColors.primaryText),
           onPressed: () => context.pop(),
         ),
-        title: Text(
-          'SaaradhiGo Elite',
-          style: AppTypography.headlineSm.copyWith(color: AppColors.primaryText),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            'SaaradhiGo Elite',
+            style: AppTypography.headlineSm.copyWith(
+              color: AppColors.primaryText,
+            ),
+          ),
         ),
         centerTitle: true,
       ),
@@ -78,8 +83,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                state.errorMessage ??
-                    sgStrings().txPleaseCheckYourConnection,
+                state.errorMessage ?? sgStrings().txPleaseCheckYourConnection,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMd.copyWith(
                   color: AppColors.onSurfaceVariant,
@@ -214,25 +218,30 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Next Tier: $nextTierStr',
-                      style: AppTypography.bodyMd.copyWith(
-                        color: AppColors.onBackground,
-                        fontWeight: FontWeight.w600,
-                        fontSize: SgText.sizeSmall,
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: AppSpacing.md,
+                    runSpacing: 4,
+                    children: [
+                      Text(
+                        'Next Tier: $nextTierStr',
+                        style: AppTypography.bodyMd.copyWith(
+                          color: AppColors.onBackground,
+                          fontWeight: FontWeight.w600,
+                          fontSize: SgText.sizeSmall,
+                        ),
                       ),
-                    ),
-                    Text(
-                      '$tripsRemaining more trips',
-                      style: AppTypography.labelCaps.copyWith(
-                        color: accent,
-                        fontWeight: FontWeight.w600,
+                      Text(
+                        '$tripsRemaining more trips',
+                        style: AppTypography.labelCaps.copyWith(
+                          color: accent,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 ClipRRect(
@@ -267,48 +276,126 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
                 size: 20,
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text(
-                sgStrings().txTierMaintenanceMetrics,
-                style: AppTypography.bodyLg.copyWith(
-                  color: AppColors.onBackground,
-                  fontWeight: FontWeight.w600,
+              Expanded(
+                child: Text(
+                  sgStrings().txTierMaintenanceMetrics,
+                  style: AppTypography.bodyLg.copyWith(
+                    color: AppColors.onBackground,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Row(
+          LayoutBuilder(
+            builder: (context, box) {
+              final metrics = [
+                (
+                  sgStrings().incRating,
+                  '${elite.rating}★',
+                  'Min 4.7★',
+                  elite.isRatingQualified,
+                ),
+                (
+                  sgStrings().incAcceptance,
+                  elite.acceptanceRate,
+                  'Min 90%',
+                  elite.isAcceptanceQualified,
+                ),
+                (
+                  sgStrings().incCancellation,
+                  elite.cancellationRate,
+                  'Max 4%',
+                  elite.isCancellationQualified,
+                ),
+              ];
+              // Three columns only while the longest word still fits one:
+              // "QUALIFIED" and "Acceptance" broke mid-word on a phone.
+              final scale = MediaQuery.textScalerOf(context).scale(100) / 100;
+              final stacked = box.maxWidth / 3 < 118 * scale;
+              if (stacked) {
+                return Column(
+                  children: [
+                    for (final (i, m) in metrics.indexed) ...[
+                      if (i > 0)
+                        Divider(height: 20, color: AppColors.outlineVariant),
+                      _buildMetricRow(m.$1, m.$2, m.$4),
+                    ],
+                  ],
+                );
+              }
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final m in metrics)
+                    Expanded(
+                      child: _buildMetricCol(
+                        title: m.$1,
+                        value: m.$2,
+                        req: m.$3,
+                        isQualified: m.$4,
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _metricBadge(bool isQualified) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+    decoration: BoxDecoration(
+      color: (isQualified ? AppColors.success : AppColors.error).withValues(
+        alpha: 0.15,
+      ),
+      borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+    ),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(
+        isQualified ? sgStrings().txQualified : sgStrings().txActionReq,
+        maxLines: 1,
+        style: AppTypography.labelCaps.copyWith(
+          color: isQualified ? AppColors.success : AppColors.error,
+          fontWeight: FontWeight.w600,
+          fontSize: SgText.sizeSmall,
+        ),
+      ),
+    ),
+  );
+
+  Widget _buildMetricRow(String title, String value, bool isQualified) {
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: _buildMetricCol(
-                  title: sgStrings().incRating,
-                  value: '${elite.rating}★',
-                  req: 'Min 4.7★',
-                  isQualified: elite.isRatingQualified,
+              Text(
+                title,
+                style: AppTypography.labelCaps.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                  fontSize: SgText.sizeSmall,
                 ),
               ),
-              Container(width: 1, height: 50, color: AppColors.outlineVariant),
-              Expanded(
-                child: _buildMetricCol(
-                  title: sgStrings().incAcceptance,
-                  value: elite.acceptanceRate,
-                  req: 'Min 90%',
-                  isQualified: elite.isAcceptanceQualified,
-                ),
-              ),
-              Container(width: 1, height: 50, color: AppColors.outlineVariant),
-              Expanded(
-                child: _buildMetricCol(
-                  title: sgStrings().incCancellation,
-                  value: elite.cancellationRate,
-                  req: 'Max 4%',
-                  isQualified: elite.isCancellationQualified,
+              Text(
+                value,
+                style: AppTypography.dataMono.copyWith(
+                  color: AppColors.onBackground,
+                  fontWeight: FontWeight.w600,
+                  fontSize: SgText.sizeBody,
                 ),
               ),
             ],
           ),
-        ],
-      ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Flexible(child: _metricBadge(isQualified)),
+      ],
     );
   }
 
@@ -337,22 +424,7 @@ class _ElitePartnerScreenState extends ConsumerState<ElitePartnerScreen> {
           ),
         ),
         const SizedBox(height: 4),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(
-            color: (isQualified ? AppColors.success : AppColors.error)
-                .withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-          ),
-          child: Text(
-            isQualified ? sgStrings().txQualified : sgStrings().txActionReq,
-            style: AppTypography.labelCaps.copyWith(
-              color: isQualified ? AppColors.success : AppColors.error,
-              fontWeight: FontWeight.w600,
-              fontSize: SgText.sizeSmall,
-            ),
-          ),
-        ),
+        _metricBadge(isQualified),
       ],
     );
   }

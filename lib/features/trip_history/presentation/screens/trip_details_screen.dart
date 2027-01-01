@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../domain/models/trip_model.dart';
 import '../providers/trip_history_providers.dart';
+import '../../../../ui/driver_trip_views.dart' show RidingLine;
 import '../widgets/driver_trip_money.dart';
 import '../widgets/trip_route_mini_map.dart';
 import 'receipt_viewer_screen.dart';
@@ -188,6 +189,31 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                         const SizedBox(height: AppSpacing.md),
                       ],
 
+                      // The trip's chat, read-only once the trip is over.
+                      if (trip.status == TripStatus.completed ||
+                          trip.status == TripStatus.cancelled) ...[
+                        OutlinedButton.icon(
+                          key: const Key('trip_chat_action'),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.primaryText,
+                            side: BorderSide(color: AppColors.primaryText),
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppSpacing.md,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radiusMd,
+                              ),
+                            ),
+                          ),
+                          icon: const Icon(Icons.chat_bubble_outline, size: 20),
+                          label: Text(sgL10n(context).tripChatAction),
+                          onPressed: () =>
+                              context.push('/trip-chat/${trip.id}'),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                      ],
+
                       // Support Help Action
                       OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
@@ -212,7 +238,11 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                         ),
                         onPressed: () => context.push('/support'),
                       ),
-                      const SizedBox(height: AppSpacing.xl),
+                      SizedBox(
+                        height:
+                            AppSpacing.xl +
+                            MediaQuery.paddingOf(context).bottom,
+                      ),
                     ],
                   ),
                 ),
@@ -269,6 +299,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
+                RidingLine(trip.passengerName),
                 const SizedBox(height: AppSpacing.unit),
                 Row(
                   children: [
@@ -451,22 +482,28 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
             size: 20,
           ),
           const SizedBox(height: 4),
-          Text(
-            value,
-            style: AppTypography.headlineSm.copyWith(
-              color: AppColors.onBackground,
-              fontSize: SgText.sizeBody,
-              fontWeight: FontWeight.w600,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              value,
+              maxLines: 1,
+              style: AppTypography.headlineSm.copyWith(
+                color: AppColors.onBackground,
+                fontSize: SgText.sizeBody,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 2),
-          Text(
-            label,
-            style: AppTypography.labelCaps.copyWith(
-              color: AppColors.onSurfaceVariant,
-              fontSize: SgText.sizeSmall,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: AppTypography.labelCaps.copyWith(
+                color: AppColors.onSurfaceVariant,
+                fontSize: SgText.sizeSmall,
+              ),
             ),
           ),
         ],

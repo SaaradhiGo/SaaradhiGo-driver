@@ -123,6 +123,24 @@ void main() {
     });
   });
 
+  testWidgets('payout card never says "missing" once a method is on file',
+      (tester) async {
+    setPhoneSurface(tester);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(sgApp(DriverDocumentsView(
+      overview: parseDocsOverview(sampleDocsBody)!,
+      payoutMissing: true,
+      payoutSetup: const {
+        'step': 'activation',
+        'line': 'UPI added. Nothing more to do.',
+      },
+      onAddPayout: () {},
+    )));
+    expect(find.text('Bank and payouts'), findsOneWidget);
+    expect(find.text('UPI added. Nothing more to do.'), findsOneWidget);
+    expect(find.text('Payout details missing'), findsNothing);
+  });
+
   group('earnings views', () {
     testWidgets('noir panel, chart and a 56px Withdraw', (tester) async {
       setPhoneSurface(tester);

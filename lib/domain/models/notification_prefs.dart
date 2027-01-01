@@ -5,14 +5,22 @@
 /// `data.effective` is `{channel: {category: bool}}` for every channel the
 /// platform sends on (sms, whatsapp, email, push, in_app) and both categories
 /// (transactional, promotional). `data.locked` lists the rows nobody can
-/// switch off (in-app transactional). The API carries no consent wording of
-/// its own, so the screen uses neutral text.
+/// switch off (in-app transactional). `data.wording` is the consent wording by
+/// version.
 library;
 
 import 'package:flutter/foundation.dart';
 
 const String kTransactional = 'transactional';
 const String kPromotional = 'promotional';
+
+/// The consent sentence shown under "SMS offers", recorded with the opt-in.
+/// The exact text of CONSENT_WORDING in the backend's preferences.py: the
+/// server refuses a text-message marketing opt-in without the version shown.
+const String kSmsWordingVersion = 'sms-marketing-v1';
+const String kSmsWording =
+    'Send me offers and news from SaaradhiGo by text message. Message frequency '
+    'varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.';
 
 @immutable
 class PrefKey {
@@ -22,7 +30,9 @@ class PrefKey {
 
   @override
   bool operator ==(Object other) =>
-      other is PrefKey && other.channel == channel && other.category == category;
+      other is PrefKey &&
+      other.channel == channel &&
+      other.category == category;
 
   @override
   int get hashCode => Object.hash(channel, category);
@@ -30,7 +40,14 @@ class PrefKey {
 
 @immutable
 class NotificationPrefs {
-  const NotificationPrefs({required this.effective, required this.locked});
+  const NotificationPrefs({
+    required this.effective,
+    required this.locked,
+    this.smsWording = kSmsWording,
+  });
+
+  /// The server's wording for [kSmsWordingVersion], else the built-in copy.
+  final String smsWording;
 
   /// `{channel: {category: opted in}}` exactly as the dispatcher reads it.
   final Map<String, Map<String, bool>> effective;
@@ -57,7 +74,11 @@ class NotificationPrefs {
       for (final e in effective.entries) e.key: Map<String, bool>.of(e.value),
     };
     (next[channel] ??= <String, bool>{})[category] = v;
-    return NotificationPrefs(effective: next, locked: locked);
+    return NotificationPrefs(
+      effective: next,
+      locked: locked,
+      smsWording: smsWording,
+    );
   }
 
   static NotificationPrefs? fromData(Object? data) {
@@ -77,11 +98,19 @@ class NotificationPrefs {
     final raw = data['locked'];
     if (raw is List) {
       for (final item in raw) {
-        if (item is Map && item['channel'] != null && item['category'] != null) {
+        if (item is Map &&
+            item['channel'] != null &&
+            item['category'] != null) {
           locked.add(PrefKey('${item['channel']}', '${item['category']}'));
         }
       }
     }
-    return NotificationPrefs(effective: effective, locked: locked);
+    final wording = data['wording'];
+    final sms = wording is Map ? wording[kSmsWordingVersion] : null;
+    return NotificationPrefs(
+      effective: effective,
+      locked: locked,
+      smsWording: sms is String && sms.isNotEmpty ? sms : kSmsWording,
+    );
   }
 }

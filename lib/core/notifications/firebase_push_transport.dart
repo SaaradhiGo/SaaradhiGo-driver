@@ -19,6 +19,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import '../utils/app_logger.dart';
 import 'offer_notification.dart';
 import 'pending_offer_store.dart';
+import 'push_notice.dart';
 import 'push_offer.dart';
 import 'push_transport.dart';
 
@@ -192,14 +193,22 @@ class FirebasePushTransport implements PushTransport {
           }
           final offer = _parse(message, PushOfferSource.foreground);
           // Received just now: measure the time left from now.
-          if (offer != null) _foreground.add(offer.rebasedAt(DateTime.now()));
+          if (offer != null) {
+            _foreground.add(offer.rebasedAt(DateTime.now()));
+          } else {
+            PushNotices.instance.received(_notice(message));
+          }
         }),
       );
 
       _subscriptions.add(
         FirebaseMessaging.onMessageOpenedApp.listen((message) {
           final offer = _parse(message, PushOfferSource.openedFromBackground);
-          if (offer != null) _opened.add(offer);
+          if (offer != null) {
+            _opened.add(offer);
+          } else if (offerClosedTripId(message.data) == null) {
+            PushNotices.instance.tapped(_notice(message));
+          }
         }),
       );
 
@@ -262,6 +271,12 @@ class FirebasePushTransport implements PushTransport {
     }
   }
 
+  PushNotice _notice(RemoteMessage message) => PushNotice.fromData(
+    message.data,
+    title: message.notification?.title,
+    body: message.notification?.body,
+  );
+
   @override
   Future<PushOffer?> takeInitialOffer() async {
     if (_initialOfferTaken) return null;
@@ -269,7 +284,11 @@ class FirebasePushTransport implements PushTransport {
     try {
       final message = await _messaging.getInitialMessage();
       if (message != null) {
-        return _parse(message, PushOfferSource.openedFromTerminated);
+        final offer = _parse(message, PushOfferSource.openedFromTerminated);
+        if (offer == null && offerClosedTripId(message.data) == null) {
+          PushNotices.instance.tapped(_notice(message));
+        }
+        return offer;
       }
       // A data-only offer has no FCM launch message: the app was opened by
       // the notification this app posted itself.

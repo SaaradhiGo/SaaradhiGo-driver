@@ -160,7 +160,7 @@ Object? _readDriverEarning(Map json, String key) {
 }
 
 Object? _readEstimatedFare(Map json, String key) =>
-    json['estimated_fare']?.toString();
+    (json['estimated_fare'] ?? json['fare'])?.toString();
 Object? _readFinalFare(Map json, String key) => json['final_fare']?.toString();
 
 Object? _readRiderName(Map json, String key) {
@@ -175,6 +175,17 @@ Object? _readRiderName(Map json, String key) {
   }
   if (val != null) return val.toString();
   return 'Rider';
+}
+
+/// Round 19: who to pick up when the rider booked for someone else
+/// (`passenger.name` on the trip detail, `passenger_name` on an offer).
+Object? _readPassengerName(Map json, String key) {
+  final p = json['passenger'];
+  final raw = p is Map
+      ? p['name']
+      : (json['passenger_name'] ?? json['passengerName']);
+  final name = raw?.toString().trim() ?? '';
+  return name.isEmpty ? null : name;
 }
 
 Object? _readCreatedAt(Map json, String key) =>
@@ -225,6 +236,7 @@ abstract class TripModel with _$TripModel {
     required TripStatus status,
     @JsonKey(name: 'rider_id', readValue: _readRiderId) int? riderId,
     @JsonKey(readValue: _readRiderName) String? riderName,
+    @JsonKey(readValue: _readPassengerName) String? passengerName,
     @JsonKey(name: 'driver_id', readValue: _readDriverId) int? driverId,
     @JsonKey(name: 'driver_name') String? driverName,
     @JsonKey(name: 'pickup_lat', readValue: _readPickupLat) double? pickupLat,

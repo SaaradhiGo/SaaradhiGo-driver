@@ -125,6 +125,8 @@ class AppTheme {
       ),
       dividerTheme: DividerThemeData(color: AppColors.outlineVariant),
       inputDecorationTheme: InputDecorationTheme(
+        // A field's error is shown whole, never cut to one line.
+        errorMaxLines: 5,
         filled: true,
         fillColor: AppColors.surfaceContainer,
         contentPadding: const EdgeInsets.symmetric(

@@ -7,8 +7,8 @@ import '../../../../ui/sg_format.dart';
 import '../../../../ui/sg_l10n.dart';
 import '../../../../ui/sg_text.dart';
 import '../../../../ui/sg_tokens.dart';
-import '../../../requirements/requirements_api.dart';
 import '../providers/payout_plan.dart';
+import '../providers/tier3_providers.dart';
 import 'instant_withdraw_sheet.dart';
 import 'payout_step.dart';
 import '../../../../ui/sg_banner.dart';
@@ -32,9 +32,9 @@ class PayoutPlanLine extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = sgL10n(context);
-    if (ref.watch(payoutReadyProvider) == false) {
+    if (ref.watch(livePayoutReadyProvider) == false) {
       // 2 Dec review: only the step still missing; a button only when the driver can act.
-      final setup = ref.watch(payoutSetupProvider);
+      final setup = ref.watch(livePayoutSetupProvider);
       if (payoutActivationNoteHidden(setup, hide: hideActivationNote)) {
         return const SizedBox.shrink();
       }

@@ -62,6 +62,7 @@ ThemeData sgStandardTheme([SgStandardPalette p = SgStandardPalette.light]) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SgStandard.cardRadius), side: BorderSide(color: p.line)),
     ),
     inputDecorationTheme: InputDecorationTheme(
+      errorMaxLines: 5,
       filled: true,
       fillColor: p.surface,
       constraints: const BoxConstraints(minHeight: SgStandard.buttonHeight),

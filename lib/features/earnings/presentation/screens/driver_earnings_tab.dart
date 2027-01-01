@@ -15,7 +15,7 @@ import '../../../../ui/sg_load_state.dart';
 import '../../../../ui/sg_text.dart';
 import '../../../../ui/sg_tokens.dart';
 import '../providers/earnings_providers.dart';
-import '../../../requirements/requirements_api.dart';
+import '../providers/tier3_providers.dart';
 
 /// One period's totals from `GET /driver/earnings/period/?period=`.
 ///
@@ -89,9 +89,9 @@ class _DriverEarningsTabState extends ConsumerState<DriverEarningsTab> {
     final summary = state.summary;
     final balance = state.withdrawalBalance;
     // Until payouts can go out the balance is not withdrawable; unknown keeps the usual words.
-    final payoutReady = ref.watch(payoutReadyProvider);
+    final payoutReady = ref.watch(livePayoutReadyProvider);
     // 2 Dec review: "Waiting for payout setup" only while the driver has a step to take.
-    final setup = ref.watch(payoutSetupProvider);
+    final setup = ref.watch(livePayoutSetupProvider);
     final waiting = setup != null && setup['action'] == null
         ? l.earnWaitingPayoutsStart
         : l.earnWaitingPayoutSetup;

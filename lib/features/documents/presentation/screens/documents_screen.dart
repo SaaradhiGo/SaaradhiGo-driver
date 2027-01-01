@@ -28,6 +28,7 @@ class DocumentsScreen extends ConsumerWidget {
     final l = sgL10n(context);
     final docs = ref.watch(docsOverviewProvider);
     final payoutOnFile = ref.watch(payoutDetailsOnFileProvider).value;
+    final payout = ref.watch(balancePayoutSetupProvider).value;
     final vault = ref.watch(documentVaultNotifierProvider);
     final market = ref.watch(marketConfigProvider);
     final support = market.supportPhone;
@@ -37,6 +38,7 @@ class DocumentsScreen extends ConsumerWidget {
     Future<void> refresh() async {
       ref.invalidate(docsOverviewProvider);
       ref.invalidate(payoutDetailsOnFileProvider);
+      ref.invalidate(balancePayoutSetupProvider);
       await ref
           .read(docsOverviewProvider.future)
           .catchError((_) => const DocsOverview(items: []));
@@ -76,7 +78,10 @@ class DocumentsScreen extends ConsumerWidget {
                   if (sgDocDateText(i.expires).isNotEmpty)
                     i.key: sgDocDateText(i.expires),
               },
-              payoutMissing: payoutOnFile == false,
+              payoutMissing: payout == null
+                  ? payoutOnFile == false
+                  : payout['step'] != 'ready',
+              payoutSetup: payout,
               uploadingKey: vault.isUploading
                   ? _backendKeyFor(overview, vault.uploadingDocumentKey)
                   : null,

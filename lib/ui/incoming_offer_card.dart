@@ -4,6 +4,7 @@
 /// when the API sent it), Decline and Accept.
 library;
 
+import 'driver_trip_views.dart' show RidingLine;
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -57,6 +58,7 @@ class OfferData {
     this.platformFeeToday,
     this.platformFeeCap,
     this.riderRating,
+    this.passengerName,
     this.classCode,
     this.className,
     this.cash,
@@ -102,6 +104,9 @@ class OfferData {
       feePlanType!.isNotEmpty &&
       feePlanType != 'percent_commission';
   final double? riderRating;
+
+  /// Who to pick up, when the rider booked for someone else.
+  final String? passengerName;
   final String? classCode;
   final String? className;
 
@@ -173,6 +178,7 @@ class OfferData {
       platformFeeToday: _cents(text(['platform_fee_today']), currency: cur),
       platformFeeCap: _cents(text(['platform_fee_cap']), currency: cur),
       riderRating: rating != null && rating > 0 ? rating : null,
+      passengerName: trip?.passengerName,
       classCode: klass,
       className: vehicleClassLabel(klass),
       cash: pay == null || pay.isEmpty ? null : pay == 'cash',
@@ -536,6 +542,7 @@ class _IncomingOfferCardState extends State<IncomingOfferCard>
             _CountdownRing(remaining: _remaining, total: _total),
           ],
         ),
+        RidingLine(o.passengerName),
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

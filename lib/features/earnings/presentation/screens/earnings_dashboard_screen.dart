@@ -265,8 +265,10 @@ class _EarningsDashboardScreenState
           WithdrawPanel(
             balance: exactBalance(balance?.availableBalance, balance?.currency),
             canWithdraw: (balance?.availableBalance ?? 0) > 0,
-            payoutMissing:
-                ref.watch(payoutDetailsOnFileProvider).value == false,
+            payoutMissing: ref.watch(balancePayoutSetupProvider).value == null
+                ? ref.watch(payoutDetailsOnFileProvider).value == false
+                : ref.watch(balancePayoutSetupProvider).value!['step'] == 'add',
+            payoutSetup: ref.watch(balancePayoutSetupProvider).value,
             onWithdraw: () => WithdrawalRequestBottomSheet.show(context),
             onAddPayout: () => context.push('/onboarding/step/payouts'),
           ),

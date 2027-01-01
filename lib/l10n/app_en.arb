@@ -3195,5 +3195,21 @@
   "receiptFailed": "Could not open the receipt. Try again.",
   "@receiptFailed": {"description": "Round 11 receipt viewer"},
   "receiptSaveFailed": "Could not save the receipt. Try again.",
-  "@receiptSaveFailed": {"description": "Round 11 receipt viewer"}
+  "@receiptSaveFailed": {"description": "Round 11 receipt viewer"},
+  "chatNewMessage": "New message from your rider",
+  "@chatNewMessage": {"description": "Round 19 in-app chat notice"},
+  "chatOpen": "Open",
+  "@chatOpen": {"description": "Round 19 chat notice button"},
+  "chatReadOnly": "This trip has ended. You can read the messages but not send new ones.",
+  "@chatReadOnly": {"description": "Round 19 chat after the trip"},
+  "chatNoMessages": "No messages on this trip.",
+  "@chatNoMessages": {"description": "Round 19 empty read-only chat"},
+  "tripChatAction": "Chat",
+  "@tripChatAction": {"description": "Round 19 trip details button"},
+  "mapClose": "Close map",
+  "@mapClose": {"description": "Round 19 full-screen map"},
+  "homePayoutCollapsed": "Payout setup",
+  "@homePayoutCollapsed": {"description": "Round 19 folded payout notice on Home"},
+  "tripRiding": "Riding: {name}",
+  "@tripRiding": {"description": "Round 19: who is riding when the rider booked for someone else", "placeholders": {"name": {"type": "String"}}}
 }

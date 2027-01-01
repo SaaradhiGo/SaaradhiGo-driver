@@ -77,6 +77,7 @@ class ActiveTripNavigationScreen extends ConsumerWidget {
       sheet: InTripSheet(
         destination: trip.destinationAddress ?? sgL10n(context).tripDropOnMap,
         riderName: trip.riderName,
+        passengerName: trip.passengerName,
         leftLine: distanceTimeLine(
           trip.distanceKm,
           minutes,

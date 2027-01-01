@@ -22,8 +22,12 @@ class TripRouteMiniMap extends ConsumerStatefulWidget {
   /// The trip's planned road route (encoded polyline), when the API sent one.
   final String? plannedRoute;
 
+  /// The full-screen view: fills its box, and has no expand button.
+  final bool expanded;
+
   const TripRouteMiniMap({
     super.key,
+    this.expanded = false,
     this.tripId,
     this.pickupLat,
     this.pickupLng,
@@ -70,7 +74,8 @@ class _TripRouteMiniMapState extends ConsumerState<TripRouteMiniMap> {
   }
 
   void _openFullscreen(BuildContext context) {
-    Navigator.of(context).push(
+    // Above the tab bar; the back gesture and both buttons close it.
+    Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute<void>(
         fullscreenDialog: true,
         builder: (context) => Scaffold(
@@ -88,12 +93,24 @@ class _TripRouteMiniMapState extends ConsumerState<TripRouteMiniMap> {
             ),
           ),
           body: TripRouteMiniMap(
+            expanded: true,
             tripId: widget.tripId,
             plannedRoute: widget.plannedRoute,
             pickupLat: widget.pickupLat,
             pickupLng: widget.pickupLng,
             destinationLat: widget.destinationLat,
             destinationLng: widget.destinationLng,
+          ),
+          bottomNavigationBar: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: OutlinedButton.icon(
+                key: const Key('map_close'),
+                icon: const Icon(Icons.fullscreen_exit),
+                label: Text(sgL10n(context).mapClose),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ),
           ),
         ),
       ),
@@ -179,7 +196,7 @@ class _TripRouteMiniMapState extends ConsumerState<TripRouteMiniMap> {
     ];
 
     return SizedBox(
-      height: 230,
+      height: widget.expanded ? double.infinity : 230,
       child: Stack(
         children: [
           SgMap(
@@ -206,17 +223,19 @@ class _TripRouteMiniMapState extends ConsumerState<TripRouteMiniMap> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                FloatingActionButton.small(
-                  heroTag: 'map_expand_${pickup?.latitude}_${dest?.latitude}',
-                  backgroundColor: AppColors.surfaceContainer.withValues(
-                    alpha: 0.9,
+                if (!widget.expanded) ...[
+                  FloatingActionButton.small(
+                    heroTag: 'map_expand_${pickup?.latitude}_${dest?.latitude}',
+                    backgroundColor: AppColors.surfaceContainer.withValues(
+                      alpha: 0.9,
+                    ),
+                    foregroundColor: AppColors.onBackground,
+                    elevation: 2,
+                    onPressed: () => _openFullscreen(context),
+                    child: const Icon(Icons.fullscreen, size: 20),
                   ),
-                  foregroundColor: AppColors.onBackground,
-                  elevation: 2,
-                  onPressed: () => _openFullscreen(context),
-                  child: const Icon(Icons.fullscreen, size: 20),
-                ),
-                const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.sm),
+                ],
                 FloatingActionButton.small(
                   heroTag: 'map_recenter_${pickup?.latitude}_${dest?.latitude}',
                   backgroundColor: AppColors.surfaceContainer.withValues(

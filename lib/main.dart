@@ -23,6 +23,7 @@ import 'ui/sg_text.dart';
 import 'features/auth/presentation/providers/auth_notifier.dart';
 import 'features/auth/presentation/providers/auth_state.dart';
 import 'core/session/session_root.dart';
+import 'features/notifications/presentation/notification_host.dart';
 import 'routing/app_router.dart';
 import 'shared/widgets/app_connectivity_host.dart';
 import 'shared/widgets/market_overlays.dart';
@@ -206,7 +207,9 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
           child: _withEnvironmentBanner(
             MarketOverlays(
               child: AppConnectivityHost(
-                child: child ?? const SizedBox.shrink(),
+                child: NotificationHost(
+                  child: child ?? const SizedBox.shrink(),
+                ),
               ),
             ),
           ),

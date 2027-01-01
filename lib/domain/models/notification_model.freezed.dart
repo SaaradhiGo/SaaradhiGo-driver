@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NotificationModel {
 
-@JsonKey(fromJson: intFromJson) int get id; String get title; String get message;@JsonKey(name: 'is_read', fromJson: boolFromJson) bool get isRead;@JsonKey(name: 'created_at') DateTime? get createdAt; String? get type; Map<String, dynamic>? get data;
+@JsonKey(fromJson: intFromJson) int get id; String get title; String get message;@JsonKey(name: 'is_read', fromJson: boolFromJson) bool get isRead;@JsonKey(name: 'created_at') DateTime? get createdAt; String? get type;@JsonKey(name: 'notif_type') String? get notifType;@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? get tripId; Map<String, dynamic>? get data;
 /// Create a copy of NotificationModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +29,16 @@ $NotificationModelCopyWith<NotificationModel> get copyWith => _$NotificationMode
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.message, message) || other.message == message)&&(identical(other.isRead, isRead) || other.isRead == isRead)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.data, data));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.message, message) || other.message == message)&&(identical(other.isRead, isRead) || other.isRead == isRead)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.type, type) || other.type == type)&&(identical(other.notifType, notifType) || other.notifType == notifType)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&const DeepCollectionEquality().equals(other.data, data));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,message,isRead,createdAt,type,const DeepCollectionEquality().hash(data));
+int get hashCode => Object.hash(runtimeType,id,title,message,isRead,createdAt,type,notifType,tripId,const DeepCollectionEquality().hash(data));
 
 @override
 String toString() {
-  return 'NotificationModel(id: $id, title: $title, message: $message, isRead: $isRead, createdAt: $createdAt, type: $type, data: $data)';
+  return 'NotificationModel(id: $id, title: $title, message: $message, isRead: $isRead, createdAt: $createdAt, type: $type, notifType: $notifType, tripId: $tripId, data: $data)';
 }
 
 
@@ -49,7 +49,7 @@ abstract mixin class $NotificationModelCopyWith<$Res>  {
   factory $NotificationModelCopyWith(NotificationModel value, $Res Function(NotificationModel) _then) = _$NotificationModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(fromJson: intFromJson) int id, String title, String message,@JsonKey(name: 'is_read', fromJson: boolFromJson) bool isRead,@JsonKey(name: 'created_at') DateTime? createdAt, String? type, Map<String, dynamic>? data
+@JsonKey(fromJson: intFromJson) int id, String title, String message,@JsonKey(name: 'is_read', fromJson: boolFromJson) bool isRead,@JsonKey(name: 'created_at') DateTime? createdAt, String? type,@JsonKey(name: 'notif_type') String? notifType,@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? tripId, Map<String, dynamic>? data
 });
 
 
@@ -66,7 +66,7 @@ class _$NotificationModelCopyWithImpl<$Res>
 
 /// Create a copy of NotificationModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? message = null,Object? isRead = null,Object? createdAt = freezed,Object? type = freezed,Object? data = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? message = null,Object? isRead = null,Object? createdAt = freezed,Object? type = freezed,Object? notifType = freezed,Object? tripId = freezed,Object? data = freezed,}) {
   return _then(NotificationModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -74,7 +74,9 @@ as String,message: null == message ? _self.message : message // ignore: cast_nul
 as String,isRead: null == isRead ? _self.isRead : isRead // ignore: cast_nullable_to_non_nullable
 as bool,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as String?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as String?,notifType: freezed == notifType ? _self.notifType : notifType // ignore: cast_nullable_to_non_nullable
+as String?,tripId: freezed == tripId ? _self.tripId : tripId // ignore: cast_nullable_to_non_nullable
+as int?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,
   ));
 }
@@ -160,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: intFromJson)  int id,  String title,  String message, @JsonKey(name: 'is_read', fromJson: boolFromJson)  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt,  String? type,  Map<String, dynamic>? data)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: intFromJson)  int id,  String title,  String message, @JsonKey(name: 'is_read', fromJson: boolFromJson)  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt,  String? type, @JsonKey(name: 'notif_type')  String? notifType, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson)  int? tripId,  Map<String, dynamic>? data)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NotificationModel() when $default != null:
-return $default(_that.id,_that.title,_that.message,_that.isRead,_that.createdAt,_that.type,_that.data);case _:
+return $default(_that.id,_that.title,_that.message,_that.isRead,_that.createdAt,_that.type,_that.notifType,_that.tripId,_that.data);case _:
   return orElse();
 
 }
@@ -181,10 +183,10 @@ return $default(_that.id,_that.title,_that.message,_that.isRead,_that.createdAt,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: intFromJson)  int id,  String title,  String message, @JsonKey(name: 'is_read', fromJson: boolFromJson)  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt,  String? type,  Map<String, dynamic>? data)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: intFromJson)  int id,  String title,  String message, @JsonKey(name: 'is_read', fromJson: boolFromJson)  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt,  String? type, @JsonKey(name: 'notif_type')  String? notifType, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson)  int? tripId,  Map<String, dynamic>? data)  $default,) {final _that = this;
 switch (_that) {
 case _NotificationModel():
-return $default(_that.id,_that.title,_that.message,_that.isRead,_that.createdAt,_that.type,_that.data);case _:
+return $default(_that.id,_that.title,_that.message,_that.isRead,_that.createdAt,_that.type,_that.notifType,_that.tripId,_that.data);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +203,10 @@ return $default(_that.id,_that.title,_that.message,_that.isRead,_that.createdAt,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: intFromJson)  int id,  String title,  String message, @JsonKey(name: 'is_read', fromJson: boolFromJson)  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt,  String? type,  Map<String, dynamic>? data)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: intFromJson)  int id,  String title,  String message, @JsonKey(name: 'is_read', fromJson: boolFromJson)  bool isRead, @JsonKey(name: 'created_at')  DateTime? createdAt,  String? type, @JsonKey(name: 'notif_type')  String? notifType, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson)  int? tripId,  Map<String, dynamic>? data)?  $default,) {final _that = this;
 switch (_that) {
 case _NotificationModel() when $default != null:
-return $default(_that.id,_that.title,_that.message,_that.isRead,_that.createdAt,_that.type,_that.data);case _:
+return $default(_that.id,_that.title,_that.message,_that.isRead,_that.createdAt,_that.type,_that.notifType,_that.tripId,_that.data);case _:
   return null;
 
 }
@@ -216,7 +218,7 @@ return $default(_that.id,_that.title,_that.message,_that.isRead,_that.createdAt,
 @JsonSerializable()
 
 class _NotificationModel extends NotificationModel {
-  const _NotificationModel({@JsonKey(fromJson: intFromJson) required this.id, this.title = '', this.message = '', @JsonKey(name: 'is_read', fromJson: boolFromJson) this.isRead = false, @JsonKey(name: 'created_at') this.createdAt, this.type,  Map<String, dynamic>? data}): _data = data,super._();
+  const _NotificationModel({@JsonKey(fromJson: intFromJson) required this.id, this.title = '', this.message = '', @JsonKey(name: 'is_read', fromJson: boolFromJson) this.isRead = false, @JsonKey(name: 'created_at') this.createdAt, this.type, @JsonKey(name: 'notif_type') this.notifType, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) this.tripId,  Map<String, dynamic>? data}): _data = data,super._();
   factory _NotificationModel.fromJson(Map<String, dynamic> json) => _$NotificationModelFromJson(json);
 
 @override@JsonKey(fromJson: intFromJson) final  int id;
@@ -225,6 +227,8 @@ class _NotificationModel extends NotificationModel {
 @override@JsonKey(name: 'is_read', fromJson: boolFromJson) final  bool isRead;
 @override@JsonKey(name: 'created_at') final  DateTime? createdAt;
 @override final  String? type;
+@override@JsonKey(name: 'notif_type') final  String? notifType;
+@override@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) final  int? tripId;
  final  Map<String, dynamic>? _data;
 @override Map<String, dynamic>? get data {
   final value = _data;
@@ -248,16 +252,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.message, message) || other.message == message)&&(identical(other.isRead, isRead) || other.isRead == isRead)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other._data, _data));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.message, message) || other.message == message)&&(identical(other.isRead, isRead) || other.isRead == isRead)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.type, type) || other.type == type)&&(identical(other.notifType, notifType) || other.notifType == notifType)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&const DeepCollectionEquality().equals(other._data, _data));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,message,isRead,createdAt,type,const DeepCollectionEquality().hash(_data));
+int get hashCode => Object.hash(runtimeType,id,title,message,isRead,createdAt,type,notifType,tripId,const DeepCollectionEquality().hash(_data));
 
 @override
 String toString() {
-  return 'NotificationModel(id: $id, title: $title, message: $message, isRead: $isRead, createdAt: $createdAt, type: $type, data: $data)';
+  return 'NotificationModel(id: $id, title: $title, message: $message, isRead: $isRead, createdAt: $createdAt, type: $type, notifType: $notifType, tripId: $tripId, data: $data)';
 }
 
 
@@ -268,7 +272,7 @@ abstract mixin class _$NotificationModelCopyWith<$Res> implements $NotificationM
   factory _$NotificationModelCopyWith(_NotificationModel value, $Res Function(_NotificationModel) _then) = __$NotificationModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(fromJson: intFromJson) int id, String title, String message,@JsonKey(name: 'is_read', fromJson: boolFromJson) bool isRead,@JsonKey(name: 'created_at') DateTime? createdAt, String? type, Map<String, dynamic>? data
+@JsonKey(fromJson: intFromJson) int id, String title, String message,@JsonKey(name: 'is_read', fromJson: boolFromJson) bool isRead,@JsonKey(name: 'created_at') DateTime? createdAt, String? type,@JsonKey(name: 'notif_type') String? notifType,@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? tripId, Map<String, dynamic>? data
 });
 
 
@@ -285,7 +289,7 @@ class __$NotificationModelCopyWithImpl<$Res>
 
 /// Create a copy of NotificationModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? message = null,Object? isRead = null,Object? createdAt = freezed,Object? type = freezed,Object? data = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? message = null,Object? isRead = null,Object? createdAt = freezed,Object? type = freezed,Object? notifType = freezed,Object? tripId = freezed,Object? data = freezed,}) {
   return _then(_NotificationModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -293,7 +297,9 @@ as String,message: null == message ? _self.message : message // ignore: cast_nul
 as String,isRead: null == isRead ? _self.isRead : isRead // ignore: cast_nullable_to_non_nullable
 as bool,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as String?,data: freezed == data ? _self._data : data // ignore: cast_nullable_to_non_nullable
+as String?,notifType: freezed == notifType ? _self.notifType : notifType // ignore: cast_nullable_to_non_nullable
+as String?,tripId: freezed == tripId ? _self.tripId : tripId // ignore: cast_nullable_to_non_nullable
+as int?,data: freezed == data ? _self._data : data // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,
   ));
 }

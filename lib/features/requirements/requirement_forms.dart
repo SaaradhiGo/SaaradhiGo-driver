@@ -9,6 +9,7 @@ import '../../ui/sg_format.dart';
 import '../../ui/sg_text.dart';
 import '../../ui/sg_tokens.dart';
 import '../../ui/sg_widgets.dart';
+import '../earnings/presentation/providers/tier3_providers.dart';
 import 'get_ready_screen.dart';
 import 'requirements_api.dart';
 
@@ -1017,6 +1018,16 @@ class _PayoutsState extends ConsumerState<PayoutsReqScreen> with _Saver {
         final pm = r.payoutMethod;
         register(r);
         void leave() => auto(r);
+        // Round 19: the one payout state, in the server's words.
+        final served =
+            ref.watch(balancePayoutSetupProvider).value ?? r.payoutSetup;
+        final line = served?['line']?.toString() ?? '';
+        final stateLine = [
+          if (line.isNotEmpty) ...[
+            Text(line, key: const Key('req_payout_line'), style: SgText.body),
+            const SizedBox(height: SgSpace.s3),
+          ],
+        ];
         if (r.country == 'US') {
           Future<void> stripe() => save(() async {
             final url = await api.stripeLink();
@@ -1026,6 +1037,7 @@ class _PayoutsState extends ConsumerState<PayoutsReqScreen> with _Saver {
             );
           });
           return _list(widget.embedded, [
+            ...stateLine,
             Text(l.reqStripeHint, style: SgText.body),
             const SizedBox(height: SgSpace.s2),
             Text(
@@ -1052,6 +1064,7 @@ class _PayoutsState extends ConsumerState<PayoutsReqScreen> with _Saver {
         }
         final bank = pm['bank'] as Json?;
         return _list(widget.embedded, [
+          ...stateLine,
           if (bank != null)
             Text(
               l.reqOnFile('${bank['bank_name']} ${bank['account_masked']}'),

@@ -2,6 +2,7 @@
 /// chart, and the withdrawable balance with its 64px Withdraw. Pure views.
 library;
 
+import '../features/earnings/presentation/widgets/payout_step.dart';
 import 'sg_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -270,6 +271,7 @@ class WithdrawPanel extends StatelessWidget {
     required this.balance,
     required this.canWithdraw,
     this.payoutMissing = false,
+    this.payoutSetup,
     this.onWithdraw,
     this.onAddPayout,
   });
@@ -279,6 +281,9 @@ class WithdrawPanel extends StatelessWidget {
 
   /// `payout_details_on_file` is false: Withdraw stays off with its reason.
   final bool payoutMissing;
+
+  /// The server's payout state (`payout_setup`), when it sends one.
+  final Map<String, dynamic>? payoutSetup;
   final VoidCallback? onWithdraw;
   final VoidCallback? onAddPayout;
 
@@ -306,7 +311,10 @@ class WithdrawPanel extends StatelessWidget {
           if (payoutMissing) ...[
             const SizedBox(height: SgSpace.s2),
             Text(
-              sgIsUsTrip(null) ? l.earnPayoutMissingUs : l.earnPayoutMissing,
+              payoutStepLine(l, payoutSetup) ??
+                  (sgIsUsTrip(null)
+                      ? l.earnPayoutMissingUs
+                      : l.earnPayoutMissing),
               key: const Key('earnings_payout_missing'),
               style: SgText.body.copyWith(color: SgColors.danger),
             ),
@@ -344,7 +352,7 @@ class WithdrawPanel extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Center(
                   child: Text(
-                    l.earnAddPayout,
+                    payoutStepAction(l, payoutSetup) ?? l.earnAddPayout,
                     style: SgText.body.copyWith(
                       color: SgColors.goldText,
                       fontWeight: FontWeight.w600,
