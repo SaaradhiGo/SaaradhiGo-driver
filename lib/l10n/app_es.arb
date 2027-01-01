@@ -801,6 +801,8 @@
   "@summaryPayment": {
     "description": "needs native review"
   },
+  "summaryWaitingCharge": "Cargo por espera ({minutes} min)",
+  "@summaryWaitingCharge": {"description": "needs native review", "placeholders": {"minutes": {"type": "int"}}},
   "summaryPromoPaid": "Promoción pagada por SaaradhiGo",
   "@summaryPromoPaid": {
     "description": "needs native review"

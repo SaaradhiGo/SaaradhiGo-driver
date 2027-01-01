@@ -50,6 +50,9 @@ _TripModel _$TripModelFromJson(Map<String, dynamic> json) => _TripModel(
   surgeMultiplier: _readSurgeMultiplier(json, 'surgeMultiplier') as String?,
   promoDiscount: _readPromoDiscount(json, 'promo_discount') as String?,
   riderPayable: _readRiderPayable(json, 'rider_payable') as String?,
+  waitingAmount: _readWaitingAmount(json, 'waitingAmount') as String?,
+  waitingMinutes: (_readWaitingMinutes(json, 'waitingMinutes') as num?)
+      ?.toInt(),
   currency: json['currency'] as String?,
   timezone: json['timezone'] as String?,
 );
@@ -93,6 +96,8 @@ Map<String, dynamic> _$TripModelToJson(_TripModel instance) =>
       'surgeMultiplier': instance.surgeMultiplier,
       'promo_discount': instance.promoDiscount,
       'rider_payable': instance.riderPayable,
+      'waitingAmount': instance.waitingAmount,
+      'waitingMinutes': instance.waitingMinutes,
       'currency': instance.currency,
       'timezone': instance.timezone,
     };

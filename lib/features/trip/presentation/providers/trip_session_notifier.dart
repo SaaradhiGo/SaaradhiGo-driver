@@ -645,6 +645,8 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
           // Round 20: the earning is settled at completion (a waiting charge
           // raises it); the one the offer carried is stale (trip 1539).
           driverEarning: fresh.driverEarning ?? current.driverEarning,
+          waitingAmount: fresh.waitingAmount ?? current.waitingAmount,
+          waitingMinutes: fresh.waitingMinutes ?? current.waitingMinutes,
         ),
       );
       // Now the payment method is known: a trip that owes no cash is done

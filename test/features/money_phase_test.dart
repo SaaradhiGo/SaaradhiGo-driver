@@ -737,6 +737,28 @@ void main() {
       },
     );
 
+    // Round 21 (owner): the waiting charge on its own line; the driver keeps it.
+    testWidgets('round 21: the waiting charge has its own line', (t) async {
+      final trip = TripModel.fromJson({
+        ...tripDetailPlatformFunded(),
+        'id': 9021,
+        'final_fare': '344.00',
+        'driver_earning': '344.00',
+        'payment_status': 'completed',
+        'payment_method': 'online',
+        'end_rule': null,
+        'waiting': {'free_minutes': 3, 'minutes': 1, 'amount': '2.00'},
+      });
+      expect(trip.waitingAmount, '2.00');
+      expect(trip.waitingMinutes, 1);
+      await pumpSummary(
+        t,
+        session: TripSessionState(trip: trip, status: TripStatus.completed),
+      );
+      expect(find.text('Waiting charge (1 min)'), findsOneWidget);
+      expect(find.text('₹2'), findsOneWidget);
+    });
+
     testWidgets('D4 standard end: the settled row says what was earned', (
       t,
     ) async {
