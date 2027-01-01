@@ -6,6 +6,7 @@ import '../../data/data_sources/driver_location_consumer.dart';
 import 'availability_notifier.dart';
 import 'availability_state.dart';
 
+export 'availability_notifier.dart' show goOnlinePreflightProvider;
 export 'availability_state.dart';
 
 /// Builds a fresh [DriverLocationConsumer].

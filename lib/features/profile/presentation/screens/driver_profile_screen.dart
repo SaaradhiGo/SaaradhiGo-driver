@@ -66,7 +66,7 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          'Profile',
+          sgL10n(context).menuProfile,
           style: AppTypography.headlineSm.copyWith(
             color: AppColors.onBackground,
           ),

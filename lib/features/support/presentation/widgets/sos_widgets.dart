@@ -113,7 +113,7 @@ class TripSosButton extends ConsumerWidget {
       children: [
         HoldToSend(
           key: const Key('trip_sos_hold'),
-          semanticLabel: 'SOS. Alert the safety team',
+          semanticLabel: sgStrings().sosAlertLabel,
           circular: true,
           enabled: !state.isRaising,
           onConfirmed: () => triggerSos(context, ref, tripId: tripId),

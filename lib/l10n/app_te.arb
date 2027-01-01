@@ -2996,5 +2996,11 @@
   "homePayoutCollapsed": "చెల్లింపు సెటప్",
   "@homePayoutCollapsed": {"description": "Round 19 folded payout notice on Home (needs native review)"},
   "tripRiding": "ప్రయాణికుడు: {name}",
-  "@tripRiding": {"description": "Round 19: who is riding when the rider booked for someone else (needs native review)", "placeholders": {"name": {"type": "String"}}}
+  "@tripRiding": {"description": "Round 19: who is riding when the rider booked for someone else (needs native review)", "placeholders": {"name": {"type": "String"}}},
+  "homeGettingReady": "సిద్ధమవుతోంది…",
+  "@homeGettingReady": {"description": "needs native review"},
+  "payDigital": "డిజిటల్",
+  "@payDigital": {"description": "needs native review"},
+  "sosAlertLabel": "SOS. భద్రతా బృందానికి తెలియజేయండి",
+  "@sosAlertLabel": {"description": "needs native review"}
 }

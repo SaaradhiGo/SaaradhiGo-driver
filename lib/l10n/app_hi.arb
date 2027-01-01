@@ -2996,5 +2996,11 @@
   "homePayoutCollapsed": "पेआउट सेटअप",
   "@homePayoutCollapsed": {"description": "Round 19 folded payout notice on Home (needs native review)"},
   "tripRiding": "सवारी: {name}",
-  "@tripRiding": {"description": "Round 19: who is riding when the rider booked for someone else (needs native review)", "placeholders": {"name": {"type": "String"}}}
+  "@tripRiding": {"description": "Round 19: who is riding when the rider booked for someone else (needs native review)", "placeholders": {"name": {"type": "String"}}},
+  "homeGettingReady": "तैयार हो रहे हैं…",
+  "@homeGettingReady": {"description": "needs native review"},
+  "payDigital": "डिजिटल",
+  "@payDigital": {"description": "needs native review"},
+  "sosAlertLabel": "SOS. सुरक्षा टीम को सूचित करें",
+  "@sosAlertLabel": {"description": "needs native review"}
 }
