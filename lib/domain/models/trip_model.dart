@@ -212,6 +212,19 @@ Object? _readPromoDiscount(Map json, String key) =>
 Object? _readRiderPayable(Map json, String key) =>
     json['rider_payable']?.toString();
 
+/// Round 21: the pickup waiting charge once it was charged (backend
+/// `waiting.amount` / `waiting.minutes`, sent to the trip's rider and driver).
+Object? _readWaitingAmount(Map json, String key) {
+  final w = json['waiting'];
+  return w is Map ? w['amount']?.toString() : null;
+}
+
+Object? _readWaitingMinutes(Map json, String key) {
+  final w = json['waiting'];
+  final m = w is Map ? w['minutes'] : null;
+  return m is num ? m.toInt() : int.tryParse('${m ?? ''}');
+}
+
 Object? _readSurgeMultiplier(Map json, String key) =>
     json['surge_multiplier']?.toString();
 
@@ -286,6 +299,10 @@ abstract class TripModel with _$TripModel {
     String? promoDiscount,
     @JsonKey(name: 'rider_payable', readValue: _readRiderPayable)
     String? riderPayable,
+    // Round 21: the waiting charge in the fare (the driver keeps it) and its
+    // charged minutes; null until the trip completed with one.
+    @JsonKey(readValue: _readWaitingAmount) String? waitingAmount,
+    @JsonKey(readValue: _readWaitingMinutes) int? waitingMinutes,
     // The trip's market: USD trips read miles and month-first dates in the
     // trip's own IANA zone (e.g. America/Boise); null from an older server.
     String? currency,

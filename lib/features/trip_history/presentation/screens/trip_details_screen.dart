@@ -622,6 +622,16 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
             ),
           ],
 
+          // Round 21 (owner): the pickup waiting charge on its own line.
+          if (!isCancelled && isPositiveAmount(trip.waitingAmount)) ...[
+            _buildBreakdownRow(
+              sgStrings().summaryWaitingCharge(trip.waitingMinutes ?? 0),
+              sgMoney2(trip.waitingAmount, currency: trip.currency) ??
+                  '${trip.waitingAmount}',
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+
           // A rider promo SaaradhiGo paid on this trip. Its own lines; the
           // fare above and the earnings below are not touched.
           if (!isCancelled && isPositiveAmount(trip.promoDiscount)) ...[

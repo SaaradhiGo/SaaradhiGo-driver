@@ -801,6 +801,8 @@
   "@summaryPayment": {
     "description": "Trip summary fact"
   },
+  "summaryWaitingCharge": "Waiting charge ({minutes} min)",
+  "@summaryWaitingCharge": {"description": "Round 21: the pickup waiting charge, paid to the driver", "placeholders": {"minutes": {"type": "int"}}},
   "summaryPromoPaid": "Promo paid by SaaradhiGo",
   "@summaryPromoPaid": {
     "description": "Trip summary note"

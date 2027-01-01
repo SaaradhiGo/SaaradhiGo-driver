@@ -696,6 +696,8 @@
   "@summaryPayment": {
     "description": "needs native review"
   },
+  "summaryWaitingCharge": "प्रतीक्षा शुल्क ({minutes} मिनट)",
+  "@summaryWaitingCharge": {"description": "needs native review", "placeholders": {"minutes": {"type": "int"}}},
   "summaryPromoPaid": "प्रोमो का भुगतान SaaradhiGo ने किया",
   "@summaryPromoPaid": {
     "description": "needs native review"

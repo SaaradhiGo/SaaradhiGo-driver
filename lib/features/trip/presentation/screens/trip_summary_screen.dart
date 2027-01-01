@@ -197,6 +197,14 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
             trailing: exactMoney(trip.promoDiscount, currency: trip.currency),
           ),
         if (endedBySupport) _supportEarnings(),
+        // Round 21 (owner): the waiting charge on its own line; it is in the
+        // fare above and the driver keeps it.
+        if (!endedBySupport && isPositiveAmount(trip.waitingAmount))
+          TripNote(
+            key: const Key('summary_waiting_charge'),
+            text: l.summaryWaitingCharge(trip.waitingMinutes ?? 0),
+            trailing: exactMoney(trip.waitingAmount, currency: trip.currency),
+          ),
         // 1 Dec (apps catch-up): what the driver keeps, beside what was collected;
         // the full lines (fee, tolls paid back) are on the trip's detail.
         if (!endedBySupport &&
