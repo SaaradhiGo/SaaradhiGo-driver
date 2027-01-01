@@ -24,6 +24,10 @@ String? wholeMoney(String? raw, {String? currency}) {
   if (code.isNotEmpty && code != market.currencyCode.toUpperCase()) {
     return sgMoney(raw, currency: code);
   }
+  // Round 20 (owner): only rupees are whole; dollars keep their cents.
+  if (!sgWholeCurrency(market.currencyCode)) {
+    return sgMoney(raw, currency: market.currencyCode);
+  }
   final value = double.tryParse(market.stripSymbol(raw).replaceAll(',', ''));
   if (value == null) return null;
   final digits = value.round().abs().toString();

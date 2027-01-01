@@ -8,6 +8,7 @@ import 'package:saaradhigo_driver/core/market/market_config_store.dart';
 import 'package:saaradhigo_driver/ui/driver_home_view.dart';
 import 'package:saaradhigo_driver/ui/driver_trip_views.dart';
 import 'package:saaradhigo_driver/ui/incoming_offer_card.dart';
+import 'package:saaradhigo_driver/ui/sg_format.dart';
 
 import '../support/driver_ui_fixtures.dart';
 
@@ -36,6 +37,9 @@ void main() {
     expect(exactMoney('28.20', currency: 'USD'), r'$28.20');
     expect(exactMoney('28', currency: 'USD'), r'$28.00');
     expect(exactMoney('150'), '₹150');
-    expect(wholeMoney('1234.4', currency: 'USD'), r'$1,234');
+    // Round 20 (owner): dollars always keep their cents; rupees stay whole.
+    expect(wholeMoney('1234.4', currency: 'USD'), r'$1,234.40');
+    expect(sgMoney('0', currency: 'USD'), r'$0.00');
+    expect(sgMoney('342.4', currency: 'INR'), '₹342');
   });
 }

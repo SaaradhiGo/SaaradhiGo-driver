@@ -478,4 +478,30 @@ void main() {
     final trip = c.read(tripSessionNotifierProvider).trip!;
     expect(trip.finalFare ?? trip.estimatedFare, '135.68');
   });
+
+  // Round 20, trip 1539: the fare read back ₹344 (₹2 waiting), the earning
+  // stayed the offer's ₹342.
+  test('the read-back takes the settled earning', () async {
+    final notifier = c.read(tripSessionNotifierProvider.notifier);
+    notifier.resumeActiveTrip(
+      const TripModel(
+        id: 10,
+        status: TripStatus.inProgress,
+        estimatedFare: '342.00',
+        driverEarning: '342.00',
+      ),
+    );
+    trips.fresh = const TripModel(
+      id: 10,
+      status: TripStatus.completed,
+      paymentMethod: 'cash',
+      estimatedFare: '342.00',
+      finalFare: '344.00',
+      driverEarning: '344.00',
+    );
+    await notifier.refreshCompletedTrip();
+    final trip = c.read(tripSessionNotifierProvider).trip!;
+    expect(trip.finalFare, '344.00');
+    expect(trip.driverEarning, '344.00');
+  });
 }
