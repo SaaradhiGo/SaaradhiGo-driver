@@ -1,5 +1,6 @@
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 import '../../../../core/market/market_format.dart';
+import '../../../../ui/sg_format.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -94,7 +95,7 @@ class QuestCelebrationSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '+ ${marketSymbol()}${quest.rewardAmount}',
+                    '+ ${sgMoney2(quest.rewardAmount) ?? '${marketSymbol()}${quest.rewardAmount}'}',
                     style: AppTypography.displayLg.copyWith(
                       color: AppColors.primaryText,
                       fontWeight: FontWeight.w600,

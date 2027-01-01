@@ -545,7 +545,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'No fare was charged to the rider. Net Earnings: ${marketSymbol()}0',
+            'No fare was charged to the rider. Net Earnings: ${_zero(trip)}',
             style: AppTypography.labelCaps.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
@@ -554,6 +554,10 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
       ),
     );
   }
+
+  /// Zero in the trip's currency: "₹0", "$0.00" (round 20: US shows cents).
+  String _zero(TripModel trip) =>
+      sgMoney2(0, currency: trip.currency) ?? '${marketSymbol()}0';
 
   Widget _buildFinancialBreakdown(TripModel trip, bool isCancelled) {
     final fare = trip.finalFare ?? trip.estimatedFare ?? '0';
@@ -583,11 +587,11 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
           const SizedBox(height: AppSpacing.md),
 
           if (isCancelled) ...[
-            _buildBreakdownRow(sgStrings().txTripFare, '${marketSymbol()}0'),
+            _buildBreakdownRow(sgStrings().txTripFare, _zero(trip)),
             const SizedBox(height: AppSpacing.sm),
             _buildBreakdownRow(
               sgStrings().txCancellationAdjustment,
-              '\u2212${marketSymbol()}0',
+              _zero(trip),
               isDeduction: true,
             ),
           ] else if (breakdown != null && breakdown.isNotEmpty) ...[
@@ -623,13 +627,15 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
           if (!isCancelled && isPositiveAmount(trip.promoDiscount)) ...[
             _buildBreakdownRow(
               sgStrings().summaryPromoPaid,
-              '${marketSymbol()}${trip.promoDiscount}',
+              sgMoney2(trip.promoDiscount, currency: trip.currency) ??
+                  '${marketSymbol()}${trip.promoDiscount}',
             ),
             if (trip.riderPayable != null) ...[
               const SizedBox(height: AppSpacing.sm),
               _buildBreakdownRow(
                 sgStrings().txRiderPaid,
-                '${marketSymbol()}${trip.riderPayable}',
+                sgMoney2(trip.riderPayable, currency: trip.currency) ??
+                    '${marketSymbol()}${trip.riderPayable}',
               ),
             ],
           ],
@@ -648,7 +654,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
               ),
               Text(
                 isCancelled
-                    ? '${marketSymbol()}0'
+                    ? _zero(trip)
                     : (trip.driverEarning == null
                           ? '—'
                           : (sgMoney2(

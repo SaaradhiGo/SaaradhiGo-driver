@@ -66,21 +66,23 @@ String rewardNote({String? commission, String? tax}) {
 }
 
 /// A ledger amount as the driver reads it: grouped, with paise only when
-/// there are any. "₹1,151.29", "₹979", "₹12.40".
+/// there are any. "₹1,151.29", "₹979", "₹12.40". Dollars always keep their
+/// cents (owner, round 20): "$0.00", "$12.40".
 String ledgerMoney(String? raw, {String? symbol}) {
   final sym = symbol ?? MarketConfigStore.instance.current.currencySymbol;
-  final value = double.tryParse(
-        (raw ?? '0').replaceAll(RegExp(r'[^0-9.\-]'), ''),
-      ) ??
-      0;
+  final value =
+      double.tryParse((raw ?? '0').replaceAll(RegExp(r'[^0-9.\-]'), '')) ?? 0;
   final negative = value < 0;
-  final abs = value.abs();
-  final whole = abs.truncate().toString();
+  // In minor units first, so 12.999 reads "12.99"+1 cent = "13.00", never "12.100".
+  final minor = (value.abs() * 100).round();
+  final whole = (minor ~/ 100).toString();
   final grouped = sym == '₹'
       ? _indian(whole)
       : whole.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
-  final cents = ((abs - abs.truncate()) * 100).round();
-  final tail = cents == 0 ? '' : '.${cents.toString().padLeft(2, '0')}';
+  final cents = minor % 100;
+  final tail = cents == 0 && sym == '₹'
+      ? ''
+      : '.${cents.toString().padLeft(2, '0')}';
   return '${negative ? '\u2212' : ''}$sym$grouped$tail';
 }
 
@@ -94,13 +96,14 @@ String _indian(String d) {
   return '$groups,${d.substring(d.length - 3)}';
 }
 
-/// Summary figures are whole currency, rounded half up ("₹1,151"); paise
-/// stay on ledger and payout detail lines ([ledgerMoney]).
+/// Summary figures are whole rupees, rounded half up ("₹1,151"); paise
+/// stay on ledger and payout detail lines ([ledgerMoney]). Dollars keep their
+/// cents (owner, round 20): "$25.02", "$0.00".
 String summaryMoney(String? raw, {String? symbol}) {
-  final value = double.tryParse(
-        (raw ?? '0').replaceAll(RegExp(r'[^0-9.\-]'), ''),
-      ) ??
-      0;
+  final sym = symbol ?? MarketConfigStore.instance.current.currencySymbol;
+  if (sym != '₹') return ledgerMoney(raw, symbol: sym);
+  final value =
+      double.tryParse((raw ?? '0').replaceAll(RegExp(r'[^0-9.\-]'), '')) ?? 0;
   final whole = value < 0 ? -((-value) + 0.5).floor() : (value + 0.5).floor();
   return ledgerMoney('$whole', symbol: symbol);
 }

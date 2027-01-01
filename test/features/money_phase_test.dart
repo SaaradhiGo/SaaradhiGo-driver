@@ -765,7 +765,7 @@ void main() {
       expect(find.text(kSupportEndedTitle), findsOneWidget);
       expect(find.text('Fare for the distance driven'), findsOneWidget);
       expect(
-        find.text('You earned ₹92.40 for the distance driven.'),
+        find.text('You earned ₹92 for the distance driven.'),
         findsOneWidget,
       );
       expect(find.text(kSupportEndedPlatformPaid), findsNothing);
