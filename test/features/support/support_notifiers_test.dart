@@ -318,7 +318,7 @@ void main() {
       final n = container.read(sosNotifierProvider.notifier);
       await n.raiseSos(tripId: null, latitude: 17.385, longitude: 78.486);
       expect(container.read(sosNotifierProvider).confirmationMessage,
-          startsWith('Alert sent.'));
+          startsWith('SOS sent.'));
 
       await n.reportMistake();
 

@@ -3233,3 +3233,79 @@ sosAlertLabel
   te: SOS. భద్రతా బృందానికి తెలియజేయండి
   hi: SOS. सुरक्षा टीम को सूचित करें
   es: SOS. Avisar al equipo de seguridad
+
+sosSent
+  en: SOS sent. Our safety team has been alerted.
+  te: SOS పంపబడింది. మా భద్రతా బృందానికి తెలియజేశాం.
+  hi: SOS भेज दिया गया। हमारी सुरक्षा टीम को सूचित कर दिया गया है।
+  es: SOS enviado. Nuestro equipo de seguridad ha sido avisado.
+sosReference
+  en: Reference #{id}.
+  te: రిఫరెన్స్ #{id}.
+  hi: संदर्भ #{id}.
+  es: Referencia n.º {id}.
+sosSendFailed
+  en: Could not send the alert. Please call the local emergency number and try again.
+  te: అలర్ట్ పంపలేకపోయాం. దయచేసి స్థానిక అత్యవసర నంబర్‌కు కాల్ చేసి, మళ్లీ ప్రయత్నించండి.
+  hi: अलर्ट नहीं भेजा जा सका। कृपया स्थानीय आपातकालीन नंबर पर कॉल करें और फिर कोशिश करें।
+  es: No se pudo enviar la alerta. Llama al número de emergencias local e inténtalo de nuevo.
+sosMistakeFailed
+  en: That did not go through. Please try again, or call our safety team.
+  te: అది పూర్తి కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి లేదా మా భద్రతా బృందానికి కాల్ చేయండి.
+  hi: यह पूरा नहीं हुआ। कृपया फिर कोशिश करें या हमारी सुरक्षा टीम को कॉल करें।
+  es: No se completó. Inténtalo de nuevo o llama a nuestro equipo de seguridad.
+docNameLegalName
+  en: Full name as on your licence
+  te: లైసెన్స్‌లో ఉన్న విధంగా పూర్తి పేరు
+  hi: लाइसेंस के अनुसार पूरा नाम
+  es: Nombre completo como en tu licencia
+docNameDob
+  en: Date of birth
+  te: పుట్టిన తేదీ
+  hi: जन्म तिथि
+  es: Fecha de nacimiento
+docNamePermanentAddress
+  en: Permanent address
+  te: శాశ్వత చిరునామా
+  hi: स्थायी पता
+  es: Dirección permanente
+docNameLicence
+  en: Driving licence
+  te: డ్రైవింగ్ లైసెన్స్
+  hi: ड्राइविंग लाइसेंस
+  es: Licencia de conducir
+docNameBackgroundConsent
+  en: Background check consent
+  te: బ్యాక్‌గ్రౌండ్ చెక్ సమ్మతి
+  hi: बैकग्राउंड जाँच की सहमति
+  es: Consentimiento para verificar antecedentes
+docNameAccessibility
+  en: Non-discrimination and accessibility
+  te: వివక్ష రహిత సేవ, అందుబాటు
+  hi: भेदभाव-रहित सेवा और सुगमता
+  es: No discriminación y accesibilidad
+docNameGigNotice
+  en: Welfare Board notice
+  te: వెల్ఫేర్ బోర్డు నోటీసు
+  hi: वेलफेयर बोर्ड सूचना
+  es: Aviso de la junta de bienestar
+docNameRegistration
+  en: Vehicle registration
+  te: వాహన రిజిస్ట్రేషన్
+  hi: वाहन पंजीकरण
+  es: Registro del vehículo
+docNameInspection
+  en: Vehicle inspection
+  te: వాహన తనిఖీ
+  hi: वाहन निरीक्षण
+  es: Inspección del vehículo
+docNamePayoutMethod
+  en: Payout method
+  te: చెల్లింపు పొందే విధానం
+  hi: भुगतान पाने का तरीका
+  es: Método de cobro
+docNameAssignedCar
+  en: Assigned car
+  te: కేటాయించిన కారు
+  hi: आवंटित कार
+  es: Auto asignado

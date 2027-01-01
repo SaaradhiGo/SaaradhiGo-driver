@@ -48,9 +48,7 @@ class SosNotifier extends Notifier<SosState> {
       AppLogger.w('SOS raise failed', e);
       state = state.copyWith(
         isRaising: false,
-        errorMessage:
-            'Could not send the alert. Please call the local '
-            'emergency number and try again.',
+        errorMessage: sgStrings().sosSendFailed,
       );
     }
   }
@@ -112,22 +110,22 @@ class SosNotifier extends Notifier<SosState> {
       state = state.copyWith(
         isReportingMistake: false,
         lastAlertMarkedMistake: true,
-        confirmationMessage:
-            sgStrings().txMarkedAsAMistake,
+        confirmationMessage: sgStrings().txMarkedAsAMistake,
       );
     } catch (e) {
       AppLogger.w('SOS mistake report failed', e);
       state = state.copyWith(
         isReportingMistake: false,
-        errorMessage: 'That did not go through. Please try again, or call '
-            'our safety team.',
+        errorMessage: sgStrings().sosMistakeFailed,
       );
     }
   }
 
   String _confirmationFor(SosAlertModel alert) {
-    final alertId = alert.id > 0 ? ' Reference #${alert.id}.' : '';
-    return 'Alert sent. Our safety team has been alerted.$alertId';
+    final sent = sgStrings().sosSent;
+    return alert.id > 0
+        ? '$sent ${sgStrings().sosReference('${alert.id}')}'
+        : sent;
   }
 
   void acknowledgeError() {

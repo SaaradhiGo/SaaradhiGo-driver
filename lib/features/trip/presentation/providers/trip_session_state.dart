@@ -92,6 +92,8 @@ abstract class TripSessionState with _$TripSessionState {
       status == TripStatus.completed &&
       trip?.paymentMethod == 'cash' &&
       !cashConfirmed &&
+      // Paid online after the trip ended: nothing to collect.
+      trip?.paymentStatus != 'completed' &&
       // A trip the rider was not charged for (a platform-funded end) has
       // nothing to collect, so the driver is not asked to confirm cash.
       trip?.paymentStatus != 'waived';

@@ -15,9 +15,11 @@ String? payoutStepLine(AppLocalizations l, Map<String, dynamic>? s) {
   if (s == null) return null;
   // Round 19: the server's own plain sentence, when it sends one.
   final served = s['line']?.toString().trim() ?? '';
-  if (served.isNotEmpty) return served;
+  // The server writes English: in another language the app's own sentence for
+  // the step wins, and the server's is the fallback for a step it does not know.
+  if (served.isNotEmpty && l.localeName.startsWith('en')) return served;
   final m = (s['method'] ?? '').toString();
-  return switch (s['step']) {
+  final own = switch (s['step']) {
     'add' => sgIsUsTrip(null) ? l.payStepAddUs : l.payStepAdd,
     'finish' => l.payStepFinish,
     'fix' => l.payStepFix(m),
@@ -26,15 +28,22 @@ String? payoutStepLine(AppLocalizations l, Map<String, dynamic>? s) {
     'held' => l.payStepHeld(m),
     _ => null,
   };
+  return own ?? (served.isEmpty ? null : served);
 }
 
 /// The button's words, only when the driver has something to do (add, finish
 /// or fix); verifying, activation and held are ours to finish.
 String? payoutStepAction(AppLocalizations l, Map<String, dynamic>? s) {
   // A state with a `line` also decides the button: no `action`, no button.
-  if (s != null && s.containsKey('line')) {
+  if (s != null && s.containsKey('line') && l.localeName.startsWith('en')) {
     final served = s['action']?.toString().trim() ?? '';
     return served.isEmpty ? null : served;
+  }
+  // A `line` with no `action` still means no button, in every language.
+  if (s != null &&
+      s.containsKey('line') &&
+      (s['action']?.toString().trim() ?? '').isEmpty) {
+    return null;
   }
   return switch (s?['step']) {
     'add' => l.reqStripeSetup,
