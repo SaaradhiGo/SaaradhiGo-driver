@@ -88,9 +88,10 @@ class LocationService {
 
     var permission = await _checkPermissionSafely();
 
-    if (requestIfNeeded &&
-        (permission == LocationPermission.denied ||
-            permission == LocationPermission.whileInUse)) {
+    // Never asked again once "While using the app" is granted: geolocator would
+    // then ask for background location, which on Android 11+ opens the settings
+    // page with no disclosure first. Only the disclosure screen asks for it.
+    if (requestIfNeeded && permission == LocationPermission.denied) {
       permission = await _requestPermissionSafely();
     }
 

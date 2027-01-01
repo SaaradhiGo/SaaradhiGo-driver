@@ -72,6 +72,13 @@ void main() {
     return (r, bg);
   }
 
+  test('while in use: starting location never asks again (that would ask for '
+      'background location without the disclosure)', () async {
+    final geo = _Geo();
+    await LocationService(geo).ensureAvailable();
+    expect(geo.requests, 0);
+  });
+
   test('granted: background access, asked through the system flow', () async {
     final (r, bg) = await run(BackgroundGrant.granted);
     expect(bg.asked, 1);
