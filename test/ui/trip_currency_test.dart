@@ -34,7 +34,7 @@ void main() {
 
   test('trip screens: the exact amount in the trip currency', () {
     expect(exactMoney('28.20', currency: 'USD'), r'$28.20');
-    expect(exactMoney('28', currency: 'USD'), r'$28');
+    expect(exactMoney('28', currency: 'USD'), r'$28.00');
     expect(exactMoney('150'), '₹150');
     expect(wholeMoney('1234.4', currency: 'USD'), r'$1,234');
   });

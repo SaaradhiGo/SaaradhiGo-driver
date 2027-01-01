@@ -40,14 +40,15 @@ String exactMoney(String? raw, {String? currency}) {
   final code = (currency ?? '').trim().toUpperCase();
   if (code.isNotEmpty && code != market.currencyCode.toUpperCase()) {
     final v = double.tryParse((raw ?? '').replaceAll(',', '').trim()) ?? 0;
-    return sgMoney(v, currency: code, whole: v == v.roundToDouble()) ?? '';
+    final whole = code == 'INR' && v == v.roundToDouble();
+    return sgMoney(v, currency: code, whole: whole) ?? '';
   }
   final value =
       double.tryParse(market.stripSymbol(raw ?? '').replaceAll(',', '')) ?? 0;
-  if (value == value.roundToDouble()) return wholeMoney('$value') ?? '';
-  // 23 Nov (owner): India in whole rupees; other currencies keep their cents.
-  if (market.currencyCode.toUpperCase() == 'INR') {
-    return '${value < 0 ? '\u2212' : ''}${market.currencySymbol}${value.abs().round()}';
+  // Whole rupees read "₹150"; paise and other currencies' cents are kept.
+  final inr = market.currencyCode.toUpperCase() == 'INR';
+  if (inr && value == value.roundToDouble()) {
+    return wholeMoney('$value') ?? '';
   }
   return '${value < 0 ? '\u2212' : ''}${market.currencySymbol}${value.abs().toStringAsFixed(2)}';
 }

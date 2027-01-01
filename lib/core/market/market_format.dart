@@ -11,14 +11,15 @@ import 'market_config_store.dart';
 /// another market is configured.
 String marketSymbol() => MarketConfigStore.instance.current.currencySymbol;
 
-/// An amount in the market's money (owner, 23 Nov): India in whole rupees,
-/// half up ("₹176", never "₹176.35"); other currencies keep their cents.
+/// An amount in the market's money (owner, 1 Jan): India whole rupees show no
+/// decimals ("₹598"), real paise stay ("₹216.46"); others keep their cents.
 String marketAmount(num value) {
   final inr =
       MarketConfigStore.instance.current.currencyCode.toUpperCase() == 'INR';
-  final digits = inr
-      ? value.round().abs().toString()
-      : value.abs().toStringAsFixed(2);
+  var digits = value.abs().toStringAsFixed(2);
+  if (inr && digits.endsWith('.00')) {
+    digits = digits.substring(0, digits.length - 3);
+  }
   final neg = value < 0 && RegExp(r'[1-9]').hasMatch(digits);
   return '${neg ? '\u2212' : ''}${marketSymbol()}$digits';
 }

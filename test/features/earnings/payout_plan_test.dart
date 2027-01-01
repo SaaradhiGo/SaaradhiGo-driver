@@ -96,7 +96,7 @@ void main() {
       expect(w.feeMinor, 472);
       expect(
         instantFeeLine(AppLocalizationsEn(), w),
-        'Withdrawn ₹200.00 · provider fee ₹4.72 · received ₹195.28',
+        'Withdrawn ₹200 · provider fee ₹4.72 · received ₹195.28',
       );
       expect(
         WithdrawalModel.fromJson({'id': 3, 'amount': '900.00'}).origin,

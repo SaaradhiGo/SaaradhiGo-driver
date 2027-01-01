@@ -35,11 +35,10 @@ import 'package:saaradhigo_driver/ui/sg_text.dart';
 String instantFeeLine(AppLocalizations l, WithdrawalModel w) {
   final amount = double.tryParse(w.amount) ?? 0;
   final fee = w.feeMinor / 100;
-  String m(double v) => '${marketSymbol()}${v.toStringAsFixed(2)}';
   return l.withdrawInstantFeeLine(
-    m(amount),
-    m(fee),
-    m(amount - fee < 0 ? 0 : amount - fee),
+    marketAmount(amount),
+    marketAmount(fee),
+    marketAmount(amount - fee < 0 ? 0 : amount - fee),
   );
 }
 
@@ -457,7 +456,7 @@ class _EarningsDashboardScreenState
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  '\u2212${marketSymbol()}${withdrawal.amount}',
+                  '\u2212${marketAmount(double.tryParse(withdrawal.amount) ?? 0)}',
                   style: AppTypography.dataMono.copyWith(
                     color: AppColors.onBackground,
                     fontWeight: FontWeight.w600,
