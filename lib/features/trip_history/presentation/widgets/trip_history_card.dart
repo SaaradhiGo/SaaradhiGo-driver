@@ -29,7 +29,7 @@ class TripHistoryCard extends StatelessWidget {
     final isCompleted = trip.status == TripStatus.completed;
     final isCancelled = trip.status == TripStatus.cancelled;
     final fareText = isCancelled
-        ? '${marketSymbol()}0'
+        ? (sgMoney2(0, currency: trip.currency) ?? '${marketSymbol()}0')
         // India in whole rupees (23 Nov); the trip's own currency, not the market's.
         : (sgMoney2(
                 trip.finalFare ?? trip.estimatedFare ?? '0',

@@ -1,4 +1,5 @@
 import '../../../../core/market/market_format.dart';
+import '../../../../ui/sg_format.dart';
 import 'package:flutter/material.dart';
 import 'package:saaradhigo_driver/ui/sg_l10n.dart';
 
@@ -154,7 +155,8 @@ class QuestCard extends StatelessWidget {
                               ),
                             ),
                             child: Text(
-                              '${marketSymbol()}${quest.rewardAmount}',
+                              sgMoney2(quest.rewardAmount) ??
+                                  '${marketSymbol()}${quest.rewardAmount}',
                               style: AppTypography.dataMono.copyWith(
                                 color: AppColors.primaryText,
                                 fontWeight: FontWeight.w600,

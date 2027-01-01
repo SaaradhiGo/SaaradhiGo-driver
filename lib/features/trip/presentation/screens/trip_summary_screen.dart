@@ -237,7 +237,10 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
     final l = sgL10n(context);
     String body;
     if (earning?.netEarning != null) {
-      body = l.summarySupportEarned('${marketSymbol()}${earning!.netEarning}');
+      body = l.summarySupportEarned(
+        sgMoney2(earning!.netEarning, currency: trip.currency) ??
+            '${marketSymbol()}${earning.netEarning}',
+      );
     } else if (notice != null) {
       body = notice;
     } else if (info.isLoading) {

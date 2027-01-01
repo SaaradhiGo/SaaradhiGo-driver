@@ -9,6 +9,7 @@ import 'package:saaradhigo_driver/ui/driver_home_view.dart';
 import 'package:saaradhigo_driver/ui/driver_trip_views.dart';
 import 'package:saaradhigo_driver/ui/incoming_offer_card.dart';
 import 'package:saaradhigo_driver/ui/sg_format.dart';
+import 'package:saaradhigo_driver/features/earnings/presentation/earnings_display.dart';
 
 import '../support/driver_ui_fixtures.dart';
 
@@ -41,5 +42,11 @@ void main() {
     expect(wholeMoney('1234.4', currency: 'USD'), r'$1,234.40');
     expect(sgMoney('0', currency: 'USD'), r'$0.00');
     expect(sgMoney('342.4', currency: 'INR'), '₹342');
+    expect(summaryMoney('0', symbol: r'$'), r'$0.00');
+    expect(summaryMoney('25.02', symbol: r'$'), r'$25.02');
+    expect(summaryMoney('1151.29', symbol: '₹'), '₹1,151');
+    expect(ledgerMoney('12.4', symbol: r'$'), r'$12.40');
+    expect(ledgerMoney('979', symbol: '₹'), '₹979');
+    expect(ledgerMoney('12.999', symbol: r'$'), r'$13.00');
   });
 }
