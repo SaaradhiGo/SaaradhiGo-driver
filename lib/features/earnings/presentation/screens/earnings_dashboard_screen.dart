@@ -386,8 +386,15 @@ class _EarningsDashboardScreenState
               ),
             )
           else ...[
-            ...state.withdrawalHistory.map((w) => _buildWithdrawalTile(w)),
-            ...state.earningsList.map((e) => _buildEarningTile(e)),
+            // Trips and payouts together, newest first (round 21: an older
+            // payout sat above today's trips).
+            for (final row in newestFirst(
+              state.earningsList,
+              state.withdrawalHistory,
+            ))
+              row is WithdrawalModel
+                  ? _buildWithdrawalTile(row)
+                  : _buildEarningTile(row as EarningModel),
           ],
 
           const SizedBox(height: AppSpacing.xxl),
@@ -502,3 +509,21 @@ class _EarningsDashboardScreenState
 /// Money the driver can take out is shown exactly: "₹1,240" or "₹12.40".
 String exactBalance(double? amount, String? currency) =>
     ledgerMoney('${amount ?? 0}', symbol: symbolFor(currency));
+
+/// The trips and payouts of "Recent Transactions" in one list, newest first;
+/// a row without a time goes last.
+@visibleForTesting
+List<Object> newestFirst(
+  List<EarningModel> trips,
+  List<WithdrawalModel> payouts,
+) {
+  DateTime at(Object row) =>
+      DateTime.tryParse(
+        (row is WithdrawalModel
+                ? row.requestedAt
+                : (row as EarningModel).createdAt) ??
+            '',
+      ) ??
+      DateTime.fromMillisecondsSinceEpoch(0);
+  return <Object>[...trips, ...payouts]..sort((a, b) => at(b).compareTo(at(a)));
+}

@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../core/location/location_providers.dart';
+import '../../../domain/models/earnings_summary_model.dart';
 import '../../../core/maps/sg_map.dart';
 import '../../../core/network/connectivity_provider.dart';
 import '../../../core/notifications/push_providers.dart';
@@ -27,6 +28,8 @@ import '../../board_notice/board_notice_screen.dart';
 import '../../fleet/fleet_api.dart';
 import '../../fleet/shift_card.dart';
 import '../../earnings/presentation/providers/earnings_providers.dart';
+import '../../earnings/presentation/screens/driver_earnings_tab.dart'
+    show driverEarningsPeriodProvider;
 import '../../support/presentation/widgets/sos_widgets.dart';
 import '../../notifications/presentation/providers/notifications_providers.dart';
 import '../../profile/presentation/providers/profile_providers.dart';
@@ -41,6 +44,35 @@ import 'widgets/limited_background_banner.dart';
 import 'widgets/offer_permission_prompt.dart';
 import '../../../ui/sg_banner.dart';
 import '../../../ui/close_own_route.dart';
+
+/// Home's "Today you earned": the Earnings tab's figure (tips included); the
+/// summary's only when there is no period answer. Null while loading.
+@visibleForTesting
+Object? homeTodayFigure(
+  AsyncValue<Map<String, dynamic>?> period,
+  EarningsSummaryModel? summary,
+) {
+  final earned = period.value?['earned'] ?? period.value?['net'];
+  if (earned != null) return earned;
+  if (summary == null || (period.isLoading && !period.hasValue)) return null;
+  return (summary.todayCommission == null ? null : summary.todayNet) ??
+      summary.todayEarned;
+}
+
+/// True while "Go online" cannot act yet: the profile or the location is still
+/// loading, or a tap is still being checked.
+@visibleForTesting
+bool goOnlineGettingReady(
+  ProfileState profile,
+  LocationState location, {
+  required bool preflight,
+}) =>
+    preflight ||
+    profile is ProfileStateInitial ||
+    profile is ProfileStateLoading ||
+    location is LocationStateInitial ||
+    location is LocationStateRequesting ||
+    location is LocationStateAcquiring;
 
 /// `/` -- the driver home: a map, the online status, today's earnings and the
 /// one control that goes online or offline. An incoming offer opens as a
@@ -107,6 +139,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
 
       // Home is rebuilt on the way back from a trip, so today's figure is
       // fetched again rather than kept from before the trip.
+      ref.invalidate(driverEarningsPeriodProvider);
       final earnings = ref.read(earningsNotifierProvider.notifier);
       if (ref.read(earningsNotifierProvider).summary == null) {
         earnings.loadInitialData();
@@ -391,6 +424,7 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
       ref.read(locationNotifierProvider.notifier).refreshPermissions();
     }
     _checkForActiveTrip();
+    ref.invalidate(driverEarningsPeriodProvider);
     // An offer that arrived while the app was away, opened from the launcher
     // rather than from its notification, is still live: show it.
     final coordinator = ref.read(rideOfferCoordinatorProvider);
@@ -455,14 +489,26 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
     final currency =
         summary?.currency ?? earningsState.withdrawalBalance?.currency;
 
+    final todayPeriod = ref.watch(driverEarningsPeriodProvider('today'));
+
     _listenForSideEffects();
 
     // Loading the requirements tells the router (and this screen) about a pause.
     ref.watch(requirementsProvider);
     ref.watch(driverPausedProvider);
     final engaged = availability.isEngaged;
+    // Just after launch the profile and the location are still loading, and a
+    // tap then did nothing: the button says so and waits.
+    final gettingReady =
+        !engaged &&
+        goOnlineGettingReady(
+          profileState,
+          locationState,
+          preflight: ref.watch(goOnlinePreflightProvider),
+        );
     final canStart =
         hasNetwork &&
+        !gettingReady &&
         availability is! AvailabilityStateGoingOffline &&
         locationState is! LocationStateServiceDisabled &&
         locationState is! LocationStatePermissionDenied;
@@ -512,15 +558,18 @@ class _DriverDashboardScreenState extends ConsumerState<DriverDashboardScreen>
           _ => l.statusOffline,
         },
         busy: availability is AvailabilityStateGoingOffline,
+        gettingReady: gettingReady,
         // Net with commission beside it; gross only from an older API.
-        earnings: summary == null
-            ? null
-            : sgMoney(
-                (summary.todayCommission == null ? null : summary.todayNet) ??
-                    summary.todayEarned,
-                currency: currency,
-                whole: false,
-              ),
+        // The Earnings tab's own "You earned" (tips included), so the two
+        // screens never disagree.
+        earnings: switch (homeTodayFigure(todayPeriod, summary)) {
+          null => null,
+          final v => sgMoney(
+            v,
+            currency: todayPeriod.value?['currency']?.toString() ?? currency,
+            whole: false,
+          ),
+        },
         commission:
             summary?.todayNet == null || summary?.todayCommission == null
             ? null

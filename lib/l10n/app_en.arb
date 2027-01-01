@@ -3213,5 +3213,11 @@
   "homePayoutCollapsed": "Payout setup",
   "@homePayoutCollapsed": {"description": "Round 19 folded payout notice on Home"},
   "tripRiding": "Riding: {name}",
-  "@tripRiding": {"description": "Round 19: who is riding when the rider booked for someone else", "placeholders": {"name": {"type": "String"}}}
+  "@tripRiding": {"description": "Round 19: who is riding when the rider booked for someone else", "placeholders": {"name": {"type": "String"}}},
+  "homeGettingReady": "Getting ready…",
+  "@homeGettingReady": {"description": "Home button while Go online cannot act yet"},
+  "payDigital": "Digital",
+  "@payDigital": {"description": "How a non-cash, non-card trip was paid"},
+  "sosAlertLabel": "SOS. Alert the safety team",
+  "@sosAlertLabel": {"description": "Screen reader label of the SOS button"}
 }

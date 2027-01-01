@@ -23,6 +23,19 @@ import 'dashboard_providers.dart';
 /// more than 5 seconds have elapsed, so a timer re-sends the last known fix.
 const Duration kLocationHeartbeat = Duration(seconds: 5);
 
+/// True while "Go online" is still checking (profile, location): Home shows
+/// "Getting ready…" so a tap is never answered with nothing (round 21).
+final goOnlinePreflightProvider = NotifierProvider<GoOnlinePreflight, bool>(
+  GoOnlinePreflight.new,
+);
+
+class GoOnlinePreflight extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool running) => state = running;
+}
+
 /// Owns the driver location socket and therefore the driver's online status.
 class AvailabilityNotifier extends Notifier<AvailabilityState> {
   DriverLocationConsumer? _consumer;
@@ -86,6 +99,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
       return;
     }
     _runningOnlinePreflight = true;
+    ref.read(goOnlinePreflightProvider.notifier).set(true);
     final generation = ++_preflightGeneration;
 
     try {
@@ -126,6 +140,9 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
       }
     } finally {
       _runningOnlinePreflight = false;
+      if (ref.mounted) {
+        ref.read(goOnlinePreflightProvider.notifier).set(false);
+      }
     }
   }
 

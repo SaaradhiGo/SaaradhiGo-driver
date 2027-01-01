@@ -263,12 +263,12 @@ String sgDocDateText(String? iso, {String? languageCode}) {
 /// otherwise Digital (India's UPI and wallets keep that wording).
 String sgPaymentLabel(String? method) {
   final m = (method ?? '').toUpperCase();
-  if (m.contains('CASH')) return 'Cash';
+  if (m.contains('CASH')) return sgStrings().payCash;
   if (m.contains('CARD') ||
       MarketConfigStore.instance.current.countryCode == 'US') {
-    return 'Card';
+    return sgStrings().payCard;
   }
-  return 'Digital';
+  return sgStrings().payDigital;
 }
 
 /// A vehicle colour as people read it: stored lower-case ("silver"), shown

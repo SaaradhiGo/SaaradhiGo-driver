@@ -63,6 +63,17 @@ class EarningTripTile extends StatelessWidget {
       );
     }
 
+    if (isPositiveAmount(earning.tip)) {
+      extras.add(
+        _line(
+          key: const Key('earning_tip'),
+          label: sgStrings().earnTips,
+          value: m(earning.tip),
+          color: AppColors.onBackground,
+        ),
+      );
+    }
+
     if (earning.cashToCollect != null) {
       extras.add(
         _line(

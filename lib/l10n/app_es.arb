@@ -5051,5 +5051,11 @@
   "homePayoutCollapsed": "Configuración de pagos",
   "@homePayoutCollapsed": {"description": "Round 19 folded payout notice on Home (needs native review)"},
   "tripRiding": "Viaja: {name}",
-  "@tripRiding": {"description": "Round 19: who is riding when the rider booked for someone else (needs native review)", "placeholders": {"name": {"type": "String"}}}
+  "@tripRiding": {"description": "Round 19: who is riding when the rider booked for someone else (needs native review)", "placeholders": {"name": {"type": "String"}}},
+  "homeGettingReady": "Preparando…",
+  "@homeGettingReady": {"description": "needs native review"},
+  "payDigital": "Digital",
+  "@payDigital": {"description": "needs native review"},
+  "sosAlertLabel": "SOS. Avisar al equipo de seguridad",
+  "@sosAlertLabel": {"description": "needs native review"}
 }

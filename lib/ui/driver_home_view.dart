@@ -231,6 +231,7 @@ class DriverHomeView extends StatelessWidget {
     this.onInbox,
     this.unread = 0,
     this.busy = false,
+    this.gettingReady = false,
     this.earnings,
     this.commission,
     this.trips,
@@ -251,6 +252,9 @@ class DriverHomeView extends StatelessWidget {
   final bool online;
   final String statusLabel;
   final bool busy;
+
+  /// Going online cannot act yet (still loading): the button says so.
+  final bool gettingReady;
   final VoidCallback onMenu;
 
   /// Kept for callers; Safety lives in the menu on this home.
@@ -466,8 +470,14 @@ class DriverHomeView extends StatelessWidget {
           else
             _NoirButton(
               key: const Key('home_go_online'),
-              label: busy ? l.commonPleaseWait : l.homeGoOnline,
-              onPressed: busy || blocker != null ? null : onGoOnline,
+              label: busy
+                  ? l.commonPleaseWait
+                  : gettingReady && blocker == null
+                  ? l.homeGettingReady
+                  : l.homeGoOnline,
+              onPressed: busy || gettingReady || blocker != null
+                  ? null
+                  : onGoOnline,
               primary: true,
             ),
         ],

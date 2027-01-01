@@ -3218,3 +3218,18 @@ tripRiding
   te: ప్రయాణికుడు: {name}
   hi: सवारी: {name}
   es: Viaja: {name}
+homeGettingReady
+  en: Getting ready…
+  te: సిద్ధమవుతోంది…
+  hi: तैयार हो रहे हैं…
+  es: Preparando…
+payDigital
+  en: Digital
+  te: డిజిటల్
+  hi: डिजिटल
+  es: Digital
+sosAlertLabel
+  en: SOS. Alert the safety team
+  te: SOS. భద్రతా బృందానికి తెలియజేయండి
+  hi: SOS. सुरक्षा टीम को सूचित करें
+  es: SOS. Avisar al equipo de seguridad
