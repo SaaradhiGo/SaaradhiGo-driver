@@ -53,9 +53,16 @@ class PushRegistrar {
 
   PushAvailability get availability => _availability;
 
+  /// Completes when [initialize] has finished, whatever it found.
+  final Completer<void> _initialized = Completer<void>();
+
   /// Start Firebase and begin following token rotations. Never throws.
   Future<PushAvailability> initialize() async {
-    _availability = await _transport.initialize();
+    try {
+      _availability = await _transport.initialize();
+    } finally {
+      if (!_initialized.isCompleted) _initialized.complete();
+    }
     if (!_availability.isAvailable) {
       AppLogger.w(
         'Push unavailable (${_availability.reason?.name}); ride offers will '
@@ -96,6 +103,21 @@ class PushRegistrar {
       if (token != null && token.isNotEmpty) await registerToken(token);
     } catch (e) {
       AppLogger.w('Could not ask for notifications after sign-in: $e');
+    }
+  }
+
+  /// A stored session at start-up: send this install's current token without
+  /// asking for anything. Round 20 (Moto, trips 1537-1539): the token was sent
+  /// only at a real sign-in, so a server holding another install's token never
+  /// heard of this one and no ride-offer push arrived. Best effort.
+  Future<void> syncStoredSession() async {
+    try {
+      await _initialized.future.timeout(const Duration(seconds: 30));
+      if (!_availability.isAvailable) return;
+      final token = await _transport.currentToken();
+      if (token != null && token.isNotEmpty) await registerToken(token);
+    } catch (e) {
+      AppLogger.w('Could not send the push token for the stored session: $e');
     }
   }
 
