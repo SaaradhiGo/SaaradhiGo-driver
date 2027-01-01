@@ -130,7 +130,11 @@ class DriverDocumentsView extends StatelessWidget {
         if (payoutMissing) ...[
           _NoticeCard(
             key: const Key('docs_payout_missing'),
-            title: l.docsPayoutTitle,
+            // "Missing" only when there is something to add; a saved UPI or
+            // account waiting on us keeps the plain section name.
+            title: payoutSetup == null || payoutSetup!['step'] == 'add'
+                ? l.docsPayoutTitle
+                : l.reqPayoutsTitle,
             body:
                 payoutStepLine(l, payoutSetup) ??
                 (sgIsUsTrip(null)
