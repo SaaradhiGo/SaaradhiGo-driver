@@ -215,6 +215,7 @@
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				1DC959A61742E4CE999765DF /* [CP] Embed Pods Frameworks */,
 				C6108B447ADAB73C3021C7FC /* [CP] Copy Pods Resources */,
+				EC70B361600627AC227C5596 /* Copy GoogleService-Info.plist (if present) */,
 			);
 			buildRules = (
 			);
@@ -404,6 +405,26 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		EC70B361600627AC227C5596 /* Copy GoogleService-Info.plist (if present) */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Runner/GoogleService-Info.plist",
+			);
+			name = "Copy GoogleService-Info.plist (if present)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Untracked like Android's google-services.json; without it the app builds with no push.\nsrc=\"$SRCROOT/Runner/GoogleService-Info.plist\"\nif [ -f \"$src\" ]; then cp \"$src\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"; else echo \"warning: no GoogleService-Info.plist, push is off\"; fi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

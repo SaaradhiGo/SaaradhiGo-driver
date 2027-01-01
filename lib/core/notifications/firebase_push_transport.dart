@@ -282,7 +282,10 @@ class FirebasePushTransport implements PushTransport {
     if (_initialOfferTaken) return null;
     _initialOfferTaken = true;
     try {
-      final message = await _messaging.getInitialMessage();
+      // Bounded: on older plugins under UIScene this never completed (iOS round 1).
+      final message = await _messaging
+          .getInitialMessage()
+          .timeout(const Duration(seconds: 3), onTimeout: () => null);
       if (message != null) {
         final offer = _parse(message, PushOfferSource.openedFromTerminated);
         if (offer == null && offerClosedTripId(message.data) == null) {
