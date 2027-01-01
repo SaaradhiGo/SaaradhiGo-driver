@@ -119,6 +119,11 @@ void main() {
   });
 
   group('SosAlertModel.fromJson', () {
+    test('round 21: reads the backend\'s sos_id', () {
+      final alert = SosAlertModel.fromJson(const {'sos_id': 21, 'status': 'open'});
+      expect(alert.id, 21);
+    });
+
     test('decodes the documented SOS acknowledgement', () {
       final alert = SosAlertModel.fromJson(const {
         'id': 77,

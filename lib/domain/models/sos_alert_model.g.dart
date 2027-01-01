@@ -8,7 +8,9 @@ part of 'sos_alert_model.dart';
 
 _SosAlertModel _$SosAlertModelFromJson(Map<String, dynamic> json) =>
     _SosAlertModel(
-      id: json['id'] == null ? 0 : intFromJson(json['id']),
+      id: _readSosId(json, 'id') == null
+          ? 0
+          : intFromJson(_readSosId(json, 'id')),
       tripId: nullableIntFromJson(json['trip_id']),
       status: json['status'] as String?,
       latitude: doubleFromJson(json['latitude']),

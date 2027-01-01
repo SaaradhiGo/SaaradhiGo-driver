@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SosAlertModel {
 
-@JsonKey(fromJson: intFromJson) int get id;@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? get tripId; String? get status;@JsonKey(name: 'latitude', fromJson: doubleFromJson) double? get latitude;@JsonKey(name: 'longitude', fromJson: doubleFromJson) double? get longitude; String? get message;@JsonKey(name: 'created_at') String? get createdAt;
+@JsonKey(fromJson: intFromJson, readValue: _readSosId) int get id;@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? get tripId; String? get status;@JsonKey(name: 'latitude', fromJson: doubleFromJson) double? get latitude;@JsonKey(name: 'longitude', fromJson: doubleFromJson) double? get longitude; String? get message;@JsonKey(name: 'created_at') String? get createdAt;
 /// Create a copy of SosAlertModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -49,7 +49,7 @@ abstract mixin class $SosAlertModelCopyWith<$Res>  {
   factory $SosAlertModelCopyWith(SosAlertModel value, $Res Function(SosAlertModel) _then) = _$SosAlertModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(fromJson: intFromJson) int id,@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? tripId, String? status,@JsonKey(name: 'latitude', fromJson: doubleFromJson) double? latitude,@JsonKey(name: 'longitude', fromJson: doubleFromJson) double? longitude, String? message,@JsonKey(name: 'created_at') String? createdAt
+@JsonKey(fromJson: intFromJson, readValue: _readSosId) int id,@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? tripId, String? status,@JsonKey(name: 'latitude', fromJson: doubleFromJson) double? latitude,@JsonKey(name: 'longitude', fromJson: doubleFromJson) double? longitude, String? message,@JsonKey(name: 'created_at') String? createdAt
 });
 
 
@@ -160,7 +160,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: intFromJson)  int id, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson)  int? tripId,  String? status, @JsonKey(name: 'latitude', fromJson: doubleFromJson)  double? latitude, @JsonKey(name: 'longitude', fromJson: doubleFromJson)  double? longitude,  String? message, @JsonKey(name: 'created_at')  String? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: intFromJson, readValue: _readSosId)  int id, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson)  int? tripId,  String? status, @JsonKey(name: 'latitude', fromJson: doubleFromJson)  double? latitude, @JsonKey(name: 'longitude', fromJson: doubleFromJson)  double? longitude,  String? message, @JsonKey(name: 'created_at')  String? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SosAlertModel() when $default != null:
 return $default(_that.id,_that.tripId,_that.status,_that.latitude,_that.longitude,_that.message,_that.createdAt);case _:
@@ -181,7 +181,7 @@ return $default(_that.id,_that.tripId,_that.status,_that.latitude,_that.longitud
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: intFromJson)  int id, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson)  int? tripId,  String? status, @JsonKey(name: 'latitude', fromJson: doubleFromJson)  double? latitude, @JsonKey(name: 'longitude', fromJson: doubleFromJson)  double? longitude,  String? message, @JsonKey(name: 'created_at')  String? createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: intFromJson, readValue: _readSosId)  int id, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson)  int? tripId,  String? status, @JsonKey(name: 'latitude', fromJson: doubleFromJson)  double? latitude, @JsonKey(name: 'longitude', fromJson: doubleFromJson)  double? longitude,  String? message, @JsonKey(name: 'created_at')  String? createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _SosAlertModel():
 return $default(_that.id,_that.tripId,_that.status,_that.latitude,_that.longitude,_that.message,_that.createdAt);case _:
@@ -201,7 +201,7 @@ return $default(_that.id,_that.tripId,_that.status,_that.latitude,_that.longitud
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: intFromJson)  int id, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson)  int? tripId,  String? status, @JsonKey(name: 'latitude', fromJson: doubleFromJson)  double? latitude, @JsonKey(name: 'longitude', fromJson: doubleFromJson)  double? longitude,  String? message, @JsonKey(name: 'created_at')  String? createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: intFromJson, readValue: _readSosId)  int id, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson)  int? tripId,  String? status, @JsonKey(name: 'latitude', fromJson: doubleFromJson)  double? latitude, @JsonKey(name: 'longitude', fromJson: doubleFromJson)  double? longitude,  String? message, @JsonKey(name: 'created_at')  String? createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _SosAlertModel() when $default != null:
 return $default(_that.id,_that.tripId,_that.status,_that.latitude,_that.longitude,_that.message,_that.createdAt);case _:
@@ -216,10 +216,10 @@ return $default(_that.id,_that.tripId,_that.status,_that.latitude,_that.longitud
 @JsonSerializable()
 
 class _SosAlertModel implements SosAlertModel {
-  const _SosAlertModel({@JsonKey(fromJson: intFromJson) this.id = 0, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) this.tripId, this.status, @JsonKey(name: 'latitude', fromJson: doubleFromJson) this.latitude, @JsonKey(name: 'longitude', fromJson: doubleFromJson) this.longitude, this.message, @JsonKey(name: 'created_at') this.createdAt});
+  const _SosAlertModel({@JsonKey(fromJson: intFromJson, readValue: _readSosId) this.id = 0, @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) this.tripId, this.status, @JsonKey(name: 'latitude', fromJson: doubleFromJson) this.latitude, @JsonKey(name: 'longitude', fromJson: doubleFromJson) this.longitude, this.message, @JsonKey(name: 'created_at') this.createdAt});
   factory _SosAlertModel.fromJson(Map<String, dynamic> json) => _$SosAlertModelFromJson(json);
 
-@override@JsonKey(fromJson: intFromJson) final  int id;
+@override@JsonKey(fromJson: intFromJson, readValue: _readSosId) final  int id;
 @override@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) final  int? tripId;
 @override final  String? status;
 @override@JsonKey(name: 'latitude', fromJson: doubleFromJson) final  double? latitude;
@@ -260,7 +260,7 @@ abstract mixin class _$SosAlertModelCopyWith<$Res> implements $SosAlertModelCopy
   factory _$SosAlertModelCopyWith(_SosAlertModel value, $Res Function(_SosAlertModel) _then) = __$SosAlertModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(fromJson: intFromJson) int id,@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? tripId, String? status,@JsonKey(name: 'latitude', fromJson: doubleFromJson) double? latitude,@JsonKey(name: 'longitude', fromJson: doubleFromJson) double? longitude, String? message,@JsonKey(name: 'created_at') String? createdAt
+@JsonKey(fromJson: intFromJson, readValue: _readSosId) int id,@JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? tripId, String? status,@JsonKey(name: 'latitude', fromJson: doubleFromJson) double? latitude,@JsonKey(name: 'longitude', fromJson: doubleFromJson) double? longitude, String? message,@JsonKey(name: 'created_at') String? createdAt
 });
 
 

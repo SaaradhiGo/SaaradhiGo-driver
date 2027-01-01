@@ -14,7 +14,8 @@ part 'sos_alert_model.g.dart';
 @freezed
 abstract class SosAlertModel with _$SosAlertModel {
   const factory SosAlertModel({
-    @JsonKey(fromJson: intFromJson) @Default(0) int id,
+    // Round 21: the backend answers `sos_id`; without it the "mistake" option never showed.
+    @JsonKey(fromJson: intFromJson, readValue: _readSosId) @Default(0) int id,
     @JsonKey(name: 'trip_id', fromJson: nullableIntFromJson) int? tripId,
     String? status,
     @JsonKey(name: 'latitude', fromJson: doubleFromJson) double? latitude,
@@ -26,3 +27,5 @@ abstract class SosAlertModel with _$SosAlertModel {
   factory SosAlertModel.fromJson(Map<String, dynamic> json) =>
       _$SosAlertModelFromJson(json);
 }
+
+Object? _readSosId(Map json, String key) => json['id'] ?? json['sos_id'];
