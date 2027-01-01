@@ -299,7 +299,12 @@ class _EarningsDashboardScreenState
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
+                        // Round 20: the chip wraps under the title when
+                        // the row is too narrow (Samsung, large text).
+                        Wrap(
+                          spacing: AppSpacing.sm,
+                          runSpacing: 2,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             Text(
                               sgStrings().txIncentivesQuests,
@@ -308,7 +313,6 @@ class _EarningsDashboardScreenState
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            const SizedBox(width: AppSpacing.sm),
                             Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 6,
@@ -404,54 +408,62 @@ class _EarningsDashboardScreenState
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: GlassPanel(
         padding: const EdgeInsets.all(AppSpacing.md),
+        // Round 20: the left side shrinks (Samsung, large text: the amount and
+        // status were pushed off the card).
         child: Row(
+          key: const Key('withdrawal_tile_row'),
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(AppSpacing.sm),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerHigh,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.account_balance,
-                    color: AppColors.primaryText,
-                    size: 20,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      sgStrings().txPayoutWithdrawal,
-                      style: AppTypography.bodyMd.copyWith(
-                        color: AppColors.onBackground,
-                        fontWeight: FontWeight.w600,
-                      ),
+            Expanded(
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(AppSpacing.sm),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceContainerHigh,
+                      shape: BoxShape.circle,
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      _formatTimestamp(withdrawal.requestedAt) ?? 'Pending',
-                      style: AppTypography.labelCaps.copyWith(
-                        color: AppColors.onSurfaceVariant,
-                        fontSize: SgText.sizeSmall,
-                      ),
+                    child: Icon(
+                      Icons.account_balance,
+                      color: AppColors.primaryText,
+                      size: 20,
                     ),
-                    if (withdrawal.origin == 'instant')
-                      Text(
-                        instantFeeLine(sgL10n(context), withdrawal),
-                        key: const Key('instant_fee_line'),
-                        style: SgText.small.copyWith(
-                          color: AppColors.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          sgStrings().txPayoutWithdrawal,
+                          style: AppTypography.bodyMd.copyWith(
+                            color: AppColors.onBackground,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                      ),
-                  ],
-                ),
-              ],
+                        const SizedBox(height: 2),
+                        Text(
+                          _formatTimestamp(withdrawal.requestedAt) ?? 'Pending',
+                          style: AppTypography.labelCaps.copyWith(
+                            color: AppColors.onSurfaceVariant,
+                            fontSize: SgText.sizeSmall,
+                          ),
+                        ),
+                        if (withdrawal.origin == 'instant')
+                          Text(
+                            instantFeeLine(sgL10n(context), withdrawal),
+                            key: const Key('instant_fee_line'),
+                            style: SgText.small.copyWith(
+                              color: AppColors.onSurfaceVariant,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(width: AppSpacing.sm),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [

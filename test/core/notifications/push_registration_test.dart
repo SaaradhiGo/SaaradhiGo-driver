@@ -120,6 +120,38 @@ void main() {
       expect(transport.permissionRequests, 0);
     });
 
+    // Round 20, Moto trips 1537-1539: no offer push until sign out and in.
+    test('a stored session sends its token, without a prompt', () async {
+      final push = registrar();
+      await push.initialize();
+      await askPushAfterSignIn(
+        const AuthUnknown(),
+        const AuthAuthenticated(),
+        push,
+      );
+      final patches = adapter.requests
+          .where((r) => r.path.endsWith('/auth/update/'))
+          .toList();
+      expect(patches, hasLength(1));
+      expect(adapter.bodyOf(patches.single), {'fcm_token': 'fake-fcm-token'});
+      expect(transport.permissionRequests, 0);
+    });
+
+    test('a stored session before push starts waits for it', () async {
+      final push = registrar();
+      final sync = askPushAfterSignIn(
+        const AuthUnknown(),
+        const AuthAuthenticated(),
+        push,
+      );
+      await push.initialize();
+      await sync;
+      expect(
+        adapter.requests.where((r) => r.path.endsWith('/auth/update/')),
+        hasLength(1),
+      );
+    });
+
     test('asked after each kind of real sign-in', () async {
       final push = registrar();
       await push.initialize();

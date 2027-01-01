@@ -105,7 +105,9 @@ bool sessionEnded(AuthState? previous, AuthState next) =>
     previous is AuthAuthenticated && next is AuthUnauthenticated;
 
 /// Ask for the notification permission (and register the token) on the
-/// transition into a signed-in session, and at no other moment.
+/// transition into a signed-in session, and at no other moment. A stored
+/// session found at start-up is never prompted, but its current token is sent
+/// (round 20: offers stopped reaching a phone whose token the server lacked).
 @visibleForTesting
 Future<void> askPushAfterSignIn(
   AuthState? previous,
@@ -120,6 +122,8 @@ Future<void> askPushAfterSignIn(
       previous is! AuthAuthenticated;
   if (next is AuthAuthenticated && fromSignIn) {
     await registrar.askAfterSignIn();
+  } else if (next is AuthAuthenticated && previous is! AuthAuthenticated) {
+    await registrar.syncStoredSession();
   }
 }
 

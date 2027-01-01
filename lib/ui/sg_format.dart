@@ -41,9 +41,10 @@ String? sgMoney(Object? raw, {String? currency, bool whole = true}) {
   final code = (currency == null || currency.trim().isEmpty)
       ? market.currencyCode
       : currency.trim().toUpperCase();
-  // whole: false keeps the currency's own decimals ($631.55). India always
-  // reads in whole rupees, half up (owner, 23 Nov): "₹803", never "₹803.00".
-  final asWhole = whole || sgWholeCurrency(code);
+  // India always reads in whole rupees, half up (owner, 23 Nov): "₹803",
+  // never "₹803.00". Round 20 (owner): the US always shows cents ("$8.50",
+  // "$0.00"), so [whole] no longer rounds dollars.
+  final asWhole = sgWholeCurrency(code);
   final f = NumberFormat.simpleCurrency(
     locale: sgNumberLocale(code),
     name: code,
