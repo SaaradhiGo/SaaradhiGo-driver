@@ -759,6 +759,29 @@ void main() {
       expect(find.text('₹2'), findsOneWidget);
     });
 
+    testWidgets(
+      'round 21: a carried cancellation fee is named beside the cash',
+      (t) async {
+        // HYD-270101-V6YQ: collect ₹122 on a ₹111 fare with no word why.
+        final trip = TripModel.fromJson({
+          ...tripDetailPlatformFunded(),
+          'id': 9022,
+          'final_fare': '111.00',
+          'rider_payable': '122.00',
+          'promo_discount': null,
+          'payment_status': 'completed',
+          'payment_method': 'online',
+          'end_rule': null,
+        });
+        await pumpSummary(
+          t,
+          session: TripSessionState(trip: trip, status: TripStatus.completed),
+        );
+        expect(find.byKey(const Key('summary_carried_fee')), findsOneWidget);
+        expect(find.text('₹11'), findsOneWidget);
+      },
+    );
+
     testWidgets('D4 standard end: the settled row says what was earned', (
       t,
     ) async {

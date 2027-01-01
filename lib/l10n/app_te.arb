@@ -697,6 +697,8 @@
     "description": "needs native review"
   },
   "summaryWaitingCharge": "వేచి ఉన్న ఛార్జీ ({minutes} నిమి)",
+  "summaryCarriedFee": "గత ట్రిప్ రద్దు రుసుము (వసూలు చేయాల్సిన నగదులో ఉంది)",
+  "@summaryCarriedFee": {"description": "needs native review"},
   "@summaryWaitingCharge": {"description": "needs native review", "placeholders": {"minutes": {"type": "int"}}},
   "summaryPromoPaid": "ప్రోమోను SaaradhiGo చెల్లించింది",
   "@summaryPromoPaid": {
