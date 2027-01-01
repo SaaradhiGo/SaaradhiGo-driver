@@ -25,17 +25,22 @@ const _cash = TripModel(
 );
 
 class _Session extends TripSessionNotifier {
+  _Session(this.trip);
+  final TripModel trip;
+
   @override
   TripSessionState build() {
     super.build();
-    return const TripSessionState(trip: _cash, status: TripStatus.completed);
+    return TripSessionState(trip: trip, status: TripStatus.completed);
   }
 }
 
 Future<void> _pump(WidgetTester t, {TripModel trip = _cash}) async {
   await t.pumpWidget(
     ProviderScope(
-      overrides: [tripSessionNotifierProvider.overrideWith(_Session.new)],
+      overrides: [
+        tripSessionNotifierProvider.overrideWith(() => _Session(trip)),
+      ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

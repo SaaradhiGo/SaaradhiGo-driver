@@ -396,6 +396,9 @@ class TripSessionNotifier extends Notifier<TripSessionState> {
           fresh.paymentStatus != 'waived' &&
           fresh.paymentStatus != 'completed';
       if (stillOwed) return false;
+      // Paid online meanwhile: the summary says so, not "cash collected".
+      await _refreshCompletedTrip(tripId);
+      if (!ref.mounted || generation != _generation) return true;
       _applyCashConfirmed();
       return true;
     } catch (_) {

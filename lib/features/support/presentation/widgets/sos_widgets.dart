@@ -28,61 +28,76 @@ Future<void> triggerSos(
     showSgBanner(context, sgStrings().txYourLocationIsUnavailable);
     return;
   }
-  await ref
-      .read(sosNotifierProvider.notifier)
-      .raiseSos(
-        tripId: tripId,
-        latitude: position.latitude,
-        longitude: position.longitude,
-      );
+  // Taken before the wait: the trip screen (and this button) may change.
+  final navigator = Navigator.of(context, rootNavigator: true);
+  final banner = sgBannerOf(context);
+  final notifier = ref.read(sosNotifierProvider.notifier);
+  final container = ProviderScope.containerOf(context, listen: false);
+  await notifier.raiseSos(
+    tripId: tripId,
+    latitude: position.latitude,
+    longitude: position.longitude,
+  );
+  if (!navigator.mounted) return;
+  final state = container.read(sosNotifierProvider);
+  final error = state.errorMessage;
+  final message = error ?? state.confirmationMessage;
+  if (message == null) return;
+  notifier
+    ..acknowledgeError()
+    ..clearConfirmation();
+  // A dialog, not a banner: the driver must see that it went (or did not).
+  final mistake = await showDialog<bool>(
+    context: navigator.context,
+    builder: (dialog) => AlertDialog(
+      key: const Key('sos_result_dialog'),
+      backgroundColor: SgColors.bg100,
+      content: Text(message, style: TextStyle(color: SgColors.ink)),
+      actions: [
+        if (error == null && state.lastAlertId != null)
+          TextButton(
+            key: const Key('sos_mistake'),
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(sgStrings().sosMistake),
+          ),
+        TextButton(
+          key: const Key('sos_ok'),
+          onPressed: () => Navigator.pop(dialog, false),
+          child: Text(MaterialLocalizations.of(dialog).okButtonLabel),
+        ),
+      ],
+    ),
+  );
+  if (mistake != true) return;
+  await notifier.reportMistake();
+  final after = container.read(sosNotifierProvider);
+  final result = after.errorMessage ?? after.confirmationMessage;
+  notifier
+    ..acknowledgeError()
+    ..clearConfirmation();
+  if (result != null) banner(result);
 }
 
-/// Surfaces SOS outcomes as transient banners wherever a SOS control is shown.
-///
-/// Render this once (e.g. alongside a SOS button or at the root of a screen
-/// body). It watches [sosNotifierProvider] and shows a SnackBar for the last
-/// confirmation, a saved emergency contact, or a recoverable error.
+/// Banners for the emergency contact (saved, or why not). An SOS's own result
+/// is shown by [triggerSos].
 class SosFeedbackListener extends ConsumerWidget {
   const SosFeedbackListener({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(sosNotifierProvider, (previous, next) {
-      final banner = sgBannerOf(context);
-      final error = next.errorMessage;
-      if (error != null && error != previous?.errorMessage) {
-        banner(error);
-        ref.read(sosNotifierProvider.notifier).acknowledgeError();
+      // The end of an SOS or of a mistake report: triggerSos shows those.
+      if ((previous?.isRaising ?? false) ||
+          (previous?.isReportingMistake ?? false) ||
+          previous?.errorMessage != null ||
+          previous?.confirmationMessage != null) {
         return;
       }
-      final confirmation = next.confirmationMessage;
-      if (confirmation != null &&
-          confirmation != previous?.confirmationMessage) {
-        // Just sent: offer the way back (D4). Long enough to read and act on.
-        final canUndo =
-            next.lastAlertId != null && !next.lastAlertMarkedMistake;
-        if (canUndo) {
-          // Kept as a SnackBar on purpose: the 30 s "Mistake" undo action is a
-          // safety control, which a three-second one-line banner cannot be.
-          ScaffoldMessenger.of(context)
-            ..clearSnackBars()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(confirmation),
-                backgroundColor: AppColors.successContainer,
-                duration: const Duration(seconds: 30),
-                action: SnackBarAction(
-                  label: sgStrings().sosMistake,
-                  textColor: AppColors.onBackground,
-                  onPressed: () =>
-                      ref.read(sosNotifierProvider.notifier).reportMistake(),
-                ),
-              ),
-            );
-        } else {
-          banner(confirmation);
-        }
-        ref.read(sosNotifierProvider.notifier).clearConfirmation();
+      final banner = sgBannerOf(context);
+      final error = next.errorMessage;
+      if (error != null) {
+        banner(error);
+        ref.read(sosNotifierProvider.notifier).acknowledgeError();
         return;
       }
       final saved = next.contactSavedMessage;

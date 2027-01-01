@@ -49,7 +49,9 @@ import '../../../../ui/sg_banner.dart';
   );
 }
 
-/// How often, and how many times, the summary re-reads an unpaid online trip.
+/// How often the summary re-reads an unpaid trip, and how many times for an
+/// online one. A cash trip is re-read for as long as cash is asked for: the
+/// rider may pay online instead.
 const kSummaryPaymentPoll = Duration(seconds: 10);
 const kSummaryPaymentPolls = 60;
 
@@ -68,20 +70,29 @@ class TripSummaryScreen extends ConsumerStatefulWidget {
 class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
   bool _rated = false;
   Timer? _paymentPoll;
+  AppLifecycleListener? _lifecycle;
 
   @override
   void initState() {
     super.initState();
     // A trip rated before a restart or cash recovery must not offer Rate again.
     unawaited(_loadRated());
+    // Back in front: the rider may have paid while the app was away.
+    _lifecycle = AppLifecycleListener(
+      onResume: () =>
+          ref.read(tripSessionNotifierProvider.notifier).refreshCompletedTrip(),
+    );
     var polls = 0;
     _paymentPoll = Timer.periodic(kSummaryPaymentPoll, (t) {
-      final current = ref.read(tripSessionNotifierProvider).trip ?? trip;
-      final online = (current.paymentMethod ?? '').toLowerCase() != 'cash';
-      if (!mounted ||
-          !online ||
-          current.paymentStatus == 'completed' ||
-          ++polls > kSummaryPaymentPolls) {
+      if (!mounted) return t.cancel();
+      final session = ref.read(tripSessionNotifierProvider);
+      final current = session.trip ?? trip;
+      final cash = (current.paymentMethod ?? '').toLowerCase() == 'cash';
+      if (current.paymentStatus == 'completed' ||
+          current.paymentStatus == 'waived' ||
+          (cash
+              ? !session.needsCashCollection
+              : ++polls > kSummaryPaymentPolls)) {
         t.cancel();
         return;
       }
@@ -92,6 +103,7 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
   @override
   void dispose() {
     _paymentPoll?.cancel();
+    _lifecycle?.dispose();
     super.dispose();
   }
 
