@@ -145,6 +145,23 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
     return double.tryParse(raw) ?? 0;
   }
 
+  /// What the rider pays above the fare with no promo: a cancellation fee
+  /// carried from an earlier trip (round 21). Zero otherwise.
+  double get _carriedFee {
+    if (isPositiveAmount(trip.promoDiscount) || trip.riderPayable == null) {
+      return 0;
+    }
+    final store = MarketConfigStore.instance.current;
+    final pay = double.tryParse(store.stripSymbol(trip.riderPayable!)) ?? 0;
+    final fare =
+        double.tryParse(
+          store.stripSymbol(trip.finalFare ?? trip.estimatedFare ?? ''),
+        ) ??
+        0;
+    final extra = pay - fare;
+    return extra > 0.004 ? double.parse(extra.toStringAsFixed(2)) : 0;
+  }
+
   /// Null until the fare is known: an unknown fare is never shown as zero.
   String? get _fare {
     final raw = trip.finalFare ?? trip.estimatedFare;
@@ -209,6 +226,15 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
             trailing: exactMoney(trip.promoDiscount, currency: trip.currency),
           ),
         if (endedBySupport) _supportEarnings(),
+        // Round 21: a cancellation fee the rider carried from an earlier trip is
+        // in the cash to collect (rider_payable above the fare, with no promo);
+        // say so, so "Collect" and the fare do not disagree without a word.
+        if (!endedBySupport && _carriedFee > 0)
+          TripNote(
+            key: const Key('summary_carried_fee'),
+            text: l.summaryCarriedFee,
+            trailing: exactMoney('$_carriedFee', currency: trip.currency),
+          ),
         // Round 21 (owner): the waiting charge on its own line; it is in the
         // fare above and the driver keeps it.
         if (!endedBySupport && isPositiveAmount(trip.waitingAmount))
