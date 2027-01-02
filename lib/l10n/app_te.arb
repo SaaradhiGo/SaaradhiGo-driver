@@ -3070,5 +3070,13 @@
   "summaryCarriedFeeCard": "గత ట్రిప్ రద్దు రుసుము (రైడర్ కార్డ్ నుండి వసూలైంది)",
   "@summaryCarriedFeeCard": {"description": "needs native review"},
   "summaryCarriedFeeOnline": "గత ట్రిప్ రద్దు రుసుము (రైడర్ ఆన్‌లైన్‌లో చెల్లించారు)",
-  "@summaryCarriedFeeOnline": {"description": "needs native review"}
+  "@summaryCarriedFeeOnline": {"description": "needs native review"},
+  "notifTitleOnline": "SaaradhiGo Driver • ఆన్‌లైన్",
+  "@notifTitleOnline": {"description": "needs native review"},
+  "notifTitleOnTrip": "SaaradhiGo Driver • ట్రిప్‌లో ఉన్నారు",
+  "@notifTitleOnTrip": {"description": "needs native review"},
+  "notifDriving": "గమ్యస్థానానికి వెళ్తున్నారు",
+  "@notifDriving": {"description": "needs native review"},
+  "accountDeleted": "మీ ఖాతా తొలగించబడింది",
+  "@accountDeleted": {"description": "needs native review"}
 }

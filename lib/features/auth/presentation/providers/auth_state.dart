@@ -11,7 +11,10 @@ class AuthUnknown extends AuthState {
 class AuthUnauthenticated extends AuthState {
   final String? reason;
 
-  const AuthUnauthenticated({this.reason});
+  /// The driver has just deleted their account: the sign-in screen says so.
+  final bool accountDeleted;
+
+  const AuthUnauthenticated({this.reason, this.accountDeleted = false});
 }
 
 class AuthRequestingOtp extends AuthState {

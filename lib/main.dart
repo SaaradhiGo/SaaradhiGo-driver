@@ -11,6 +11,7 @@ import 'core/network/environment_config.dart';
 import 'core/market/market_config_store.dart';
 import 'core/market/market_hosts.dart';
 import 'core/market/market_providers.dart';
+import 'features/dashboard/presentation/providers/dashboard_providers.dart';
 import 'core/notifications/push_providers.dart';
 import 'core/notifications/push_registrar.dart';
 import 'core/utils/app_logger.dart';
@@ -170,6 +171,12 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
     });
     ref.listen(localeControllerProvider, (previous, next) {
       if (previous != next) _rebuildAll(context);
+      // So does the "you are online" notification, if the driver is on.
+      if (previous != next && ref.exists(availabilityNotifierProvider)) {
+        ref
+            .read(availabilityNotifierProvider.notifier)
+            .translateNotification(next);
+      }
       // The account's language follows the app's (pushes, server texts).
       if (previous != next &&
           ref.read(authNotifierProvider) is AuthAuthenticated) {

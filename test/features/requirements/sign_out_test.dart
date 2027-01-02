@@ -19,7 +19,7 @@ class _Auth extends AuthNotifier {
   AuthState build() => const AuthUnknown();
 
   @override
-  Future<void> logout() async {
+  Future<void> logout({bool accountDeleted = false}) async {
     logouts++;
     state = const AuthUnauthenticated();
   }

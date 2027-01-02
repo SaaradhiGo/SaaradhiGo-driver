@@ -1,10 +1,14 @@
 import '../../../../ui/sg_l10n.dart';
 import 'dart:async';
+import 'dart:ui' show Locale;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../../core/location/location_providers.dart';
+import '../../../../core/market/market_providers.dart';
+import '../../../../core/theme/locale_controller.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/location/location_throttle.dart';
 import '../../../../core/network/connectivity_provider.dart';
 import '../../../../core/network/websocket_service.dart';
@@ -119,7 +123,7 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
             .read(locationNotifierProvider.notifier)
             .setForegroundNotification(
               enabled: true,
-              title: 'SaaradhiGo Driver • Online',
+              title: sgStrings().notifTitleOnline,
               subtitle: sgStrings().availNotifSubtitle,
             ),
       );
@@ -345,6 +349,24 @@ class AvailabilityNotifier extends Notifier<AvailabilityState> {
       case DriverLocationUnknownEvent(:final type):
         AppLogger.w('Unhandled driver location event type: $type');
     }
+  }
+
+  /// The online notification follows the app's language while the driver is on.
+  void translateNotification(Locale locale) {
+    if (!_intendsOnline) return;
+    final l = lookupAppLocalizations(
+      withMarketRegion(locale, ref.read(marketConfigProvider).countryCode),
+    );
+    unawaited(
+      ref
+          .read(locationNotifierProvider.notifier)
+          .updateNotificationText(
+            title: l.notifTitleOnline,
+            subtitle: state is AvailabilityStateReconnecting
+                ? l.availNotifReconnecting
+                : l.availNotifSubtitle,
+          ),
+    );
   }
 
   void _onConnectionState(WebSocketState wsState) {
