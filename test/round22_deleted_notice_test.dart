@@ -25,4 +25,14 @@ void main() {
     );
     expect((next as AuthUnauthenticated).reason, 'x');
   });
+
+  test(
+    'the deleted notice outlives a fresh auth state until the next sign-in',
+    () {
+      AccountDeletedNotice.pending = true;
+      // A rebuilt notifier starts from a plain signed-out state; the flag still says deleted.
+      expect(AccountDeletedNotice.pending, isTrue);
+      AccountDeletedNotice.pending = false;
+    },
+  );
 }

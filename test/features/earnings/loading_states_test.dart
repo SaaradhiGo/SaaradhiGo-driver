@@ -284,8 +284,10 @@ void main() {
         client.dio.get<void>(ApiEndpoints.driverEarningsSummary),
         throwsA(isA<DioException>()),
       );
-      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
     });
+    // The notifier checks the stored token before it signs out.
+    await tester.pump();
 
     expect(
       adapter.paths.where((p) => p == ApiEndpoints.refreshToken),
@@ -316,7 +318,12 @@ void main() {
       ),
     );
     await tester.pump();
-    container.read(authNotifierProvider.notifier).sessionExpired();
+    // A real expiry clears the stored tokens before it reports.
+    await tester.runAsync(() async {
+      await SecureStorageService.clearTokens();
+      container.read(authNotifierProvider.notifier).sessionExpired();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    });
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(

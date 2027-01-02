@@ -67,24 +67,37 @@ class AuthInterceptor extends Interceptor {
       handler.next(err);
       return;
     }
-    if (hasAlreadyRefreshed) {
+    // Round 22 final check: a request sent with no token at all (during sign-out, or racing a
+    // sign-in) was answered 401, and the refresh below then cleared the tokens the sign-in had
+    // just stored and ended the new session. With no token there is nothing to refresh or clear:
+    // retry with a token stored since, or report the session gone (the notifier ends it only if
+    // it is still signed in with no stored token, so a sign-in racing this is never bounced).
+    final String? accessToken;
+    if (_bearerTokenFrom(requestOptions.headers) == null) {
+      final storedNow = await SecureStorageService.getAccessToken();
+      if (hasAlreadyRefreshed || storedNow == null || storedNow.isEmpty) {
+        AuthSessionEvents.emitSessionExpired();
+        handler.next(err);
+        return;
+      }
+      accessToken = storedNow;
+    } else if (hasAlreadyRefreshed) {
       // Still 401 with a freshly refreshed token: one refresh is all we try.
       await SecureStorageService.clearTokens();
       AuthSessionEvents.emitSessionExpired();
       handler.next(err);
       return;
-    }
-
-    final requestAccessToken = _bearerTokenFrom(requestOptions.headers);
-    final storedAccessToken = await SecureStorageService.getAccessToken();
-    final String? accessToken;
-    if (storedAccessToken != null &&
-        storedAccessToken.isNotEmpty &&
-        storedAccessToken != requestAccessToken) {
-      // Another request refreshed the session before this 401 was processed.
-      accessToken = storedAccessToken;
     } else {
-      accessToken = await _getRefreshedAccessToken();
+      final requestAccessToken = _bearerTokenFrom(requestOptions.headers);
+      final storedAccessToken = await SecureStorageService.getAccessToken();
+      if (storedAccessToken != null &&
+          storedAccessToken.isNotEmpty &&
+          storedAccessToken != requestAccessToken) {
+        // Another request refreshed the session before this 401 was processed.
+        accessToken = storedAccessToken;
+      } else {
+        accessToken = await _getRefreshedAccessToken();
+      }
     }
 
     if (accessToken == null) {

@@ -56,13 +56,26 @@ class AuthNotifier extends Notifier<AuthState> {
   /// test that never disposes its container.
   void _setState(AuthState next) {
     if (!ref.mounted) return;
+    if (next is AuthAuthenticated) AccountDeletedNotice.pending = false;
     state = keepDeletedNotice(state, next);
   }
 
   /// Ends the session after the network layer reports an unrecoverable auth
   /// failure (refresh token rejected). The router redirects to /login.
-  void sessionExpired() {
-    if (deletingAccount || state is AuthUnauthenticated) return;
+  void sessionExpired() => unawaited(_endExpiredSession());
+
+  Future<void> _endExpiredSession() async {
+    if (deletingAccount || state is! AuthAuthenticated) return;
+    // Round 22: a 401 from before a sign-in can be delivered after it. Every real expiry clears
+    // the stored tokens before reporting, so a stored token means this session is alive.
+    String? token;
+    try {
+      token = await SecureStorageService.getAccessToken();
+    } catch (_) {
+      token = null;
+    }
+    if (token != null && token.isNotEmpty) return;
+    if (deletingAccount || state is! AuthAuthenticated) return;
     unawaited(LocalStorageService.clearAll());
     _setState(
       const AuthUnauthenticated(
@@ -355,6 +368,7 @@ class AuthNotifier extends Notifier<AuthState> {
   /// Clearing the store is best-effort and cannot now throw either -- see
   /// SecureStorageService.clearTokens.
   Future<void> logout({bool accountDeleted = false}) async {
+    if (accountDeleted) AccountDeletedNotice.pending = true;
     try {
       // The server has already ended a deleted account's session: with no
       // tokens left the sign-out does not call it and get a 401.
@@ -383,4 +397,12 @@ AuthState keepDeletedNotice(AuthState current, AuthState next) {
     return current;
   }
   return next;
+}
+
+/// Round 22 final check: "Your account has been deleted" after a deletion during setup still went
+/// missing (the sign-in screen was built from a fresh auth state). This app-wide flag outlives any
+/// provider rebuild; the next successful sign-in clears it.
+class AccountDeletedNotice {
+  AccountDeletedNotice._();
+  static bool pending = false;
 }

@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../market/market_providers.dart';
 import '../network/api_endpoints.dart';
 import '../network/dio_client.dart';
+import '../storage/secure_storage_service.dart';
 
 /// The languages each market offers: India reads Telugu, Hindi or English;
 /// the United States reads English or Spanish.
@@ -118,6 +119,9 @@ class LocaleController extends Notifier<Locale> {
         await send(code);
         return;
       }
+      // No session (signing out, or a sign-in still storing its tokens): nothing to send.
+      final token = await SecureStorageService.getAccessToken();
+      if (token == null || token.isEmpty) return;
       await ref
           .read(dioClientProvider)
           .dio
