@@ -162,7 +162,7 @@ void main() {
       expect(find.textContaining('Petrol'), findsOneWidget);
       expect(find.textContaining(RegExp(r'\d:\d\d [AP]M – ')), findsOneWidget);
       final details = t.widget<Text>(find.textContaining('Maruti Dzire'));
-      expect(details.maxLines, isNull);            // the times wrap, never cut off
+      expect(details.maxLines, isNull); // the times wrap, never cut off
       expect(details.overflow, isNot(TextOverflow.ellipsis));
       await t.tap(find.byKey(const Key('shift_start')));
       expect(started, isTrue);
@@ -224,6 +224,27 @@ void main() {
         checks: entry().checks,
       );
       expect(e.problem(checkIn: true, photoKeys: all), isNull);
+    });
+
+    test('a US car reads miles: the body sends km (round 22 re-run)', () {
+      final body = ShiftEntry(
+        shiftId: 4,
+        odometer: '1000',
+        fuel: '60',
+        range: '100',
+        cashHanded: '0',
+        electric: true,
+        miles: true,
+        checks: {for (final q in defaultChecklist) q: true},
+      ).body(checkIn: false, photoKeys: const {});
+      expect(body['odometer_km'], 1609);
+      expect(body['range_km'], 161);
+    });
+
+    test('fuel words: Gas in the US, Petrol in India', () async {
+      final en = await AppLocalizations.delegate.load(const Locale('en'));
+      expect(fuelTypeLabel(en, 'petrol', us: true), 'Gas');
+      expect(fuelTypeLabel(en, 'petrol'), 'Petrol');
     });
 
     test('check-out body: petrol uses fuel_percent and photo_ fields', () {

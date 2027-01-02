@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/market/market_config_store.dart';
 import '../../ui/sg_l10n.dart';
 import '../../ui/sg_text.dart';
 import '../../ui/sg_tokens.dart';
@@ -49,7 +50,11 @@ class ShiftCard extends StatelessWidget {
       final times = shiftTimeParts(shift.plannedStart, shift.plannedEnd);
       final lines = [
         shift.vehicle.title,
-        fuelTypeLabel(l, shift.vehicle.fuelType),
+        fuelTypeLabel(
+          l,
+          shift.vehicle.fuelType,
+          us: MarketConfigStore.instance.current.distanceUnit == 'mi',
+        ),
         if (fleet.isNotEmpty) l.shiftWithFleet(fleet),
         if (!shift.active) l.shiftTimes(times.start, times.end),
       ].where((s) => s.isNotEmpty).join(' · ');

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../core/market/market_providers.dart';
 import '../../ui/sg_format.dart';
 import '../../ui/sg_l10n.dart';
 import '../../ui/sg_text.dart';
@@ -105,6 +106,7 @@ class _ShiftFormScreenState extends ConsumerState<ShiftFormScreen> {
       range: _range.text,
       cashHanded: _cash.text,
       electric: electric,
+      miles: ref.read(marketConfigProvider).distanceUnit == 'mi',
       checks: {
         for (var i = 0; i < defaultChecklist.length; i++)
           defaultChecklist[i]: _checks[i],
@@ -247,6 +249,7 @@ class _ShiftFormScreenState extends ConsumerState<ShiftFormScreen> {
   }
 
   Widget _form(AppLocalizations l, FleetShift shift) {
+    final miles = ref.watch(marketConfigProvider).distanceUnit == 'mi';
     final electric = shift.vehicle.electric;
     final labels = _checkLabels(l);
     return ListView(
@@ -256,7 +259,7 @@ class _ShiftFormScreenState extends ConsumerState<ShiftFormScreen> {
           [
             shift.vehicle.title,
             shift.vehicle.plate,
-            fuelTypeLabel(l, shift.vehicle.fuelType),
+            fuelTypeLabel(l, shift.vehicle.fuelType, us: miles),
           ].where((s) => s.isNotEmpty).join(' · '),
           style: SgText.small.copyWith(color: SgColors.inkMuted),
         ),
@@ -270,13 +273,22 @@ class _ShiftFormScreenState extends ConsumerState<ShiftFormScreen> {
             title: Text(labels[i], style: SgText.body),
           ),
         const SizedBox(height: SgSpace.s3),
-        _field(const Key('shift_odometer'), _odometer, l.shiftOdometer),
+        _field(
+          const Key('shift_odometer'),
+          _odometer,
+          miles ? l.shiftOdometerMi : l.shiftOdometer,
+        ),
         _field(
           const Key('shift_fuel'),
           _fuel,
           electric ? l.shiftBattery : l.shiftFuel,
         ),
-        if (electric) _field(const Key('shift_range'), _range, l.shiftRange),
+        if (electric)
+          _field(
+            const Key('shift_range'),
+            _range,
+            miles ? l.shiftRangeMi : l.shiftRange,
+          ),
         _section(l.shiftPhotosTitle),
         for (final side in photoSides) _photoTile(l, side, _sideLabel(l, side)),
         if (widget.end) ..._endExtras(l, shift),
