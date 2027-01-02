@@ -11,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../market/market_providers.dart';
+import '../network/api_endpoints.dart';
+import '../network/dio_client.dart';
 
 /// The languages each market offers: India reads Telugu, Hindi or English;
 /// the United States reads English or Spanish.
@@ -101,6 +103,30 @@ class LocaleController extends Notifier<Locale> {
       await prefs.setString(prefsKey, code);
     } catch (_) {
       // Holds for this session.
+    }
+  }
+
+  /// Keep the account's language (`preferred_language`) in step with the app,
+  /// so pushes and server-written texts (offer, cancel, fee notes, the day's
+  /// fee line) come in it. Round 22: the driver app never sent it, so a
+  /// Spanish driver got English pushes. Sent at sign-in and on every change.
+  /// Best effort: a failure (signed out, offline) is ignored.
+  Future<void> syncToAccount({Future<void> Function(String code)? send}) async {
+    final code = state.languageCode;
+    try {
+      if (send != null) {
+        await send(code);
+        return;
+      }
+      await ref
+          .read(dioClientProvider)
+          .dio
+          .patch(
+            ApiEndpoints.updateProfile,
+            data: {'preferred_language': code},
+          );
+    } catch (_) {
+      // The next sign-in or change sends it again.
     }
   }
 }

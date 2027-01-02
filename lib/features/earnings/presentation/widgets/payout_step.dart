@@ -17,7 +17,11 @@ String? payoutStepLine(AppLocalizations l, Map<String, dynamic>? s) {
   final served = s['line']?.toString().trim() ?? '';
   // The server writes English: in another language the app's own sentence for
   // the step wins, and the server's is the fallback for a step it does not know.
-  if (served.isNotEmpty && l.localeName.startsWith('en')) return served;
+  // A US driver pays out to a bank only; the server's "add" line also names UPI.
+  final usAdd = s['step'] == 'add' && sgIsUsTrip(null);
+  if (served.isNotEmpty && l.localeName.startsWith('en') && !usAdd) {
+    return served;
+  }
   final m = (s['method'] ?? '').toString();
   final own = switch (s['step']) {
     'add' => sgIsUsTrip(null) ? l.payStepAddUs : l.payStepAdd,

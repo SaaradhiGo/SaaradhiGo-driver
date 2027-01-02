@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../ui/sg_l10n.dart';
 import '../../ui/sg_tokens.dart';
@@ -44,12 +45,18 @@ class SignOutMenu extends ConsumerWidget {
       icon: const Icon(Icons.more_vert),
       onSelected: (v) {
         if (v == 'signout') confirmSignOut(context, ref);
+        if (v == 'delete') context.push('/profile/delete');
       },
       itemBuilder: (_) => [
         PopupMenuItem(
           value: 'signout',
           key: const Key('signout_menu_item'),
           child: Text(l.txSignOut),
+        ),
+        PopupMenuItem(
+          value: 'delete',
+          key: const Key('delete_menu_item'),
+          child: Text(l.delTitle),
         ),
       ],
     );
@@ -72,4 +79,21 @@ class SignOutButton extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// A driver still in setup can delete the account too (Play policy).
+class DeleteAccountLink extends StatelessWidget {
+  const DeleteAccountLink({super.key});
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: TextButton(
+      key: const Key('delete_account_link'),
+      onPressed: () => context.push('/profile/delete'),
+      child: Text(
+        sgStrings().delTitle,
+        style: TextStyle(color: SgColors.danger),
+      ),
+    ),
+  );
 }

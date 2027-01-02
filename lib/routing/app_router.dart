@@ -210,6 +210,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             };
             if (legacy.contains(path)) return '/onboarding/ready';
             if (isOnboarding ||
+                path == '/profile/delete' ||
                 path == '/paused' ||
                 path.startsWith('/support')) {
               return null;

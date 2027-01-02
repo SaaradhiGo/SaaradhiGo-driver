@@ -227,12 +227,19 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
           ),
         if (endedBySupport) _supportEarnings(),
         // Round 21: a cancellation fee the rider carried from an earlier trip is
-        // in the cash to collect (rider_payable above the fare, with no promo);
-        // say so, so "Collect" and the fare do not disagree without a word.
+        // in what the rider pays (rider_payable above the fare, with no promo):
+        // the cash to collect, or the card / online payment.
         if (!endedBySupport && _carriedFee > 0)
           TripNote(
             key: const Key('summary_carried_fee'),
-            text: l.summaryCarriedFee,
+            text: switch ((trip.paymentMethod ?? '').toLowerCase()) {
+              'cash' => l.summaryCarriedFee,
+              'card' => l.summaryCarriedFeeCard,
+              _ =>
+                trip.currency == 'USD'
+                    ? l.summaryCarriedFeeCard
+                    : l.summaryCarriedFeeOnline,
+            },
             trailing: exactMoney('$_carriedFee', currency: trip.currency),
           ),
         // Round 21 (owner): the waiting charge on its own line; it is in the

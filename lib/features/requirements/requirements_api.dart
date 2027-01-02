@@ -166,6 +166,9 @@ class Requirements {
       List<String>.from(raw['vehicle_types'] as List);
   List<int> get vehicleYears => List<int>.from(raw['vehicle_years'] as List);
   int? get minAge => (raw['config'] as Json)['min_driver_age'] as int?;
+
+  /// The market's minimum doors (14 Nov, USA); null where the vehicle has no doors rule.
+  int? get minDoors => (raw['config'] as Json)['vehicle_min_doors'] as int?;
 }
 
 class RequirementsApi {
@@ -184,6 +187,27 @@ class RequirementsApi {
   Future<String> stripeLink() async =>
       _data(await dio.post('/driver/payout-method/stripe/', data: {}))['url']
           as String;
+
+  /// The FCRA disclosure on its own page; the POSTs below record the driver's answers.
+  Future<Json> backgroundDisclosure() async =>
+      _data(await dio.get('/driver/background/disclosure/'));
+  Future<Json> recordDisclosure() async =>
+      _data(await dio.post('/driver/background/disclosure/', data: {}));
+  Future<String> authoriseBackground() async =>
+      (_data(
+            await dio.post(
+              '/driver/background/authorise/',
+              data: {'authorise': true},
+            ),
+          )['form_url']
+          as String?) ??
+      '';
+  Future<Json> acknowledgeAccessibility() async => _data(
+    await dio.post(
+      '/driver/accessibility/acknowledge/',
+      data: {'acknowledge': true},
+    ),
+  );
   Future<Json> ifsc(String code) async =>
       _data(await dio.get('/driver/ifsc/$code/'));
   Future<Json> catalogue(String type) async => _data(

@@ -115,6 +115,7 @@ class GetReadyScreen extends ConsumerWidget {
                   ],
                   const SizedBox(height: SgSpace.s3),
                   const SignOutButton(),
+                  if (!r.approved) const DeleteAccountLink(),
                 ],
               );
             },
