@@ -5125,5 +5125,13 @@
   "summaryCarriedFeeCard": "Cargo por cancelación de un viaje anterior (cobrado a la tarjeta del pasajero)",
   "@summaryCarriedFeeCard": {"description": "needs native review"},
   "summaryCarriedFeeOnline": "Cargo por cancelación de un viaje anterior (pagado en línea por el pasajero)",
-  "@summaryCarriedFeeOnline": {"description": "needs native review"}
+  "@summaryCarriedFeeOnline": {"description": "needs native review"},
+  "notifTitleOnline": "SaaradhiGo Driver • En línea",
+  "@notifTitleOnline": {"description": "needs native review"},
+  "notifTitleOnTrip": "SaaradhiGo Driver • En viaje",
+  "@notifTitleOnTrip": {"description": "needs native review"},
+  "notifDriving": "En camino al destino",
+  "@notifDriving": {"description": "needs native review"},
+  "accountDeleted": "Tu cuenta se ha eliminado",
+  "@accountDeleted": {"description": "needs native review"}
 }

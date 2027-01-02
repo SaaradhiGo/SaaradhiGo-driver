@@ -3399,3 +3399,6 @@ summaryCarriedFeeOnline
   te: గత ట్రిప్ రద్దు రుసుము (రైడర్ ఆన్‌లైన్‌లో చెల్లించారు)
   hi: पिछली ट्रिप का रद्दीकरण शुल्क (राइडर ने ऑनलाइन दिया)
   es: Cargo por cancelación de un viaje anterior (pagado en línea por el pasajero)
+
+Round 22 batch 2 (te, hi, es):
+notifTitleOnline, notifTitleOnTrip, notifDriving, accountDeleted

@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import 'background_permission.dart';
 import 'geolocator_adapter.dart';
 import 'package:saaradhigo_driver/ui/sg_tokens.dart';
+import '../../ui/sg_l10n.dart';
 
 /// Outcome of a permission + service pre-flight check.
 enum LocationAvailability {
@@ -233,13 +234,13 @@ class LocationService {
           notificationTitle:
               notificationTitle ??
               (mode == LocationTrackingMode.activeTrip
-                  ? 'SaaradhiGo Driver • On Trip'
-                  : 'SaaradhiGo Driver • Online'),
+                  ? sgStrings().notifTitleOnTrip
+                  : sgStrings().notifTitleOnline),
           notificationText:
               notificationSubtitle ??
               (mode == LocationTrackingMode.activeTrip
-                  ? 'Driving to Destination'
-                  : 'Active & ready for ride dispatches'),
+                  ? sgStrings().notifDriving
+                  : sgStrings().availNotifSubtitle),
           notificationIcon: const AndroidResource(name: 'ic_stat_notify'),
           color: SgColors.logoClassic,
           enableWakeLock: true,

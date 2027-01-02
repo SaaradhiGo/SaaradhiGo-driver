@@ -758,8 +758,10 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
   }
 
   Future<void> _loadCatalogue() async {
-    final got = await ref.read(requirementsApiProvider).catalogue(_type!);
-    if (!mounted) return;
+    final type = _type!;
+    final got = await ref.read(requirementsApiProvider).catalogue(type);
+    // A slower answer for a class the driver has since left is not shown.
+    if (!mounted || type != _type) return;
     setState(() {
       _catalogue = got;
       _model ??= modelIdByName(got, _make, _savedModel);
@@ -826,6 +828,7 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
                 _type = v;
                 _make = null;
                 _model = null;
+                _catalogue = null;
               });
               _loadCatalogue();
             },
