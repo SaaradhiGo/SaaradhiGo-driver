@@ -56,6 +56,7 @@ class AuthNotifier extends Notifier<AuthState> {
   /// test that never disposes its container.
   void _setState(AuthState next) {
     if (!ref.mounted) return;
+    if (next is AuthAuthenticated) AccountDeletedNotice.pending = false;
     state = keepDeletedNotice(state, next);
   }
 
@@ -355,6 +356,7 @@ class AuthNotifier extends Notifier<AuthState> {
   /// Clearing the store is best-effort and cannot now throw either -- see
   /// SecureStorageService.clearTokens.
   Future<void> logout({bool accountDeleted = false}) async {
+    if (accountDeleted) AccountDeletedNotice.pending = true;
     try {
       // The server has already ended a deleted account's session: with no
       // tokens left the sign-out does not call it and get a 401.
@@ -383,4 +385,12 @@ AuthState keepDeletedNotice(AuthState current, AuthState next) {
     return current;
   }
   return next;
+}
+
+/// Round 22 final check: "Your account has been deleted" after a deletion during setup still went
+/// missing (the sign-in screen was built from a fresh auth state). This app-wide flag outlives any
+/// provider rebuild; the next successful sign-in clears it.
+class AccountDeletedNotice {
+  AccountDeletedNotice._();
+  static bool pending = false;
 }

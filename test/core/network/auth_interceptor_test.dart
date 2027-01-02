@@ -87,6 +87,33 @@ void main() {
   );
 
   test(
+    'a request sent with no token never refreshes or clears the session (round 22 sign-in race)',
+    () async {
+      FlutterSecureStorage.setMockInitialValues({
+        'refresh_token': refreshToken,
+      });
+      adapter.handler = (options) async {
+        // A sign-in finishing meanwhile stores its new access token.
+        if (options.path == '/auth/update/') {
+          await SecureStorageService.saveTokens(
+            accessToken: refreshedAccessToken,
+            refreshToken: rotatedRefreshToken,
+          );
+        }
+        return _jsonResponse(401, body: {'detail': 'Unauthorized'});
+      };
+
+      await expectLater(
+        dio.patch<void>('/auth/update/'),
+        throwsA(isA<DioException>()),
+      );
+
+      expect(adapter.requestCount(ApiEndpoints.refreshToken), 0);
+      expect(await SecureStorageService.getAccessToken(), refreshedAccessToken);
+    },
+  );
+
+  test(
     'should_not_refresh_again_when_retried_request_is_still_unauthorized',
     () async {
       adapter.handler = (options) async {

@@ -328,8 +328,10 @@ class _LoginMobileScreenState extends ConsumerState<LoginMobileScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const SizedBox(height: SgSpace.s6),
-                      if (authState is AuthUnauthenticated &&
-                          authState.accountDeleted) ...[
+                      if ((authState is AuthUnauthenticated &&
+                              authState.accountDeleted) ||
+                          (authState is! AuthAuthenticated &&
+                              AccountDeletedNotice.pending)) ...[
                         Container(
                           key: const Key('login_account_deleted'),
                           padding: const EdgeInsets.all(SgSpace.s3),

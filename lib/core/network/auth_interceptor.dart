@@ -67,6 +67,13 @@ class AuthInterceptor extends Interceptor {
       handler.next(err);
       return;
     }
+    // Round 22 final check: a request sent with no token at all (during sign-out, or racing a
+    // sign-in) was answered 401, and the refresh below then cleared the tokens the sign-in had
+    // just stored and ended the new session. With no token there is no session to refresh.
+    if (_bearerTokenFrom(requestOptions.headers) == null) {
+      handler.next(err);
+      return;
+    }
     if (hasAlreadyRefreshed) {
       // Still 401 with a freshly refreshed token: one refresh is all we try.
       await SecureStorageService.clearTokens();
