@@ -12,8 +12,15 @@ const double kCityKmh = 18;
 
 String tripChatPath(TripModel trip) {
   final name = trip.riderName?.trim();
-  return '/trip-chat/${trip.id}'
-      '${(name == null || name.isEmpty) ? '' : '?riderName=${Uri.encodeQueryComponent(name)}'}';
+  final q = <String, String>{
+    if (name != null && name.isNotEmpty) 'riderName': name,
+    // Someone else rides: the chat is with the account holder who booked.
+    if ((trip.passengerName?.trim() ?? '').isNotEmpty) 'booker': '1',
+  };
+  return Uri(
+    path: '/trip-chat/${trip.id}',
+    queryParameters: q.isEmpty ? null : q,
+  ).toString();
 }
 
 /// "1.2 km · 4 min" along the road; null until a road came back, so the

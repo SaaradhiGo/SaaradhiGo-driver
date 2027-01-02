@@ -4,7 +4,12 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:saaradhigo_driver/domain/models/trip_model.dart';
+import 'package:saaradhigo_driver/features/support/presentation/providers/support_providers.dart';
+import 'package:saaradhigo_driver/features/support/presentation/screens/trip_chat_screen.dart';
+import 'package:saaradhigo_driver/features/trip/presentation/trip_navigation.dart';
 import 'package:saaradhigo_driver/ui/driver_trip_views.dart';
 
 import '../support/driver_ui_fixtures.dart';
@@ -102,4 +107,72 @@ void main() {
     expect(find.text('Dropping Asha QA'), findsOneWidget);
     expect(find.text('Booked by Ananya'), findsOneWidget);
   });
+
+  test('the chat link marks the booker only when someone else rides', () {
+    const mine = TripModel(
+      id: 7,
+      status: TripStatus.accepted,
+      riderName: 'Ananya Rao',
+    );
+    expect(tripChatPath(mine), '/trip-chat/7?riderName=Ananya+Rao');
+    expect(
+      tripChatPath(mine.copyWith(passengerName: 'Asha QA')),
+      '/trip-chat/7?riderName=Ananya+Rao&booker=1',
+    );
+  });
+
+  testWidgets('booker chat: says who booked, no call button here', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [tripChatNotifierProvider.overrideWith(_QuietChat.new)],
+        child: sgApp(
+          const TripChatScreen(tripId: 7, riderName: 'Ananya', booker: true),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('booked this ride'), findsOneWidget);
+    expect(
+      find.text(
+        'Messages sent here are visible to Ananya, who booked this ride.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.call_rounded), findsNothing);
+  });
+
+  testWidgets('cash is collected from the passenger in the car', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      sgApp(
+        const TripCompleteView(
+          title: 'Trip complete',
+          riderName: 'Ananya Rao',
+          passengerName: 'Asha QA',
+          cashToCollect: '₹138',
+        ),
+      ),
+    );
+    expect(
+      find.text('Collect ₹138 cash from Asha QA, then confirm below.'),
+      findsOneWidget,
+    );
+  });
+}
+
+class _QuietChat extends TripChatNotifier {
+  @override
+  TripChatState build() => const TripChatState();
+
+  @override
+  Future<void> open(int tripId, {bool readOnly = false}) async {}
+
+  @override
+  void setOnScreen(bool onScreen) {}
+
+  @override
+  void close() {}
 }

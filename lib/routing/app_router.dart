@@ -397,6 +397,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               return TripChatScreen(
                 tripId: tripId,
                 riderName: state.uri.queryParameters['riderName'],
+                booker: state.uri.queryParameters['booker'] == '1',
                 readOnly: !(session.isActive && session.trip?.id == tripId),
               );
             },

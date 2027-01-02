@@ -25,7 +25,11 @@ class TripChatScreen extends ConsumerStatefulWidget {
     required this.tripId,
     this.riderName,
     this.readOnly = false,
+    this.booker = false,
   });
+
+  /// Someone else rides and this chat is with the account holder who booked.
+  final bool booker;
 
   /// The trip is over: the history, with nothing to type into.
   final bool readOnly;
@@ -171,7 +175,11 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen>
                   ),
                 ),
                 Text(
-                  widget.readOnly ? sgStrings().tripChatAction : 'In-trip chat',
+                  widget.readOnly
+                      ? sgStrings().tripChatAction
+                      : widget.booker
+                      ? sgStrings().chatBookedThisRide
+                      : 'In-trip chat',
                   style: AppTypography.labelCaps.copyWith(
                     color: chat.connecting
                         ? AppColors.primaryText
@@ -186,7 +194,8 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen>
           ],
         ),
         actions: [
-          if (!widget.readOnly)
+          // Booker chat: Call is on the trip screen and rings the passenger.
+          if (!widget.readOnly && !widget.booker)
             IconButton(
               tooltip: sgStrings().chatCall,
               icon: Icon(Icons.call_rounded, color: AppColors.primaryText),
@@ -243,7 +252,7 @@ class _TripChatScreenState extends ConsumerState<TripChatScreen>
       if (widget.readOnly) {
         return Center(child: Text(sgStrings().chatNoMessages));
       }
-      return _EmptyChat(riderName: riderName);
+      return _EmptyChat(riderName: riderName, booker: widget.booker);
     }
 
     return ListView.builder(
@@ -593,9 +602,10 @@ class _ChatErrorBanner extends ConsumerWidget {
 }
 
 class _EmptyChat extends StatelessWidget {
-  const _EmptyChat({required this.riderName});
+  const _EmptyChat({required this.riderName, this.booker = false});
 
   final String riderName;
+  final bool booker;
 
   @override
   Widget build(BuildContext context) {
@@ -619,7 +629,9 @@ class _EmptyChat extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.unit),
             Text(
-              sgStrings().txMessagesSentHereAre,
+              booker
+                  ? sgStrings().chatVisibleToBooker(riderName)
+                  : sgStrings().txMessagesSentHereAre,
               textAlign: TextAlign.center,
               style: AppTypography.bodyMd.copyWith(
                 color: AppColors.onSurfaceVariant,

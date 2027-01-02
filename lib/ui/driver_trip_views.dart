@@ -1371,6 +1371,7 @@ class TripCompleteView extends StatelessWidget {
     super.key,
     required this.title,
     required this.riderName,
+    this.passengerName,
     this.amount,
     this.amountCaption,
     this.cashToCollect,
@@ -1388,6 +1389,9 @@ class TripCompleteView extends StatelessWidget {
 
   final String title;
   final String? riderName;
+
+  /// Someone else rode: the cash is collected from them, in the car.
+  final String? passengerName;
 
   /// Why "Cash collected" did not go through; the button then reads Retry.
   final String? cashError;
@@ -1447,7 +1451,10 @@ class TripCompleteView extends StatelessWidget {
                       ),
                       const SizedBox(height: SgSpace.s5),
                       if (collecting)
-                        _CollectPanel(amount: cashToCollect!, name: first)
+                        _CollectPanel(
+                          amount: cashToCollect!,
+                          name: passengerOf(passengerName) ?? first,
+                        )
                       else if (amount != null) ...[
                         if (amountCaption != null)
                           Text(amountCaption!, style: SgText.caption),
