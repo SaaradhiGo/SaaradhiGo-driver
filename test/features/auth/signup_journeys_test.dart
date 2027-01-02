@@ -34,6 +34,7 @@ import 'package:saaradhigo_driver/features/auth/presentation/login_mobile_screen
 import 'package:saaradhigo_driver/features/auth/presentation/otp_verification_screen.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/providers/auth_notifier.dart';
 import 'package:saaradhigo_driver/features/auth/presentation/providers/auth_state.dart';
+import 'package:saaradhigo_driver/features/profile/delete/delete_account.dart';
 import 'package:saaradhigo_driver/features/profile/presentation/providers/profile_notifier.dart';
 import 'package:saaradhigo_driver/features/profile/presentation/providers/profile_providers.dart';
 import 'package:saaradhigo_driver/features/requirements/requirements_api.dart';
@@ -373,6 +374,22 @@ void main() {
       final path = router.routerDelegate.currentConfiguration.uri.path;
       expect(path, '/onboarding/ready');
       expect(find.text('Get ready to drive'), findsOneWidget);
+    });
+
+    testWidgets('a driver still in setup may open Delete account', (
+      tester,
+    ) async {
+      final router = await pumpRouter(
+        tester,
+        const DriverProfileModel(id: 7, approved: false),
+      );
+      unawaited(router.push('/profile/delete'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Delete account'), findsWidgets);
+      expect(find.byType(DeleteAccountScreen), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(minutes: 2));
     });
 
     testWidgets('a new account with no name or email lands on the sign-up '

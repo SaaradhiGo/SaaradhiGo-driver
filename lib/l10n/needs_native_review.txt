@@ -3309,3 +3309,93 @@ docNameAssignedCar
   te: కేటాయించిన కారు
   hi: आवंटित कार
   es: Auto asignado
+reqBgNotStarted
+  en: Not started
+  te: ఇంకా మొదలుకాలేదు
+  hi: शुरू नहीं हुई
+  es: Sin empezar
+reqBgPending
+  en: In progress
+  te: జరుగుతోంది
+  hi: जारी है
+  es: En curso
+reqBgClear
+  en: Passed
+  te: ఉత్తీర్ణం
+  hi: पास
+  es: Aprobada
+reqBgConsider
+  en: Being reviewed
+  te: సమీక్షలో ఉంది
+  hi: समीक्षा में
+  es: En revisión
+reqBgFailed
+  en: Not passed
+  te: ఉత్తీర్ణం కాలేదు
+  hi: पास नहीं
+  es: No aprobada
+reqBgSuspended
+  en: Needs attention. Contact support.
+  te: దృష్టి అవసరం. సహాయ బృందాన్ని సంప్రదించండి.
+  hi: ध्यान देना ज़रूरी है। सहायता से संपर्क करें।
+  es: Requiere atención. Contacta con soporte.
+reqBgRead
+  en: Read and authorize
+  te: చదివి అనుమతించండి
+  hi: पढ़ें और अनुमति दें
+  es: Leer y autorizar
+reqBgAuthoriseBox
+  en: I authorize SaaradhiGo to get a background check about me.
+  te: నా బ్యాక్‌గ్రౌండ్ చెక్ చేయించడానికి SaaradhiGoకు అనుమతి ఇస్తున్నాను.
+  hi: मैं SaaradhiGo को अपनी पृष्ठभूमि जाँच कराने की अनुमति देता/देती हूँ।
+  es: Autorizo a SaaradhiGo a obtener una verificación de antecedentes sobre mí.
+reqBgAuthorise
+  en: Authorize check
+  te: తనిఖీని అనుమతించండి
+  hi: जाँच की अनुमति दें
+  es: Autorizar verificación
+reqBgAuthorised
+  en: You authorized the background check.
+  te: మీరు బ్యాక్‌గ్రౌండ్ చెక్‌కు అనుమతి ఇచ్చారు.
+  hi: आपने पृष्ठभूमि जाँच की अनुमति दी है।
+  es: Autorizaste la verificación de antecedentes.
+reqAccessBody
+  en: I will serve every rider, including riders with service animals and wheelchairs.
+  te: సర్వీస్ యానిమల్స్, వీల్‌చైర్ ఉన్నవారితో సహా ప్రతి ప్రయాణికుడికీ సేవ చేస్తాను.
+  hi: मैं हर सवारी को सेवा दूँगा/दूँगी, सर्विस एनिमल और व्हीलचेयर वाली सवारियों को भी।
+  es: Atenderé a todos los pasajeros, incluidos quienes viajan con animales de servicio o en silla de ruedas.
+reqAccessAgree
+  en: I agree
+  te: నేను అంగీకరిస్తున్నాను
+  hi: मैं सहमत हूँ
+  es: Acepto
+reqAccessDone
+  en: You agreed.
+  te: మీరు అంగీకరించారు.
+  hi: आपने सहमति दी है।
+  es: Aceptaste.
+reqInsuranceExpiry
+  en: Insurance expiry date
+  te: బీమా గడువు తేదీ
+  hi: बीमा समाप्ति तिथि
+  es: Vencimiento del seguro
+reqRegistrationExpiry
+  en: Registration expiry date
+  te: రిజిస్ట్రేషన్ గడువు తేదీ
+  hi: पंजीकरण समाप्ति तिथि
+  es: Vencimiento de la matrícula
+reqDoors
+  en: Number of doors
+  te: తలుపుల సంఖ్య
+  hi: दरवाज़ों की संख्या
+  es: Número de puertas
+summaryCarriedFeeCard
+  en: Cancellation fee from an earlier trip (charged to the rider's card)
+  te: గత ట్రిప్ రద్దు రుసుము (రైడర్ కార్డ్ నుండి వసూలైంది)
+  hi: पिछली ट्रिप का रद्दीकरण शुल्क (राइडर के कार्ड से लिया गया)
+  es: Cargo por cancelación de un viaje anterior (cobrado a la tarjeta del pasajero)
+summaryCarriedFeeOnline
+  en: Cancellation fee from an earlier trip (paid online by the rider)
+  te: గత ట్రిప్ రద్దు రుసుము (రైడర్ ఆన్‌లైన్‌లో చెల్లించారు)
+  hi: पिछली ट्रिप का रद्दीकरण शुल्क (राइडर ने ऑनलाइन दिया)
+  es: Cargo por cancelación de un viaje anterior (pagado en línea por el pasajero)

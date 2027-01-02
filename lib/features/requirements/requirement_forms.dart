@@ -11,6 +11,7 @@ import '../../ui/sg_tokens.dart';
 import '../../ui/sg_widgets.dart';
 import '../earnings/presentation/providers/tier3_providers.dart';
 import 'get_ready_screen.dart';
+import '../earnings/presentation/widgets/payout_step.dart';
 import 'requirements_api.dart';
 
 /// The sections a driver fills in (10 Nov), the same fields as the web, from the market's
@@ -30,6 +31,17 @@ String stripeStatusLabel(AppLocalizations l, Object? status) =>
       'in_progress' => l.stripeInProgress,
       _ => l.stripeNotStarted,
     });
+
+/// The background check's state in words, never the server's code.
+String backgroundStateLabel(AppLocalizations l, Object? status) =>
+    switch (status) {
+      'pending' => l.reqBgPending,
+      'clear' => l.reqBgClear,
+      'consider' => l.reqBgConsider,
+      'failed' => l.reqBgFailed,
+      'suspended' => l.reqBgSuspended,
+      _ => l.reqBgNotStarted,
+    };
 
 class SetupSaveHandle {
   Future<bool> Function()? _save;
@@ -676,7 +688,9 @@ class _IdentityState extends ConsumerState<IdentityReqScreen> with _Saver {
           ],
           if (r.asks('background_check'))
             Text(
-              l.reqBackground(id['background_check_status'] as String),
+              l.reqBackground(
+                backgroundStateLabel(l, id['background_check_status']),
+              ),
               style: SgText.body,
             ),
         ]);
@@ -705,7 +719,7 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
   String? _type, _make, _model, _colour;
   // The saved model's name, for a vehicle with no catalogue link (QA seeds, older rows).
   String? _savedModel;
-  int? _year, _vehicleId;
+  int? _year, _vehicleId, _doors;
   Json? _catalogue;
   bool _loaded = false;
 
@@ -724,6 +738,7 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
       _vehicleId = c['id'] as int;
       _plate.text = (c['vehicle_number'] ?? '') as String;
       _year = c['year'] as int?;
+      _doors = c['doors'] as int?;
       _colour = c['color'] as String?;
       _type =
           (c['vehicle_type'] is Map ? (c['vehicle_type'] as Map)['type'] : null)
@@ -756,21 +771,26 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
     // On leaving a field, a vehicle with no plate or year yet is not sent for review.
     if (auto && (_plate.text.trim().isEmpty || _year == null)) return;
     final custom = _make == other || _model == other;
-    final saved = await ref.read(requirementsApiProvider).saveVehicle(
-      _vehicleId,
-      {
-        'vehicle_type': _type,
-        'year': _year,
-        'color': _colour,
-        'vehicle_number': _plate.text.trim().toUpperCase(),
-        if (custom) ...{
-          'custom': true,
-          'brand': _make == other ? _otherMake.text.trim() : _make,
-          'model': _otherModel.text.trim(),
-        } else
-          'catalogue_entry': int.tryParse(_model ?? ''),
-      },
-    );
+    final api = ref.read(requirementsApiProvider);
+    final isNew = _vehicleId == null;
+    var saved = await api.saveVehicle(_vehicleId, {
+      'vehicle_type': _type,
+      'year': _year,
+      'color': _colour,
+      'vehicle_number': _plate.text.trim().toUpperCase(),
+      if (custom) ...{
+        'custom': true,
+        'brand': _make == other ? _otherMake.text.trim() : _make,
+        'model': _otherModel.text.trim(),
+      } else
+        'catalogue_entry': int.tryParse(_model ?? ''),
+      if (!isNew && _doors != null) 'doors': _doors,
+    });
+    // Adding a vehicle does not take the doors; they are saved on it right after.
+    final newId = saved['id'] as int?;
+    if (isNew && _doors != null && newId != null) {
+      saved = await api.saveVehicle(newId, {'doors': _doors});
+    }
     if (mounted) {
       setState(() => _vehicleId = saved['id'] as int? ?? _vehicleId);
     }
@@ -869,6 +889,19 @@ class _VehicleState extends ConsumerState<VehicleReqScreen> with _Saver {
             },
             key: const Key('req_year'),
           ),
+          if (r.minDoors != null)
+            _dropdown(
+              l.reqDoors,
+              _doors?.toString(),
+              [
+                for (final n in const [2, 3, 4, 5]) ('$n', '$n'),
+              ],
+              (v) {
+                setState(() => _doors = int.tryParse(v ?? ''));
+                leave();
+              },
+              key: const Key('req_doors'),
+            ),
           _dropdown(
             l.reqColour,
             _colour,
@@ -1021,7 +1054,10 @@ class _PayoutsState extends ConsumerState<PayoutsReqScreen> with _Saver {
         // Round 19: the one payout state, in the server's words.
         final served =
             ref.watch(balancePayoutSetupProvider).value ?? r.payoutSetup;
-        final line = served?['line']?.toString() ?? '';
+        // US payouts are a bank account only: the app's sentence replaces the server's.
+        final line = r.country == 'US'
+            ? payoutStepLine(l, served) ?? ''
+            : served?['line']?.toString() ?? '';
         final stateLine = [
           if (line.isNotEmpty) ...[
             Text(line, key: const Key('req_payout_line'), style: SgText.body),

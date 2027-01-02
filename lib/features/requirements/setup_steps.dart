@@ -9,6 +9,7 @@ import '../../ui/sg_text.dart';
 import '../../ui/sg_tokens.dart';
 import '../../ui/sg_widgets.dart';
 import 'get_ready_screen.dart';
+import 'consent_tiles.dart';
 import 'requirement_forms.dart';
 import 'requirements_api.dart';
 
@@ -430,15 +431,28 @@ class _SetupStepScreenState extends ConsumerState<SetupStepScreen> {
                               ),
                             ),
                           ),
-                      for (final f in files)
-                        SetupFileTile(
-                          file: f,
-                          requirements: r,
-                          vehicleId: vehicleId,
-                        ),
+                      for (final i in items) ...[
+                        for (final f in i.files)
+                          SetupFileTile(
+                            file: f,
+                            requirements: r,
+                            vehicleId: vehicleId,
+                          ),
+                        // US: the two dated papers carry their expiry date.
+                        if (r.country == 'US' &&
+                            vehicleId != null &&
+                            const {'insurance', 'registration'}.contains(i.key))
+                          SetupExpiryRow(item: i, vehicleId: vehicleId),
+                      ],
+                      for (final i in items)
+                        if (i.key == 'background_consent')
+                          BackgroundConsentTile(item: i),
                       if (files.isNotEmpty && form != null)
                         const SizedBox(height: SgSpace.s3),
                       ?form,
+                      for (final i in items)
+                        if (i.key == 'accessibility_ack')
+                          AccessibilityAckTile(item: i),
                       if (r.asks('gig_board_notice') &&
                           step.items.contains('gig_board_notice')) ...[
                         const SizedBox(height: SgSpace.s3),
