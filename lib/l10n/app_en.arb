@@ -3273,5 +3273,13 @@
   "summaryCarriedFeeCard": "Cancellation fee from an earlier trip (charged to the rider's card)",
   "@summaryCarriedFeeCard": {"description": "US driver setup (round 22)"},
   "summaryCarriedFeeOnline": "Cancellation fee from an earlier trip (paid online by the rider)",
-  "@summaryCarriedFeeOnline": {"description": "US driver setup (round 22)"}
+  "@summaryCarriedFeeOnline": {"description": "US driver setup (round 22)"},
+  "notifTitleOnline": "SaaradhiGo Driver • Online",
+  "@notifTitleOnline": {"description": "Round 22"},
+  "notifTitleOnTrip": "SaaradhiGo Driver • On Trip",
+  "@notifTitleOnTrip": {"description": "Round 22"},
+  "notifDriving": "Driving to Destination",
+  "@notifDriving": {"description": "Round 22"},
+  "accountDeleted": "Your account has been deleted",
+  "@accountDeleted": {"description": "Round 22"}
 }

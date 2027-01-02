@@ -3070,5 +3070,13 @@
   "summaryCarriedFeeCard": "पिछली ट्रिप का रद्दीकरण शुल्क (राइडर के कार्ड से लिया गया)",
   "@summaryCarriedFeeCard": {"description": "needs native review"},
   "summaryCarriedFeeOnline": "पिछली ट्रिप का रद्दीकरण शुल्क (राइडर ने ऑनलाइन दिया)",
-  "@summaryCarriedFeeOnline": {"description": "needs native review"}
+  "@summaryCarriedFeeOnline": {"description": "needs native review"},
+  "notifTitleOnline": "SaaradhiGo Driver • ऑनलाइन",
+  "@notifTitleOnline": {"description": "needs native review"},
+  "notifTitleOnTrip": "SaaradhiGo Driver • ट्रिप पर",
+  "@notifTitleOnTrip": {"description": "needs native review"},
+  "notifDriving": "मंज़िल की ओर जा रहे हैं",
+  "@notifDriving": {"description": "needs native review"},
+  "accountDeleted": "आपका खाता हटा दिया गया है",
+  "@accountDeleted": {"description": "needs native review"}
 }

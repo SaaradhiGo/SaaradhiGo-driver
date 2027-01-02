@@ -35,7 +35,7 @@ class FakeAuthNotifier extends AuthNotifier {
   AuthState build() => const AuthAuthenticated();
 
   @override
-  Future<void> logout() async {
+  Future<void> logout({bool accountDeleted = false}) async {
     loggedOut = true;
     state = const AuthUnauthenticated();
   }

@@ -62,6 +62,16 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
   Future<void> _loadCatalogue(String type) async {
     if (_catalogueFor == type) return;
+    // Nothing of the class just left stays on screen while this one loads.
+    if (_catalogueFor != null) {
+      setState(() {
+        _catalogue = null;
+        _make = null;
+        _model = null;
+        _makeController.clear();
+        _modelController.clear();
+      });
+    }
     _catalogueFor = type;
     try {
       final got = await ref.read(requirementsApiProvider).catalogue(type);
@@ -661,7 +671,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
   /// Make and model pickers over the class's catalogue, "Other" last with a
   /// free-text field. They fill the same controllers the form already sends.
   List<Widget> _makeModelPickers(String? type) {
-    if (type != null && _catalogueFor == null) {
+    if (type != null && _catalogueFor != type) {
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => mounted ? _loadCatalogue(type) : null,
       );

@@ -95,10 +95,11 @@ class _BoardNoticeScreenState extends ConsumerState<BoardNoticeScreen> {
     return Scaffold(
       backgroundColor: SgColors.bg000,
       appBar: AppBar(
-        title: Text(
-          l.boardNoticeTitle,
-          style: SgText.title.copyWith(color: SgNoir.onBar),
-        ),
+        // The bar is the page's own colour here, so the title takes the bar's
+        // text colour (the light header ink vanished on it) and nothing tints
+        // it when the notice scrolls under.
+        scrolledUnderElevation: 0,
+        title: Text(l.boardNoticeTitle),
         leading: BackButton(
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
         ),

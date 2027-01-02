@@ -27,6 +27,10 @@ class AuthNotifier extends Notifier<AuthState> {
   static const _timeWindow = Duration(minutes: 60);
   StreamSubscription<void>? _sessionExpirySub;
 
+  /// True while the driver deletes their own account: the refusals that follow
+  /// are expected, so nothing says the session expired.
+  bool deletingAccount = false;
+
   @override
   AuthState build() {
     _repository = ref.watch(authRepositoryProvider);
@@ -58,7 +62,7 @@ class AuthNotifier extends Notifier<AuthState> {
   /// Ends the session after the network layer reports an unrecoverable auth
   /// failure (refresh token rejected). The router redirects to /login.
   void sessionExpired() {
-    if (state is AuthUnauthenticated) return;
+    if (deletingAccount || state is AuthUnauthenticated) return;
     unawaited(LocalStorageService.clearAll());
     _setState(
       const AuthUnauthenticated(
@@ -350,8 +354,11 @@ class AuthNotifier extends Notifier<AuthState> {
   /// left the driver signed in on a screen they had just logged out of.
   /// Clearing the store is best-effort and cannot now throw either -- see
   /// SecureStorageService.clearTokens.
-  Future<void> logout() async {
+  Future<void> logout({bool accountDeleted = false}) async {
     try {
+      // The server has already ended a deleted account's session: with no
+      // tokens left the sign-out does not call it and get a 401.
+      if (accountDeleted) await SecureStorageService.clearTokens();
       await _repository.logout();
     } catch (e) {
       AppLogger.e('Clearing stored credentials failed during logout', e);
@@ -360,7 +367,7 @@ class AuthNotifier extends Notifier<AuthState> {
       // The previous driver's active trip id, stored ride offers and
       // one-time notices must not reach the next driver (23 Dec review).
       await LocalStorageService.clearAll();
-      _setState(const AuthUnauthenticated());
+      _setState(AuthUnauthenticated(accountDeleted: accountDeleted));
     }
   }
 }
