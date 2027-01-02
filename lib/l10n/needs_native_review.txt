@@ -3228,6 +3228,16 @@ tripChatBooker
   te: {name}తో చాట్ చేయండి (ఈ రైడ్ బుక్ చేశారు)
   hi: {name} से चैट करें (इन्होंने यह राइड बुक की)
   es: Chatear con {name} (reservó este viaje)
+chatBookedThisRide
+  en: booked this ride
+  te: ఈ రైడ్ బుక్ చేశారు
+  hi: इन्होंने यह राइड बुक की
+  es: reservó este viaje
+chatVisibleToBooker
+  en: Messages sent here are visible to {name}, who booked this ride.
+  te: ఇక్కడ పంపిన సందేశాలు ఈ రైడ్ బుక్ చేసిన {name}కు కనిపిస్తాయి.
+  hi: यहाँ भेजे गए संदेश {name} को दिखते हैं, जिन्होंने यह राइड बुक की।
+  es: Los mensajes que envíes aquí los ve {name}, que reservó este viaje.
 homeGettingReady
   en: Getting ready…
   te: సిద్ధమవుతోంది…

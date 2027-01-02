@@ -188,6 +188,7 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
     return TripCompleteView(
       title: endedBySupport ? l.tripSupportEndedTitle : l.summaryTripComplete,
       riderName: trip.riderName,
+      passengerName: trip.passengerName,
       // A platform-paid end: the rider's fare is zero and means nothing to
       // the driver, whose earning is in the panel below. Never show ₹0.
       amount: fare == null || (endedBySupport && platformPaid)
