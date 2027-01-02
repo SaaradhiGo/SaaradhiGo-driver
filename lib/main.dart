@@ -170,6 +170,11 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
     });
     ref.listen(localeControllerProvider, (previous, next) {
       if (previous != next) _rebuildAll(context);
+      // The account's language follows the app's (pushes, server texts).
+      if (previous != next &&
+          ref.read(authNotifierProvider) is AuthAuthenticated) {
+        unawaited(ref.read(localeControllerProvider.notifier).syncToAccount());
+      }
     });
     _applySystemBars(appearance.palette);
 
@@ -184,6 +189,7 @@ class SaaradhiGoDriverApp extends ConsumerWidget {
         unawaited(
           askPushAfterSignIn(previous, next, ref.read(pushRegistrarProvider)),
         );
+        unawaited(ref.read(localeControllerProvider.notifier).syncToAccount());
       }
     });
 
