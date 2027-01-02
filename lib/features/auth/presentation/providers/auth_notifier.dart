@@ -56,7 +56,7 @@ class AuthNotifier extends Notifier<AuthState> {
   /// test that never disposes its container.
   void _setState(AuthState next) {
     if (!ref.mounted) return;
-    state = next;
+    state = keepDeletedNotice(state, next);
   }
 
   /// Ends the session after the network layer reports an unrecoverable auth
@@ -370,4 +370,17 @@ class AuthNotifier extends Notifier<AuthState> {
       _setState(AuthUnauthenticated(accountDeleted: accountDeleted));
     }
   }
+}
+
+/// Round 22 re-run: a driver deleted while still in setup landed on sign-in without "Your account
+/// has been deleted": a later sign-out (the setup screen's in-flight reload) replaced the state.
+/// Once signed out after a deletion, another plain signed-out state keeps the notice.
+AuthState keepDeletedNotice(AuthState current, AuthState next) {
+  if (current is AuthUnauthenticated &&
+      current.accountDeleted &&
+      next is AuthUnauthenticated &&
+      !next.accountDeleted) {
+    return current;
+  }
+  return next;
 }
