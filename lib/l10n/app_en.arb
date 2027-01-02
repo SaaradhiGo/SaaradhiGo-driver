@@ -3281,5 +3281,11 @@
   "notifDriving": "Driving to Destination",
   "@notifDriving": {"description": "Round 22"},
   "accountDeleted": "Your account has been deleted",
-  "@accountDeleted": {"description": "Round 22"}
+  "@accountDeleted": {"description": "Round 22"},
+  "shiftFuelGas": "Gas",
+  "@shiftFuelGas": {"description": "Round 22 US fleet shift"},
+  "shiftOdometerMi": "Odometer (mi)",
+  "@shiftOdometerMi": {"description": "Round 22 US fleet shift"},
+  "shiftRangeMi": "Range (mi)",
+  "@shiftRangeMi": {"description": "Round 22 US fleet shift"}
 }

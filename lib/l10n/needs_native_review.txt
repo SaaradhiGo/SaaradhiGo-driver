@@ -3402,3 +3402,6 @@ summaryCarriedFeeOnline
 
 Round 22 batch 2 (te, hi, es):
 notifTitleOnline, notifTitleOnTrip, notifDriving, accountDeleted
+
+Round 22 re-run (te, hi, es):
+shiftFuelGas, shiftOdometerMi, shiftRangeMi

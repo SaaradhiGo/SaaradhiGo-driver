@@ -44,10 +44,10 @@ class FleetVehicle {
   String get title => '$make $model'.trim();
 }
 
-/// The fuel type in plain words: Petrol, Diesel, CNG, Electric.
-String fuelTypeLabel(AppLocalizations l, String fuelType) =>
+/// The fuel type in plain words: Petrol (Gas in the US), Diesel, CNG, Electric.
+String fuelTypeLabel(AppLocalizations l, String fuelType, {bool us = false}) =>
     switch (fuelType.toLowerCase()) {
-      'petrol' => l.shiftFuelPetrol,
+      'petrol' => us ? l.shiftFuelGas : l.shiftFuelPetrol,
       'diesel' => l.shiftFuelDiesel,
       'cng' => l.shiftFuelCng,
       'electric' => l.shiftFuelElectric,
@@ -75,8 +75,7 @@ const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     start: s == null ? '' : clock(s),
     end: e == null
         ? ''
-        : (otherDay ? '${_days[e.weekday - 1]} ' : '') +
-              clock(e),
+        : (otherDay ? '${_days[e.weekday - 1]} ' : '') + clock(e),
   );
 }
 
@@ -149,6 +148,7 @@ class ShiftEntry {
     this.range = '',
     this.cashHanded = '',
     this.electric = false,
+    this.miles = false,
     this.checks = const {},
     this.damage = const [],
   });
@@ -156,7 +156,15 @@ class ShiftEntry {
   final int? shiftId;
   final String odometer, fuel, range, cashHanded;
   final bool electric;
+
+  /// Round 22 re-run: a US car's odometer and range read miles; the server keeps km.
+  final bool miles;
   final Map<String, bool> checks;
+
+  int _km(String typed) {
+    final v = int.parse(typed.trim());
+    return miles ? (v * 1.609344).round() : v;
+  }
 
   /// New damage: {ref, notes}.
   final List<Json> damage;
@@ -189,9 +197,9 @@ class ShiftEntry {
     };
     return {
       if (shiftId != null) 'shift_id': shiftId,
-      'odometer_km': int.parse(odometer.trim()),
+      'odometer_km': _km(odometer),
       if (electric) 'battery_percent': int.parse(fuel.trim()),
-      if (electric) 'range_km': int.parse(range.trim()),
+      if (electric) 'range_km': _km(range),
       if (!electric) 'fuel_percent': int.parse(fuel.trim()),
       'checklist': checklist,
       'damage': damage,

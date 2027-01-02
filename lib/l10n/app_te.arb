@@ -3078,5 +3078,11 @@
   "notifDriving": "గమ్యస్థానానికి వెళ్తున్నారు",
   "@notifDriving": {"description": "needs native review"},
   "accountDeleted": "మీ ఖాతా తొలగించబడింది",
-  "@accountDeleted": {"description": "needs native review"}
+  "@accountDeleted": {"description": "needs native review"},
+  "shiftFuelGas": "గ్యాస్",
+  "@shiftFuelGas": {"description": "needs native review"},
+  "shiftOdometerMi": "ఓడోమీటర్ (మైళ్లు)",
+  "@shiftOdometerMi": {"description": "needs native review"},
+  "shiftRangeMi": "రేంజ్ (మైళ్లు)",
+  "@shiftRangeMi": {"description": "needs native review"}
 }

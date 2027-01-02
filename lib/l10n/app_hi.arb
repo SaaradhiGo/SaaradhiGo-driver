@@ -3078,5 +3078,11 @@
   "notifDriving": "मंज़िल की ओर जा रहे हैं",
   "@notifDriving": {"description": "needs native review"},
   "accountDeleted": "आपका खाता हटा दिया गया है",
-  "@accountDeleted": {"description": "needs native review"}
+  "@accountDeleted": {"description": "needs native review"},
+  "shiftFuelGas": "गैस",
+  "@shiftFuelGas": {"description": "needs native review"},
+  "shiftOdometerMi": "ओडोमीटर (मील)",
+  "@shiftOdometerMi": {"description": "needs native review"},
+  "shiftRangeMi": "रेंज (मील)",
+  "@shiftRangeMi": {"description": "needs native review"}
 }

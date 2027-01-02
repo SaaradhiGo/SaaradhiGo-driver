@@ -5133,5 +5133,11 @@
   "notifDriving": "En camino al destino",
   "@notifDriving": {"description": "needs native review"},
   "accountDeleted": "Tu cuenta se ha eliminado",
-  "@accountDeleted": {"description": "needs native review"}
+  "@accountDeleted": {"description": "needs native review"},
+  "shiftFuelGas": "Gasolina",
+  "@shiftFuelGas": {"description": "needs native review"},
+  "shiftOdometerMi": "Odómetro (mi)",
+  "@shiftOdometerMi": {"description": "needs native review"},
+  "shiftRangeMi": "Autonomía (mi)",
+  "@shiftRangeMi": {"description": "needs native review"}
 }
