@@ -5,6 +5,7 @@ library;
 
 import 'sg_layout.dart';
 import '../shared/widgets/app_server_image.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -204,12 +205,20 @@ class RiderRow extends StatelessWidget {
     required this.name,
     this.rating,
     this.subtitle,
+    this.subtitleWidget,
+    this.fullName = false,
     this.photoUrl,
     this.onMessage,
     this.onCall,
   });
 
   final String? name;
+
+  /// Shown whole (a passenger the driver does not know); else the first name.
+  final bool fullName;
+
+  /// Replaces the rating line, e.g. "Booked by Ananya".
+  final Widget? subtitleWidget;
   final double? rating;
   final String? subtitle;
 
@@ -240,7 +249,7 @@ class RiderRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final first = firstNameOf(name);
+    final first = fullName ? (name?.trim() ?? '') : firstNameOf(name);
     final initials = initialsOf(name);
     final rated = rating != null && rating! > 0;
     final meta = [if (rated) rating!.toStringAsFixed(1), ?subtitle].join(' · ');
@@ -268,7 +277,9 @@ class RiderRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: SgText.title,
               ),
-              if (meta.isNotEmpty)
+              if (subtitleWidget != null)
+                subtitleWidget!
+              else if (meta.isNotEmpty)
                 Row(
                   children: [
                     if (rated) ...[
@@ -429,6 +440,58 @@ class RidingLine extends StatelessWidget {
   }
 }
 
+/// The passenger's name when the rider booked for someone else; null otherwise.
+String? passengerOf(String? name) {
+  final who = name?.trim() ?? '';
+  return who.isEmpty ? null : who;
+}
+
+/// "Booked by Ananya", small, under the passenger's name.
+class BookedByLine extends StatelessWidget {
+  const BookedByLine(this.booker, {super.key});
+
+  final String? booker;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = sgL10n(context);
+    final first = firstNameOf(booker);
+    return Text(
+      l.tripBookedBy(first.isEmpty ? l.riderFallback : first),
+      key: const Key('trip_booked_by'),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: SgText.caption,
+    );
+  }
+}
+
+/// Chat stays with the account holder, so the button says who it reaches.
+class BookerChatButton extends StatelessWidget {
+  const BookerChatButton({
+    required this.booker,
+    required this.onTap,
+    super.key,
+  });
+
+  final String? booker;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = sgL10n(context);
+    final first = firstNameOf(booker);
+    return Padding(
+      padding: const EdgeInsets.only(top: SgSpace.s2),
+      child: SgSecondaryButton(
+        key: const Key('trip_chat_booker'),
+        label: l.tripChatBooker(first.isEmpty ? l.riderFallback : first),
+        onPressed: onTap,
+      ),
+    );
+  }
+}
+
 /// Accepted: heading to the rider.
 class ToPickupSheet extends StatelessWidget {
   const ToPickupSheet({
@@ -476,14 +539,25 @@ class ToPickupSheet extends StatelessWidget {
         ),
       ],
       const SizedBox(height: SgSpace.s4),
-      RiderRow(
-        name: riderName,
-        rating: riderRating,
-        photoUrl: riderPhoto,
-        onMessage: onMessage,
-        onCall: onCall,
-      ),
-      RidingLine(passengerName),
+      if (passengerOf(passengerName) case final who?) ...[
+        // Someone else rides: their name leads, Call rings them (the bridge
+        // dials the passenger), and chat stays with the account holder.
+        RiderRow(
+          name: who,
+          fullName: true,
+          subtitleWidget: BookedByLine(riderName),
+          onCall: onCall,
+        ),
+        if (onMessage != null)
+          BookerChatButton(booker: riderName, onTap: onMessage),
+      ] else
+        RiderRow(
+          name: riderName,
+          rating: riderRating,
+          photoUrl: riderPhoto,
+          onMessage: onMessage,
+          onCall: onCall,
+        ),
       const SizedBox(height: SgSpace.s4),
       SgPrimaryButton(
         key: const Key('trip_arrived'),
@@ -766,8 +840,10 @@ class _PinCheckViewState extends State<PinCheckView> {
   @override
   Widget build(BuildContext context) {
     final l = sgL10n(context);
+    final passenger = passengerOf(widget.passengerName);
     final first = firstNameOf(widget.riderName);
-    final who = first.isEmpty ? l.riderFallback : first;
+    // Someone else rides: their name leads and Call rings them.
+    final who = passenger ?? (first.isEmpty ? l.riderFallback : first);
     final digits = widget.controller.text;
     final title = [
       who,
@@ -824,6 +900,7 @@ class _PinCheckViewState extends State<PinCheckView> {
                         overflow: TextOverflow.ellipsis,
                         style: SgText.title,
                       ),
+                      if (passenger != null) BookedByLine(widget.riderName),
                     ],
                   ),
                 ),
@@ -851,7 +928,7 @@ class _PinCheckViewState extends State<PinCheckView> {
                   ),
                   const SizedBox(width: SgSpace.s2),
                 ],
-                if (widget.onMessage != null)
+                if (widget.onMessage != null && passenger == null)
                   Semantics(
                     button: true,
                     label: l.pinMessage(who),
@@ -875,7 +952,11 @@ class _PinCheckViewState extends State<PinCheckView> {
                   ),
               ],
             ),
-            RidingLine(widget.passengerName),
+            if (passenger != null && widget.onMessage != null)
+              BookerChatButton(
+                booker: widget.riderName,
+                onTap: widget.onMessage,
+              ),
             const SizedBox(height: 16),
             Text(
               l.codeAsk,
@@ -1174,7 +1255,9 @@ class InTripSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = sgL10n(context);
+    final passenger = passengerOf(passengerName);
     final first = firstNameOf(riderName);
+    final who = passenger ?? (first.isEmpty ? l.riderFallback : first);
     final at = destination.indexOf(',');
     final area = at > 0 ? destination.substring(0, at).trim() : destination;
     final rest = at > 0 ? destination.substring(at + 1).trim() : '';
@@ -1186,7 +1269,7 @@ class InTripSheet extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                l.tripDropping(first.isEmpty ? l.riderFallback : first),
+                l.tripDropping(who),
                 key: const Key('trip_dropping'),
                 style: SgText.label.copyWith(color: SgColors.goldText),
               ),
@@ -1200,7 +1283,7 @@ class InTripSheet extends StatelessWidget {
               ),
           ],
         ),
-        RidingLine(passengerName),
+        if (passenger != null) BookedByLine(riderName),
         const SizedBox(height: SgSpace.s2),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
