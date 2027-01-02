@@ -166,6 +166,13 @@ void main() {
     await notifier.verifyOtp('+919876543210', '1234');
     expect(container.read(authNotifierProvider), isA<AuthAuthenticated>());
 
+    // A stale report (a 401 from before this sign-in) while the new tokens are stored: ignored.
+    AuthSessionEvents.emitSessionExpired();
+    await pumpEventQueue();
+    expect(container.read(authNotifierProvider), isA<AuthAuthenticated>());
+
+    // A real expiry clears the stored tokens before it reports.
+    await SecureStorageService.clearTokens();
     AuthSessionEvents.emitSessionExpired();
     await pumpEventQueue();
 

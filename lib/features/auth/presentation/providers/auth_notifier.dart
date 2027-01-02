@@ -62,8 +62,20 @@ class AuthNotifier extends Notifier<AuthState> {
 
   /// Ends the session after the network layer reports an unrecoverable auth
   /// failure (refresh token rejected). The router redirects to /login.
-  void sessionExpired() {
-    if (deletingAccount || state is AuthUnauthenticated) return;
+  void sessionExpired() => unawaited(_endExpiredSession());
+
+  Future<void> _endExpiredSession() async {
+    if (deletingAccount || state is! AuthAuthenticated) return;
+    // Round 22: a 401 from before a sign-in can be delivered after it. Every real expiry clears
+    // the stored tokens before reporting, so a stored token means this session is alive.
+    String? token;
+    try {
+      token = await SecureStorageService.getAccessToken();
+    } catch (_) {
+      token = null;
+    }
+    if (token != null && token.isNotEmpty) return;
+    if (deletingAccount || state is! AuthAuthenticated) return;
     unawaited(LocalStorageService.clearAll());
     _setState(
       const AuthUnauthenticated(

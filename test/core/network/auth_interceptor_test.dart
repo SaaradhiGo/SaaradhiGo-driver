@@ -93,6 +93,10 @@ void main() {
         'refresh_token': refreshToken,
       });
       adapter.handler = (options) async {
+        if (options.headers['Authorization'] ==
+            'Bearer $refreshedAccessToken') {
+          return _jsonResponse(200, body: {'status': 'success'});
+        }
         // A sign-in finishing meanwhile stores its new access token.
         if (options.path == '/auth/update/') {
           await SecureStorageService.saveTokens(
@@ -103,13 +107,38 @@ void main() {
         return _jsonResponse(401, body: {'detail': 'Unauthorized'});
       };
 
+      // Retried once with the token the sign-in stored.
+      await dio.patch<void>('/auth/update/');
+
+      expect(adapter.requestCount(ApiEndpoints.refreshToken), 0);
+      expect(await SecureStorageService.getAccessToken(), refreshedAccessToken);
+      expect(await SecureStorageService.getRefreshToken(), rotatedRefreshToken);
+    },
+  );
+
+  test(
+    'a request sent with no token and none stored reports the session gone without clearing',
+    () async {
+      FlutterSecureStorage.setMockInitialValues({
+        'refresh_token': refreshToken,
+      });
+      final expiredEvents = <void>[];
+      final subscription = AuthSessionEvents.sessionExpired.listen(
+        expiredEvents.add,
+      );
+      addTearDown(subscription.cancel);
+      adapter.handler = (options) async =>
+          _jsonResponse(401, body: {'detail': 'Unauthorized'});
+
       await expectLater(
         dio.patch<void>('/auth/update/'),
         throwsA(isA<DioException>()),
       );
+      await pumpEventQueue();
 
       expect(adapter.requestCount(ApiEndpoints.refreshToken), 0);
-      expect(await SecureStorageService.getAccessToken(), refreshedAccessToken);
+      expect(expiredEvents, hasLength(1));
+      expect(await SecureStorageService.getRefreshToken(), refreshToken);
     },
   );
 
