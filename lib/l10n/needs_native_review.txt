@@ -3218,6 +3218,16 @@ tripRiding
   te: ప్రయాణికుడు: {name}
   hi: सवारी: {name}
   es: Viaja: {name}
+tripBookedBy
+  en: Booked by {name}
+  te: {name} బుక్ చేశారు
+  hi: {name} ने बुक की
+  es: Reservado por {name}
+tripChatBooker
+  en: Chat with {name} (booked this ride)
+  te: {name}తో చాట్ చేయండి (ఈ రైడ్ బుక్ చేశారు)
+  hi: {name} से चैट करें (इन्होंने यह राइड बुक की)
+  es: Chatear con {name} (reservó este viaje)
 homeGettingReady
   en: Getting ready…
   te: సిద్ధమవుతోంది…

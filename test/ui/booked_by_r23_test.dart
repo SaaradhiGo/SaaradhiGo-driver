@@ -1,0 +1,105 @@
+/// Round 23: someone else rides. The driver's pickup, PIN and trip screens lead
+/// with the passenger, say who booked, Call rings the passenger (the bridge
+/// dials them) and chat is labelled as going to the account holder.
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:saaradhigo_driver/ui/driver_trip_views.dart';
+
+import '../support/driver_ui_fixtures.dart';
+
+void main() {
+  testWidgets('pickup: passenger leads, booked by under it, chat to booker', (
+    tester,
+  ) async {
+    var calls = 0, chats = 0;
+    await tester.pumpWidget(
+      sgApp(
+        SingleChildScrollView(
+          child: ToPickupSheet(
+            riderName: 'Ananya Rao',
+            passengerName: 'Asha QA',
+            pickupAddress: 'Depot',
+            riderRating: 4.8,
+            onCall: () => calls++,
+            onMessage: () => chats++,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Asha QA'), findsOneWidget);
+    expect(find.text('Booked by Ananya'), findsOneWidget);
+    expect(find.text('Riding: Asha QA'), findsNothing);
+    expect(find.text('4.8'), findsNothing, reason: "the booker's rating");
+    expect(find.byKey(const Key('trip_message')), findsNothing);
+    expect(find.bySemanticsLabel('Call Asha QA'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('trip_call')));
+    await tester.tap(find.text('Chat with Ananya (booked this ride)'));
+    expect((calls, chats), (1, 1));
+  });
+
+  testWidgets('pickup without a passenger is unchanged', (tester) async {
+    await tester.pumpWidget(
+      sgApp(
+        SingleChildScrollView(
+          child: ToPickupSheet(
+            riderName: 'Ananya Rao',
+            pickupAddress: 'Depot',
+            onCall: () {},
+            onMessage: () {},
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Ananya'), findsOneWidget);
+    expect(find.byKey(const Key('trip_message')), findsOneWidget);
+    expect(find.byKey(const Key('trip_booked_by')), findsNothing);
+    expect(find.byKey(const Key('trip_chat_booker')), findsNothing);
+  });
+
+  testWidgets('PIN check: passenger in the title, booked by, chat to booker', (
+    tester,
+  ) async {
+    final pin = TextEditingController();
+    addTearDown(pin.dispose);
+    var chats = 0;
+    await tester.pumpWidget(
+      sgApp(
+        PinCheckView(
+          controller: pin,
+          riderName: 'Ananya Rao',
+          passengerName: 'Asha QA',
+          vehicleClass: 'Mini',
+          onCall: () {},
+          onMessage: () => chats++,
+        ),
+      ),
+    );
+    expect(find.text('Asha QA · Mini'), findsOneWidget);
+    expect(find.text('Booked by Ananya'), findsOneWidget);
+    expect(find.byKey(const Key('trip_message')), findsNothing);
+    expect(find.bySemanticsLabel('Call Asha QA'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('trip_chat_booker')));
+    expect(chats, 1);
+  });
+
+  testWidgets('in trip: dropping the passenger, booked by under it', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      sgApp(
+        SingleChildScrollView(
+          child: InTripSheet(
+            destination: 'Airport, Hyderabad',
+            riderName: 'Ananya Rao',
+            passengerName: 'Asha QA',
+            onCall: () {},
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Dropping Asha QA'), findsOneWidget);
+    expect(find.text('Booked by Ananya'), findsOneWidget);
+  });
+}

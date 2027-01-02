@@ -369,7 +369,8 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Riding: Asha'), findsOneWidget);
+    expect(find.text('Asha'), findsOneWidget);
+    expect(find.text('Booked by Meena'), findsOneWidget);
   });
 
   testWidgets('the chat pings while visible and says away', (tester) async {
